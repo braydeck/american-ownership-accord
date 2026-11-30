@@ -8,7 +8,9 @@ import { BRACKETS, CARBON_TONS } from '@/lib/brackets';
 import { lvtNetIncidenceArray, lvtIncidenceByBracket, PREBATE_BASE, PREBATE_REDIRECTED, EXEMPTION_AMOUNT } from '@/lib/land';
 import { DEMOS, DEMO_KEYS, POP, PROG_LOST, AMCF_LIQ_BASE, CL_ETR } from '@/lib/demographics';
 import { CL_SCHED, accordSchedule, accordScheduleTax, earnersPerFiler, SS_CAP_SNAPSHOT, SS_RATE } from '@/lib/income-tax';
-import { consumptionTaxCoverage, BASE_PARAMS, carbonDividendPerCapita, carbonDecayFactor, realGrantSeries, householdFiscalSeries } from '@/lib/fiscal-engine';
+import { consumptionTaxCoverage, BASE_PARAMS, carbonDividendPerCapita, carbonDecayFactor, carbonRevenueAtRate, realGrantSeries, householdFiscalSeries } from '@/lib/fiscal-engine';
+import { pollutionFeeReal } from '@/lib/rent-taxes';
+import { CE_QUINTILES, CE_ROWS, CE_PRICED_TAX } from '@/lib/ce-spending';
 import { psuDividendPerFiler, wefBalancePerFiler, wefAccrualPerFiler, sectoralBalancePerFiler, extraGrantsPerFiler } from '@/lib/worker-equity';
 import { costShareAbsorbed, clHealthIndex, healthCapFactor, convertedWagePerFiler, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler, coverageValuePerFiler, FICA_RATE } from '@/lib/health';
 
@@ -214,7 +216,44 @@ export function lerp(anc, x) {
 export const amcfG = (y, fx = FISCAL_DEFAULTS) => lerp(fx.grants, y);
 // Carbon dividend and household emissions both fall with the engine's decarbonization path.
 export const carbonDivPC = (rate, y) => carbonDividendPerCapita(rate) * carbonDecayFactor(y);
-export const carbonCostAt = (bi, y, fx) => CARBON_TONS[bi] * fx.carbonRate * carbonDecayFactor(y);
+// Households bear 82% of carbon and pollution-fee revenue through prices (decided 2026-11-29,
+// red-team FINDINGS 1.5: $338B of $412B in Year 1, from EIA fuel coefficients and Fremstad & Paul
+// 2019 embodied intensities on 2025 Consumer Expenditure Survey spending). CARBON_TONS sets each
+// bracket's share of that cost; the rest falls on government purchases, investment and exports.
+const CARBON_HOUSEHOLD_SHARE = 0.82;
+const MODEL_TONS = BRACKETS.reduce((s, b, i) => s + b.filers * CARBON_TONS[i], 0);
+export const carbonCostAt = (bi, y, fx) => CARBON_TONS[bi] / MODEL_TONS * CARBON_HOUSEHOLD_SHARE
+  * (carbonRevenueAtRate(fx.carbonRate) * carbonDecayFactor(y) + (fx.pollutionFeeOn ? pollutionFeeReal(y) : 0));
+// IRS AGI bracket an income falls in (BRACKETS index).
+const BRACKET_TOPS = [10e3, 15e3, 25e3, 40e3, 55e3, 75e3, 100e3, 150e3, 200e3, 500e3, 1e6, 2e6, 5e6, 15e6];
+export const bracketOf = income => {
+  const i = BRACKET_TOPS.findIndex(t => income < t);
+  return i < 0 ? BRACKET_TOPS.length : i;
+};
+// Consumption taxes follow survey spending, not income (decided 2026-11-29, red-team FINDINGS 1.6).
+// VAT-taxed cash spending over income in each 2025 Consumer Expenditure Survey fifth sets the shape
+// across incomes, interpolated in log income. Below the bottom fifth's mean income the ratio is held
+// at the bottom fifth's value, since reported income there is understated. Above the top fifth's
+// mean, the old consumption ratios (BRACKETS cRat) carry the taper. Health spending and the FAT's
+// insurance line are left out of the shape. The level is scaled so the household layer's total
+// consumption-tax charge across IRS brackets is unchanged, since CE cash spending runs below PCE.
+const CE_VAT_SHARE = CE_QUINTILES.map((q, i) => [q.income,
+  CE_ROWS.reduce((t, [, means, priced]) => t + (CE_PRICED_TAX[priced] === 'vat' ? means[i] : 0), 0) / q.income]);
+const TOP_CE = CE_VAT_SHARE[CE_VAT_SHARE.length - 1];
+function vatSpendingShape(income) {
+  const pts = CE_VAT_SHARE;
+  if (income <= pts[0][0]) return pts[0][1];
+  if (income > TOP_CE[0]) return TOP_CE[1] * BRACKETS[bracketOf(income)].cRat / BRACKETS[bracketOf(TOP_CE[0])].cRat;
+  for (let i = 1; i < pts.length; i++) if (income <= pts[i][0]) {
+    const [x0, v0] = pts[i - 1], [x1, v1] = pts[i];
+    return v0 + (v1 - v0) * Math.log(income / x0) / Math.log(x1 / x0);
+  }
+  return TOP_CE[1];
+}
+const VAT_SHAPE_SCALE = BRACKETS.reduce((t, b) => t + b.cRat * b.agi, 0)
+  / BRACKETS.reduce((t, b) => t + vatSpendingShape(b.agi / b.filers) * b.agi, 0);
+// Share of income spent on goods and services the consumption taxes reach (before coverage).
+export const consumptionRatio = income => VAT_SHAPE_SCALE * vatSpendingShape(income);
 export const pressureDecay = y => 0.5 + 0.5 * Math.exp(-y / 15);
 export const liqRate = (k, y) => AMCF_LIQ_BASE[k] * pressureDecay(y);
 
@@ -295,11 +334,6 @@ function healthLayerBi(bi, hhSz, y, fx, inc) {
 // on income. These households hold no dilutable business assets, so no rent taxes are assigned by
 // holdings. Households 65 and over keep Medicare and pay the health contribution only, and lose no
 // programs: EITC and the child tax credit go to working-age households (assumption).
-const BRACKET_TOPS = [10e3, 15e3, 25e3, 40e3, 55e3, 75e3, 100e3, 150e3, 200e3, 500e3, 1e6, 2e6, 5e6, 15e6];
-export const bracketOf = income => {
-  const i = BRACKET_TOPS.findIndex(t => income < t);
-  return i < 0 ? BRACKET_TOPS.length : i;
-};
 const PERSONA_PROGRAMS = ['B10','P10','P20','P30','P40','P50','P60','P70','P80','T10','T1']
   .map(k => [DEMOS[k].income, PROG_LOST[k] / DEMOS[k].hhSz]);
 const NO_PROVISIONS = new Set();
@@ -313,7 +347,7 @@ export function householdFlowsAt({ income, hhSz, own, taxableIncome = income, ov
   const size = hhSz / b.hhSz;
   const programs = over65 ? 0 : lerp(PERSONA_PROGRAMS, income) * hhSz;
   const incomeTax = accordIncomeTax(taxableIncome, hhSz, fx, y) - clIncomeTax(taxableIncome, hhSz, pref);
-  const vat = fx.vatRate * b.cRat * income * consumptionTaxCoverage(fx);
+  const vat = fx.vatRate * consumptionRatio(income) * income * consumptionTaxCoverage(fx);
   const li = lvtIncidenceByBracket({ rate: fx.lvtRate, exemption: 0, year: y, rentGap: hhAt(fx, y).rentGap ?? null })[bi];
   const ownRate = own ?? li.own;
   const lvt = ownRate * li.ownerLvt - (1 - ownRate) * li.renterRelief;
@@ -354,8 +388,9 @@ function reformCosts(k, y, P, fx) {
   return {
     incomeTax: taxAt(k, y, fx, inc),
     // The VAT, the VAT on new homes and the FAT reach this share of consumption. Assumption:
-    // each is the same share of every bracket's consumption.
-    vat: fx.vatRate * BRACKETS[bi].cRat * inc * consumptionTaxCoverage(fx),
+    // each is the same share of every household's consumption. The spending ratio is the persona's
+    // at its starting income, held as its income grows (as the bracket ratio was).
+    vat: fx.vatRate * consumptionRatio(DEMOS[k].income) * inc * consumptionTaxCoverage(fx),
     lvt: lvtNetBr(k, y, P, fx),
     carbon: carbonCostAt(bi, y, fx),
     payrollFix: payrollFix(k, y, fx, inc),
@@ -403,6 +438,17 @@ function baseNW(k, y, P, fx) {
   const nwGr = P.has('TAX') ? computeAccordNWG(k) : d.nwG;
   const ds = dilutableShare(k), sb = smallBizShare(k);
   return d.nw * Math.pow(1 + nwGr, y) * (1 - ds - sb + ds * dilutionFactor(y, P, fx) + sb * smallBizFactor(y, P, fx));
+}
+
+// Change in pre-reform wealth from the public fund's and worker trusts' new shares alone: the
+// diluted base less the same base at the revalued price with no new shares (0 when the layers are off).
+export function dilutionLoss(k, y, P, fx = FISCAL_DEFAULTS) {
+  const d = DEMOS[k];
+  if (d.nw < 0) return 0;
+  const reval = P.has('TAX') ? hhAt(fx, y).reval : 1;
+  const ds = dilutableShare(k), sb = smallBizShare(k);
+  const undiluted = d.nw * Math.pow(1 + (P.has('TAX') ? computeAccordNWG(k) : d.nwG), y) * (1 - ds - sb + ds * reval + sb);
+  return baseNW(k, y, P, fx) - undiluted;
 }
 
 export function getNW(k, y, P, fx = FISCAL_DEFAULTS) {

@@ -1,30 +1,30 @@
 {
-  "generated": "2026-11-07",
+  "generated": "2026-11-30",
   "defaults": {
     "incomeTax": {
-      "minimumRate": 0.027,
+      "minimumRate": 0.022,
       "riseFrom": 81000,
-      "topRate": 0.62,
+      "topRate": 0.6112,
       "topRateFrom": 288279,
-      "riseShape": 3
+      "riseShape": 2.841
     },
-    "healthContributionRate": 0.0804,
+    "healthContributionRate": 0.0888,
     "healthContribExempt": 8000,
-    "healthPaymentLevel": "rate150-narrow",
-    "vatRate": 0.15,
+    "healthPaymentLevel": "rate150-narrow-sch",
+    "vatRate": 0.1492,
     "lvtRate": 0.1,
-    "carbonRate": 99,
+    "carbonRate": 160,
     "prebatePerCapita": 5800,
     "prebateIndex": 0.75,
     "citizenFloorIndex": 0.5,
     "growthTaxRate": 0.21,
     "equityExciseRate": 0.042,
-    "carbonDividendYear1": 813
+    "carbonDividendYear1": 967
   },
   "milestones": {
-    "fiscalGoalYear": 1,
+    "fiscalGoalYear": 6,
     "ssDepletionYear": null,
-    "ssBackstopStartYear": 46,
+    "ssBackstopStartYear": null,
     "fiscalCrossoverYear": null,
     "interestThresholdYear": 1,
     "debtPeakYear": 75,
@@ -35,208 +35,208 @@
     "debtFloorYear": null
   },
   "stress": {
-    "recessionYear5": 12,
-    "recessionYear12": 18,
-    "lowGrowth": 1
+    "recessionYear5": null,
+    "recessionYear12": 75,
+    "lowGrowth": 36
   },
   "peakDebtToGdp": {
-    "year": 1,
-    "pct": 97.8
+    "year": 3,
+    "pct": 100.5
   },
   "fiscal": [
     {
       "year": 1,
-      "debtToGdp": 97.8,
-      "clDebtToGdp": 100.4,
+      "debtToGdp": 99.4,
+      "clDebtToGdp": 100.3,
       "intToRev": 9.6,
-      "revenuePctGdp": 34.1,
+      "revenuePctGdp": 33.2,
       "clRevenuePctGdp": 17.5,
-      "deficitPctGdp": 4.1,
-      "clDeficitPctGdp": 5.9,
-      "grossDebtRealT": 30.8,
-      "amcfOwnershipPct": 1,
+      "deficitPctGdp": 5.3,
+      "clDeficitPctGdp": 5.8,
+      "grossDebtRealT": 31.1,
+      "amcfOwnershipPct": 0.8,
       "workerOwnershipPct": 3.8,
-      "gdpVsCurrentLawPct": 1.2
+      "gdpVsCurrentLawPct": 0.6
     },
     {
       "year": 5,
-      "debtToGdp": 93.3,
-      "clDebtToGdp": 103.2,
-      "intToRev": 9.5,
-      "revenuePctGdp": 32.4,
+      "debtToGdp": 100,
+      "clDebtToGdp": 102.8,
+      "intToRev": 10,
+      "revenuePctGdp": 31.7,
       "clRevenuePctGdp": 17.6,
-      "deficitPctGdp": 4.2,
-      "clDeficitPctGdp": 5.5,
-      "grossDebtRealT": 34.1,
-      "amcfOwnershipPct": 5,
+      "deficitPctGdp": 5.6,
+      "clDeficitPctGdp": 5.4,
+      "grossDebtRealT": 35.9,
+      "amcfOwnershipPct": 4.1,
       "workerOwnershipPct": 18.8,
-      "gdpVsCurrentLawPct": 6.3
+      "gdpVsCurrentLawPct": 4.6
     },
     {
       "year": 7,
-      "debtToGdp": 88.8,
-      "clDebtToGdp": 103.9,
-      "intToRev": 9.1,
-      "revenuePctGdp": 32.1,
+      "debtToGdp": 98.3,
+      "clDebtToGdp": 103.5,
+      "intToRev": 9.8,
+      "revenuePctGdp": 31.6,
       "clRevenuePctGdp": 17.7,
-      "deficitPctGdp": 3.5,
-      "clDeficitPctGdp": 5.4,
-      "grossDebtRealT": 35.2,
-      "amcfOwnershipPct": 7.1,
+      "deficitPctGdp": 5.1,
+      "clDeficitPctGdp": 5.3,
+      "grossDebtRealT": 38.1,
+      "amcfOwnershipPct": 5.9,
       "workerOwnershipPct": 18.8,
-      "gdpVsCurrentLawPct": 9.7
+      "gdpVsCurrentLawPct": 7.3
     },
     {
       "year": 10,
-      "debtToGdp": 82.2,
-      "clDebtToGdp": 105.4,
-      "intToRev": 8.6,
-      "revenuePctGdp": 31.2,
+      "debtToGdp": 96,
+      "clDebtToGdp": 105,
+      "intToRev": 9.4,
+      "revenuePctGdp": 31,
       "clRevenuePctGdp": 17.7,
-      "deficitPctGdp": 3.5,
-      "clDeficitPctGdp": 5.6,
-      "grossDebtRealT": 36.9,
-      "amcfOwnershipPct": 10.1,
+      "deficitPctGdp": 5.2,
+      "clDeficitPctGdp": 5.5,
+      "grossDebtRealT": 41.6,
+      "amcfOwnershipPct": 8.4,
       "workerOwnershipPct": 18.8,
-      "gdpVsCurrentLawPct": 15.4
+      "gdpVsCurrentLawPct": 11.4
     },
     {
       "year": 20,
-      "debtToGdp": 65.2,
-      "clDebtToGdp": 110.2,
-      "intToRev": 7,
-      "revenuePctGdp": 28.9,
+      "debtToGdp": 89.6,
+      "clDebtToGdp": 109.4,
+      "intToRev": 8.5,
+      "revenuePctGdp": 29.6,
       "clRevenuePctGdp": 18.3,
-      "deficitPctGdp": 3.1,
-      "clDeficitPctGdp": 5.8,
-      "grossDebtRealT": 43.6,
-      "amcfOwnershipPct": 17.6,
+      "deficitPctGdp": 5.1,
+      "clDeficitPctGdp": 5.7,
+      "grossDebtRealT": 55.9,
+      "amcfOwnershipPct": 15.8,
       "workerOwnershipPct": 18.8,
-      "gdpVsCurrentLawPct": 34.3
+      "gdpVsCurrentLawPct": 25.3
     },
     {
       "year": 30,
-      "debtToGdp": 54.2,
-      "clDebtToGdp": 116.9,
-      "intToRev": 6.1,
-      "revenuePctGdp": 27,
+      "debtToGdp": 87,
+      "clDebtToGdp": 115.3,
+      "intToRev": 8.2,
+      "revenuePctGdp": 28.4,
       "clRevenuePctGdp": 18.7,
-      "deficitPctGdp": 2.9,
-      "clDeficitPctGdp": 6.4,
-      "grossDebtRealT": 53.9,
-      "amcfOwnershipPct": 19.7,
+      "deficitPctGdp": 5.3,
+      "clDeficitPctGdp": 6.2,
+      "grossDebtRealT": 77.7,
+      "amcfOwnershipPct": 18.8,
       "workerOwnershipPct": 18.8,
-      "gdpVsCurrentLawPct": 56.1
+      "gdpVsCurrentLawPct": 40.3
     },
     {
       "year": 35,
-      "debtToGdp": 49.9,
-      "clDebtToGdp": 121.3,
-      "intToRev": 5.8,
-      "revenuePctGdp": 26.2,
+      "debtToGdp": 86.5,
+      "clDebtToGdp": 118.9,
+      "intToRev": 8.3,
+      "revenuePctGdp": 28,
       "clRevenuePctGdp": 18.8,
-      "deficitPctGdp": 2.6,
-      "clDeficitPctGdp": 6.7,
-      "grossDebtRealT": 60.5,
-      "amcfOwnershipPct": 20.2,
+      "deficitPctGdp": 5.3,
+      "clDeficitPctGdp": 6.4,
+      "grossDebtRealT": 92.4,
+      "amcfOwnershipPct": 19.5,
       "workerOwnershipPct": 18.8,
-      "gdpVsCurrentLawPct": 68.3
+      "gdpVsCurrentLawPct": 48.2
     },
     {
       "year": 50,
-      "debtToGdp": 36.6,
-      "clDebtToGdp": 138.1,
-      "intToRev": 4.7,
-      "revenuePctGdp": 24.2,
+      "debtToGdp": 81.1,
+      "clDebtToGdp": 130.7,
+      "intToRev": 7.9,
+      "revenuePctGdp": 26.8,
       "clRevenuePctGdp": 18.8,
-      "deficitPctGdp": 2.1,
-      "clDeficitPctGdp": 7.9,
-      "grossDebtRealT": 80.4,
-      "amcfOwnershipPct": 20.8,
+      "deficitPctGdp": 4.9,
+      "clDeficitPctGdp": 7.1,
+      "grossDebtRealT": 146.8,
+      "amcfOwnershipPct": 20.5,
       "workerOwnershipPct": 18.8,
-      "gdpVsCurrentLawPct": 110.4
+      "gdpVsCurrentLawPct": 73.5
     },
     {
       "year": 75,
-      "debtToGdp": 29.2,
-      "clDebtToGdp": 196,
-      "intToRev": 4.2,
-      "revenuePctGdp": 21.8,
+      "debtToGdp": 70.8,
+      "clDebtToGdp": 157.2,
+      "intToRev": 7,
+      "revenuePctGdp": 25.4,
       "clRevenuePctGdp": 18.8,
-      "deficitPctGdp": 2.2,
-      "clDeficitPctGdp": 13.1,
-      "grossDebtRealT": 171.6,
-      "amcfOwnershipPct": 21,
+      "deficitPctGdp": 4,
+      "clDeficitPctGdp": 8.8,
+      "grossDebtRealT": 305.2,
+      "amcfOwnershipPct": 20.9,
       "workerOwnershipPct": 18.8,
-      "gdpVsCurrentLawPct": 204
+      "gdpVsCurrentLawPct": 122.9
     }
   ],
   "revenueMix": [
     {
       "year": 1,
-      "incomeTax": 5.2,
+      "incomeTax": 5.1,
       "payrollTax": 5.4,
       "payrollFix": 1.2,
-      "vat": 6.2,
+      "vat": 4.8,
       "fat": 0.9,
       "lvt": 3.2,
-      "carbon": 1.1,
+      "carbon": 1.3,
       "rentTaxes": 1.1,
       "realization": 0.1,
       "otherTax": 1,
-      "total": 34.1
+      "total": 33.2
     },
     {
       "year": 10,
-      "incomeTax": 5.2,
+      "incomeTax": 5.1,
       "payrollTax": 5.4,
       "payrollFix": 1.2,
-      "vat": 7.5,
+      "vat": 5.8,
       "fat": 0.9,
       "lvt": 2.7,
-      "carbon": 0.6,
+      "carbon": 0.8,
       "rentTaxes": 1,
       "realization": 0.1,
       "otherTax": 1,
-      "total": 31.2
+      "total": 31
     },
     {
       "year": 30,
-      "incomeTax": 5.2,
+      "incomeTax": 5.1,
       "payrollTax": 5.4,
       "payrollFix": 1.2,
-      "vat": 7.5,
+      "vat": 5.8,
       "fat": 0.9,
-      "lvt": 1.8,
+      "lvt": 1.9,
       "carbon": 0.2,
       "rentTaxes": 0.9,
       "realization": 0.1,
       "otherTax": 1,
-      "total": 27
+      "total": 28.4
     }
   ],
   "households": {
-    "bottomHalfAvgGain1to30": 25662,
-    "bottom80AvgGain1to30": 27432,
+    "bottomHalfAvgGain1to30": 22085,
+    "bottom80AvgGain1to30": 24272,
     "minGain": {
       "B10": {
-        "gain": 8227,
+        "gain": 5516,
         "year": 1
       },
       "P50": {
-        "gain": 10949,
+        "gain": 9289,
         "year": 1
       },
       "P70": {
-        "gain": 7249,
+        "gain": 6577,
         "year": 1
       },
       "P80": {
-        "gain": 2141,
+        "gain": 843,
         "year": 1
       },
       "T10": {
-        "gain": -283417,
+        "gain": -326432,
         "year": 35
       }
     },
@@ -254,21 +254,21 @@
   },
   "ginis": {
     "0": {
-      "income": 0.438,
+      "income": 0.447,
       "incomeCurrentLaw": 0.504,
       "netWorth": 0.806,
       "netWorthCurrentLaw": 0.806
     },
     "10": {
-      "income": 0.41,
+      "income": 0.416,
       "incomeCurrentLaw": 0.555,
-      "netWorth": 0.742,
+      "netWorth": 0.747,
       "netWorthCurrentLaw": 0.832
     },
     "30": {
-      "income": 0.471,
+      "income": 0.478,
       "incomeCurrentLaw": 0.655,
-      "netWorth": 0.64,
+      "netWorth": 0.648,
       "netWorthCurrentLaw": 0.872
     }
   },
@@ -277,45 +277,45 @@
       "label": "P0–P10",
       "income": {
         "1": {
-          "accord": 22799,
+          "accord": 20089,
           "currentLaw": 14572
         },
         "5": {
-          "accord": 25526,
+          "accord": 22841,
           "currentLaw": 14866
         },
         "10": {
-          "accord": 28189,
+          "accord": 25619,
           "currentLaw": 15242
         },
         "20": {
-          "accord": 34699,
+          "accord": 31352,
           "currentLaw": 16021
         },
         "30": {
-          "accord": 42976,
+          "accord": 37927,
           "currentLaw": 16840
         }
       },
       "netWorth": {
         "1": {
-          "accord": 25,
+          "accord": -160,
           "currentLaw": -1275
         },
         "5": {
-          "accord": 12771,
+          "accord": 11517,
           "currentLaw": 1625
         },
         "10": {
-          "accord": 37043,
+          "accord": 34024,
           "currentLaw": 5250
         },
         "20": {
-          "accord": 114860,
+          "accord": 105958,
           "currentLaw": 12500
         },
         "30": {
-          "accord": 244111,
+          "accord": 222255,
           "currentLaw": 19750
         }
       }
@@ -324,45 +324,45 @@
       "label": "P10–P20",
       "income": {
         "1": {
-          "accord": 37585,
+          "accord": 34326,
           "currentLaw": 28224
         },
         "5": {
-          "accord": 42748,
+          "accord": 39483,
           "currentLaw": 29138
         },
         "10": {
-          "accord": 47462,
+          "accord": 44207,
           "currentLaw": 30322
         },
         "20": {
-          "accord": 59224,
+          "accord": 54718,
           "currentLaw": 32837
         },
         "30": {
-          "accord": 73976,
+          "accord": 66846,
           "currentLaw": 35561
         }
       },
       "netWorth": {
         "1": {
-          "accord": 9108,
+          "accord": 8861,
           "currentLaw": 7280
         },
         "5": {
-          "accord": 25640,
+          "accord": 23964,
           "currentLaw": 8517
         },
         "10": {
-          "accord": 60848,
+          "accord": 56624,
           "currentLaw": 10362
         },
         "20": {
-          "accord": 177106,
+          "accord": 163390,
           "currentLaw": 15338
         },
         "30": {
-          "accord": 374684,
+          "accord": 338872,
           "currentLaw": 22704
         }
       }
@@ -371,45 +371,45 @@
       "label": "P20–P30",
       "income": {
         "1": {
-          "accord": 52564,
+          "accord": 49821,
           "currentLaw": 40400
         },
         "5": {
-          "accord": 60264,
+          "accord": 57487,
           "currentLaw": 42040
         },
         "10": {
-          "accord": 66892,
+          "accord": 64021,
           "currentLaw": 44185
         },
         "20": {
-          "accord": 82831,
+          "accord": 78473,
           "currentLaw": 48808
         },
         "30": {
-          "accord": 102619,
+          "accord": 95171,
           "currentLaw": 53914
         }
       },
       "netWorth": {
         "1": {
-          "accord": 29781,
+          "accord": 29373,
           "currentLaw": 26520
         },
         "5": {
-          "accord": 52234,
+          "accord": 49694,
           "currentLaw": 28706
         },
         "10": {
-          "accord": 98460,
+          "accord": 92469,
           "currentLaw": 31694
         },
         "20": {
-          "accord": 249135,
+          "accord": 230641,
           "currentLaw": 38635
         },
         "30": {
-          "accord": 506174,
+          "accord": 459115,
           "currentLaw": 47095
         }
       }
@@ -418,45 +418,45 @@
       "label": "P30–P40",
       "income": {
         "1": {
-          "accord": 64473,
+          "accord": 62736,
           "currentLaw": 52676
         },
         "5": {
-          "accord": 73230,
+          "accord": 71476,
           "currentLaw": 55469
         },
         "10": {
-          "accord": 81361,
+          "accord": 79507,
           "currentLaw": 59169
         },
         "20": {
-          "accord": 100671,
+          "accord": 97410,
           "currentLaw": 67327
         },
         "30": {
-          "accord": 124429,
+          "accord": 118176,
           "currentLaw": 76610
         }
       },
       "netWorth": {
         "1": {
-          "accord": 64437,
+          "accord": 64061,
           "currentLaw": 59624
         },
         "5": {
-          "accord": 91834,
+          "accord": 89462,
           "currentLaw": 66588
         },
         "10": {
-          "accord": 148497,
+          "accord": 142998,
           "currentLaw": 76447
         },
         "20": {
-          "accord": 331736,
+          "accord": 314037,
           "currentLaw": 100760
         },
         "30": {
-          "accord": 648481,
+          "accord": 600820,
           "currentLaw": 132807
         }
       }
@@ -465,45 +465,45 @@
       "label": "P40–P50",
       "income": {
         "1": {
-          "accord": 76637,
+          "accord": 74854,
           "currentLaw": 64832
         },
         "5": {
-          "accord": 86658,
+          "accord": 84858,
           "currentLaw": 68270
         },
         "10": {
-          "accord": 96020,
+          "accord": 94057,
           "currentLaw": 72824
         },
         "20": {
-          "accord": 118083,
+          "accord": 114644,
           "currentLaw": 82865
         },
         "30": {
-          "accord": 145105,
+          "accord": 138520,
           "currentLaw": 94290
         }
       },
       "netWorth": {
         "1": {
-          "accord": 104552,
+          "accord": 104052,
           "currentLaw": 97850
         },
         "5": {
-          "accord": 139494,
+          "accord": 136472,
           "currentLaw": 110131
         },
         "10": {
-          "accord": 210705,
+          "accord": 203980,
           "currentLaw": 127672
         },
         "20": {
-          "accord": 437459,
+          "accord": 416437,
           "currentLaw": 171581
         },
         "30": {
-          "accord": 828055,
+          "accord": 771976,
           "currentLaw": 230590
         }
       }
@@ -512,45 +512,45 @@
       "label": "P50–P60",
       "income": {
         "1": {
-          "accord": 91134,
+          "accord": 89474,
           "currentLaw": 80185
         },
         "5": {
-          "accord": 103109,
+          "accord": 101431,
           "currentLaw": 85105
         },
         "10": {
-          "accord": 114695,
+          "accord": 112795,
           "currentLaw": 91683
         },
         "20": {
-          "accord": 141832,
+          "accord": 138424,
           "currentLaw": 106402
         },
         "30": {
-          "accord": 175049,
+          "accord": 168415,
           "currentLaw": 123483
         }
       },
       "netWorth": {
         "1": {
-          "accord": 163145,
+          "accord": 162596,
           "currentLaw": 153624
         },
         "5": {
-          "accord": 208469,
+          "accord": 205220,
           "currentLaw": 178340
         },
         "10": {
-          "accord": 300548,
+          "accord": 293608,
           "currentLaw": 214899
         },
         "20": {
-          "accord": 588011,
+          "accord": 566252,
           "currentLaw": 312039
         },
         "30": {
-          "accord": 1080029,
+          "accord": 1020695,
           "currentLaw": 453088
         }
       }
@@ -559,45 +559,45 @@
       "label": "P60–P70",
       "income": {
         "1": {
-          "accord": 107539,
+          "accord": 106739,
           "currentLaw": 98746
         },
         "5": {
-          "accord": 121651,
+          "accord": 120877,
           "currentLaw": 106050
         },
         "10": {
-          "accord": 136252,
+          "accord": 135283,
           "currentLaw": 115944
         },
         "20": {
-          "accord": 172310,
+          "accord": 170032,
           "currentLaw": 138589
         },
         "30": {
-          "accord": 217216,
+          "accord": 211980,
           "currentLaw": 165655
         }
       },
       "netWorth": {
         "1": {
-          "accord": 249473,
+          "accord": 249023,
           "currentLaw": 237120
         },
         "5": {
-          "accord": 306526,
+          "accord": 303856,
           "currentLaw": 277397
         },
         "10": {
-          "accord": 423037,
+          "accord": 417697,
           "currentLaw": 337496
         },
         "20": {
-          "accord": 787635,
+          "accord": 769532,
           "currentLaw": 499576
         },
         "30": {
-          "accord": 1428957,
+          "accord": 1373852,
           "currentLaw": 739495
         }
       }
@@ -606,45 +606,45 @@
       "label": "P70–P80",
       "income": {
         "1": {
-          "accord": 133977,
+          "accord": 133305,
           "currentLaw": 126728
         },
         "5": {
-          "accord": 154424,
+          "accord": 153679,
           "currentLaw": 138254
         },
         "10": {
-          "accord": 176730,
+          "accord": 175715,
           "currentLaw": 154145
         },
         "20": {
-          "accord": 229675,
+          "accord": 227170,
           "currentLaw": 191619
         },
         "30": {
-          "accord": 296084,
+          "accord": 290239,
           "currentLaw": 238204
         }
       },
       "netWorth": {
         "1": {
-          "accord": 417958,
+          "accord": 417635,
           "currentLaw": 399000
         },
         "5": {
-          "accord": 507679,
+          "accord": 505685,
           "currentLaw": 484987
         },
         "10": {
-          "accord": 692561,
+          "accord": 689086,
           "currentLaw": 618980
         },
         "20": {
-          "accord": 1272973,
+          "accord": 1257699,
           "currentLaw": 1008253
         },
         "30": {
-          "accord": 2308112,
+          "accord": 2252022,
           "currentLaw": 1642338
         }
       }
@@ -653,45 +653,45 @@
       "label": "P80–P90",
       "income": {
         "1": {
-          "accord": 193349,
+          "accord": 192051,
           "currentLaw": 191208
         },
         "5": {
-          "accord": 221656,
+          "accord": 219848,
           "currentLaw": 213540
         },
         "10": {
-          "accord": 258095,
+          "accord": 254962,
           "currentLaw": 245157
         },
         "20": {
-          "accord": 348435,
+          "accord": 340557,
           "currentLaw": 323128
         },
         "30": {
-          "accord": 465516,
+          "accord": 446576,
           "currentLaw": 425899
         }
       },
       "netWorth": {
         "1": {
-          "accord": 827488,
+          "accord": 827381,
           "currentLaw": 793500
         },
         "5": {
-          "accord": 985216,
+          "accord": 984148,
           "currentLaw": 994236
         },
         "10": {
-          "accord": 1316313,
+          "accord": 1314626,
           "currentLaw": 1318008
         },
         "20": {
-          "accord": 2356248,
+          "accord": 2332531,
           "currentLaw": 2316192
         },
         "30": {
-          "accord": 4249712,
+          "accord": 4137944,
           "currentLaw": 4070346
         }
       }
@@ -700,45 +700,45 @@
       "label": "P90–P99",
       "income": {
         "1": {
-          "accord": 252327,
+          "accord": 249929,
           "currentLaw": 331200
         },
         "5": {
-          "accord": 286342,
+          "accord": 282530,
           "currentLaw": 380060
         },
         "10": {
-          "accord": 337863,
+          "accord": 330700,
           "currentLaw": 451392
         },
         "20": {
-          "accord": 469356,
+          "accord": 453092,
           "currentLaw": 636732
         },
         "30": {
-          "accord": 662190,
+          "accord": 630321,
           "currentLaw": 898174
         }
       },
       "netWorth": {
         "1": {
-          "accord": 2971438,
+          "accord": 2973168,
           "currentLaw": 2875500
         },
         "5": {
-          "accord": 3362356,
+          "accord": 3370532,
           "currentLaw": 3699234
         },
         "10": {
-          "accord": 4251310,
+          "accord": 4269746,
           "currentLaw": 5068271
         },
         "20": {
-          "accord": 6883637,
+          "accord": 6848820,
           "currentLaw": 9513842
         },
         "30": {
-          "accord": 11621426,
+          "accord": 11309998,
           "currentLaw": 17858789
         }
       }
@@ -747,45 +747,45 @@
       "label": "P99–P99.9",
       "income": {
         "1": {
-          "accord": 770531,
+          "accord": 771915,
           "currentLaw": 1567500
         },
         "5": {
-          "accord": 904570,
+          "accord": 905783,
           "currentLaw": 1869273
         },
         "10": {
-          "accord": 1124665,
+          "accord": 1124898,
           "currentLaw": 2329454
         },
         "20": {
-          "accord": 1724039,
+          "accord": 1720244,
           "currentLaw": 3617571
         },
         "30": {
-          "accord": 2641741,
+          "accord": 2627967,
           "currentLaw": 5617977
         }
       },
       "netWorth": {
         "1": {
-          "accord": 18269577,
+          "accord": 18295444,
           "currentLaw": 17952500
         },
         "5": {
-          "accord": 17854829,
+          "accord": 17997907,
           "currentLaw": 23975010
         },
         "10": {
-          "accord": 19348175,
+          "accord": 19701434,
           "currentLaw": 34419227
         },
         "20": {
-          "accord": 21677876,
+          "accord": 22212634,
           "currentLaw": 70939113
         },
         "30": {
-          "accord": 22959080,
+          "accord": 22957035,
           "currentLaw": 146207752
         }
       }
@@ -794,45 +794,45 @@
       "label": "Billionaires",
       "income": {
         "1": {
-          "accord": 130316649,
+          "accord": 131292053,
           "currentLaw": 322500000
         },
         "5": {
-          "accord": 161972700,
+          "accord": 163542486,
           "currentLaw": 430688798
         },
         "10": {
-          "accord": 227956861,
+          "accord": 230882960,
           "currentLaw": 618309469
         },
         "20": {
-          "accord": 455834765,
+          "accord": 461843143,
           "currentLaw": 1274355330
         },
         "30": {
-          "accord": 931409423,
+          "accord": 940121347,
           "currentLaw": 2626486557
         }
       },
       "netWorth": {
         "1": {
-          "accord": 9723504655,
+          "accord": 9742334353,
           "currentLaw": 9137500000
         },
         "5": {
-          "accord": 9136678934,
+          "accord": 9241715401,
           "currentLaw": 12202849272
         },
         "10": {
-          "accord": 10204286021,
+          "accord": 10462705936,
           "currentLaw": 17518768278
         },
         "20": {
-          "accord": 12503956667,
+          "accord": 12906711555,
           "currentLaw": 36106734352
         },
         "30": {
-          "accord": 15470718374,
+          "accord": 15561940871,
           "currentLaw": 74417119106
         }
       }
@@ -841,45 +841,45 @@
       "label": "Elon Musk",
       "income": {
         "1": {
-          "accord": 4358046307,
+          "accord": 4391233195,
           "currentLaw": 10750000000
         },
         "5": {
-          "accord": 5392123911,
+          "accord": 5445818641,
           "currentLaw": 14356293262
         },
         "10": {
-          "accord": 7576257668,
+          "accord": 7677056774,
           "currentLaw": 20610315622
         },
         "20": {
-          "accord": 15115192592,
+          "accord": 15321962546,
           "currentLaw": 42478511002
         },
         "30": {
-          "accord": 30864493219,
+          "accord": 31160645860,
           "currentLaw": 87549551890
         }
       },
       "netWorth": {
         "1": {
-          "accord": 981978879106,
+          "accord": 984025340742,
           "currentLaw": 901925000000
         },
         "5": {
-          "accord": 958222539137,
+          "accord": 970204995462,
           "currentLaw": 1204493004658
         },
         "10": {
-          "accord": 1151392120636,
+          "accord": 1182350492775,
           "currentLaw": 1729205480656
         },
         "20": {
-          "accord": 1729223296480,
+          "accord": 1789661090088,
           "currentLaw": 3563947073101
         },
         "30": {
-          "accord": 2884920664392,
+          "accord": 2937649932794,
           "currentLaw": 7345407403545
         }
       }
@@ -887,45 +887,45 @@
   },
   "grants": {
     "perPersonReal": {
-      "1": 1119,
-      "10": 1312,
+      "1": 880,
+      "10": 1300,
       "20": 1450,
-      "30": 1601
+      "30": 1432
     },
     "accountAt18": {
-      "bornYear0": 35984,
-      "bornYear10": 40116,
-      "bornYear20": 44311
+      "bornYear0": 32975,
+      "bornYear10": 39232,
+      "bornYear20": 41167
     },
-    "accountAt25BornYear0": 62655,
+    "accountAt25BornYear0": 58327,
     "perPersonRealLong": {
-      "40": 1830,
-      "50": 3108,
-      "60": 4627,
-      "80": 10155
+      "40": 1769,
+      "50": 1954,
+      "60": 3133,
+      "80": 7080
     },
     "cohorts": {
       "bornYear0": {
-        "at18": 35984,
-        "at60": 538856,
-        "grantedBy60": 123029
+        "at18": 32975,
+        "at60": 473690,
+        "grantedBy60": 97008
       },
       "bornYear10": {
-        "at18": 40116,
-        "at60": 659644,
-        "grantedBy60": 168387
+        "at18": 39232,
+        "at60": 571348,
+        "grantedBy60": 127640
       },
       "bornYear20": {
-        "at18": 44311,
-        "at60": 855909,
-        "grantedBy60": 240106
+        "at18": 41167,
+        "at60": 681449,
+        "grantedBy60": 174515
       },
       "age30AtStart": {
         "at18": null,
-        "at60": 88633,
-        "grantedBy60": 41596
+        "at60": 81879,
+        "grantedBy60": 38890
       }
     },
-    "amcfCapYear": 71
+    "amcfCapYear": null
   }
 }

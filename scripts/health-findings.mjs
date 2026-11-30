@@ -48,7 +48,7 @@ const HALF = ['B10', 'P10', 'P20', 'P30', 'P40'];
 const out = {
   generated: new Date().toISOString().slice(0, 10),
   settings: { contributionRate: p.healthContributionRate, contributionExemptPerFiler: p.healthContribExempt, paymentLevel: p.healthPaymentLevel,
-    paymentLevelCut: r2(HL.PAYMENT_LEVEL_CUT[p.healthPaymentLevel] * 100), adminSaving: r2(HL.ADMIN_SAVING[p.healthAdminSaving] * 100),
+    paymentLevelCut: r2(HL.paymentLevelCut(p) * 100), adminSaving: r2(HL.ADMIN_SAVING[p.healthAdminSaving] * 100),
     capCutPerYear: p.healthCapCut, capScope: p.healthCapScope, costSharing: p.healthCostSharing },
   newlyCoveredLawfulResidents: Math.round(HL.HEALTH_2024.lawfulUninsured),
   fiscal,

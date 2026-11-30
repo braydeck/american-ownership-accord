@@ -77,7 +77,8 @@ const NHE_Y30 = nheShareOfGdp(30, P);
 const HEALTH_RATE = `${+(P.healthContributionRate * 100).toFixed(1)}%`;
 const HEALTH_RATE_ARTICLE = /^(8|11|18)(\D|$)/.test(HEALTH_RATE) ? 'an' : 'a';
 const HOSPITAL_RATE = /^rate(\d+)/.exec(P.healthPaymentLevel)?.[1];
-const HELD_HARMLESS = P.healthPaymentLevel.endsWith('-narrow') ? 'critical access and safety-net hospitals'
+const HELD_HARMLESS = P.healthPaymentLevel.endsWith('-narrow-sch') ? 'critical access, safety-net and sole community hospitals'
+  : P.healthPaymentLevel.endsWith('-narrow') ? 'critical access and safety-net hospitals'
   : P.healthPaymentLevel.endsWith('-broad') ? 'rural and safety-net hospitals' : null;
 // Median household's health line at Year 10: new wages, premiums and copays saved and coverage
 // gained, less the health contribution and the taxes on the new wages (2024 dollars).

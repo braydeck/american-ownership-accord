@@ -153,7 +153,40 @@ function trajMiss(des) {
   });
   return { miss, cases };
 }
-const GOAL_DEBT = process.env.GOAL === 'debt' || GOAL_TRAJ;
+// GOAL=literature (Brayden, 2026-11-13; replaces the interest-share tests): fiscal tests from the debt
+// sustainability literature, judged over the 35-year scoring window (Brayden, 2026-11-29, dropped the
+// Year 50-75 guard). Every case: debt/GDP falls (Year 35 below Year 10; Blanchard 2019 and 2023, IMF
+// 2021 sovereign risk and debt sustainability framework) and Year 30 below Year 25 (Brayden, 2026-11-29),
+// never exceeds DEBT_CEILING % of GDP in Years
+// 1-35 (default 100, about the Year-1 level and where the engine's interest-rate premium starts; 0
+// turns it off), and real net interest stays under INT_GDP_MAX % of GDP in Years 20-35 (Furman and
+// Summers 2020). In the recession cases debt may rise past the ceiling and is judged on falling
+// from its post-shock peak by Year 35 (Brayden, 2026-11-30). Interest's share of revenue is reported, not tested. DEBT_TARGET, if set, still caps
+// normal-growth Year-35 debt.
+const GOAL_LIT = process.env.GOAL === 'literature';
+const DEBT_CEILING = +(process.env.DEBT_CEILING ?? 100);
+function litMiss(des) {
+  let miss = 0;
+  const cases = [{}, ...STRESS_CASES].map(d => {
+    const rows = F.runFiscalSimulation({ ...F.BASE_PARAMS, ...des, ...d }, 35).rows;
+    const dy = y => rows[y - 1].debtToGdp;
+    const maxDebt = Math.max(...rows.map(r => r.debtToGdp));
+    if (DEBT_TARGET && !Object.keys(d).length) miss += Math.max(0, dy(35) - DEBT_TARGET);
+    // Recessions may raise debt, past the ceiling too (Brayden, 2026-11-30): a recession case must
+    // bring Year-35 debt below its peak after the shock, in place of below Year 10.
+    const shock = d.recessionYear;
+    const anchor = shock ? Math.max(...rows.slice(shock - 1).map(r => r.debtToGdp)) : dy(10);
+    miss += Math.max(0, dy(35) - anchor + 0.1) + Math.max(0, dy(30) - dy(25) + 0.1);
+    if (DEBT_CEILING && !shock) miss += Math.max(0, maxDebt - DEBT_CEILING);
+    const realInt = realInterestGdp(rows).slice(19);
+    miss += realInt.reduce((t, v) => t + Math.max(0, v - INT_GDP_MAX), 0);
+    const pass = Object.keys(d).length ? E.evaluate({ ...des, ...d }).bottom80Pass : true;
+    if (!pass) miss += 10;
+    return { d35: dy(35), maxDebt, intToRev35: rows[34].intToRev, intGdp35: rows[34].interest / rows[34].nominalGdp * 100, realIntGdpMax20: Math.max(...realInt) };
+  });
+  return { miss, cases };
+}
+const GOAL_DEBT = process.env.GOAL === 'debt' || GOAL_TRAJ || GOAL_LIT;
 const DEBT_MAX = 30;
 const P80_TOLERANCE = Number(process.env.P80_TOLERANCE ?? 1000);
 const STRESS = [{ recessionYear: 5 }, { recessionYear: 12 }, { growthCase: 'low' }];
@@ -183,8 +216,8 @@ function scoreDebtGoal(x) {
   const p80NwMin = Math.min(...g.P80.slice(RECOVER_BY - 1).map(v => v.netWorth));
   if (p80IncMin < -P80_TOLERANCE || p80NwMin < -P80_TOLERANCE) return null;
   if (bottomHalfShort(g).max > 0) return null;
-  if (GOAL_TRAJ) {
-    const t = trajMiss(des);
+  if (GOAL_TRAJ || GOAL_LIT) {
+    const t = GOAL_LIT ? litMiss(des) : trajMiss(des);
     if (t.miss > 0) return null;
     const below = BELOW.map(k => g[k].map(v => v.income));
     return {
@@ -306,7 +339,7 @@ function violation(x) {
     const dist = Math.max(0, 1000 - r.minIncomeGain) / 2000 + Math.max(0, 1000 - r.minNwGain) / 2000 + Math.max(0, -P80_TOLERANCE - p80) / 2000
       + Math.max(0, -P80_TOLERANCE - p80Nw) / 2000
       + (bh.max + 10 * bh.mean) / 2000;
-    return dist > 0 ? dist + 50 : (GOAL_TRAJ ? trajMiss(des) : debtMiss(des)).miss / 10;
+    return dist > 0 ? dist + 50 : (GOAL_LIT ? litMiss(des) : GOAL_TRAJ ? trajMiss(des) : debtMiss(des)).miss / 10;
   }
   const miss = (e, by) => e.fiscalGoalYear == null ? 30 + e.debtToGdpY30 / 10 : Math.max(0, e.fiscalGoalYear - by);
   const base = miss(r, 10) + Math.max(0, 1000 - r.minIncomeGain) / 2000 + Math.max(0, 1000 - r.minNwGain) / 2000 + Math.max(0, -p80) / 2000;
@@ -357,6 +390,6 @@ for (const st of starts.filter((_, i) => i % SHARDS === SHARD)) {
   console.log(`from ${st.x.from} (${st.x.fam}): ${st.s.objective} → ${cur.s.objective} | P80 min inc ${cur.s.p80MinIncome} nw ${cur.s.p80MinNetWorth} | goal ${cur.s.fiscalGoalYear} | health ${cur.x.healthRate ?? '-'} | Gini ${cur.s.incomeGiniY30} ${cur.s.nwGiniY30}`);
 }
 results.sort((a, b) => (b.p80NeverBehind - a.p80NeverBehind) || (b.p80NeverBehind ? climbScore(b) - climbScore(a) : b.p80MinNetWorth - a.p80MinNetWorth));
-writeFileSync(`scripts/output/optimize-below-p80${NW_FLOOR ? `-${-NW_FLOOR}` : ''}${RECOVER_BY > 1 ? `-recover${RECOVER_BY}` : ''}${process.argv[6] ? `-${FAMS.join('-')}` : ''}${LVT_MIN ? `-lvt${Math.round(LVT_MIN * 100)}` : ''}${MIN_RISE > 1.2 ? `-rise${MIN_RISE}` : ''}${NET_CREDITOR_BY ? `-nc${NET_CREDITOR_BY}` : ''}${LONGRUN_GUARD ? '-guard' : ''}${FIX_PREBATE_INDEX != null ? `-pi${FIX_PREBATE_INDEX}` : ''}${FIX_HEALTH_EXEMPT != null ? `-hx${FIX_HEALTH_EXEMPT}` : ''}${HEALTH_PAYMENT ? `-health-${HEALTH_PAYMENT}` : ''}${GOAL_TRAJ ? `-trajectory${DEBT_TARGET ? `-debt${DEBT_TARGET}` : ''}` : GOAL_DEBT ? '-debtgoal' : ''}${HEALTH_RATE_MAX < 0.25 ? `-rate${HEALTH_RATE_MAX}` : ''}${BOTTOM_HALF_GUARD ? '-bhguard' : ''}${P80_TOLERANCE !== 1000 ? `-p80tol${P80_TOLERANCE}` : ''}${OBJECTIVE !== 'below80' ? `-obj${OBJECTIVE}` : ''}${ZERO_SHAPE_MAX !== 3 ? `-zshape${ZERO_SHAPE_MAX}` : ''}${FTT_MAX !== 0.5 ? `-ftt${FTT_MAX}` : ''}${SHARDS > 1 ? `-${SHARD}` : ''}.json`, JSON.stringify(results, null, 1));
+writeFileSync(`scripts/output/optimize-below-p80${NW_FLOOR ? `-${-NW_FLOOR}` : ''}${RECOVER_BY > 1 ? `-recover${RECOVER_BY}` : ''}${process.argv[6] ? `-${FAMS.join('-')}` : ''}${LVT_MIN ? `-lvt${Math.round(LVT_MIN * 100)}` : ''}${MIN_RISE > 1.2 ? `-rise${MIN_RISE}` : ''}${NET_CREDITOR_BY ? `-nc${NET_CREDITOR_BY}` : ''}${LONGRUN_GUARD ? '-guard' : ''}${FIX_PREBATE_INDEX != null ? `-pi${FIX_PREBATE_INDEX}` : ''}${FIX_HEALTH_EXEMPT != null ? `-hx${FIX_HEALTH_EXEMPT}` : ''}${HEALTH_PAYMENT ? `-health-${HEALTH_PAYMENT}` : ''}${GOAL_LIT ? `-literature35r${DEBT_CEILING ? `-ceil${DEBT_CEILING}` : '-noceil'}${DEBT_TARGET ? `-debt${DEBT_TARGET}` : ''}` : GOAL_TRAJ ? `-trajectory${DEBT_TARGET ? `-debt${DEBT_TARGET}` : ''}` : GOAL_DEBT ? '-debtgoal' : ''}${HEALTH_RATE_MAX < 0.25 ? `-rate${HEALTH_RATE_MAX}` : ''}${BOTTOM_HALF_GUARD ? '-bhguard' : ''}${P80_TOLERANCE !== 1000 ? `-p80tol${P80_TOLERANCE}` : ''}${OBJECTIVE !== 'below80' ? `-obj${OBJECTIVE}` : ''}${ZERO_SHAPE_MAX !== 3 ? `-zshape${ZERO_SHAPE_MAX}` : ''}${FTT_MAX !== 0.5 ? `-ftt${FTT_MAX}` : ''}${SHARDS > 1 ? `-${SHARD}` : ''}.json`, JSON.stringify(results, null, 1));
 for (const r of results.slice(0, 6)) console.log(JSON.stringify(r));
 await server.close();

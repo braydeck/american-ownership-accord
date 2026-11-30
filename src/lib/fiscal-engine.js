@@ -11,11 +11,16 @@ import { BRACKETS } from '@/lib/brackets';
 import { STABLE_RENT_FRAC, pollutionFeeReal } from '@/lib/rent-taxes';
 import { HOUSING_DEFAULTS, stepHousing, initialHousingState } from '@/lib/housing';
 import { cboFiscalShares, CBO_REV_MIX_2026 } from '@/lib/cbo-baseline';
-import { HEALTH_DEFAULTS, healthFiscalYear, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler } from '@/lib/health';
+import { HEALTH_DEFAULTS, healthFiscalYear, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler } from '@/lib/health';
 
 const BASE_PARAMS = {
   // ── Corporate base and the Growth Tax ──
   growthTaxRate:          0.21,   // canonical §1.1/§2.4: 21% on EV growth
+  // Invested-capital credit (ruled 2026-11-30): the Growth Tax base is the rise in EV less net new
+  // capital put into the firm, taken as a share of EV each year. 2.82% of GDP (net private
+  // nonresidential fixed investment, 2015-2025 average; BEA NIPA 5.2.5 via FRED, PNFIA less
+  // A753RC1A027NBEA, over GDPA) / 3.55, the engine's EV/GDP.
+  growthTaxCapitalCredit: 0.00795,
   equityExciseRate:       0.042,  // canonical §6.2: 4.2%/yr → 21% worker equity in 5 yrs
   smallFirmEvShare:       0.08,   // share of corporate EV in Tier 1 firms (<$10M EV), outside the worker trust (assumption)
   smallFirmHeadcountShare: 0.031, // share of value in firms under $10M EV brought into worker trusts by the headcount test, phase-in weighted (Census SUSB 2022, scripts/susb-headcount-share.py; decided 2026-10-26)
@@ -84,15 +89,17 @@ const BASE_PARAMS = {
   saleProceedsToDebt:     true,   // true: unit-sale proceeds (net of Treasury buybacks) always retire debt
   assetRateCreditBp:      1,      // bp off the Treasury's rate per point of GDP held in the Treasury tranche
   // ── Revenue ──
-  // Default tax and transfer settings (decided 2026-11-05): the smooth-schedule trajectory design
-  // with the Healthcare Supplement at rate150-narrow, debt falling to ~50% of GDP by Year 35, the
-  // bottom half's gain maximized with the FTT capped at 0.25%, retuned on the sourced rent-tax bases
-  // (scripts/optimize-below-p80.mjs, GOAL=trajectory DEBT_TARGET=50 OBJECTIVE=bottomHalf FTT_MAX=0.25,
-  // families curve,zero).
-  vatRate:                0.15,
+  // Default tax and transfer settings (decided 2026-11-30): the bottom half's gain maximized under the
+  // Year-35 literature tests (debt at Year 35 below Year 10, or below the post-shock peak in a
+  // recession; Year 30 below Year 25; real interest under 2% of GDP in Years 20-35; no ceiling),
+  // with P80 within $5,000 of current law, the Healthcare Supplement at rate150-narrow-sch and the
+  // FTT capped at 0.25% (scripts/optimize-below-p80.mjs, GOAL=literature DEBT_CEILING=0
+  // OBJECTIVE=bottomHalf HEALTH_PAYMENT=rate150-narrow-sch, start default-2026-11-06).
+  vatRate:                0.1492,
   // VAT base (decided 2026-10-16): personal consumption (~68% of GDP) less housing services
   // (owner-occupied imputed rent $2.50T and tenant rent $0.77T, 15.9% of PCE in 2025) and less
   // financial services and insurance ($1.69T), which the FAT taxes instead (BEA via FRED).
+  // Health care paid by public payers is zero-rated on top of this (vatBase below).
   vatBaseFrac:            0.514,
   vatNewHomesOn:          true,   // VAT on new residential construction at the full price, land included (decided 2026-10-16)
   fatOn:                  true,   // Financial Activities Tax on financial firms' profits plus pay (decided 2026-10-16)
@@ -102,15 +109,15 @@ const BASE_PARAMS = {
   lvtGroundRentYield:     0.04,
   lvtLandElasticity:      LAND_GROWTH_ELASTICITY,
   lvtAssessmentBasis:     'capitalized',
-  // Income tax: 2.7% on all income up to $81K, no exemption, then a smooth rise (slow at first,
-  // steep near the top) to 62% at $288K (thresholds rise with average wages). riseEnd at or below
+  // Income tax: 2.2% on all income up to $81K, no exemption, then a smooth rise (slow at first,
+  // steep near the top) to 61.12% at $288K (thresholds rise with average wages). riseEnd at or below
   // the threshold gives two rates.
   incomeTaxLow:           0,
-  incomeTaxHigh:          0.62,
+  incomeTaxHigh:          0.6112,
   incomeTaxThreshold:     81_000,
   incomeTaxRiseEnd:       288_279,
-  incomeTaxRiseShape:     3,
-  incomeTaxFloorRate:     0.027,   // minimum rate on all income
+  incomeTaxRiseShape:     2.841,
+  incomeTaxFloorRate:     0.022,   // minimum rate on all income
   incomeTaxExemptSingle:  0,
   incomeTaxExemptJoint:   0,
   incomeTaxEtiTop:        INCOME_TAX_DEFAULTS.etiTop,
@@ -118,7 +125,7 @@ const BASE_PARAMS = {
   realizationOn:          true,   // gains realized at death and on gifts (incl. charitable), pledged-asset backstop (gaps item 3)
   ssUncapOn:              true,
   ssBackstopOn:           true,   // general revenue tops the OASDI trust funds up to 100% of a year's cost (decided 2026-10-16)   // 12.4% Social Security contribution on all income above the cap, no benefit credit (gaps item 1)
-  carbonRate:             99,
+  carbonRate:             160,
   stableTaxFrac:          STABLE_RENT_FRAC,
   pollutionFeeOn:         true,   // air pollution fee on industrial SO2, NOx and PM2.5 at 25% of EPA damages, falling 9%/yr real (decided 2026-11-06)
   publicOptionRevenue:    0.0016, // % of GDP: higher taxable wages as premiums fall (Urban/CBO), phased Yrs 2–6; only with the Healthcare Supplement off
@@ -156,8 +163,13 @@ const BASE_PARAMS = {
   baseRealGdpGrowth:      0.025,
   inflationRate:          0.025,
   baseInterestRate:       0.035,
-  interestReflexivity:    3,      // bp per point of debt/GDP above the threshold (Dallas Fed, cited in doc)
-  reflexivityThreshold:   1.0,    // debt held by the public / GDP
+  // One slope at every debt level (ruled 2026-11-30): the rate moves 2 bp per point of debt/GDP
+  // above or below the anchor, the same for the Accord and current law. CBO uses 2 bp, applied
+  // linearly (Neveu and Schafer 2024, CBO WP 2024-05, pp. 8-9); Plante, Richter and Zubairy 2025
+  // (Dallas Fed WP 2513, Tables 2, 4) estimate 2.8-3.2. Low case 1, high case 3. No study supports a
+  // threshold (Gamber and Seliski 2019, CBO WP 2019-01, p. 12).
+  interestReflexivity:    2,      // bp per point of debt/GDP, both directions
+  reflexivityThreshold:   1.0,    // debt/GDP at which the rate equals baseInterestRate
   startingPopulation:     341e6,
   populationGrowthRate:   0.004,
   recessionYear:          0,
@@ -167,9 +179,9 @@ const BASE_PARAMS = {
 // Economic-assumption scenarios (canonical §11.0). Policy parameters are unchanged; only the
 // macro, market and growth assumptions move.
 const SCENARIO_PRESETS = {
-  conservative: { growthCase: 'low', startingEvRatio: 2.0, payoutGdpStart: 0.055, payoutGdpMature: 0.07,
+  conservative: { growthCase: 'low', interestReflexivity: 1, startingEvRatio: 2.0, payoutGdpStart: 0.055, payoutGdpMature: 0.07,
                   baseRealGdpGrowth: 0.018, spendingAdjustment: 0.005 },
-  optimistic:   { growthCase: 'high', startingEvRatio: 2.9, payoutGdpStart: 0.07, payoutGdpMature: 0.085,
+  optimistic:   { growthCase: 'high', interestReflexivity: 3, startingEvRatio: 2.9, payoutGdpStart: 0.07, payoutGdpMature: 0.085,
                   baseRealGdpGrowth: 0.03, spendingAdjustment: -0.005 },
 };
 
@@ -247,7 +259,16 @@ const interp = (pts, x) => {
   }
   return pts[pts.length - 1][1];
 };
-const IMMIGRANT_REVENUE_FACTOR = 0.6; // CBO 2024: revenue per immigrant-GDP dollar vs average
+// Federal revenue per dollar of GDP added by Abundance Floor residents, relative to the average
+// (decided 2026-11-29). CBO July 2024 (60165): revenue +2.2% for nominal GDP +3.2% in 2034, 0.69.
+// Of CBO's 0.31 gap, about 0.06 is lower tax compliance among the unauthorized half of the surge
+// (p. 12: authorized workers pay like the rest of the population), which lawful residents admitted
+// by the floor do not have, and about 0.09 is lower incomes under a progressive income tax, which
+// shrinks under the Accord's tax mix (the income tax is about a fifth of revenue); together about
+// 0.8. The remaining 0.16, revenue on output beyond immigrants' own pay, is kept. 1.0 is the upper
+// bound if the Accord's revenue on that output is measured.
+const IMMIGRANT_REVENUE_FACTOR = 0.8;
+const FEDERAL_CARBON_SHARE = 0.017;
 
 // Dissolved programs (SNAP, refundable EITC and CTC, TANF, WIC), % of GDP, CBO Feb 2026.
 function dissolvedProgramsFrac(yr) {
@@ -258,13 +279,15 @@ function dissolvedProgramsFrac(yr) {
 
 const ramp = (yr, start, end) => Math.min(1, Math.max(0, (yr - start + 1) / (end - start + 1)));
 
-// One-time level effects on real GDP by channel (docs/a5-a6-research-2026-10-07.md §5e).
+// One-time level effects on real GDP by channel (docs/a5-a6-research-2026-10-07.md §5e; codetermination
+// and entrepreneurship ruled 2026-11-30). Entrepreneurship is the wealth channel only; health
+// insurance's effect on startups is in health.js.
 const GROWTH_CHANNELS = {
   //                 low     central  high    phase-in years
   taxMix:          [-0.010,  0.005,   0.025,  12],
-  codetermination: [ 0.000,  0.003,   0.015,   5],
+  codetermination: [-0.003,  0.001,   0.010,   5],
   housing:         [ 0.000,  0.001,   0.010,  15],
-  entrepreneurship:[ 0.000,  0.001,   0.005,  10],
+  entrepreneurship:[ 0.000,  0.0005,  0.003,  10],
 };
 // Labor supply responds to the tax and transfer system (replacing the fixed −0.2% channel).
 // Substitution: hours follow the earnings-weighted net-of-tax wage, with income tax, payroll and
@@ -274,7 +297,9 @@ const GROWTH_CHANNELS = {
 // and the 2024 publication-bias meta-analysis put intensive margins near 0.2). Output responds
 // with the labor share, 0.65. Phased in over 5 years.
 const LABOR_SUB_ELASTICITY = [0.30, 0.20, 0.10];
-const LABOR_INC_ELASTICITY = [-0.10, -0.05, 0];
+// Income elasticity: central −0.10 (decided 2026-11-29; Marinescu 2018, NBER w24337; Cesarini et
+// al. 2017, AER, lifetime MPE −0.11), up from CBO's 2012 −0.05.
+const LABOR_INC_ELASTICITY = [-0.10, -0.10, 0];
 const LABOR_OUTPUT_SHARE = 0.65;
 const LABOR_PHASE_YEARS = 5;
 export const PCE_GDP_SHARE = 0.68; // personal consumption expenditures as a share of GDP (BEA)
@@ -287,11 +312,30 @@ export const NEW_HOMES_GDP = 0.039;
 // the VAT the sector's margins escape.
 export const FINANCE_VA_GDP = 0.076;
 export const FAT_HOUSEHOLD_SHARE = 0.76;
+// Health care that public payers buy is zero-rated (Brayden, 2026-11-12, red-team item 1.1): a VAT
+// on it is revenue the government pays itself. Households keep paying VAT on what they buy
+// themselves. PCE health care 2025: services $3,569.1B plus medical products $827.7B over GDP
+// $30,861.3B (BEA via FRED DHLCRC1A027NBEA, DMPARC1A027NBEA, GDPA) [S]. Payer shares from 2024 PCE
+// health $4,100.3B: out-of-pocket $556.6B (CMS NHE fact sheet) [S]; Medigap $38.3B, employer
+// coverage $1,429.1B and direct purchase $215.5B incl. Medigap (CMS NHE Tables 21 and 24) [S].
+// With the Healthcare Supplement, every third-party payer but Medigap is the Health Fund, Medicare
+// or Medicaid. Under current law, private insurance pays its own share; NHE private insurance
+// includes insurers' net cost, which PCE books under insurance, so the current-law public share is
+// a slight understatement [D].
+const PCE_HEALTH_GDP = (3569.081 + 827.690) / 30861.292;
+const PCE_HEALTH_2024 = 3327.162 + 773.159;
+export const PUBLIC_HEALTH_PCE_GDP = {
+  supplement: PCE_HEALTH_GDP * (PCE_HEALTH_2024 - 556.6 - 38.3) / PCE_HEALTH_2024,
+  currentLaw: PCE_HEALTH_GDP * (PCE_HEALTH_2024 - 556.6 - 1429.1 - 215.5) / PCE_HEALTH_2024,
+};
+export const publicHealthPce = p => p.healthSupplementOn ? PUBLIC_HEALTH_PCE_GDP.supplement : PUBLIC_HEALTH_PCE_GDP.currentLaw;
+// VAT base as a share of GDP: consumption less housing, finance and publicly paid care, plus new homes.
+export const vatBase = p => p.vatBaseFrac - publicHealthPce(p) + (p.vatNewHomesOn ? NEW_HOMES_GDP : 0);
 // Share of household consumption the consumption taxes reach, for household burdens and the
-// labor wedge: the VAT base, plus new homes and household financial services when they are taxed.
+// labor wedge: the VAT base, plus household financial services when the FAT taxes them, over the
+// consumption households pay for themselves (PCE less publicly paid care).
 export function consumptionTaxCoverage(p) {
-  return (p.vatBaseFrac + (p.vatNewHomesOn ? NEW_HOMES_GDP : 0)
-    + (p.fatOn ? FINANCE_VA_GDP * FAT_HOUSEHOLD_SHARE : 0)) / PCE_GDP_SHARE;
+  return (vatBase(p) + (p.fatOn ? FINANCE_VA_GDP * FAT_HOUSEHOLD_SHARE : 0)) / (PCE_GDP_SHARE - publicHealthPce(p));
 }
 const CL_EMPLOYEE_PAYROLL = 0.0765, CL_PAYROLL_ABOVE_CAP = 0.0145;
 // Current-law marginal rates from the programs the prebate replaces, by bracket: the EITC
@@ -299,7 +343,27 @@ const CL_EMPLOYEE_PAYROLL = 0.0765, CL_PAYROLL_ABOVE_CAP = 0.0145;
 // (2012, 2016): low- and moderate-income workers face ~30% effective marginal rates, about a
 // third from neither income nor payroll tax.
 const CL_PROGRAM_MARGINAL = [-0.05, -0.02, 0.06, 0.08, 0.05, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-function laborSupplyEffect(p, realIdx, gdpPcIdx, yr) {
+// Programs the prebate replaces (SNAP, EITC, CTC, TANF, WIC), per person by household income:
+// [income, household size, programs per household] for personas B10-T1, copied from demographics.js
+// DEMOS and PROG_LOST, which this module cannot import (demographics.js imports it).
+const REPLACED_PROGRAMS = [[14500, 1.8, 5500], [28000, 2.1, 5500], [40000, 2.2, 3200], [52000, 2.3, 2200],
+  [64000, 2.4, 1800], [79000, 2.5, 1800], [97000, 2.5, 1400], [124000, 2.5, 1300], [186000, 2.5, 900],
+  [320000, 2.3, 400], [1500000, 2.1, 0]].map(([inc, hh, lost]) => [inc, lost / hh]);
+function replacedProgramsPerPerson(income) {
+  const pts = REPLACED_PROGRAMS;
+  if (income <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) if (income <= pts[i][0]) {
+    const [x0, v0] = pts[i - 1], [x1, v1] = pts[i];
+    return v0 + (v1 - v0) * (income - x0) / (x1 - x0);
+  }
+  return 0;
+}
+// Compensation of employees over GDP, 2025: $16,008.4B over $30,861.3B (BEA NIPA Table 1.10, FRED
+// A033RC1A027NBEA and GDPA).
+const COMP_GDP = 16008.4 / 30861.3;
+// wageSupplement: Worker Equity Fund units and profit-sharing, paid by hours, as a share of
+// compensation (decided 2026-11-29).
+function laborSupplyEffect(p, realIdx, gdpPcIdx, yr, wageSupplement = 0) {
   const i = GROWTH_CASE_INDEX[p.growthCase] ?? 1;
   const sched = accordSchedule({ brackets: p.incomeTaxBrackets ?? undefined,
     lowRate: p.incomeTaxLow, highRate: p.incomeTaxHigh, threshold: p.incomeTaxThreshold,
@@ -312,10 +376,14 @@ function laborSupplyEffect(p, realIdx, gdpPcIdx, yr) {
   // Filers above ETI_TOP_INCOME respond through the elasticity of taxable income in income-tax.js,
   // which already shrinks their base, so they are left out here.
   const topFloor = etiTopFloor(sched);
+  // Employers convert their health premiums to cash wages (health.js), so pay per hour rises and,
+  // net of tax, so does income at fixed hours (decided 2026-11-15).
+  const conversion = p.healthSupplementOn ? Math.min(1, yr / 2) : 0;
   let wSum = 0, sub = 0, inc = 0;
   BRACKETS.forEach((b, bi) => {
     const pts = bracketPoints(bi), mean = b.agi / b.filers;
     const ded = b.jFrac * p.incomeTaxExemptJoint + (1 - b.jFrac) * p.incomeTaxExemptSingle;
+    const raise = conversion * convertedWagePerFiler(bi) / (mean * (1 - b.cgShare));
     for (const agi of pts) {
       if (agi > topFloor) continue;
       const w = b.agi * (1 - b.cgShare) * agi / mean / pts.length;
@@ -328,10 +396,14 @@ function laborSupplyEffect(p, realIdx, gdpPcIdx, yr) {
       const hc = p.healthSupplementOn && agi > p.healthContribExempt ? p.healthContributionRate : 0;
       const healthNet = p.healthSupplementOn ? hc * (agi - p.healthContribExempt)
         - workerPremiumPerFiler(bi) - nongroupPremiumPerFiler(bi) - oopPerFiler(bi) * costShareAbsorbed(p) : 0;
-      const nA = (1 - accordMarginalRate(agi, ded, sched) - pay - ssExtra - hc) / (1 + pay + ssExtra) / (1 + tc);
+      const mA = accordMarginalRate(agi, ded, sched);
+      const nA = (1 - mA - pay - ssExtra - hc) / (1 + pay + ssExtra) / (1 + tc) * (1 + raise) * (1 + wageSupplement);
+      const raiseNet = raise * agi * (1 - b.cgShare) * (1 - mA - hc - pay) / (1 + tc);
       const taxDelta = accordScheduleTax(agi, ded, sched) - b.effCL * agi + tc * b.cRat * agi
         + (p.ssUncapOn ? SS_RATE * ssAboveCapBase(agi, b.jFrac) : 0) + healthNet;
-      const dY = ((prebate + cdiv) * b.hhSz - taxDelta) / (agi * (1 - b.effCL - pay));
+      // The income gain nets out the programs the prebate replaces (decided 2026-11-29).
+      const lost = replacedProgramsPerPerson(agi) * b.hhSz / gdpPcIdx;
+      const dY = ((prebate + cdiv) * b.hhSz - lost - taxDelta + raiseNet) / (agi * (1 - b.effCL - pay));
       wSum += w; sub += w * Math.log(Math.max(0.05, nA) / Math.max(0.05, nCL)); inc += w * dY;
     }
   });
@@ -340,11 +412,25 @@ function laborSupplyEffect(p, realIdx, gdpPcIdx, yr) {
 }
 const GROWTH_CASE_INDEX = { low: 0, central: 1, high: 2 };
 
-function growthLevelFactor(yr, growthCase) {
+// Investment drag left under the invested-capital credit (FINDINGS 3.6, ruled 2026-11-30): until a
+// firm reaches the 21% caps, the public fund and worker trust take part of the return on equity
+// put into new projects. GDP level effect by year (fractions), from a project-level user-cost model
+// on the engine's ownership paths: 7% nominal discount, 9.1% depreciation (BEA Fixed Assets), 0.2%
+// of GDP per 1% of user cost (Chodorow-Reich, Zidar and Zwick 2024), capital adjusting 15% a year
+// (scripts/redteam-growth-tax-credit.mjs). Debt-financed investment at a normal return bears none,
+// so the high growth case is zero; the low growth case takes the retained-earnings path.
+const GROWTH_TAX_DRAG = {
+  low:     [0, -0.00754, -0.01319, -0.01698, -0.01883, -0.01864, -0.01844, -0.01822, -0.01802, -0.01778, -0.01754, -0.01722, -0.01688, -0.0165, -0.01605, -0.01553, -0.01491, -0.01423, -0.01346, -0.01266, -0.01186, -0.01111, -0.01038, -0.00965, -0.00897, -0.00832, -0.00768, -0.00711, -0.00659, -0.0061, -0.00563, -0.00518, -0.00478, -0.00445, -0.00416, -0.00383, -0.00354, -0.00327, -0.00302, -0.00277, -0.00253, -0.00235, -0.00216, -0.00203, -0.00189, -0.00172, -0.00159, -0.00151, -0.00139, -0.00132, -0.0012, -0.00112, -0.00106, -0.00096, -0.00089, -0.00084, -0.00081, -0.00073, -0.00067, -0.00063, -0.00061, -0.0006, -0.00053, -0.00048, -0.00044, -0.00041, -0.00039, -0.00039, -0.00039, -0.00033, -0.00028, -0.00024, -0.0002, -0.00017, -0.00015, -0.00013, -0.00011, -0.00009, -0.00008, -0.00007, -0.00006],
+  central: [0, -0.00301, -0.00528, -0.00679, -0.00753, -0.00746, -0.00738, -0.00729, -0.00721, -0.00711, -0.00702, -0.00689, -0.00675, -0.0066, -0.00642, -0.00621, -0.00596, -0.00569, -0.00539, -0.00506, -0.00474, -0.00444, -0.00415, -0.00386, -0.00359, -0.00333, -0.00307, -0.00284, -0.00264, -0.00244, -0.00225, -0.00207, -0.00191, -0.00178, -0.00166, -0.00153, -0.00142, -0.00131, -0.00121, -0.00111, -0.00101, -0.00094, -0.00087, -0.00081, -0.00075, -0.00069, -0.00064, -0.0006, -0.00056, -0.00053, -0.00048, -0.00045, -0.00042, -0.00038, -0.00036, -0.00034, -0.00032, -0.00029, -0.00027, -0.00025, -0.00024, -0.00024, -0.00021, -0.00019, -0.00018, -0.00016, -0.00016, -0.00016, -0.00016, -0.00013, -0.00011, -0.0001, -0.00008, -0.00007, -0.00006, -0.00005, -0.00004, -0.00004, -0.00003, -0.00003, -0.00002],
+};
+
+function growthLevelFactor(yr, growthCase, growthTaxOn = true) {
   const i = GROWTH_CASE_INDEX[growthCase] ?? 1;
   let level = 1;
   for (const ch of Object.values(GROWTH_CHANNELS)) level *= 1 + ch[i] * Math.min(1, yr / ch[3]);
   if (growthCase === 'high' && yr >= 20) level *= Math.pow(1.001, yr - 19);
+  const drag = growthTaxOn ? GROWTH_TAX_DRAG[growthCase ?? 'central'] : null;
+  if (drag) level *= 1 + drag[Math.min(yr, drag.length - 1)];
   return level;
 }
 
@@ -372,12 +458,16 @@ function abundanceImmigrants(yr, p) {
   const required = extraWorkers / 0.7 / 1e6;
   return required * Math.min(1, yr / Math.max(1, p.abundanceRampYears));
 }
-const GDP_PER_MILLION_IMMIGRANTS = 0.0033; // CBO 2024 immigration-surge analysis, real GDP level
-// Entrepreneurship and innovation premium on top of CBO's per-immigrant effect [low, central, high]
-// (decided 2026-10-25). Immigrants found firms at 0.83% a year against 0.46% for natives (Azoulay,
-// Jones, Kim & Miranda 2022), and immigrant-founded firms are 35% more likely to patent. The size of
-// the premium is an assumption; it phases in over 10 years as founders' firms grow.
-const IMMIGRANT_ENTREPRENEURSHIP_PREMIUM = [0, 0.10, 0.25];
+// Output of each added resident relative to the average resident (decided 2026-11-15). CBO's July
+// 2024 immigration-surge report: real GDP 2.9% higher in 2034 (p. 21) for about 10 million more
+// residents, about 3% more people, once US-born children, deaths and emigration are counted (p. 7).
+// The GDP level rises by this ratio times added residents over the native population.
+const IMMIGRANT_OUTPUT_RATIO = 1.0;
+// Entrepreneurship and innovation premium on top of CBO's effect [low, central, high], high case
+// only (decided 2026-11-15; CBO's figure already includes innovation). Immigrants found firms at
+// 0.83% a year against 0.46% for natives (Azoulay, Jones, Kim & Miranda 2022), and immigrant-founded
+// firms are 35% more likely to patent. The size is an assumption; it phases in over 10 years.
+const IMMIGRANT_ENTREPRENEURSHIP_PREMIUM = [0, 0, 0.25];
 const IMMIGRANT_PREMIUM_PHASE_YEARS = 10;
 // Federal cost of each resident added by the Abundance Floor, 2024 dollars per person a year, scaled
 // with real GDP per person (decided 2026-10-25). FY2024 outlays per US resident (336M): health function
@@ -392,7 +482,26 @@ const IMMIGRANT_PREMIUM_PHASE_YEARS = 10;
 // veterans, about $0.31T or $925 a resident (approximate).
 const IMMIGRANT_COSTS = { health: 2713, education: 907, medicare: 2601, infrastructure: 393, otherDomestic: 925 };
 const IMMIGRANT_HEALTH_BAR_YEARS = 5; // current-law Medicaid bar; the Healthcare Supplement covers lawful residents from arrival
-const IMMIGRANT_UNDER_65 = 0.9;       // share of added residents under 65 (assumption; most arrive as working-age adults and children)
+// Health Fund cost of added residents by age (decided 2026-11-29, red-team FINDINGS 3.4). Arrivals
+// enter with the age mix of new permanent residents, DHS Yearbook FY2023 Table 8 (1,172,910 persons
+// by age; five-year bins spread evenly), and age a year a year with no deaths or departures before
+// 65 [U]. Cost at each age is the US average, CMS Office of the Actuary, Personal Health Care Spending
+// by Age 2020, Table 7: 0-18 $4,217, 19-44 $6,669, 45-64 $12,577; Table 1 totals ($M) 324,242,
+// 759,960, 1,039,838 set the populations. IMMIGRANT_HEALTH_WEIGHT[t]: under-65 cost per arrival t
+// years after arrival, relative to the US under-65 average (0.92 at arrival; residents who turn 65
+// move to Medicare, counted in IMMIGRANT_COSTS).
+const LPR_AGES_FY2023 = [[0, 0, 3420], [1, 4, 27610], [5, 9, 55940], [10, 14, 67850], [15, 19, 70230], [20, 24, 90500],
+  [25, 29, 120800], [30, 34, 142120], [35, 39, 122850], [40, 44, 103210], [45, 49, 90580], [50, 54, 78780],
+  [55, 59, 63560], [60, 64, 50960], [65, 74, 62420], [75, 84, 22090]];
+const CMS_UNDER65_2020 = [[18, 4217, 324242], [44, 6669, 759960], [64, 12577, 1039838]]; // [top age, per capita, total $M]
+const IMMIGRANT_HEALTH_WEIGHT = (() => {
+  const ages = new Array(100).fill(0);
+  for (const [a, b, n] of LPR_AGES_FY2023) for (let x = a; x <= b; x++) ages[x] += n / (b - a + 1);
+  const total = ages.reduce((t, v) => t + v, 0);
+  const pcAt = age => CMS_UNDER65_2020.find(([top]) => age <= top)[1];
+  const usPc = CMS_UNDER65_2020.reduce((t, g) => t + g[2], 0) / CMS_UNDER65_2020.reduce((t, g) => t + g[2] / g[1], 0);
+  return Array.from({ length: 101 }, (_, t) => ages.reduce((w, n, a) => w + (a + t < 65 ? n * pcAt(a + t) : 0), 0) / total / usPc);
+})();
 const INFRA_CAPITAL_PER_RESIDENT = 47700 * 0.21;
 
 function citizenFloorPerCap(p, priceLevel) {
@@ -424,7 +533,7 @@ function runFiscalSimulation(p, horizon = 35) {
   let fundInc = ev0, fundEnt = 0;
   let valGap = 1;
   let prevNomGdp = p.startingGdp, prevEvTotal = ev0;
-  let prevImmigrants = 0, prevPop = p.startingPopulation;
+  let prevImmigrants = 0, prevPop = p.startingPopulation, prevWageSupplement = 0;
   // Real prebate per person relative to Year 0: grows each year with real GDP per person to the
   // year's indexing share, which rises toward prebateIndexHigh as debt nears the floor.
   let prebateRealMult = 1, prevPcIdx = 1, prevDebtGdp = p.startingDebt / p.startingGdp;
@@ -488,18 +597,20 @@ function runFiscalSimulation(p, horizon = 35) {
     arrivals.push(Math.max(0, admitted));
     housing = stepHousing(housing, yr, admitted, p);
     const immPremium = p.immigrantPremiumOff ? 0 : IMMIGRANT_ENTREPRENEURSHIP_PREMIUM[GROWTH_CASE_INDEX[p.growthCase] ?? 1] * Math.min(1, yr / IMMIGRANT_PREMIUM_PHASE_YEARS);
-    const immLevel = 1 + GDP_PER_MILLION_IMMIGRANTS * immigrants * (1 + immPremium);
+    const nativePop = p.startingPopulation * Math.pow(1 + p.populationGrowthRate, yr);
+    const immLevel = 1 + IMMIGRANT_OUTPUT_RATIO * immigrants * 1e6 / nativePop * (1 + immPremium);
     const trendRealIdx = trendBase / p.startingGdp;
     const trendPcIdx = trendRealIdx * p.startingPopulation
-      / (p.startingPopulation * Math.pow(1 + p.populationGrowthRate, yr) + immigrants * 1e6);
-    const laborLevel = 1 + laborSupplyEffect(p, trendRealIdx, trendPcIdx, yr);
-    const growthLevel = growthLevelFactor(yr, p.growthCase) * laborLevel * (1 + untyingGdpGain(yr, p));
+      / (nativePop + immigrants * 1e6);
+    // Fund units and profit-sharing enter with a one-year lag: this year's are set after output.
+    const laborLevel = 1 + laborSupplyEffect(p, trendRealIdx, trendPcIdx, yr, prevWageSupplement);
+    const growthLevel = growthLevelFactor(yr, p.growthCase, p.growthTaxRate > 0) * laborLevel * (1 + untyingGdpGain(yr, p));
     const accordLevel = growthLevel * immLevel;
     const realGdp = realGdpBase * accordLevel;
     priceLevel *= (1 + p.inflationRate);
     const nominalGdp = realGdp * priceLevel;
     const trendNomGdpBase = trendBase * priceLevel; // rigid commitments are sized off the trend
-    const pop = p.startingPopulation * Math.pow(1 + p.populationGrowthRate, yr) + immigrants * 1e6;
+    const pop = nativePop + immigrants * 1e6;
     const popScale = pop / p.startingPopulation;
     const gdpPcIdx = (realGdp / pop) / (p.startingGdp / p.startingPopulation);
     const nomGrowth = nominalGdp / prevNomGdp - 1;
@@ -527,11 +638,12 @@ function runFiscalSimulation(p, horizon = 35) {
     // holds 21% of the pool. Entrants keep arriving, so the entrant pool keeps paying.
     const hwmInc = Math.max(...histInc), hwmEnt = Math.max(...histEnt);
     const poolEv = poolShare.map(s => evInc * s);
-    const poolTax = poolEv.map((v, i) => poolF[i] < AMCF_OWNERSHIP_CAP ? p.growthTaxRate * Math.max(0, v - Math.max(...poolHist[i])) : 0);
+    const kCredit = p.growthTaxCapitalCredit;
+    const poolTax = poolEv.map((v, i) => poolF[i] < AMCF_OWNERSHIP_CAP ? p.growthTaxRate * Math.max(0, v - Math.max(...poolHist[i]) - kCredit * v) : 0);
     poolEv.forEach((v, i) => { poolHist[i].push(v); if (poolHist[i].length > GROWTH_TAX_HWM_YEARS) poolHist[i].shift(); });
     const taxInc = NP > 1 ? poolTax.reduce((a, v) => a + v, 0)
-      : (fInc < AMCF_OWNERSHIP_CAP ? p.growthTaxRate * Math.max(0, evInc - hwmInc) : 0);
-    const taxEnt = fEnt < AMCF_OWNERSHIP_CAP ? p.growthTaxRate * Math.max(0, evEnt - hwmEnt) : 0;
+      : (fInc < AMCF_OWNERSHIP_CAP ? p.growthTaxRate * Math.max(0, evInc - hwmInc - kCredit * evInc) : 0);
+    const taxEnt = fEnt < AMCF_OWNERSHIP_CAP ? p.growthTaxRate * Math.max(0, evEnt - hwmEnt - kCredit * evEnt) : 0;
     histInc.push(evInc); histEnt.push(evEnt);
     if (histInc.length > GROWTH_TAX_HWM_YEARS) histInc.shift();
     if (histEnt.length > GROWTH_TAX_HWM_YEARS) histEnt.shift();
@@ -677,6 +789,7 @@ function runFiscalSimulation(p, horizon = 35) {
     const workerDividends = workerEquity * combinedYield;
     const workerProfitShare = workerDividends * p.workerProfitShare;
     const workerUnitAccrual = workerDividends - workerProfitShare;
+    prevWageSupplement = workerDividends / (COMP_GDP * nominalGdp);
     wefPrice *= (1 + nomGrowth - e);
     wefUnits = wefUnits * (1 + nomGrowth - e) + workerUnitAccrual;
     // Units offered for sale (citizen withdrawals, then Treasury sales) go first to reinvested
@@ -722,7 +835,7 @@ function runFiscalSimulation(p, horizon = 35) {
     const el = line => Math.max(0, 1 - ((REV_ELASTICITY[line] ?? 1.0) - 1) * cycGap);
     const elLvt = Math.max(0, 1 - (REV_ELASTICITY.lvt - 1) * prevCycGap);
     const vatCompliance = Math.min(0.75 + 0.025 * (yr - 1), 0.90);
-    const vatGross = nominalGdp * (p.vatBaseFrac + (p.vatNewHomesOn ? NEW_HOMES_GDP : 0)) * p.vatRate * vatCompliance * el('vat');
+    const vatGross = nominalGdp * vatBase(p) * p.vatRate * vatCompliance * el('vat');
     const fatRev = p.fatOn ? nominalGdp * FINANCE_VA_GDP * p.vatRate * FAT_HOUSEHOLD_SHARE * el('vat') : 0;
     const lvtRev = lvtRevForFiscal({
       rate: p.lvtRate, year: yr, nominalGdp,
@@ -759,7 +872,8 @@ function runFiscalSimulation(p, horizon = 35) {
     // Healthcare Supplement. Converted wages and the state clawback are sized on the no-Accord
     // economy, so they sit outside the immigrant revenue adjustment below.
     const hlth = p.healthSupplementOn
-      ? healthFiscalYear({ yr, p, trendNomGdp: trendNomGdpBase, immigrantsUnder65: immigrants * 1e6 * IMMIGRANT_UNDER_65 }) : null;
+      ? healthFiscalYear({ yr, p, trendNomGdp: trendNomGdpBase,
+        immigrantsUnder65: arrivals.reduce((t, a, k) => t + a * IMMIGRANT_HEALTH_WEIGHT[Math.min(100, yr - (k + 1))], 0) }) : null;
     const healthContribution = hlth ? incomeTaxSplit.health * el('payroll') : 0;
     const convWages = hlth ? hlth.convertedWages : 0;
     const healthWageRev = hlth ? convWages * ((convertedRates.incomeTax + convertedRates.ssAboveCap) * el('incomeTax')
@@ -791,6 +905,11 @@ function runFiscalSimulation(p, horizon = 35) {
       IMMIGRANT_COSTS.health * healthEligible + IMMIGRANT_COSTS.medicare * medicareWeighted
       + (IMMIGRANT_COSTS.education + IMMIGRANT_COSTS.infrastructure + IMMIGRANT_COSTS.otherDomestic) * immigrants * 1e6) : 0;
     const immigrantCapitalSpend = p.immigrantCostsOn ? INFRA_CAPITAL_PER_RESIDENT * Math.max(0, admitted) * costScale : 0;
+    // Social Security for added residents (decided 2026-11-29): baseline spending covers only the
+    // native population, so their benefits are an outlay of their own. Each cohort's cost rises to the
+    // average resident's over SS_IMMIGRANT_COST_LAG years since arrival; the trust fund uses the same weight.
+    const ssImmigrantShare = immigrants > 0 ? (immLevel - 1) * medicareWeighted / (immigrants * 1e6) : 0;
+    const ssImmigrantSpend = interp(SS_COST_RATE, 2025 + yr) * TAXABLE_PAYROLL_GDP * potentialBase * priceLevel * growthLevel * ssImmigrantShare;
     const rampShare = p.prebateIndexHigh == null ? 0
       : Math.min(1, Math.max(0, (p.prebateIndexRampFrom - prevDebtGdp) / (p.prebateIndexRampFrom - p.prebateIndexFloor)));
     const prebateIndexNow = (p.prebateIndex ?? 0) + ((p.prebateIndexHigh ?? 0) - (p.prebateIndex ?? 0)) * rampShare;
@@ -802,9 +921,15 @@ function runFiscalSimulation(p, horizon = 35) {
     const ceocSpend = p.ceocOn ? CEOC_DEPOSIT * CEOC_FTE * popScale * priceLevel : 0;
     const zoningSpend = housing.zoningGrantUnits * p.zoningGrantPerUnit * priceLevel;
     const carbonDividendSpend = carbonRev * CARBON_DIVIDEND_SHARE;
+    // The carbon price and pollution fee raise the cost of federal purchases (decided 2026-11-29,
+    // red-team FINDINGS 1.11): the 18% of the fees households do not bear is spread over final demand
+    // outside PCE at one intensity, and federal purchases that carry carbon ($931B in 2025, 3.02% of
+    // GDP: consumption less compensation and depreciation, plus gross investment; BEA via FRED) take
+    // 1.7% of the fees. The equal-intensity assumption is unsourced; the economy-wide average gives 3.0%.
+    const federalCarbonSpend = FEDERAL_CARBON_SHARE * (carbonRev + pollutionFeeRev);
     const healthcareAMCF = cashT * HEALTHCARE_RESERVE_SHARE; // spent on new health commitments
     const totalSpend = baseSpend + prebateSpend + childcareSpend + familyLeaveSpend + carbonDividendSpend + ceocSpend + zoningSpend
-      + immigrantServiceSpend + immigrantCapitalSpend + (hlth ? hlth.netOutlays : 0)
+      + immigrantServiceSpend + immigrantCapitalSpend + ssImmigrantSpend + federalCarbonSpend + (hlth ? hlth.netOutlays : 0)
       - (hlth && p.healthReserveToFund ? healthcareAMCF : 0);
 
     // ── Interest ──
@@ -813,7 +938,7 @@ function runFiscalSimulation(p, horizon = 35) {
     const creditTarget = (p.assetRateCreditBp / 10000) * 100 * (tClaim / nominalGdp);
     creditBp += (creditTarget - creditBp) / ASSET_CREDIT_PHASE_YEARS;
     const effectiveRate = Math.min(MAX_INTEREST_RATE, Math.max(0.005,
-      p.baseInterestRate + p.interestReflexivity * Math.max(0, debtToGdp - p.reflexivityThreshold) / 100 - creditBp));
+      p.baseInterestRate + p.interestReflexivity * (debtToGdp - p.reflexivityThreshold) / 100 - creditBp));
     const interest = debt * effectiveRate;
     const totalOutlays = totalSpend + interest;
     // The fiscal-goal test and the brake measure interest against all revenue, the dedicated health
@@ -848,8 +973,8 @@ function runFiscalSimulation(p, horizon = 35) {
     // leaves the unified deficit unchanged.
     const fy = 2025 + yr;
     // Benefits follow wages, so the Accord's productivity effects raise cost along with payroll.
-    // Extra immigrants pay in now and claim later: their share of cost phases in over 45 years.
-    const ssCostGdp = potentialBase * priceLevel * growthLevel * (1 + (immLevel - 1) * Math.min(1, yr / SS_IMMIGRANT_COST_LAG));
+    // Extra immigrants pay in now and claim later: each cohort's cost phases in over 45 years.
+    const ssCostGdp = potentialBase * priceLevel * growthLevel * (1 + ssImmigrantShare);
     // Converted wages are covered earnings: they pay in now and raise benefits as cohorts retire
     // (benefits rise 0.7 for 1 with covered earnings under the progressive formula; assumption).
     const convPayrollShare = convWages * convertedRates.belowCapShare / (TAXABLE_PAYROLL_GDP * trendNomGdpBase);
@@ -877,8 +1002,8 @@ function runFiscalSimulation(p, horizon = 35) {
     const clRevDamping = CL_REV_MIX.reduce((a, m) => a + m.share * Math.max(0, 1 - (m.elasticity - 1) * clCycGap), 0);
     const clRev = clNomGdp * cbo.revenue * clRevDamping;
     const clDtG = clDebt / clNomGdp;
-    const clRate = Math.min(MAX_INTEREST_RATE,
-      p.baseInterestRate + p.interestReflexivity * Math.max(0, clDtG - p.reflexivityThreshold) / 100);
+    const clRate = Math.min(MAX_INTEREST_RATE, Math.max(0.005,
+      p.baseInterestRate + p.interestReflexivity * (clDtG - p.reflexivityThreshold) / 100));
     const clInterest = clDebt * clRate;
     const clTrendNom = clTrend * clPriceLevel;
     const clStabilizer = clTrendNom * CL_STABILIZER_ELASTICITY * clCycGap;
@@ -916,7 +1041,7 @@ function runFiscalSimulation(p, horizon = 35) {
       solventBrakeActive,
       grantsTotal: T(citizenDeposit), grantsPerCapita: +grantPerCap.toFixed(0), budgetGrantCost: 0,
       floorSpend: T(floorSpend), prebateRealPerCapita: Math.round(p.prebatePerCapita * prebateRealMult), prebateIndexNow: +prebateIndexNow.toFixed(3),
-      ceocSpend: T(ceocSpend), zoningSpend: T(zoningSpend), immigrantServiceSpend: T(immigrantServiceSpend), immigrantCapitalSpend: T(immigrantCapitalSpend), ceocUnits: T(ceocUnits), pseuUnits: T(pseuUnits),
+      ceocSpend: T(ceocSpend), zoningSpend: T(zoningSpend), immigrantServiceSpend: T(immigrantServiceSpend), ssImmigrantSpend: T(ssImmigrantSpend), federalCarbonSpend: T(federalCarbonSpend), immigrantCapitalSpend: T(immigrantCapitalSpend), ceocUnits: T(ceocUnits), pseuUnits: T(pseuUnits),
       vatGross: T(vatGross), fatRev: T(fatRev), lvtRev: T(lvtRev), carbonRev: T(carbonRev), stableTaxRev: T(stableTaxRev), pollutionFeeRev: T(pollutionFeeRev),
       payrollFix: T(payrollFix), realizationRev: T(realizationRev), gdpPerCapIdx: +gdpPcIdx.toFixed(4), laborLevel: +laborLevel.toFixed(4), capGainsTax: T(capGainsTax), incomeTax: T(incomeTax), payrollTax: T(payrollTax),
       otherTax: T(otherTax), publicOptionRev: T(publicOptionRev), totalRev: T(totalRev),

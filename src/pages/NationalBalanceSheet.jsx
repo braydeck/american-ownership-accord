@@ -147,8 +147,8 @@ const PARAM_SECTIONS = [
       { key: "baseRealGdpGrowth",    label: "Base Real GDP Growth",        min: 0.005, max: 0.05, step: 0.005, fmt: P1 },
       { key: "inflationRate",        label: "Inflation Rate",              min: 0.01, max: 0.06, step: 0.005, fmt: P1 },
       { key: "baseInterestRate",     label: "Base Interest Rate",          min: 0.01, max: 0.08, step: 0.005, fmt: P1 },
-      { key: "interestReflexivity",  label: "Interest Reflexivity (bp/pt)", min: 0, max: 20, step: 1, fmt: v => `${v} bp/pt` },
-      { key: "reflexivityThreshold", label: "Reflexivity Threshold (debt/GDP)", min: 0.6, max: 1.5, step: 0.05, fmt: P0 },
+      { key: "interestReflexivity",  label: "Interest rate slope (bp per point of debt)", min: 0, max: 20, step: 1, fmt: v => `${v} bp/pt` },
+      { key: "reflexivityThreshold", label: "Debt level at the base rate (debt/GDP)", min: 0.6, max: 1.5, step: 0.05, fmt: P0 },
     ],
   },
   {

@@ -26,7 +26,7 @@ import { CARBON_DECARB_RATE } from '@/lib/fiscal-engine';
 import { accordSchedule, startingBandTop } from '@/lib/income-tax';
 import { useFiscalParams } from '@/lib/use-fiscal-params';
 import {
-  BASE_ONLY, FISCAL_DEFAULTS, getInc, getNW, getETR, cashFlowPt, computeGini, amcfG,
+  BASE_ONLY, FISCAL_DEFAULTS, getInc, getNW, getETR, cashFlowPt, computeGini, amcfG, dilutionLoss,
 } from '@/lib/household-model';
 import { FiscalControls } from '@/components/controls/FiscalControls';
 
@@ -837,16 +837,20 @@ function wealthFlowPt(k, y, P, norm, fx = FISCAL_DEFAULTS) {
   // Tax impact absorbs both the explicit burden AND the Growth Tax compounding drag
   // (accordNWG < nwG), so high-wealth demos see a larger negative tax bar.
   // Floor prevents division by near-zero for negative-NW brackets in transition years.
+  // Dilution: what the public fund's and worker trusts' new shares take from pre-reform holdings,
+  // shown on its own so it can be read against the fund and worker units.
   const div  = norm ? Math.max(clNW, DEMOS[k].income * 0.25, 1) / 100 : 1;
-  const base = norm ? clNW : l.base;
-  const tax  = norm ? (l.base - clNW + l.tax) : l.tax;  // compounding delta + explicit burden
-  return { base:base/div, tax:tax/div, pre:l.pre/div, amcf:l.amcf/div,
+  const dil  = dilutionLoss(k, y, P, fx);
+  const base = norm ? clNW : l.base - dil;
+  const tax  = norm ? (l.base - dil - clNW + l.tax) : l.tax;  // compounding delta + explicit burden
+  return { base:base/div, tax:tax/div, dil:dil/div, pre:l.pre/div, amcf:l.amcf/div,
     psuD:l.psuD/div, psuC:l.psuC/div, net:l.total/div };
 }
 
 const WF_BARS = [
   { key:'base', name:'Base NW (CL)',     fill:'#94a3b8', prov:null    },
   { key:'tax',  name:'Tax Impact',       fill:'#f97316', prov:'TAX'   },
+  { key:'dil',  name:'Dilution of Existing Stock', fill:'#dc2626', prov:['AMCF', 'PSU_D', 'PSU_C'] },
   { key:'pre',  name:'Prebate Savings',  fill:'#307ca6', prov:'PRE'   },
   { key:'amcf', name:'AMCF Custodial',   fill:'#60a5fa', prov:'AMCF'  },
   { key:'psuD', name:'Worker Dividend Savings',  fill:'#c084fc', prov:'PSU_D' },
@@ -932,7 +936,7 @@ function Chart10({ demos, P, snYear, view, normalizedBar, logScale, fx }) {
   const data = view === 'time' ? timeData : demosData;
   const xKey = view === 'time' ? 'year' : 'demo';
   const fmt  = normalizedBar ? (v => `${v.toFixed(1)}%`) : fD;
-  const activeBars = WF_BARS.filter(b => !b.prov || P.has(b.prov));
+  const activeBars = WF_BARS.filter(b => !b.prov || [].concat(b.prov).some(x => P.has(x)));
   const demoLabel  = demos[0] ? DEMOS[demos[0]].label : '—';
   const yAxProps   = logScale && !normalizedBar ? { scale:'log', domain:[1,'auto'] } : {};
 
@@ -1044,7 +1048,7 @@ const CHART_TITLES = {
   7:  { title:'Wealth Composition Breakdown', desc:'What household wealth is made of at the selected snapshot year. Lower brackets shift from thin financial holdings toward AMCF custodial accounts and worker fund units.' },
   8:  { title:'Cash Flow Diverging Bar', desc:'Income sources (above 0) vs. tax burdens (below 0). Two views: one demographic over time, or all demographics at a snapshot year. Net line shows disposable income.' },
   9:  { title:'Crossover Moment', desc:'When does the Accord make each demographic permanently wealthier than the status quo? Year 0 = shared current law baseline. Accord provisions kick in at Year 1. Solid = Accord; dashed = current law.' },
-  10: { title:'Wealth Flow Diverging Bar', desc:'Wealth accumulation components over time. Positive = gains (base NW, prebate savings, AMCF, worker equity). Negative = tax drag. Net line = total Accord net worth. Year 0 = current law baseline for all.' },
+  10: { title:'Wealth Flow Diverging Bar', desc:'Wealth accumulation components over time. Positive = gains (base NW, prebate savings, AMCF, worker equity). Negative = tax drag and the dilution of stock held before the reform, from new shares issued to the public fund and worker trusts. Net line = total Accord net worth. Year 0 = current law baseline for all.' },
 };
 
 const CHART_HAS_BAR       = new Set([1, 2, 7]);

@@ -81,8 +81,11 @@ export const costShareAbsorbed = p => OOP_ABSORBED[p.healthCostSharing] ?? OOP_A
 // Provider payment levels, as the reduction in national health spending once phased in. [D]
 // Medicare's rates are unchanged under the Supplement, so the rate levels are computed for
 // patients under 65 only, from 2024 spending by payer and each payer's price relative to Medicare:
-//   hospitals: private $558.9B at 2.54x Medicare (RAND RRA1144-2, Round 5.1, 2022); Medicaid
-//     $318.9B at 1.048x (AHA payment-to-cost, Medicaid 88 cents vs Medicare 84 cents, 2020).
+//   hospitals: private $558.9B and Medicaid $318.9B, at prices relative to Medicare by case
+//     (HOSPITAL_PRICES, ruled 2026-11-30): central 2.40x / 1.06x, between RAND Round 5.1's 2.54x
+//     (RRA1144-2, 2022 allowed amounts, self-insured sample) and CBO's ~2.20x for 2024 (WP 2020-08,
+//     pp. 47-49, net of unpaid cost sharing); Medicaid net of supplemental payments ~1.06x (MACPAC
+//     2017, pp. 8-9). low: 2.20x / 1.08x. high: 2.54x / 1.048x (AHA payment-to-cost, 2020).
 //   physicians: private $388.3B at 1.394x (CBO WP 2020-08: 125% in 2020 rising to 161% in 2030,
 //     2024 interpolated); Medicaid $64.4B at 0.72x (Zuckerman et al., Health Affairs 2021).
 //   Spending: CMS NHE Tables 7 and 9, 2024. Static at 2024 price ratios; CBO projects private
@@ -92,37 +95,50 @@ export const costShareAbsorbed = p => OOP_ABSORBED[p.healthCostSharing] ?? OOP_A
 //   rate142 / rate123: hospitals 142% / 123% and physicians 120% / 111% of Medicare (CBO WP
 //     2020-08's two rate scenarios, there applied to all payers).
 //   rate150 / rate160: hospitals 150% / 160%; physicians at today's average.
-//   -narrow / -broad: the rate with protected hospitals held harmless on under-65 revenue
-//     (narrow: critical access and safety-net hospitals, 2,153 of 4,507; broad: all rural and
-//     safety-net, 3,032). The top-up's share of the hospital saving at each rate comes from the
-//     hospital-level check (scripts/health-hospitals.py, CMS cost reports 2023).
+//   -narrow / -narrow-sch / -broad: the rate with protected hospitals held harmless on under-65
+//     revenue (narrow: critical access and safety-net hospitals, 2,153 of 4,507; narrow-sch: plus
+//     sole community hospitals, 2,482; broad: all rural and safety-net, 3,032). The top-up is a
+//     fixed share of national health spending from the hospital-level check, repricing only the
+//     private-insurance share of hospitals' other revenue (scripts/redteam-hospital-protection.py,
+//     CMS cost reports 2023 and FY 2026 IPPS impact file; basis ruled 2026-11-30). It depends on
+//     which hospitals are protected, not on the aggregate price ratio, so it is not scaled with it.
 //   cap200: commercial hospital prices capped at 200% of Medicare: Urban 2026, -$114.8B in 2028,
 //     over 2028 NHE grown from 2024 at CMS's projected 5.4%/yr.
 //   cap150: CRFB 2021, 150% cap saves $1.94T against $1T at 200%; scaled from cap200 by 1.94.
-const PAY = {
-  hospital: { private: [558.9, 2.54], medicaid: [318.9, 0.88 / 0.84] },
-  physician: { private: [388.3, 1.25 + (1.61 - 1.25) * 0.4], medicaid: [64.4, 0.72] },
-};
+const HOSPITAL_PRICES = { low: [2.20, 1.08], central: [2.40, 1.06], high: [2.54, 0.88 / 0.84] };
+const PHYSICIAN_PAY = { private: [388.3, 1.25 + (1.61 - 1.25) * 0.4], medicaid: [64.4, 0.72] };
+const hospitalPay = ([priv, mcd]) => ({ private: [558.9, priv], medicaid: [318.9, mcd] });
 const volume = s => Object.values(s).reduce((t, [d, x]) => t + d / x, 0);
 const spend = s => Object.values(s).reduce((t, [d]) => t + d, 0);
 const savingAt = (s, rate) => rate == null ? 0 : spend(s) - rate * volume(s);
-// Share of the hospital saving paid back to protected hospitals (hospital-level check).
-const HOLD_HARMLESS = {
-  narrow: { 1.23: 0.177, 1.42: 0.162, 1.5: 0.157, 1.6: 0.168 },
-  broad:  { 1.23: 0.544, 1.42: 0.557, 1.5: 0.581, 1.6: 0.658 },
+// Top-up paid to protected hospitals, % of national health spending, by hospital rate.
+const HOLD_HARMLESS_PCT_NHE = {
+  narrow:       { 1.23: 0.647, 1.42: 0.333, 1.5: 0.259, 1.6: 0.194 },
+  'narrow-sch': { 1.23: 0.917, 1.42: 0.520, 1.5: 0.416, 1.6: 0.317 },
+  broad:        { 1.23: 2.216, 1.42: 1.391, 1.5: 1.144, 1.6: 0.900 },
 };
-const rateCut = (h, ph, protect) =>
-  (savingAt(PAY.hospital, h) * (1 - (protect ? HOLD_HARMLESS[protect][h] : 0)) + savingAt(PAY.physician, ph)) / 5278.6;
 const NHE_2028 = 5278.6 * 1.054 ** 4;
-export const PAYMENT_LEVEL_CUT = {
-  current: 0,
-  rate160: rateCut(1.6, null), 'rate160-narrow': rateCut(1.6, null, 'narrow'),
-  rate150: rateCut(1.5, null), 'rate150-narrow': rateCut(1.5, null, 'narrow'), 'rate150-broad': rateCut(1.5, null, 'broad'),
-  rate142: rateCut(1.42, 1.2), 'rate142-narrow': rateCut(1.42, 1.2, 'narrow'), 'rate142-broad': rateCut(1.42, 1.2, 'broad'),
-  rate123: rateCut(1.23, 1.11), 'rate123-narrow': rateCut(1.23, 1.11, 'narrow'), 'rate123-broad': rateCut(1.23, 1.11, 'broad'),
-  cap200:  114.8 / NHE_2028,
-  cap150:  114.8 / NHE_2028 * 1.94,
+const paymentLevelCuts = hospital => {
+  const rateCut = (h, ph, protect) =>
+    (savingAt(hospital, h) + savingAt(PHYSICIAN_PAY, ph)) / 5278.6 - (protect ? HOLD_HARMLESS_PCT_NHE[protect][h] / 100 : 0);
+  return {
+    current: 0,
+    rate160: rateCut(1.6, null), 'rate160-narrow': rateCut(1.6, null, 'narrow'),
+    'rate160-narrow-sch': rateCut(1.6, null, 'narrow-sch'), 'rate160-broad': rateCut(1.6, null, 'broad'),
+    rate150: rateCut(1.5, null), 'rate150-narrow': rateCut(1.5, null, 'narrow'), 'rate150-broad': rateCut(1.5, null, 'broad'),
+    'rate150-narrow-sch': rateCut(1.5, null, 'narrow-sch'),
+    'rate142-narrow-sch': rateCut(1.42, 1.2, 'narrow-sch'), 'rate123-narrow-sch': rateCut(1.23, 1.11, 'narrow-sch'),
+    rate142: rateCut(1.42, 1.2), 'rate142-narrow': rateCut(1.42, 1.2, 'narrow'), 'rate142-broad': rateCut(1.42, 1.2, 'broad'),
+    rate123: rateCut(1.23, 1.11), 'rate123-narrow': rateCut(1.23, 1.11, 'narrow'), 'rate123-broad': rateCut(1.23, 1.11, 'broad'),
+    cap200:  114.8 / NHE_2028,
+    cap150:  114.8 / NHE_2028 * 1.94,
+  };
 };
+const PAYMENT_LEVEL_CUTS = Object.fromEntries(
+  Object.entries(HOSPITAL_PRICES).map(([k, v]) => [k, paymentLevelCuts(hospitalPay(v))]));
+export const PAYMENT_LEVEL_CUT = PAYMENT_LEVEL_CUTS.central;
+export const paymentLevelCut = p =>
+  (PAYMENT_LEVEL_CUTS[p.healthHospitalPrices] ?? PAYMENT_LEVEL_CUT)[p.healthPaymentLevel] ?? 0;
 // Administrative savings in a multi-payer system with one claims format and one prior-auth
 // rulebook, share of NHE. [D] low: CAQH Index 2025, $20B of remaining transaction savings;
 // high: Sahni et al. 2021, $265B a year (about 5% of 2024 NHE). No source models this design.
@@ -154,16 +170,17 @@ export const HEALTH_GDP_2024 = {
 
 export const HEALTH_DEFAULTS = {
   healthSupplementOn:      true,
-  healthContributionRate:  0.0804,   // dedicated contribution on all income; 0 = the Fund is paid from general revenue
+  healthContributionRate:  0.0888,   // dedicated contribution on all income; 0 = the Fund is paid from general revenue
   healthContribExempt:     8000,   // $ of income per filer exempt from the contribution
-  healthPaymentLevel:      'rate150-narrow', // key of PAYMENT_LEVEL_CUT: 150% of Medicare under 65, critical access and safety-net hospitals held harmless
+  healthPaymentLevel:      'rate150-narrow-sch', // key of PAYMENT_LEVEL_CUT: 150% of Medicare under 65, critical access, safety-net and sole community hospitals held harmless (default 2026-11-30)
+  healthHospitalPrices:    'central', // key of HOSPITAL_PRICES: today's private and Medicaid hospital prices relative to Medicare
   healthAdminSaving:       'low',  // key of ADMIN_SAVING
   healthCapCut:            0.006,  // a year by which capped spending grows below current law (Maryland, RTI 2019) [S]
   healthCapCutYears:       null,   // years the cut lasts (5 = Maryland's measured span); null = every year [U beyond 5]
   healthCapScope:          0.81,   // share of personal health care spending in capped categories (CMS NHE Table 2) [D]
   healthCapMedicareOn:     true,   // the all-payer schedule covers Medicare's provider payments (Maryland's waiver precedent)
   healthCostSharing:       'copays', // 'copays' (draft) or 'zero'
-  healthImmigrantAgeFactor: 1,     // added residents' cost relative to the under-65 average [U: no sourced age mix]
+  healthImmigrantAgeFactor: 1,     // multiplier on added residents' cost; their age mix is in the engine's arrivals weighting (fiscal-engine.js, IMMIGRANT_HEALTH_WEIGHT)
   healthReserveToFund:     true,   // the Healthcare Reserve's share of Treasury cash pays Health Fund costs
   healthDiscretionaryShare: 0,     // share of discretionary Treasury cash (brake off) sent to the Health Fund
   healthClawbackStart:     0.90,   // state payment as a share of the former state Medicaid share: the Part D
@@ -185,7 +202,7 @@ export const UNSOURCED = [
   'Filer AGI standing in for family income when mapping KFF coverage rates by poverty level',
   'Prime-age (25-54) share of wages, converting CEA\'s 0.3% of prime-age wages to GDP (0.65)',
   'Induced rise in business formation outside the Medicare-at-65 group: half of Fairlie-Kapur-Gates (central)',
-  'Induced businesses become employers at the average rate',
+  'Induced businesses add half the productivity of average new employers',
   'Unincorporated self-employment share of workers (6%), for the founder output loss',
 ];
 
@@ -204,6 +221,10 @@ export const STARTUP_RATE_GAIN = { zero: 0, central: 8 * 0.065 * 0.578, high: 8 
 // About 0.8% of the productivity level per sustained point of startup rate, reached over about
 // three decades (derived from Alon et al. 2018: 3.1% over a ~4 pp decline). [D]
 const PRODUCTIVITY_PER_STARTUP_PT = 0.008;
+// Halved (ruled 2026-11-30): Fairlie, Kapur and Gates's rise counts all businesses, nonemployers
+// included (RAND WR637-1, Table 7), and only about a quarter of the self-employed have employees
+// (BLS 2016), so induced founders are not average employers. [U]
+const INDUCED_EMPLOYER_FACTOR = 0.5;
 const STARTUP_PHASE_YEARS = 30;
 // Founders who leave wage jobs produce about 15% less per hour (Levine and Rubinstein) [S], applied to
 // the induced founders: self-employment share 6% [U] x induced rise x ESI share, times labor's 0.65
@@ -214,7 +235,7 @@ export function untyingGdpGain(yr, p) {
   if (!p.healthSupplementOn || yr < 2) return 0;
   const mobility = (MOBILITY_GAIN[p.healthMobilityGain] ?? 0) * Math.min(1, (yr - 1) / 10);
   const pts = STARTUP_RATE_GAIN[p.healthStartupGain] ?? 0;
-  const productivity = pts * PRODUCTIVITY_PER_STARTUP_PT * Math.min(1, (yr - 1) / STARTUP_PHASE_YEARS);
+  const productivity = pts * PRODUCTIVITY_PER_STARTUP_PT * INDUCED_EMPLOYER_FACTOR * Math.min(1, (yr - 1) / STARTUP_PHASE_YEARS);
   const founderLoss = SELF_EMPLOYED_SHARE * (pts / (8 * 0.578)) * 0.578 * FOUNDER_OUTPUT_LOSS * 0.65 * Math.min(1, (yr - 1) / 5);
   return mobility + productivity - founderLoss;
 }
@@ -306,7 +327,7 @@ export function convertedWageTaxRates(schedule, exemptSingle, exemptJoint, ssUnc
 
 // ─── One year of the Supplement on the federal budget ───────────────────────
 // trendNomGdp: the no-Accord nominal GDP the baseline is sized on. immigrantsUnder65: added
-// residents covered (persons). Returns dollars.
+// residents under 65, weighted by their cost relative to the under-65 average (persons). Returns dollars.
 export function healthFiscalYear({ yr, p, trendNomGdp, immigrantsUnder65 }) {
   const fy = 2025 + yr;
   const g = HEALTH_GDP_2024;
@@ -325,7 +346,7 @@ export function healthFiscalYear({ yr, p, trendNomGdp, immigrantsUnder65 }) {
   // Payment-level and administrative savings are shares of national health spending, phased in
   // over Years 2-6 and counted on the federal budget, which now pays nearly every bill under 65.
   const nheCapped = g.nhe * cl * capped;
-  const paymentSavings = nheCapped * (PAYMENT_LEVEL_CUT[p.healthPaymentLevel] ?? 0) * ramp(yr, 2, 6);
+  const paymentSavings = nheCapped * paymentLevelCut(p) * ramp(yr, 2, 6);
   const adminSavings = nheCapped * (ADMIN_SAVING[p.healthAdminSaving] ?? 0) * ramp(yr, 2, 6);
   // Employers convert half their contribution in Year 1 and pay the other half to the Health Fund.
   const conversion = Math.min(1, yr / 2);
@@ -377,6 +398,6 @@ export function nheShareOfGdp(yr, p) {
   const currentLaw = HEALTH_GDP_2024.nhe * clHealthIndex(yr);
   if (!p.healthSupplementOn) return { currentLaw, accord: currentLaw };
   const capped = 1 - p.healthCapScope * (1 - healthCapFactor(yr, p));
-  const cut = ((PAYMENT_LEVEL_CUT[p.healthPaymentLevel] ?? 0) + (ADMIN_SAVING[p.healthAdminSaving] ?? 0)) * ramp(yr, 2, 6);
+  const cut = (paymentLevelCut(p) + (ADMIN_SAVING[p.healthAdminSaving] ?? 0)) * ramp(yr, 2, 6);
   return { currentLaw, accord: currentLaw * capped * (1 - cut) };
 }
