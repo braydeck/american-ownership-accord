@@ -1,0 +1,656 @@
+{
+  "notes": "Year-35 debt differences against the working-tree engine (BASE_PARAMS) in the same growth case.",
+  "runs": [
+    {
+      "label": "engine as built",
+      "growthCase": "central",
+      "debtY35": 40.4,
+      "peak": 100.8,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.02,
+        "y35": 2.298
+      }
+    },
+    {
+      "label": "inheritance response 0.05 (German bunching)",
+      "growthCase": "central",
+      "debtY35": 36.6,
+      "peak": 100.4,
+      "inheritancePctGdp": {
+        "y1": 1.96,
+        "y35": 1.961
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.02,
+        "y35": 2.299
+      },
+      "dY35": -3.8
+    },
+    {
+      "label": "inheritance response 0.30 (French life insurance)",
+      "growthCase": "central",
+      "debtY35": 45.4,
+      "peak": 101.4,
+      "inheritancePctGdp": {
+        "y1": 1.557,
+        "y35": 1.556
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.02,
+        "y35": 2.298
+      },
+      "dY35": 5
+    },
+    {
+      "label": "gift recipients at $40,000",
+      "growthCase": "central",
+      "debtY35": 40.7,
+      "peak": 100.8,
+      "inheritancePctGdp": {
+        "y1": 1.776,
+        "y35": 1.775
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.421,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.02,
+        "y35": 2.298
+      },
+      "dY35": 0.3
+    },
+    {
+      "label": "gift recipients at $150,000",
+      "growthCase": "central",
+      "debtY35": 39.1,
+      "peak": 100.6,
+      "inheritancePctGdp": {
+        "y1": 1.847,
+        "y35": 1.849
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.519,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.02,
+        "y35": 2.299
+      },
+      "dY35": -1.3
+    },
+    {
+      "label": "no contribution response",
+      "growthCase": "central",
+      "debtY35": 37.2,
+      "peak": 100.5,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.935,
+        "y10": 2.16,
+        "y35": 2.455
+      },
+      "dY35": -3.2
+    },
+    {
+      "label": "no response of earnings on new money",
+      "growthCase": "central",
+      "debtY35": 39.5,
+      "peak": 100.8,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.047,
+        "y35": 2.362
+      },
+      "dY35": -0.9
+    },
+    {
+      "label": "no response, contributions or earnings",
+      "growthCase": "central",
+      "debtY35": 36.2,
+      "peak": 100.5,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.935,
+        "y10": 2.189,
+        "y35": 2.524
+      },
+      "dY35": -4.2
+    },
+    {
+      "label": "return 5%",
+      "growthCase": "central",
+      "debtY35": 42,
+      "peak": 100.8,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 1.98,
+        "y35": 2.188
+      },
+      "dY35": 1.6
+    },
+    {
+      "label": "return 7%",
+      "growthCase": "central",
+      "debtY35": 38.7,
+      "peak": 100.8,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.064,
+        "y35": 2.428
+      },
+      "dY35": -1.7
+    },
+    {
+      "label": "taxed share of return 0.35",
+      "growthCase": "central",
+      "debtY35": 42.6,
+      "peak": 100.8,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 1.954,
+        "y35": 2.155
+      },
+      "dY35": 2.2
+    },
+    {
+      "label": "taxed share of return 0.65",
+      "growthCase": "central",
+      "debtY35": 38.4,
+      "peak": 100.8,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.084,
+        "y35": 2.425
+      },
+      "dY35": -2
+    },
+    {
+      "label": "retiree at $40,000",
+      "growthCase": "central",
+      "debtY35": 40.4,
+      "peak": 100.8,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.02,
+        "y35": 2.298
+      },
+      "dY35": 0
+    },
+    {
+      "label": "retiree at $90,000",
+      "growthCase": "central",
+      "debtY35": 40.4,
+      "peak": 100.8,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.02,
+        "y35": 2.298
+      },
+      "dY35": 0
+    },
+    {
+      "label": "both retirement fixes: rate 0.370, no response",
+      "growthCase": "central",
+      "debtY35": 40,
+      "peak": 100.9,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.769,
+        "y10": 2.016,
+        "y35": 2.346
+      },
+      "dY35": -0.4
+    },
+    {
+      "label": "contributor rate integrated 0.360",
+      "growthCase": "central",
+      "debtY35": 44.3,
+      "peak": 101.2,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.635,
+        "y10": 1.844,
+        "y35": 2.122
+      },
+      "dY35": 3.9
+    },
+    {
+      "label": "contributor rate integrated 0.370",
+      "growthCase": "central",
+      "debtY35": 43.5,
+      "peak": 101.1,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.669,
+        "y10": 1.88,
+        "y35": 2.158
+      },
+      "dY35": 3.1
+    },
+    {
+      "label": "contributor rate integrated 0.380",
+      "growthCase": "central",
+      "debtY35": 42.8,
+      "peak": 101.1,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.704,
+        "y10": 1.914,
+        "y35": 2.193
+      },
+      "dY35": 2.4
+    },
+    {
+      "label": "engine as built",
+      "growthCase": "low",
+      "debtY35": 49.4,
+      "peak": 102.8,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.022,
+        "y35": 2.298
+      }
+    },
+    {
+      "label": "inheritance response 0.05 (German bunching)",
+      "growthCase": "low",
+      "debtY35": 45.5,
+      "peak": 102.2,
+      "inheritancePctGdp": {
+        "y1": 1.96,
+        "y35": 1.961
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.022,
+        "y35": 2.297
+      },
+      "dY35": -3.9
+    },
+    {
+      "label": "inheritance response 0.30 (French life insurance)",
+      "growthCase": "low",
+      "debtY35": 54.7,
+      "peak": 103.7,
+      "inheritancePctGdp": {
+        "y1": 1.555,
+        "y35": 1.557
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.022,
+        "y35": 2.297
+      },
+      "dY35": 5.3
+    },
+    {
+      "label": "gift recipients at $40,000",
+      "growthCase": "low",
+      "debtY35": 49.7,
+      "peak": 102.8,
+      "inheritancePctGdp": {
+        "y1": 1.775,
+        "y35": 1.775
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.421,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.022,
+        "y35": 2.298
+      },
+      "dY35": 0.3
+    },
+    {
+      "label": "gift recipients at $150,000",
+      "growthCase": "low",
+      "debtY35": 47.9,
+      "peak": 102.5,
+      "inheritancePctGdp": {
+        "y1": 1.847,
+        "y35": 1.849
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.519,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.022,
+        "y35": 2.297
+      },
+      "dY35": -1.5
+    },
+    {
+      "label": "no contribution response",
+      "growthCase": "low",
+      "debtY35": 46.1,
+      "peak": 102.3,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.935,
+        "y10": 2.162,
+        "y35": 2.455
+      },
+      "dY35": -3.3
+    },
+    {
+      "label": "no response of earnings on new money",
+      "growthCase": "low",
+      "debtY35": 48.4,
+      "peak": 102.7,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.048,
+        "y35": 2.361
+      },
+      "dY35": -1
+    },
+    {
+      "label": "no response, contributions or earnings",
+      "growthCase": "low",
+      "debtY35": 45,
+      "peak": 102.3,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.935,
+        "y10": 2.192,
+        "y35": 2.523
+      },
+      "dY35": -4.4
+    },
+    {
+      "label": "return 5%",
+      "growthCase": "low",
+      "debtY35": 51,
+      "peak": 102.8,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 1.981,
+        "y35": 2.188
+      },
+      "dY35": 1.6
+    },
+    {
+      "label": "return 7%",
+      "growthCase": "low",
+      "debtY35": 47.6,
+      "peak": 102.7,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.065,
+        "y35": 2.427
+      },
+      "dY35": -1.8
+    },
+    {
+      "label": "taxed share of return 0.35",
+      "growthCase": "low",
+      "debtY35": 51.7,
+      "peak": 102.8,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 1.955,
+        "y35": 2.155
+      },
+      "dY35": 2.3
+    },
+    {
+      "label": "taxed share of return 0.65",
+      "growthCase": "low",
+      "debtY35": 47.3,
+      "peak": 102.7,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.086,
+        "y35": 2.424
+      },
+      "dY35": -2.1
+    },
+    {
+      "label": "retiree at $40,000",
+      "growthCase": "low",
+      "debtY35": 49.4,
+      "peak": 102.8,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.022,
+        "y35": 2.298
+      },
+      "dY35": 0
+    },
+    {
+      "label": "retiree at $90,000",
+      "growthCase": "low",
+      "debtY35": 49.4,
+      "peak": 102.8,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.807,
+        "y10": 2.022,
+        "y35": 2.298
+      },
+      "dY35": 0
+    },
+    {
+      "label": "both retirement fixes: rate 0.370, no response",
+      "growthCase": "low",
+      "debtY35": 49,
+      "peak": 102.9,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.769,
+        "y10": 2.018,
+        "y35": 2.345
+      },
+      "dY35": -0.4
+    },
+    {
+      "label": "contributor rate integrated 0.360",
+      "growthCase": "low",
+      "debtY35": 53.4,
+      "peak": 103.5,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.634,
+        "y10": 1.845,
+        "y35": 2.122
+      },
+      "dY35": 4
+    },
+    {
+      "label": "contributor rate integrated 0.370",
+      "growthCase": "low",
+      "debtY35": 52.6,
+      "peak": 103.3,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.668,
+        "y10": 1.881,
+        "y35": 2.157
+      },
+      "dY35": 3.2
+    },
+    {
+      "label": "contributor rate integrated 0.380",
+      "growthCase": "low",
+      "debtY35": 51.7,
+      "peak": 103.2,
+      "inheritancePctGdp": {
+        "y1": 1.788,
+        "y35": 1.787
+      },
+      "inheritanceRate": 0.632,
+      "giftRate": 0.436,
+      "retirementPctGdp": {
+        "y1": 1.703,
+        "y10": 1.916,
+        "y35": 2.193
+      },
+      "dY35": 2.3
+    }
+  ],
+  "exemptionSplits": {
+    "removedBasePctGdp": 0.087,
+    "revenueAtGiftRatePctGdp": 0.038,
+    "note": "If none of those gifts were exempt, revenue rises by about this much; if all were, it falls by the same."
+  }
+}
