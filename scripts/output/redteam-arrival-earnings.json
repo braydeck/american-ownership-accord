@@ -1,0 +1,178 @@
+{
+  "paths": {
+    "experience 0-5 years": [
+      [
+        1,
+        0.825
+      ],
+      [
+        5,
+        0.981
+      ],
+      [
+        10,
+        1.051
+      ],
+      [
+        15,
+        1.084
+      ],
+      [
+        20,
+        1.1
+      ],
+      [
+        30,
+        1.1
+      ]
+    ],
+    "experience 6-10 years": [
+      [
+        1,
+        0.716
+      ],
+      [
+        5,
+        0.851
+      ],
+      [
+        10,
+        0.912
+      ],
+      [
+        15,
+        0.941
+      ],
+      [
+        20,
+        0.992
+      ],
+      [
+        30,
+        0.992
+      ]
+    ],
+    "experience 11+ years": [
+      [
+        1,
+        0.575
+      ],
+      [
+        5,
+        0.684
+      ],
+      [
+        10,
+        0.733
+      ],
+      [
+        15,
+        0.756
+      ],
+      [
+        20,
+        0.797
+      ],
+      [
+        30,
+        0.797
+      ]
+    ],
+    "ruled": [
+      [
+        1,
+        0.825
+      ],
+      [
+        5,
+        0.895
+      ],
+      [
+        10,
+        0.983
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        20,
+        1
+      ],
+      [
+        30,
+        1
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "label": "ruled path",
+      "growthCase": "central",
+      "y35": 40.4,
+      "y10": 92.1
+    },
+    {
+      "label": "experience 0-5 years",
+      "growthCase": "central",
+      "y35": 33,
+      "y10": 91,
+      "dY35": -7.4
+    },
+    {
+      "label": "experience 6-10 years",
+      "growthCase": "central",
+      "y35": 46,
+      "y10": 93.8,
+      "dY35": 5.6
+    },
+    {
+      "label": "experience 11+ years",
+      "growthCase": "central",
+      "y35": 67.7,
+      "y10": 97.4,
+      "dY35": 27.3
+    },
+    {
+      "label": "job-offer half at the average, other half on the 6-10 path",
+      "growthCase": "central",
+      "y35": 40.5,
+      "y10": 91.7,
+      "dY35": 0.1
+    },
+    {
+      "label": "ruled path",
+      "growthCase": "low",
+      "y35": 49.4,
+      "y10": 96.8
+    },
+    {
+      "label": "experience 0-5 years",
+      "growthCase": "low",
+      "y35": 41.4,
+      "y10": 95.7,
+      "dY35": -8
+    },
+    {
+      "label": "experience 6-10 years",
+      "growthCase": "low",
+      "y35": 55.3,
+      "y10": 98.4,
+      "dY35": 5.9
+    },
+    {
+      "label": "experience 11+ years",
+      "growthCase": "low",
+      "y35": 78.6,
+      "y10": 102.1,
+      "dY35": 29.2
+    },
+    {
+      "label": "job-offer half at the average, other half on the 6-10 path",
+      "growthCase": "low",
+      "y35": 49.5,
+      "y10": 96.4,
+      "dY35": 0.1
+    }
+  ]
+}

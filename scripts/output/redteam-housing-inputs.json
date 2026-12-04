@@ -1,0 +1,50 @@
+{
+  "runs": [
+    {
+      "label": "as built",
+      "growthCase": "central",
+      "y35": 40.4
+    },
+    {
+      "label": "labor share 0.23",
+      "growthCase": "central",
+      "y35": 40.4,
+      "dY35": 0
+    },
+    {
+      "label": "arrivals in trades 10%",
+      "growthCase": "central",
+      "y35": 40.4,
+      "dY35": 0
+    },
+    {
+      "label": "arrivals in trades 6%",
+      "growthCase": "central",
+      "y35": 40.4,
+      "dY35": 0
+    },
+    {
+      "label": "as built",
+      "growthCase": "low",
+      "y35": 49.4
+    },
+    {
+      "label": "labor share 0.23",
+      "growthCase": "low",
+      "y35": 49.4,
+      "dY35": 0
+    },
+    {
+      "label": "arrivals in trades 10%",
+      "growthCase": "low",
+      "y35": 49.4,
+      "dY35": 0
+    },
+    {
+      "label": "arrivals in trades 6%",
+      "growthCase": "low",
+      "y35": 49.4,
+      "dY35": 0
+    }
+  ]
+}

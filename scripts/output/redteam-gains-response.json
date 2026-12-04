@@ -1,0 +1,134 @@
+{
+  "t0": 0.29660000000000003,
+  "t1": 0.9156,
+  "mapped": {
+    "0.3": 0.159,
+    "0.4": 0.213,
+    "0.5": 0.266
+  },
+  "runs": [
+    {
+      "label": "as ruled, gains 0.30",
+      "g": 0.3,
+      "etiTop": 0.1496,
+      "deferredShare": 0.497,
+      "growthCase": "central",
+      "y35": 40.4,
+      "peak": 100.8
+    },
+    {
+      "label": "Agersnap-Zidar -0.3",
+      "g": 0.159,
+      "etiTop": 0.1146,
+      "deferredShare": 0.344,
+      "growthCase": "central",
+      "y35": 36.1,
+      "peak": 99.3,
+      "dY35": -4.3
+    },
+    {
+      "label": "Agersnap-Zidar -0.4",
+      "g": 0.213,
+      "etiTop": 0.128,
+      "deferredShare": 0.413,
+      "growthCase": "central",
+      "y35": 37.8,
+      "peak": 99.9,
+      "dY35": -2.6
+    },
+    {
+      "label": "Agersnap-Zidar -0.5",
+      "g": 0.266,
+      "etiTop": 0.1412,
+      "deferredShare": 0.467,
+      "growthCase": "central",
+      "y35": 39.4,
+      "peak": 100.4,
+      "dY35": -1
+    },
+    {
+      "label": "as ruled, gains 0.30",
+      "g": 0.3,
+      "etiTop": 0.1496,
+      "deferredShare": 0.497,
+      "growthCase": "low",
+      "y35": 49.4,
+      "peak": 102.7
+    },
+    {
+      "label": "Agersnap-Zidar -0.3",
+      "g": 0.159,
+      "etiTop": 0.1146,
+      "deferredShare": 0.344,
+      "growthCase": "low",
+      "y35": 44.8,
+      "peak": 100.8,
+      "dY35": -4.6
+    },
+    {
+      "label": "Agersnap-Zidar -0.4",
+      "g": 0.213,
+      "etiTop": 0.128,
+      "deferredShare": 0.413,
+      "growthCase": "low",
+      "y35": 46.7,
+      "peak": 101.6,
+      "dY35": -2.7
+    },
+    {
+      "label": "Agersnap-Zidar -0.5",
+      "g": 0.266,
+      "etiTop": 0.1412,
+      "deferredShare": 0.467,
+      "growthCase": "low",
+      "y35": 48.4,
+      "peak": 102.3,
+      "dY35": -1
+    }
+  ],
+  "nominalGdpGrowth": {
+    "y2to10": 0.0617,
+    "y11to35": 0.0626
+  },
+  "qx60to75": [
+    0.0092,
+    0.01846,
+    0.02822
+  ],
+  "postponedRuns": [
+    {
+      "label": "return 6.2%",
+      "y35": 42.2,
+      "dY35": 1.8
+    },
+    {
+      "label": "realize 3%",
+      "y35": 47.3,
+      "dY35": 6.9
+    },
+    {
+      "label": "realize 4%",
+      "y35": 43.4,
+      "dY35": 3
+    },
+    {
+      "label": "return 6.2%, realize 4%",
+      "y35": 45.1,
+      "dY35": 4.7
+    }
+  ],
+  "combined": [
+    {
+      "growthCase": "central",
+      "y35": 41.1,
+      "dY35": 0.7,
+      "peak": 99.9
+    },
+    {
+      "growthCase": "low",
+      "y35": 50.2,
+      "dY35": 0.8,
+      "peak": 101.6
+    }
+  ]
+}
