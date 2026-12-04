@@ -1,0 +1,948 @@
+{
+  "generated": "2026-11-19",
+  "note": "Abundance Floor on vs off, site defaults, 75 years. lines: floor-on minus floor-off, positive = adds to the deficit; gdpPct over floor-on GDP; perAdded in 2025 dollars per added resident.",
+  "byYear": [
+    {
+      "year": 10,
+      "addedResidentsM": 44,
+      "addedShareOfPopPct": 11.02,
+      "gdpRatioOnOff": 1.1242,
+      "gdpPerPersonRatio": 1.0003,
+      "debtGdp": {
+        "on": 95.8,
+        "off": 104.3
+      },
+      "primaryDeficitGdpPct": {
+        "on": 2.65,
+        "off": 2.27
+      },
+      "interestGdpPct": {
+        "on": 3.07,
+        "off": 3.37
+      },
+      "treasuryToDebtGdpPct": {
+        "on": 0.68,
+        "off": 0.55
+      },
+      "revenueGdpPct": {
+        "on": 30.06,
+        "off": 31.78
+      },
+      "outlaysExInterestGdpPct": {
+        "on": 32.71,
+        "off": 34.05
+      },
+      "netPrimaryPerAdded": 6289,
+      "revenuePerAddedVsAvg": 0.511,
+      "lines": {
+        "baseSpend": {
+          "gdpPct": 0.01,
+          "perAdded": 71
+        },
+        "prebateSpend": {
+          "gdpPct": 0.68,
+          "perAdded": 6804
+        },
+        "childcareSpend": {
+          "gdpPct": 0.03,
+          "perAdded": 302
+        },
+        "familyLeaveSpend": {
+          "gdpPct": 0.01,
+          "perAdded": 142
+        },
+        "ceocSpend": {
+          "gdpPct": 0.02,
+          "perAdded": 160
+        },
+        "zoningSpend": {
+          "gdpPct": 0.03,
+          "perAdded": 284
+        },
+        "carbonDividendSpend": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "immigrantServiceSpend": {
+          "gdpPct": 0.31,
+          "perAdded": 3056
+        },
+        "immigrantCapitalSpend": {
+          "gdpPct": 0.13,
+          "perAdded": 1332
+        },
+        "healthNetOutlays": {
+          "gdpPct": 1.22,
+          "perAdded": 12134
+        },
+        "floorSpend": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "incomeTax": {
+          "gdpPct": -0.58,
+          "perAdded": -5756
+        },
+        "payrollTax": {
+          "gdpPct": -0.6,
+          "perAdded": -5952
+        },
+        "vatGross": {
+          "gdpPct": -0.64,
+          "perAdded": -6431
+        },
+        "fatRev": {
+          "gdpPct": -0.1,
+          "perAdded": -959
+        },
+        "lvtRev": {
+          "gdpPct": -0.21,
+          "perAdded": -2096
+        },
+        "carbonRev": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "capGainsTax": {
+          "gdpPct": -0.24,
+          "perAdded": -2398
+        },
+        "otherTax": {
+          "gdpPct": -0.11,
+          "perAdded": -1102
+        },
+        "stableTaxRev": {
+          "gdpPct": -0.1,
+          "perAdded": -1013
+        },
+        "healthContribution": {
+          "gdpPct": -0.36,
+          "perAdded": -3642
+        },
+        "healthWageRev": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "totalRev": {
+          "gdpPct": -1.79,
+          "perAdded": -17855
+        }
+      }
+    },
+    {
+      "year": 20,
+      "addedResidentsM": 95.3,
+      "addedShareOfPopPct": 20.51,
+      "gdpRatioOnOff": 1.259,
+      "gdpPerPersonRatio": 1.0007,
+      "debtGdp": {
+        "on": 92.4,
+        "off": 102.8
+      },
+      "primaryDeficitGdpPct": {
+        "on": 3.33,
+        "off": 2.65
+      },
+      "interestGdpPct": {
+        "on": 2.83,
+        "off": 3.2
+      },
+      "treasuryToDebtGdpPct": {
+        "on": 1.17,
+        "off": 1.11
+      },
+      "revenueGdpPct": {
+        "on": 28.17,
+        "off": 31.26
+      },
+      "outlaysExInterestGdpPct": {
+        "on": 31.5,
+        "off": 33.91
+      },
+      "netPrimaryPerAdded": 8133,
+      "revenuePerAddedVsAvg": 0.521,
+      "lines": {
+        "baseSpend": {
+          "gdpPct": 0.02,
+          "perAdded": 102
+        },
+        "prebateSpend": {
+          "gdpPct": 1.21,
+          "perAdded": 7979
+        },
+        "childcareSpend": {
+          "gdpPct": 0.04,
+          "perAdded": 295
+        },
+        "familyLeaveSpend": {
+          "gdpPct": 0.02,
+          "perAdded": 147
+        },
+        "ceocSpend": {
+          "gdpPct": 0.02,
+          "perAdded": 147
+        },
+        "zoningSpend": {
+          "gdpPct": 0.02,
+          "perAdded": 147
+        },
+        "carbonDividendSpend": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "immigrantServiceSpend": {
+          "gdpPct": 0.63,
+          "perAdded": 4188
+        },
+        "immigrantCapitalSpend": {
+          "gdpPct": 0.13,
+          "perAdded": 877
+        },
+        "healthNetOutlays": {
+          "gdpPct": 2.49,
+          "perAdded": 16508
+        },
+        "floorSpend": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "incomeTax": {
+          "gdpPct": -1.07,
+          "perAdded": -7108
+        },
+        "payrollTax": {
+          "gdpPct": -1.11,
+          "perAdded": -7358
+        },
+        "vatGross": {
+          "gdpPct": -1.2,
+          "perAdded": -7928
+        },
+        "fatRev": {
+          "gdpPct": -0.18,
+          "perAdded": -1185
+        },
+        "lvtRev": {
+          "gdpPct": -0.33,
+          "perAdded": -2203
+        },
+        "carbonRev": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "capGainsTax": {
+          "gdpPct": -0.45,
+          "perAdded": -2958
+        },
+        "otherTax": {
+          "gdpPct": -0.21,
+          "perAdded": -1364
+        },
+        "stableTaxRev": {
+          "gdpPct": -0.19,
+          "perAdded": -1242
+        },
+        "healthContribution": {
+          "gdpPct": -0.68,
+          "perAdded": -4502
+        },
+        "healthWageRev": {
+          "gdpPct": 0,
+          "perAdded": -13
+        },
+        "totalRev": {
+          "gdpPct": -3.34,
+          "perAdded": -22086
+        }
+      }
+    },
+    {
+      "year": 35,
+      "addedResidentsM": 188.3,
+      "addedShareOfPopPct": 32.45,
+      "gdpRatioOnOff": 1.4819,
+      "gdpPerPersonRatio": 1.0011,
+      "debtGdp": {
+        "on": 91.2,
+        "off": 102.4
+      },
+      "primaryDeficitGdpPct": {
+        "on": 4.09,
+        "off": 2.79
+      },
+      "interestGdpPct": {
+        "on": 2.7,
+        "off": 3.07
+      },
+      "treasuryToDebtGdpPct": {
+        "on": 1.47,
+        "off": 0.49
+      },
+      "revenueGdpPct": {
+        "on": 25.99,
+        "off": 30.73
+      },
+      "outlaysExInterestGdpPct": {
+        "on": 30.08,
+        "off": 33.52
+      },
+      "netPrimaryPerAdded": 12598,
+      "revenuePerAddedVsAvg": 0.527,
+      "lines": {
+        "baseSpend": {
+          "gdpPct": 0.02,
+          "perAdded": 121
+        },
+        "prebateSpend": {
+          "gdpPct": 1.76,
+          "perAdded": 10077
+        },
+        "childcareSpend": {
+          "gdpPct": 0.05,
+          "perAdded": 293
+        },
+        "familyLeaveSpend": {
+          "gdpPct": 0.03,
+          "perAdded": 148
+        },
+        "ceocSpend": {
+          "gdpPct": 0.03,
+          "perAdded": 145
+        },
+        "zoningSpend": {
+          "gdpPct": 0.02,
+          "perAdded": 94
+        },
+        "carbonDividendSpend": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "immigrantServiceSpend": {
+          "gdpPct": 1.14,
+          "perAdded": 6499
+        },
+        "immigrantCapitalSpend": {
+          "gdpPct": 0.13,
+          "perAdded": 761
+        },
+        "healthNetOutlays": {
+          "gdpPct": 4.32,
+          "perAdded": 24722
+        },
+        "floorSpend": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "incomeTax": {
+          "gdpPct": -1.7,
+          "perAdded": -9705
+        },
+        "payrollTax": {
+          "gdpPct": -1.76,
+          "perAdded": -10043
+        },
+        "vatGross": {
+          "gdpPct": -1.89,
+          "perAdded": -10824
+        },
+        "fatRev": {
+          "gdpPct": -0.28,
+          "perAdded": -1613
+        },
+        "lvtRev": {
+          "gdpPct": -0.41,
+          "perAdded": -2345
+        },
+        "carbonRev": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "capGainsTax": {
+          "gdpPct": -0.71,
+          "perAdded": -4045
+        },
+        "otherTax": {
+          "gdpPct": -0.33,
+          "perAdded": -1859
+        },
+        "stableTaxRev": {
+          "gdpPct": -0.3,
+          "perAdded": -1694
+        },
+        "healthContribution": {
+          "gdpPct": -1.07,
+          "perAdded": -6144
+        },
+        "healthWageRev": {
+          "gdpPct": 0,
+          "perAdded": -13
+        },
+        "totalRev": {
+          "gdpPct": -5.25,
+          "perAdded": -30036
+        }
+      }
+    },
+    {
+      "year": 50,
+      "addedResidentsM": 304.2,
+      "addedShareOfPopPct": 42.22,
+      "gdpRatioOnOff": 1.7328,
+      "gdpPerPersonRatio": 1.0012,
+      "debtGdp": {
+        "on": 91.7,
+        "off": 99.4
+      },
+      "primaryDeficitGdpPct": {
+        "on": 4.52,
+        "off": 2.17
+      },
+      "interestGdpPct": {
+        "on": 2.71,
+        "off": 3.02
+      },
+      "treasuryToDebtGdpPct": {
+        "on": 1.67,
+        "off": 0.62
+      },
+      "revenueGdpPct": {
+        "on": 24.34,
+        "off": 30.41
+      },
+      "outlaysExInterestGdpPct": {
+        "on": 28.86,
+        "off": 32.57
+      },
+      "netPrimaryPerAdded": 19603,
+      "revenuePerAddedVsAvg": 0.53,
+      "lines": {
+        "baseSpend": {
+          "gdpPct": 0.02,
+          "perAdded": 124
+        },
+        "prebateSpend": {
+          "gdpPct": 2.12,
+          "perAdded": 12721
+        },
+        "childcareSpend": {
+          "gdpPct": 0.05,
+          "perAdded": 293
+        },
+        "familyLeaveSpend": {
+          "gdpPct": 0.02,
+          "perAdded": 146
+        },
+        "ceocSpend": {
+          "gdpPct": 0.02,
+          "perAdded": 146
+        },
+        "zoningSpend": {
+          "gdpPct": 0.01,
+          "perAdded": 71
+        },
+        "carbonDividendSpend": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "immigrantServiceSpend": {
+          "gdpPct": 1.64,
+          "perAdded": 9828
+        },
+        "immigrantCapitalSpend": {
+          "gdpPct": 0.13,
+          "perAdded": 799
+        },
+        "healthNetOutlays": {
+          "gdpPct": 6.09,
+          "perAdded": 36532
+        },
+        "floorSpend": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "incomeTax": {
+          "gdpPct": -2.21,
+          "perAdded": -13240
+        },
+        "payrollTax": {
+          "gdpPct": -2.28,
+          "perAdded": -13699
+        },
+        "vatGross": {
+          "gdpPct": -2.46,
+          "perAdded": -14767
+        },
+        "fatRev": {
+          "gdpPct": -0.37,
+          "perAdded": -2198
+        },
+        "lvtRev": {
+          "gdpPct": -0.42,
+          "perAdded": -2495
+        },
+        "carbonRev": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "capGainsTax": {
+          "gdpPct": -0.92,
+          "perAdded": -5517
+        },
+        "otherTax": {
+          "gdpPct": -0.42,
+          "perAdded": -2536
+        },
+        "stableTaxRev": {
+          "gdpPct": -0.39,
+          "perAdded": -2311
+        },
+        "healthContribution": {
+          "gdpPct": -1.4,
+          "perAdded": -8378
+        },
+        "healthWageRev": {
+          "gdpPct": 0,
+          "perAdded": -13
+        },
+        "totalRev": {
+          "gdpPct": -6.79,
+          "perAdded": -40740
+        }
+      }
+    },
+    {
+      "year": 60,
+      "addedResidentsM": 396.4,
+      "addedShareOfPopPct": 47.78,
+      "gdpRatioOnOff": 1.917,
+      "gdpPerPersonRatio": 1.0011,
+      "debtGdp": {
+        "on": 96.3,
+        "off": 95.7
+      },
+      "primaryDeficitGdpPct": {
+        "on": 4.93,
+        "off": 1.74
+      },
+      "interestGdpPct": {
+        "on": 2.84,
+        "off": 2.95
+      },
+      "treasuryToDebtGdpPct": {
+        "on": 1.63,
+        "off": 0.53
+      },
+      "revenueGdpPct": {
+        "on": 23.45,
+        "off": 30.28
+      },
+      "outlaysExInterestGdpPct": {
+        "on": 28.38,
+        "off": 32.01
+      },
+      "netPrimaryPerAdded": 26248,
+      "revenuePerAddedVsAvg": 0.53,
+      "lines": {
+        "baseSpend": {
+          "gdpPct": 0.02,
+          "perAdded": 118
+        },
+        "prebateSpend": {
+          "gdpPct": 2.28,
+          "perAdded": 14855
+        },
+        "childcareSpend": {
+          "gdpPct": 0.05,
+          "perAdded": 294
+        },
+        "familyLeaveSpend": {
+          "gdpPct": 0.02,
+          "perAdded": 146
+        },
+        "ceocSpend": {
+          "gdpPct": 0.02,
+          "perAdded": 146
+        },
+        "zoningSpend": {
+          "gdpPct": 0.01,
+          "perAdded": 63
+        },
+        "carbonDividendSpend": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "immigrantServiceSpend": {
+          "gdpPct": 1.94,
+          "perAdded": 12636
+        },
+        "immigrantCapitalSpend": {
+          "gdpPct": 0.13,
+          "perAdded": 868
+        },
+        "healthNetOutlays": {
+          "gdpPct": 7.27,
+          "perAdded": 47437
+        },
+        "floorSpend": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "incomeTax": {
+          "gdpPct": -2.5,
+          "perAdded": -16282
+        },
+        "payrollTax": {
+          "gdpPct": -2.58,
+          "perAdded": -16847
+        },
+        "vatGross": {
+          "gdpPct": -2.78,
+          "perAdded": -18161
+        },
+        "fatRev": {
+          "gdpPct": -0.41,
+          "perAdded": -2703
+        },
+        "lvtRev": {
+          "gdpPct": -0.4,
+          "perAdded": -2600
+        },
+        "carbonRev": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "capGainsTax": {
+          "gdpPct": -1.04,
+          "perAdded": -6785
+        },
+        "otherTax": {
+          "gdpPct": -0.48,
+          "perAdded": -3120
+        },
+        "stableTaxRev": {
+          "gdpPct": -0.44,
+          "perAdded": -2841
+        },
+        "healthContribution": {
+          "gdpPct": -1.58,
+          "perAdded": -10305
+        },
+        "healthWageRev": {
+          "gdpPct": 0,
+          "perAdded": -14
+        },
+        "totalRev": {
+          "gdpPct": -7.65,
+          "perAdded": -49909
+        }
+      }
+    },
+    {
+      "year": 75,
+      "addedResidentsM": 561.3,
+      "addedShareOfPopPct": 54.96,
+      "gdpRatioOnOff": 2.2206,
+      "gdpPerPersonRatio": 1.0002,
+      "debtGdp": {
+        "on": 109.6,
+        "off": 85.6
+      },
+      "primaryDeficitGdpPct": {
+        "on": 5.72,
+        "off": 1.07
+      },
+      "interestGdpPct": {
+        "on": 3.29,
+        "off": 2.69
+      },
+      "treasuryToDebtGdpPct": {
+        "on": 1.63,
+        "off": 0.42
+      },
+      "revenueGdpPct": {
+        "on": 22.34,
+        "off": 30.18
+      },
+      "outlaysExInterestGdpPct": {
+        "on": 28.05,
+        "off": 31.25
+      },
+      "netPrimaryPerAdded": 40468,
+      "revenuePerAddedVsAvg": 0.527,
+      "lines": {
+        "baseSpend": {
+          "gdpPct": 0.01,
+          "perAdded": 60
+        },
+        "prebateSpend": {
+          "gdpPct": 2.42,
+          "perAdded": 18730
+        },
+        "childcareSpend": {
+          "gdpPct": 0.04,
+          "perAdded": 293
+        },
+        "familyLeaveSpend": {
+          "gdpPct": 0.02,
+          "perAdded": 146
+        },
+        "ceocSpend": {
+          "gdpPct": 0.02,
+          "perAdded": 146
+        },
+        "zoningSpend": {
+          "gdpPct": 0.01,
+          "perAdded": 55
+        },
+        "carbonDividendSpend": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "immigrantServiceSpend": {
+          "gdpPct": 2.32,
+          "perAdded": 17965
+        },
+        "immigrantCapitalSpend": {
+          "gdpPct": 0.13,
+          "perAdded": 1030
+        },
+        "healthNetOutlays": {
+          "gdpPct": 9.08,
+          "perAdded": 70225
+        },
+        "floorSpend": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "incomeTax": {
+          "gdpPct": -2.87,
+          "perAdded": -22179
+        },
+        "payrollTax": {
+          "gdpPct": -2.97,
+          "perAdded": -22948
+        },
+        "vatGross": {
+          "gdpPct": -3.2,
+          "perAdded": -24738
+        },
+        "fatRev": {
+          "gdpPct": -0.48,
+          "perAdded": -3682
+        },
+        "lvtRev": {
+          "gdpPct": -0.36,
+          "perAdded": -2761
+        },
+        "carbonRev": {
+          "gdpPct": 0,
+          "perAdded": 0
+        },
+        "capGainsTax": {
+          "gdpPct": -1.2,
+          "perAdded": -9242
+        },
+        "otherTax": {
+          "gdpPct": -0.55,
+          "perAdded": -4250
+        },
+        "stableTaxRev": {
+          "gdpPct": -0.5,
+          "perAdded": -3871
+        },
+        "healthContribution": {
+          "gdpPct": -1.82,
+          "perAdded": -14037
+        },
+        "healthWageRev": {
+          "gdpPct": 0,
+          "perAdded": -11
+        },
+        "totalRev": {
+          "gdpPct": -8.74,
+          "perAdded": -67603
+        }
+      }
+    }
+  ],
+  "overlays": [
+    {
+      "year": 10,
+      "floorOff": 104.3,
+      "engine": 95.8,
+      "withSocialSecurityCalendar": 96.3,
+      "withSocialSecurity": 96,
+      "cohortWeight": 0.097,
+      "withCboRevenue": 94.3,
+      "withBoth": 94.5,
+      "ssCostAddedGdpPct": 0.06,
+      "cboRevenueGainGdpPct": 0.28
+    },
+    {
+      "year": 20,
+      "floorOff": 102.8,
+      "engine": 92.4,
+      "withSocialSecurityCalendar": 95.9,
+      "withSocialSecurity": 93.9,
+      "cohortWeight": 0.2,
+      "withCboRevenue": 87.6,
+      "withBoth": 89.1,
+      "ssCostAddedGdpPct": 0.25,
+      "cboRevenueGainGdpPct": 0.51
+    },
+    {
+      "year": 35,
+      "floorOff": 102.4,
+      "engine": 91.2,
+      "withSocialSecurityCalendar": 107.7,
+      "withSocialSecurity": 98.6,
+      "cohortWeight": 0.344,
+      "withCboRevenue": 79.7,
+      "withBoth": 87.1,
+      "ssCostAddedGdpPct": 0.75,
+      "cboRevenueGainGdpPct": 0.79
+    },
+    {
+      "year": 50,
+      "floorOff": 99.4,
+      "engine": 91.7,
+      "withSocialSecurityCalendar": 134.6,
+      "withSocialSecurity": 110.9,
+      "cohortWeight": 0.473,
+      "withCboRevenue": 73,
+      "withBoth": 92.1,
+      "ssCostAddedGdpPct": 1.49,
+      "cboRevenueGainGdpPct": 1.01
+    },
+    {
+      "year": 60,
+      "floorOff": 95.7,
+      "engine": 96.3,
+      "withSocialSecurityCalendar": 159.5,
+      "withSocialSecurity": 126.5,
+      "cohortWeight": 0.533,
+      "withCboRevenue": 72.7,
+      "withBoth": 102.8,
+      "ssCostAddedGdpPct": 2,
+      "cboRevenueGainGdpPct": 1.13
+    },
+    {
+      "year": 75,
+      "floorOff": 85.6,
+      "engine": 109.6,
+      "withSocialSecurityCalendar": 201.5,
+      "withSocialSecurity": 158.1,
+      "cohortWeight": 0.592,
+      "withCboRevenue": 78.9,
+      "withBoth": 127.3,
+      "ssCostAddedGdpPct": 2.53,
+      "cboRevenueGainGdpPct": 1.29
+    }
+  ],
+  "crossoverYearFloorAddsDebt": {
+    "engine": 60,
+    "withSocialSecurity": 41,
+    "withCboRevenue": null,
+    "withBoth": 56
+  },
+  "revenueFactorEngineRuns": [
+    {
+      "factor": 0.69,
+      "debt": {
+        "y10": 94.7,
+        "y20": 91.5,
+        "y35": 89.3,
+        "y50": 85,
+        "y60": 82.8,
+        "y75": 85.5
+      },
+      "debtWithSocialSecurity": {
+        "y10": 94.9,
+        "y20": 93.1,
+        "y35": 96.7,
+        "y50": 104.2,
+        "y60": 113.1,
+        "y75": 134.1
+      },
+      "floorAddsDebtFrom": null,
+      "floorAddsDebtFromWithSocialSecurity": 45
+    },
+    {
+      "factor": 0.75,
+      "debt": {
+        "y10": 94.1,
+        "y20": 88.5,
+        "y35": 86.6,
+        "y50": 84.5,
+        "y60": 82.5,
+        "y75": 81.4
+      },
+      "debtWithSocialSecurity": {
+        "y10": 94.3,
+        "y20": 90.1,
+        "y35": 94,
+        "y50": 103.7,
+        "y60": 113,
+        "y75": 130.4
+      },
+      "floorAddsDebtFrom": null,
+      "floorAddsDebtFromWithSocialSecurity": 47
+    },
+    {
+      "factor": 0.8,
+      "debt": {
+        "y10": 93.6,
+        "y20": 86.1,
+        "y35": 80.3,
+        "y50": 73.8,
+        "y60": 72.3,
+        "y75": 75.9
+      },
+      "debtWithSocialSecurity": {
+        "y10": 93.8,
+        "y20": 87.6,
+        "y35": 87.7,
+        "y50": 93.1,
+        "y60": 102.7,
+        "y75": 125.2
+      },
+      "floorAddsDebtFrom": null,
+      "floorAddsDebtFromWithSocialSecurity": 56
+    }
+  ],
+  "healthAgeFactor": [
+    {
+      "factor": 1,
+      "debt": {
+        "y10": 95.8,
+        "y20": 92.4,
+        "y35": 91.2,
+        "y50": 91.7,
+        "y60": 96.3,
+        "y75": 109.6
+      }
+    },
+    {
+      "factor": 0.8,
+      "debt": {
+        "y10": 94.5,
+        "y20": 91.3,
+        "y35": 87.4,
+        "y50": 81.1,
+        "y60": 78.4,
+        "y75": 77.8
+      }
+    },
+    {
+      "factor": 0.6,
+      "debt": {
+        "y10": 93.8,
+        "y20": 87.8,
+        "y35": 83,
+        "y50": 75.2,
+        "y60": 71.2,
+        "y75": 68.7
+      }
+    }
+  ]
+}

@@ -1,0 +1,1648 @@
+{
+  "generated": "2026-12-01",
+  "note": "Prices vs the current-law price path, percent. Households in Year-0 (2025) dollars. See src/lib/cost-of-living.js for sources.",
+  "cpi": {
+    "central": [
+      {
+        "year": 1,
+        "allItems": 5.18,
+        "parts": {
+          "vat": 8.75,
+          "carbon": 0.23,
+          "housing": 0.37,
+          "health": -4.18
+        },
+        "groups": {
+          "food": 15.13,
+          "housing": 4.57,
+          "apparel": 15.11,
+          "transport": 14.89,
+          "medical": -46.97,
+          "recreation": 15.43,
+          "educomm": 15.09,
+          "other": 15.15
+        }
+      },
+      {
+        "year": 2,
+        "allItems": 5.26,
+        "parts": {
+          "vat": 8.75,
+          "carbon": 0.21,
+          "housing": 0.48,
+          "health": -4.18
+        },
+        "groups": {
+          "food": 15.11,
+          "housing": 4.78,
+          "apparel": 15.09,
+          "transport": 14.86,
+          "medical": -46.97,
+          "recreation": 15.39,
+          "educomm": 15.08,
+          "other": 15.13
+        }
+      },
+      {
+        "year": 3,
+        "allItems": 5.03,
+        "parts": {
+          "vat": 8.75,
+          "carbon": 0.19,
+          "housing": 0.27,
+          "health": -4.18
+        },
+        "groups": {
+          "food": 15.1,
+          "housing": 4.3,
+          "apparel": 15.08,
+          "transport": 14.84,
+          "medical": -46.98,
+          "recreation": 15.34,
+          "educomm": 15.06,
+          "other": 15.12
+        }
+      },
+      {
+        "year": 5,
+        "allItems": 3.78,
+        "parts": {
+          "vat": 8.75,
+          "carbon": 0.16,
+          "housing": -0.95,
+          "health": -4.18
+        },
+        "groups": {
+          "food": 15.07,
+          "housing": 1.51,
+          "apparel": 15.05,
+          "transport": 14.79,
+          "medical": -46.98,
+          "recreation": 15.27,
+          "educomm": 15.04,
+          "other": 15.09
+        }
+      },
+      {
+        "year": 10,
+        "allItems": 2.9,
+        "parts": {
+          "vat": 8.75,
+          "carbon": 0.1,
+          "housing": -1.77,
+          "health": -4.18
+        },
+        "groups": {
+          "food": 15.01,
+          "housing": -0.38,
+          "apparel": 15,
+          "transport": 14.7,
+          "medical": -46.99,
+          "recreation": 15.14,
+          "educomm": 14.99,
+          "other": 15.04
+        }
+      },
+      {
+        "year": 20,
+        "allItems": 2.56,
+        "parts": {
+          "vat": 8.75,
+          "carbon": 0.04,
+          "housing": -2.04,
+          "health": -4.18
+        },
+        "groups": {
+          "food": 14.96,
+          "housing": -1.05,
+          "apparel": 14.95,
+          "transport": 14.61,
+          "medical": -47,
+          "recreation": 15.01,
+          "educomm": 14.95,
+          "other": 15
+        }
+      },
+      {
+        "year": 30,
+        "allItems": 2.34,
+        "parts": {
+          "vat": 8.75,
+          "carbon": 0.02,
+          "housing": -2.25,
+          "health": -4.18
+        },
+        "groups": {
+          "food": 14.93,
+          "housing": -1.54,
+          "apparel": 14.93,
+          "transport": 14.58,
+          "medical": -47,
+          "recreation": 14.95,
+          "educomm": 14.93,
+          "other": 14.98
+        }
+      },
+      {
+        "year": 35,
+        "allItems": 2.26,
+        "parts": {
+          "vat": 8.75,
+          "carbon": 0.01,
+          "housing": -2.31,
+          "health": -4.18
+        },
+        "groups": {
+          "food": 14.93,
+          "housing": -1.7,
+          "apparel": 14.93,
+          "transport": 14.57,
+          "medical": -47,
+          "recreation": 14.94,
+          "educomm": 14.93,
+          "other": 14.97
+        }
+      }
+    ],
+    "lowPassThrough": [
+      {
+        "year": 1,
+        "allItems": 2.81,
+        "parts": {
+          "vat": 6.39,
+          "carbon": 0.23,
+          "housing": 0.37,
+          "health": -4.18
+        },
+        "groups": {
+          "food": 11.1,
+          "housing": 3.62,
+          "apparel": 11.08,
+          "transport": 10.97,
+          "medical": -47.68,
+          "recreation": 11.4,
+          "educomm": 11.06,
+          "other": 11.11
+        }
+      },
+      {
+        "year": 2,
+        "allItems": 2.9,
+        "parts": {
+          "vat": 6.39,
+          "carbon": 0.21,
+          "housing": 0.48,
+          "health": -4.18
+        },
+        "groups": {
+          "food": 11.09,
+          "housing": 3.83,
+          "apparel": 11.07,
+          "transport": 10.93,
+          "medical": -47.69,
+          "recreation": 11.36,
+          "educomm": 11.05,
+          "other": 11.09
+        }
+      },
+      {
+        "year": 3,
+        "allItems": 2.67,
+        "parts": {
+          "vat": 6.39,
+          "carbon": 0.19,
+          "housing": 0.27,
+          "health": -4.18
+        },
+        "groups": {
+          "food": 11.07,
+          "housing": 3.35,
+          "apparel": 11.05,
+          "transport": 10.91,
+          "medical": -47.69,
+          "recreation": 11.32,
+          "educomm": 11.03,
+          "other": 11.07
+        }
+      },
+      {
+        "year": 5,
+        "allItems": 1.41,
+        "parts": {
+          "vat": 6.39,
+          "carbon": 0.16,
+          "housing": -0.95,
+          "health": -4.18
+        },
+        "groups": {
+          "food": 11.04,
+          "housing": 0.57,
+          "apparel": 11.02,
+          "transport": 10.86,
+          "medical": -47.69,
+          "recreation": 11.24,
+          "educomm": 11.01,
+          "other": 11.05
+        }
+      },
+      {
+        "year": 10,
+        "allItems": 0.54,
+        "parts": {
+          "vat": 6.39,
+          "carbon": 0.1,
+          "housing": -1.77,
+          "health": -4.18
+        },
+        "groups": {
+          "food": 10.98,
+          "housing": -1.33,
+          "apparel": 10.97,
+          "transport": 10.77,
+          "medical": -47.7,
+          "recreation": 11.11,
+          "educomm": 10.96,
+          "other": 11
+        }
+      },
+      {
+        "year": 20,
+        "allItems": 0.2,
+        "parts": {
+          "vat": 6.39,
+          "carbon": 0.04,
+          "housing": -2.04,
+          "health": -4.18
+        },
+        "groups": {
+          "food": 10.93,
+          "housing": -2,
+          "apparel": 10.92,
+          "transport": 10.68,
+          "medical": -47.71,
+          "recreation": 10.98,
+          "educomm": 10.92,
+          "other": 10.96
+        }
+      },
+      {
+        "year": 30,
+        "allItems": -0.03,
+        "parts": {
+          "vat": 6.39,
+          "carbon": 0.02,
+          "housing": -2.25,
+          "health": -4.18
+        },
+        "groups": {
+          "food": 10.91,
+          "housing": -2.48,
+          "apparel": 10.9,
+          "transport": 10.65,
+          "medical": -47.71,
+          "recreation": 10.92,
+          "educomm": 10.9,
+          "other": 10.94
+        }
+      },
+      {
+        "year": 35,
+        "allItems": -0.1,
+        "parts": {
+          "vat": 6.39,
+          "carbon": 0.01,
+          "housing": -2.31,
+          "health": -4.18
+        },
+        "groups": {
+          "food": 10.9,
+          "housing": -2.64,
+          "apparel": 10.9,
+          "transport": 10.64,
+          "medical": -47.71,
+          "recreation": 10.91,
+          "educomm": 10.9,
+          "other": 10.93
+        }
+      }
+    ],
+    "linesYear1": [
+      {
+        "key": "foodHome",
+        "label": "Food at home",
+        "weight": 8.325,
+        "vat": 14.92,
+        "carbon": 0.26,
+        "housing": 0,
+        "health": 0,
+        "total": 15.18
+      },
+      {
+        "key": "foodAway",
+        "label": "Food away from home",
+        "weight": 5.373,
+        "vat": 14.92,
+        "carbon": 0.14,
+        "housing": 0,
+        "health": 0,
+        "total": 15.06
+      },
+      {
+        "key": "alcohol",
+        "label": "Alcoholic beverages",
+        "weight": 0.84,
+        "vat": 14.92,
+        "carbon": 0.23,
+        "housing": 0,
+        "health": 0,
+        "total": 15.15
+      },
+      {
+        "key": "rent",
+        "label": "Rent of primary residence",
+        "weight": 7.84,
+        "vat": 0,
+        "carbon": 0.03,
+        "housing": 1.1,
+        "health": 0,
+        "total": 1.13
+      },
+      {
+        "key": "oer",
+        "label": "Owners' equivalent rent",
+        "weight": 26.204,
+        "vat": 0,
+        "carbon": 0.03,
+        "housing": 1.1,
+        "health": 0,
+        "total": 1.13
+      },
+      {
+        "key": "lodging",
+        "label": "Lodging away from home",
+        "weight": 1.289,
+        "vat": 14.92,
+        "carbon": 0.04,
+        "housing": 0,
+        "health": 0,
+        "total": 14.96
+      },
+      {
+        "key": "tenantIns",
+        "label": "Tenants' and household insurance",
+        "weight": 0.292,
+        "vat": 15.48,
+        "carbon": 0.04,
+        "housing": 0,
+        "health": 0,
+        "total": 15.52
+      },
+      {
+        "key": "electricity",
+        "label": "Electricity",
+        "weight": 2.489,
+        "vat": 14.92,
+        "carbon": 2.57,
+        "housing": 0,
+        "health": 0,
+        "total": 17.49
+      },
+      {
+        "key": "natgas",
+        "label": "Utility (piped) gas",
+        "weight": 0.773,
+        "vat": 14.92,
+        "carbon": 0,
+        "housing": 0,
+        "health": 0,
+        "total": 14.92
+      },
+      {
+        "key": "fuelOil",
+        "label": "Fuel oil and other fuels",
+        "weight": 0.14,
+        "vat": 14.92,
+        "carbon": 0,
+        "housing": 0,
+        "health": 0,
+        "total": 14.92
+      },
+      {
+        "key": "water",
+        "label": "Water, sewer and trash",
+        "weight": 1.144,
+        "vat": 14.92,
+        "carbon": 0.21,
+        "housing": 0,
+        "health": 0,
+        "total": 15.13
+      },
+      {
+        "key": "furnishings",
+        "label": "Household furnishings and operations",
+        "weight": 4.298,
+        "vat": 14.92,
+        "carbon": 0.52,
+        "housing": 0,
+        "health": 0,
+        "total": 15.44
+      },
+      {
+        "key": "apparel",
+        "label": "Apparel",
+        "weight": 2.368,
+        "vat": 14.92,
+        "carbon": 0.19,
+        "housing": 0,
+        "health": 0,
+        "total": 15.11
+      },
+      {
+        "key": "newVehicles",
+        "label": "New vehicles",
+        "weight": 3.838,
+        "vat": 14.92,
+        "carbon": 0.53,
+        "housing": 0,
+        "health": 0,
+        "total": 15.45
+      },
+      {
+        "key": "usedVehicles",
+        "label": "Used cars and trucks",
+        "weight": 2.759,
+        "vat": 14.92,
+        "carbon": 0.53,
+        "housing": 0,
+        "health": 0,
+        "total": 15.45
+      },
+      {
+        "key": "motorFuel",
+        "label": "Motor fuel",
+        "weight": 2.981,
+        "vat": 14.92,
+        "carbon": 0,
+        "housing": 0,
+        "health": 0,
+        "total": 14.92
+      },
+      {
+        "key": "vehicleParts",
+        "label": "Parts, maintenance and repair",
+        "weight": 1.388,
+        "vat": 14.92,
+        "carbon": 0.13,
+        "housing": 0,
+        "health": 0,
+        "total": 15.05
+      },
+      {
+        "key": "vehicleIns",
+        "label": "Motor vehicle insurance",
+        "weight": 2.754,
+        "vat": 15.48,
+        "carbon": 0.03,
+        "housing": 0,
+        "health": 0,
+        "total": 15.51
+      },
+      {
+        "key": "vehicleFees",
+        "label": "Motor vehicle fees",
+        "weight": 0.505,
+        "vat": 0,
+        "carbon": 0,
+        "housing": 0,
+        "health": 0,
+        "total": 0
+      },
+      {
+        "key": "otherPrivate",
+        "label": "Leased cars and rentals",
+        "weight": 0.6070000000000011,
+        "vat": 14.92,
+        "carbon": 0.47,
+        "housing": 0,
+        "health": 0,
+        "total": 15.39
+      },
+      {
+        "key": "airfare",
+        "label": "Airline fares",
+        "weight": 0.881,
+        "vat": 14.92,
+        "carbon": 1.09,
+        "housing": 0,
+        "health": 0,
+        "total": 16.01
+      },
+      {
+        "key": "transit",
+        "label": "Other public transportation",
+        "weight": 0.6040000000000001,
+        "vat": 14.92,
+        "carbon": 0.91,
+        "housing": 0,
+        "health": 0,
+        "total": 15.83
+      },
+      {
+        "key": "medCommodities",
+        "label": "Medical care commodities",
+        "weight": 1.489,
+        "vat": 14.92,
+        "carbon": 0.16,
+        "housing": 0,
+        "health": 0,
+        "total": 15.08
+      },
+      {
+        "key": "medServicesOop",
+        "label": "Medical care services, paid out of pocket",
+        "weight": 1.5685428778800394,
+        "vat": 0,
+        "carbon": 0,
+        "housing": 0,
+        "health": -48.3,
+        "total": -48.3
+      },
+      {
+        "key": "medServicesPremium",
+        "label": "Medical care services, paid by premiums",
+        "weight": 4.47645712211996,
+        "vat": 0,
+        "carbon": 0,
+        "housing": 0,
+        "health": -63.8,
+        "total": -63.8
+      },
+      {
+        "key": "healthIns",
+        "label": "Health insurance",
+        "weight": 0.89,
+        "vat": 0,
+        "carbon": 0,
+        "housing": 0,
+        "health": -63.8,
+        "total": -63.8
+      },
+      {
+        "key": "recreation",
+        "label": "Recreation",
+        "weight": 5.137,
+        "vat": 14.92,
+        "carbon": 0.51,
+        "housing": 0,
+        "health": 0,
+        "total": 15.43
+      },
+      {
+        "key": "education",
+        "label": "Education",
+        "weight": 2.602,
+        "vat": 14.92,
+        "carbon": 0.16,
+        "housing": 0,
+        "health": 0,
+        "total": 15.08
+      },
+      {
+        "key": "communication",
+        "label": "Communication",
+        "weight": 3.244,
+        "vat": 14.92,
+        "carbon": 0.18,
+        "housing": 0,
+        "health": 0,
+        "total": 15.1
+      },
+      {
+        "key": "tobacco",
+        "label": "Tobacco",
+        "weight": 0.445,
+        "vat": 14.92,
+        "carbon": 0.17,
+        "housing": 0,
+        "health": 0,
+        "total": 15.09
+      },
+      {
+        "key": "personalCare",
+        "label": "Personal care products and services",
+        "weight": 1.5339999999999998,
+        "vat": 14.92,
+        "carbon": 0.25,
+        "housing": 0,
+        "health": 0,
+        "total": 15.17
+      },
+      {
+        "key": "personalServices",
+        "label": "Miscellaneous personal services",
+        "weight": 0.686,
+        "vat": 14.92,
+        "carbon": 0.06,
+        "housing": 0,
+        "health": 0,
+        "total": 14.98
+      },
+      {
+        "key": "finServices",
+        "label": "Financial services",
+        "weight": 0.236,
+        "vat": 15.48,
+        "carbon": 0.07,
+        "housing": 0,
+        "health": 0,
+        "total": 15.55
+      }
+    ],
+    "vatShareOfCpiBasketPct": 55.23
+  },
+  "quintiles": {
+    "1": [
+      {
+        "key": "q1",
+        "label": "Lowest fifth",
+        "year": 1,
+        "income": 18125,
+        "persons": 1.5,
+        "cashSpending": 36085,
+        "priceChangePct": 5.86,
+        "parts": {
+          "vat": 9.18,
+          "carbon": 0.27,
+          "housing": 0.19,
+          "health": -3.77
+        },
+        "priceCost": {
+          "vat": 3311,
+          "carbon": 96,
+          "housing": 69,
+          "health": -1362,
+          "total": 2115
+        },
+        "householdModel": {
+          "prebate": 8802,
+          "dividend": 0,
+          "programs": 4408,
+          "incomeTax": 250,
+          "vat": 4283,
+          "lvt": 749,
+          "carbon": 189,
+          "ssAboveCap": 0,
+          "healthTax": 1104,
+          "healthGain": 2272,
+          "coverage": 1058,
+          "net": 92
+        },
+        "vatModelVsPrices": 1.29,
+        "carbonModelVsPrices": 1.98
+      },
+      {
+        "key": "q2",
+        "label": "Second fifth",
+        "year": 1,
+        "income": 46080,
+        "persons": 2.1,
+        "cashSpending": 46874,
+        "priceChangePct": 2.25,
+        "parts": {
+          "vat": 9.55,
+          "carbon": 0.26,
+          "housing": 0.16,
+          "health": -7.71
+        },
+        "priceCost": {
+          "vat": 4477,
+          "carbon": 122,
+          "housing": 74,
+          "health": -3616,
+          "total": 1057
+        },
+        "householdModel": {
+          "prebate": 12323,
+          "dividend": 0,
+          "programs": 2525,
+          "incomeTax": -536,
+          "vat": 5708,
+          "lvt": 1347,
+          "carbon": 310,
+          "ssAboveCap": 0,
+          "healthTax": 3983,
+          "healthGain": 6603,
+          "coverage": 1145,
+          "net": 5589
+        },
+        "vatModelVsPrices": 1.28,
+        "carbonModelVsPrices": 2.55
+      },
+      {
+        "key": "q3",
+        "label": "Middle fifth",
+        "year": 1,
+        "income": 78584,
+        "persons": 2.5,
+        "cashSpending": 60523,
+        "priceChangePct": 2.21,
+        "parts": {
+          "vat": 9.88,
+          "carbon": 0.26,
+          "housing": 0.13,
+          "health": -8.06
+        },
+        "priceCost": {
+          "vat": 5979,
+          "carbon": 156,
+          "housing": 80,
+          "health": -4880,
+          "total": 1336
+        },
+        "householdModel": {
+          "prebate": 14670,
+          "dividend": 0,
+          "programs": 1802,
+          "incomeTax": -3356,
+          "vat": 7655,
+          "lvt": 2121,
+          "carbon": 440,
+          "ssAboveCap": 0,
+          "healthTax": 7093,
+          "healthGain": 9346,
+          "coverage": 980,
+          "net": 8260
+        },
+        "vatModelVsPrices": 1.28,
+        "carbonModelVsPrices": 2.82
+      },
+      {
+        "key": "q4",
+        "label": "Fourth fifth",
+        "year": 1,
+        "income": 126349,
+        "persons": 2.9,
+        "cashSpending": 77901,
+        "priceChangePct": 2.27,
+        "parts": {
+          "vat": 10.25,
+          "carbon": 0.26,
+          "housing": 0.09,
+          "health": -8.33
+        },
+        "priceCost": {
+          "vat": 7981,
+          "carbon": 204,
+          "housing": 66,
+          "health": -6485,
+          "total": 1766
+        },
+        "householdModel": {
+          "prebate": 17017,
+          "dividend": 0,
+          "programs": 1490,
+          "incomeTax": -8111,
+          "vat": 10275,
+          "lvt": 2772,
+          "carbon": 535,
+          "ssAboveCap": 0,
+          "healthTax": 11644,
+          "healthGain": 12963,
+          "coverage": 558,
+          "net": 11374
+        },
+        "vatModelVsPrices": 1.29,
+        "carbonModelVsPrices": 2.63
+      },
+      {
+        "key": "q5",
+        "label": "Top fifth",
+        "year": 1,
+        "income": 286188,
+        "persons": 3.2,
+        "cashSpending": 126509,
+        "priceChangePct": 5.05,
+        "parts": {
+          "vat": 10.61,
+          "carbon": 0.27,
+          "housing": 0.04,
+          "health": -5.87
+        },
+        "priceCost": {
+          "vat": 13417,
+          "carbon": 338,
+          "housing": 55,
+          "health": -7427,
+          "total": 6383
+        },
+        "householdModel": {
+          "prebate": 18778,
+          "dividend": 0,
+          "programs": 707,
+          "incomeTax": -949,
+          "vat": 17552,
+          "lvt": 6441,
+          "carbon": 758,
+          "ssAboveCap": 5971,
+          "healthTax": 29543,
+          "healthGain": 14720,
+          "coverage": 616,
+          "net": -26526
+        },
+        "vatModelVsPrices": 1.31,
+        "carbonModelVsPrices": 2.24
+      }
+    ],
+    "3": [
+      {
+        "key": "q1",
+        "label": "Lowest fifth",
+        "year": 3,
+        "income": 18125,
+        "persons": 1.5,
+        "cashSpending": 36085,
+        "priceChangePct": 5.56,
+        "parts": {
+          "vat": 9.18,
+          "carbon": 0.22,
+          "housing": 0.14,
+          "health": -3.98
+        },
+        "priceCost": {
+          "vat": 3311,
+          "carbon": 79,
+          "housing": 50,
+          "health": -1436,
+          "total": 2006
+        },
+        "householdModel": {
+          "prebate": 9047,
+          "dividend": 0,
+          "programs": 4408,
+          "incomeTax": 250,
+          "vat": 4283,
+          "lvt": 733,
+          "carbon": 157,
+          "ssAboveCap": 0,
+          "healthTax": 1321,
+          "healthGain": 3383,
+          "coverage": 1115,
+          "net": 1279
+        },
+        "vatModelVsPrices": 1.29,
+        "carbonModelVsPrices": 1.98
+      },
+      {
+        "key": "q2",
+        "label": "Second fifth",
+        "year": 3,
+        "income": 46080,
+        "persons": 2.1,
+        "cashSpending": 46874,
+        "priceChangePct": 1.75,
+        "parts": {
+          "vat": 9.55,
+          "carbon": 0.21,
+          "housing": 0.11,
+          "health": -8.13
+        },
+        "priceCost": {
+          "vat": 4477,
+          "carbon": 101,
+          "housing": 54,
+          "health": -3812,
+          "total": 819
+        },
+        "householdModel": {
+          "prebate": 12665,
+          "dividend": 0,
+          "programs": 2525,
+          "incomeTax": -536,
+          "vat": 5708,
+          "lvt": 1328,
+          "carbon": 257,
+          "ssAboveCap": 0,
+          "healthTax": 4648,
+          "healthGain": 10203,
+          "coverage": 1207,
+          "net": 8938
+        },
+        "vatModelVsPrices": 1.28,
+        "carbonModelVsPrices": 2.55
+      },
+      {
+        "key": "q3",
+        "label": "Middle fifth",
+        "year": 3,
+        "income": 78584,
+        "persons": 2.5,
+        "cashSpending": 60523,
+        "priceChangePct": 1.69,
+        "parts": {
+          "vat": 9.88,
+          "carbon": 0.21,
+          "housing": 0.1,
+          "health": -8.5
+        },
+        "priceCost": {
+          "vat": 5979,
+          "carbon": 129,
+          "housing": 58,
+          "health": -5144,
+          "total": 1022
+        },
+        "householdModel": {
+          "prebate": 15078,
+          "dividend": 0,
+          "programs": 1802,
+          "incomeTax": -3356,
+          "vat": 7655,
+          "lvt": 2100,
+          "carbon": 364,
+          "ssAboveCap": 0,
+          "healthTax": 8011,
+          "healthGain": 14694,
+          "coverage": 1033,
+          "net": 13196
+        },
+        "vatModelVsPrices": 1.28,
+        "carbonModelVsPrices": 2.82
+      },
+      {
+        "key": "q4",
+        "label": "Fourth fifth",
+        "year": 3,
+        "income": 126349,
+        "persons": 2.9,
+        "cashSpending": 77901,
+        "priceChangePct": 1.75,
+        "parts": {
+          "vat": 10.25,
+          "carbon": 0.22,
+          "housing": 0.06,
+          "health": -8.78
+        },
+        "priceCost": {
+          "vat": 7981,
+          "carbon": 169,
+          "housing": 48,
+          "health": -6837,
+          "total": 1361
+        },
+        "householdModel": {
+          "prebate": 17490,
+          "dividend": 0,
+          "programs": 1490,
+          "incomeTax": -8120,
+          "vat": 10275,
+          "lvt": 2750,
+          "carbon": 443,
+          "ssAboveCap": 0,
+          "healthTax": 12889,
+          "healthGain": 20686,
+          "coverage": 588,
+          "net": 18448
+        },
+        "vatModelVsPrices": 1.29,
+        "carbonModelVsPrices": 2.63
+      },
+      {
+        "key": "q5",
+        "label": "Top fifth",
+        "year": 3,
+        "income": 286188,
+        "persons": 3.2,
+        "cashSpending": 126509,
+        "priceChangePct": 4.67,
+        "parts": {
+          "vat": 10.61,
+          "carbon": 0.22,
+          "housing": 0.03,
+          "health": -6.19
+        },
+        "priceCost": {
+          "vat": 13417,
+          "carbon": 280,
+          "housing": 40,
+          "health": -7830,
+          "total": 5907
+        },
+        "householdModel": {
+          "prebate": 19299,
+          "dividend": 0,
+          "programs": 707,
+          "incomeTax": -5280,
+          "vat": 17552,
+          "lvt": 6406,
+          "carbon": 628,
+          "ssAboveCap": 4873,
+          "healthTax": 34869,
+          "healthGain": 23422,
+          "coverage": 649,
+          "net": -17034
+        },
+        "vatModelVsPrices": 1.31,
+        "carbonModelVsPrices": 2.24
+      }
+    ],
+    "10": [
+      {
+        "key": "q1",
+        "label": "Lowest fifth",
+        "year": 10,
+        "income": 18125,
+        "persons": 1.5,
+        "cashSpending": 36085,
+        "priceChangePct": 3.5,
+        "parts": {
+          "vat": 9.18,
+          "carbon": 0.11,
+          "housing": -0.91,
+          "health": -4.89
+        },
+        "priceCost": {
+          "vat": 3311,
+          "carbon": 41,
+          "housing": -328,
+          "health": -1763,
+          "total": 1262
+        },
+        "householdModel": {
+          "prebate": 10112,
+          "dividend": 0,
+          "programs": 4408,
+          "incomeTax": 250,
+          "vat": 4283,
+          "lvt": 416,
+          "carbon": 81,
+          "ssAboveCap": 0,
+          "healthTax": 1326,
+          "healthGain": 4274,
+          "coverage": 1370,
+          "net": 3623
+        },
+        "vatModelVsPrices": 1.29,
+        "carbonModelVsPrices": 1.98
+      },
+      {
+        "key": "q2",
+        "label": "Second fifth",
+        "year": 10,
+        "income": 46080,
+        "persons": 2.1,
+        "cashSpending": 46874,
+        "priceChangePct": -1.07,
+        "parts": {
+          "vat": 9.55,
+          "carbon": 0.11,
+          "housing": -0.74,
+          "health": -9.99
+        },
+        "priceCost": {
+          "vat": 4477,
+          "carbon": 52,
+          "housing": -349,
+          "health": -4681,
+          "total": -500
+        },
+        "householdModel": {
+          "prebate": 14156,
+          "dividend": 0,
+          "programs": 2525,
+          "incomeTax": -536,
+          "vat": 5708,
+          "lvt": 948,
+          "carbon": 133,
+          "ssAboveCap": 0,
+          "healthTax": 4881,
+          "healthGain": 12929,
+          "coverage": 1482,
+          "net": 13427
+        },
+        "vatModelVsPrices": 1.28,
+        "carbonModelVsPrices": 2.55
+      },
+      {
+        "key": "q3",
+        "label": "Middle fifth",
+        "year": 10,
+        "income": 78584,
+        "persons": 2.5,
+        "cashSpending": 60523,
+        "priceChangePct": -0.26,
+        "parts": {
+          "vat": 9.88,
+          "carbon": 0.11,
+          "housing": -0.63,
+          "health": -9.62
+        },
+        "priceCost": {
+          "vat": 5979,
+          "carbon": 67,
+          "housing": -379,
+          "health": -5825,
+          "total": -158
+        },
+        "householdModel": {
+          "prebate": 16853,
+          "dividend": 0,
+          "programs": 1802,
+          "incomeTax": -3356,
+          "vat": 7655,
+          "lvt": 1681,
+          "carbon": 188,
+          "ssAboveCap": 0,
+          "healthTax": 8372,
+          "healthGain": 18628,
+          "coverage": 1268,
+          "net": 19138
+        },
+        "vatModelVsPrices": 1.28,
+        "carbonModelVsPrices": 2.82
+      },
+      {
+        "key": "q4",
+        "label": "Fourth fifth",
+        "year": 10,
+        "income": 126349,
+        "persons": 2.9,
+        "cashSpending": 77901,
+        "priceChangePct": 0.72,
+        "parts": {
+          "vat": 10.25,
+          "carbon": 0.11,
+          "housing": -0.4,
+          "health": -9.24
+        },
+        "priceCost": {
+          "vat": 7981,
+          "carbon": 87,
+          "housing": -314,
+          "health": -7195,
+          "total": 559
+        },
+        "householdModel": {
+          "prebate": 19549,
+          "dividend": 0,
+          "programs": 1490,
+          "incomeTax": -8121,
+          "vat": 10275,
+          "lvt": 2304,
+          "carbon": 229,
+          "ssAboveCap": 0,
+          "healthTax": 13293,
+          "healthGain": 26232,
+          "coverage": 722,
+          "net": 26311
+        },
+        "vatModelVsPrices": 1.29,
+        "carbonModelVsPrices": 2.63
+      },
+      {
+        "key": "q5",
+        "label": "Top fifth",
+        "year": 10,
+        "income": 286188,
+        "persons": 3.2,
+        "cashSpending": 126509,
+        "priceChangePct": 2.96,
+        "parts": {
+          "vat": 10.61,
+          "carbon": 0.11,
+          "housing": -0.21,
+          "health": -7.56
+        },
+        "priceCost": {
+          "vat": 13417,
+          "carbon": 145,
+          "housing": -260,
+          "health": -9559,
+          "total": 3742
+        },
+        "householdModel": {
+          "prebate": 21571,
+          "dividend": 0,
+          "programs": 707,
+          "incomeTax": -19360,
+          "vat": 17552,
+          "lvt": 5715,
+          "carbon": 324,
+          "ssAboveCap": 0,
+          "healthTax": 34700,
+          "healthGain": 29702,
+          "coverage": 797,
+          "net": 11635
+        },
+        "vatModelVsPrices": 1.31,
+        "carbonModelVsPrices": 2.24
+      }
+    ],
+    "30": [
+      {
+        "key": "q1",
+        "label": "Lowest fifth",
+        "year": 30,
+        "income": 18125,
+        "persons": 1.5,
+        "cashSpending": 36085,
+        "priceChangePct": -0.09,
+        "parts": {
+          "vat": 9.18,
+          "carbon": 0.02,
+          "housing": -1.15,
+          "health": -8.13
+        },
+        "priceCost": {
+          "vat": 3311,
+          "carbon": 6,
+          "housing": -416,
+          "health": -2935,
+          "total": -34
+        },
+        "householdModel": {
+          "prebate": 13872,
+          "dividend": 0,
+          "programs": 4408,
+          "incomeTax": 250,
+          "vat": 4283,
+          "lvt": 342,
+          "carbon": 12,
+          "ssAboveCap": 0,
+          "healthTax": 1356,
+          "healthGain": 7716,
+          "coverage": 2281,
+          "net": 10938
+        },
+        "vatModelVsPrices": 1.29,
+        "carbonModelVsPrices": 1.98
+      },
+      {
+        "key": "q2",
+        "label": "Second fifth",
+        "year": 30,
+        "income": 46080,
+        "persons": 2.1,
+        "cashSpending": 46874,
+        "priceChangePct": -1.71,
+        "parts": {
+          "vat": 9.55,
+          "carbon": 0.02,
+          "housing": -0.94,
+          "health": -10.33
+        },
+        "priceCost": {
+          "vat": 4477,
+          "carbon": 8,
+          "housing": -443,
+          "health": -4843,
+          "total": -801
+        },
+        "householdModel": {
+          "prebate": 19421,
+          "dividend": 0,
+          "programs": 2525,
+          "incomeTax": -536,
+          "vat": 5708,
+          "lvt": 859,
+          "carbon": 20,
+          "ssAboveCap": 0,
+          "healthTax": 5803,
+          "healthGain": 23527,
+          "coverage": 2467,
+          "net": 28569
+        },
+        "vatModelVsPrices": 1.28,
+        "carbonModelVsPrices": 2.55
+      },
+      {
+        "key": "q3",
+        "label": "Middle fifth",
+        "year": 30,
+        "income": 78584,
+        "persons": 2.5,
+        "cashSpending": 60523,
+        "priceChangePct": -0.52,
+        "parts": {
+          "vat": 9.88,
+          "carbon": 0.02,
+          "housing": -0.79,
+          "health": -9.62
+        },
+        "priceCost": {
+          "vat": 5979,
+          "carbon": 10,
+          "housing": -481,
+          "health": -5825,
+          "total": -317
+        },
+        "householdModel": {
+          "prebate": 23120,
+          "dividend": 0,
+          "programs": 1802,
+          "incomeTax": -3356,
+          "vat": 7655,
+          "lvt": 1583,
+          "carbon": 29,
+          "ssAboveCap": 0,
+          "healthTax": 9797,
+          "healthGain": 33937,
+          "coverage": 2112,
+          "net": 39548
+        },
+        "vatModelVsPrices": 1.28,
+        "carbonModelVsPrices": 2.82
+      },
+      {
+        "key": "q4",
+        "label": "Fourth fifth",
+        "year": 30,
+        "income": 126349,
+        "persons": 2.9,
+        "cashSpending": 77901,
+        "priceChangePct": 0.51,
+        "parts": {
+          "vat": 10.25,
+          "carbon": 0.02,
+          "housing": -0.51,
+          "health": -9.24
+        },
+        "priceCost": {
+          "vat": 7981,
+          "carbon": 13,
+          "housing": -399,
+          "health": -7195,
+          "total": 401
+        },
+        "householdModel": {
+          "prebate": 26819,
+          "dividend": 0,
+          "programs": 1490,
+          "incomeTax": -8121,
+          "vat": 10275,
+          "lvt": 2199,
+          "carbon": 35,
+          "ssAboveCap": 0,
+          "healthTax": 15283,
+          "healthGain": 47832,
+          "coverage": 1203,
+          "net": 53489
+        },
+        "vatModelVsPrices": 1.29,
+        "carbonModelVsPrices": 2.63
+      },
+      {
+        "key": "q5",
+        "label": "Top fifth",
+        "year": 30,
+        "income": 286188,
+        "persons": 3.2,
+        "cashSpending": 126509,
+        "priceChangePct": 2.81,
+        "parts": {
+          "vat": 10.61,
+          "carbon": 0.02,
+          "housing": -0.26,
+          "health": -7.56
+        },
+        "priceCost": {
+          "vat": 13417,
+          "carbon": 22,
+          "housing": -331,
+          "health": -9559,
+          "total": 3549
+        },
+        "householdModel": {
+          "prebate": 29594,
+          "dividend": 0,
+          "programs": 707,
+          "incomeTax": -37857,
+          "vat": 17552,
+          "lvt": 5554,
+          "carbon": 49,
+          "ssAboveCap": 0,
+          "healthTax": 32437,
+          "healthGain": 54161,
+          "coverage": 1327,
+          "net": 65312
+        },
+        "vatModelVsPrices": 1.31,
+        "carbonModelVsPrices": 2.24
+      }
+    ]
+  },
+  "carbon": {
+    "householdPriceCostY1B": 25,
+    "engineCarbonPlusPollutionY1B": 65,
+    "householdModelCarbonCostY1B": 0,
+    "householdModelTonsMt": 1345,
+    "engineTaxedTonsMt": 5000
+  },
+  "healthVat": {
+    "publicHealthBasePctGdp": 12.18,
+    "vatOnPublicHealthY1PctGdp": 1.36,
+    "thirdPartyShare": 0.85
+  },
+  "indexation": {
+    "cpiJumpPct": 5.18,
+    "cpiJumpExHealthPct": 9.36,
+    "indexedOutlaysPctGdp": 6.7,
+    "ssAvgPctGdp": 5.14,
+    "tipsAccretionY1B": 105
+  },
+  "vatPhaseIn": {
+    "vatOnly": {
+      "Y1": 3.79,
+      "Y3": 5.5,
+      "Y30": 2.4,
+      "Y35": 2.04
+    },
+    "vatAndPrebate": {
+      "Y1": -0.53,
+      "Y3": -0.71,
+      "Y30": -0.31,
+      "Y35": -0.26
+    },
+    "cpiJumpPerYearPts": 2.9
+  },
+  "worlds": {
+    "ssTerminationRatePct": 6.15,
+    "marketGdpUpliftY1Pct": 5.9,
+    "A": [
+      {
+        "label": "Indexes exclude the jump",
+        "debtY1": 94.3,
+        "debtY10": 90.6,
+        "debtY30": 82.5,
+        "debtY35": 82,
+        "intToRevY35": 8.5
+      },
+      {
+        "label": "Cost-of-living adjustments follow the jump",
+        "debtY1": 94.7,
+        "debtY10": 92.9,
+        "debtY30": 85.6,
+        "debtY35": 85,
+        "intToRevY35": 8.8
+      },
+      {
+        "label": "Adjustments and prebate follow the jump",
+        "debtY1": 95,
+        "debtY10": 95,
+        "debtY30": 92.3,
+        "debtY35": 92.6,
+        "intToRevY35": 10
+      },
+      {
+        "label": "Before item 1.1, indexes exclude the jump",
+        "debtY1": 91.9,
+        "debtY10": 77.2,
+        "debtY30": 49.6,
+        "debtY35": 46,
+        "intToRevY35": 3.5
+      },
+      {
+        "label": "Before item 1.1, adjustments and prebate follow the jump",
+        "debtY1": 92.6,
+        "debtY10": 82.4,
+        "debtY30": 59,
+        "debtY35": 55.6,
+        "intToRevY35": 4.5
+      }
+    ],
+    "B": [
+      {
+        "label": "25% income and payroll offset",
+        "fiscalGoalYear": 71,
+        "debtY1": 101.2,
+        "debtY10": 110.3,
+        "debtY30": 107.6,
+        "debtY35": 106.1,
+        "intToRevY1": 9.9,
+        "intToRevY30": 11.5,
+        "intToRevY35": 11.4,
+        "peakDebt": 110.8,
+        "realIntGdpMaxY20": 0.87,
+        "avgCtaxPct": 6.6
+      },
+      {
+        "label": "Before item 1.1, 25% offset",
+        "fiscalGoalYear": 9,
+        "debtY1": 100.3,
+        "debtY10": 100.7,
+        "debtY30": 92.5,
+        "debtY35": 91.2,
+        "intToRevY1": 9.5,
+        "intToRevY30": 8.7,
+        "intToRevY35": 8.6,
+        "peakDebt": 103.5,
+        "realIntGdpMaxY20": 0.53,
+        "avgCtaxPct": 8.21
+      }
+    ]
+  },
+  "cpiYear1UntaxedInformalPct": 2.99,
+  "fed": {
+    "lookThrough": {
+      "Y1": 0,
+      "Y5": 0,
+      "Y30": 0,
+      "Y35": 0
+    },
+    "onePointTwoYears": {
+      "Y1": 0.36,
+      "Y5": 1.57,
+      "Y30": 0.91,
+      "Y35": 0.78
+    },
+    "taylorHeadline": {
+      "Y1": 2.81,
+      "Y5": 6.55,
+      "Y30": 3.51,
+      "Y35": 2.99
+    },
+    "taylorHeadlineRisePts": 7.8,
+    "taylorOfficialCpi": {
+      "Y1": 5.08,
+      "Y5": 11.83,
+      "Y30": 6.33,
+      "Y35": 5.4
+    },
+    "taylorOfficialCpiRisePts": 14
+  },
+  "variants": [
+    {
+      "label": "Defaults (publicly paid care zero-rated)",
+      "fiscalGoalYear": 8,
+      "debtY1": 99.6,
+      "debtY10": 96.4,
+      "debtY30": 87.9,
+      "debtY35": 87.4,
+      "intToRevY1": 9.9,
+      "intToRevY30": 8.4,
+      "intToRevY35": 8.4,
+      "peakDebt": 100.9,
+      "realIntGdpMaxY20": 0.41
+    },
+    {
+      "label": "Before item 1.1 (VAT on publicly paid care)",
+      "fiscalGoalYear": 1,
+      "debtY1": 98.2,
+      "debtY10": 83.3,
+      "debtY30": 53.6,
+      "debtY35": 49.7,
+      "intToRevY1": 9.5,
+      "intToRevY30": 3.8,
+      "intToRevY35": 3.5,
+      "peakDebt": 98.2,
+      "realIntGdpMaxY20": 0.02
+    },
+    {
+      "label": "COLAs follow the VAT jump",
+      "fiscalGoalYear": 36,
+      "debtY1": 99.9,
+      "debtY10": 98.4,
+      "debtY30": 94.1,
+      "debtY35": 94.3,
+      "intToRevY1": 9.9,
+      "intToRevY30": 9.3,
+      "intToRevY35": 9.5,
+      "peakDebt": 102.2,
+      "realIntGdpMaxY20": 0.5
+    },
+    {
+      "label": "COLAs and prebate follow the VAT jump",
+      "fiscalGoalYear": 60,
+      "debtY1": 100.3,
+      "debtY10": 101.8,
+      "debtY30": 98.2,
+      "debtY35": 97.7,
+      "intToRevY1": 9.9,
+      "intToRevY30": 9.9,
+      "intToRevY35": 10,
+      "peakDebt": 103.9,
+      "realIntGdpMaxY20": 0.57
+    }
+  ],
+  "demand": [
+    {
+      "year": 1,
+      "accordDeficitPctGdp": 5.48,
+      "currentLawDeficitPctGdp": 5.76
+    },
+    {
+      "year": 2,
+      "accordDeficitPctGdp": 6.54,
+      "currentLawDeficitPctGdp": 5.6
+    },
+    {
+      "year": 3,
+      "accordDeficitPctGdp": 6.07,
+      "currentLawDeficitPctGdp": 5.42
+    },
+    {
+      "year": 5,
+      "accordDeficitPctGdp": 5.75,
+      "currentLawDeficitPctGdp": 5.42
+    }
+  ]
+}

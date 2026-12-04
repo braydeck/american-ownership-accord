@@ -1,0 +1,1100 @@
+{
+  "generated": "2026-11-30",
+  "params": "BASE_PARAMS (working tree), recessionYear 0, 35 years",
+  "baseline": {
+    "debtY10": 98.5,
+    "debtY30": 95.7,
+    "debtY35": 96.4,
+    "addedResidentsM": {
+      "y1": 4.09,
+      "y10": 44,
+      "y35": 188.3
+    },
+    "breakEvenHealthShare": {
+      "y1": 0.059,
+      "y10": 0.074,
+      "y20": 0.092,
+      "y35": 0.119
+    },
+    "arrivalsRelativeHealthUse": {
+      "y1": 0.862,
+      "y10": 0.96,
+      "y20": 1.081,
+      "y35": 1.255
+    }
+  },
+  "inputs": {
+    "compShareOfNhe": {
+      "rn": 0.0765,
+      "lpn": 0.0097,
+      "na": 0.0144,
+      "hhpca": 0.0379
+    },
+    "compShareTotal": 0.1385,
+    "usShareOfEmploymentInFour": 0.0606,
+    "empRate": 0.499,
+    "benefitLoad": 1.259,
+    "taxOnWages": 0.25,
+    "lagYears": 1
+  },
+  "cases": [
+    {
+      "key": "zero",
+      "label": "Zero: direct health-sector wage evidence (no wage response to immigrant inflows)",
+      "h": 0.15,
+      "lic": 0.9,
+      "mix": {
+        "rn": 0.6,
+        "lpn": 0.05,
+        "na": 0.085,
+        "hhpca": 0.265
+      },
+      "crowd": {
+        "rn": 0.5,
+        "lpn": 0.5,
+        "na": 0,
+        "hhpca": 0
+      },
+      "inv": 0
+    },
+    {
+      "key": "low",
+      "label": "Low: nurse-heavy selection, full RN crowd-out (Cortes-Pan), inverse elasticity 0.1",
+      "h": 0.1,
+      "lic": 0.8,
+      "mix": {
+        "rn": 0.75,
+        "lpn": 0.05,
+        "na": 0.05,
+        "hhpca": 0.15
+      },
+      "crowd": {
+        "rn": 1,
+        "lpn": 1,
+        "na": 0,
+        "hhpca": 0
+      },
+      "inv": 0.1
+    },
+    {
+      "key": "central",
+      "label": "Central: 15% health share, half RN crowd-out, no aide crowd-out, inverse elasticity 0.2",
+      "h": 0.15,
+      "lic": 0.9,
+      "mix": {
+        "rn": 0.6,
+        "lpn": 0.05,
+        "na": 0.085,
+        "hhpca": 0.265
+      },
+      "crowd": {
+        "rn": 0.5,
+        "lpn": 0.5,
+        "na": 0,
+        "hhpca": 0
+      },
+      "inv": 0.2
+    },
+    {
+      "key": "centralNoCrowdOut",
+      "label": "Sensitivity: central with no RN crowd-out (Chung and Arends-Kuenning 2020)",
+      "h": 0.15,
+      "lic": 0.9,
+      "mix": {
+        "rn": 0.6,
+        "lpn": 0.05,
+        "na": 0.085,
+        "hhpca": 0.265
+      },
+      "crowd": {
+        "rn": 0,
+        "lpn": 0,
+        "na": 0,
+        "hhpca": 0
+      },
+      "inv": 0.2
+    },
+    {
+      "key": "centralBorjas",
+      "label": "Sensitivity: central with inverse elasticity 0.35 (Borjas 2003 midpoint)",
+      "h": 0.15,
+      "lic": 0.9,
+      "mix": {
+        "rn": 0.6,
+        "lpn": 0.05,
+        "na": 0.085,
+        "hhpca": 0.265
+      },
+      "crowd": {
+        "rn": 0.5,
+        "lpn": 0.5,
+        "na": 0,
+        "hhpca": 0
+      },
+      "inv": 0.35
+    },
+    {
+      "key": "high",
+      "label": "High: 25% health share (half of trades-and-health abroad), no crowd-out, inverse elasticity 0.4 (Borjas upper)",
+      "h": 0.25,
+      "lic": 0.9,
+      "mix": {
+        "rn": 0.45,
+        "lpn": 0.05,
+        "na": 0.12,
+        "hhpca": 0.38
+      },
+      "crowd": {
+        "rn": 0,
+        "lpn": 0,
+        "na": 0,
+        "hhpca": 0
+      },
+      "inv": 0.4
+    }
+  ],
+  "results": [
+    {
+      "key": "zero",
+      "label": "Zero: direct health-sector wage evidence (no wage response to immigrant inflows)",
+      "healthWorkersAdded": {
+        "y1": {
+          "rn": {
+            "grossK": 165,
+            "demandK": 36,
+            "netK": 46,
+            "netPct": 1.3,
+            "wagePct": 0
+          },
+          "lpn": {
+            "grossK": 14,
+            "demandK": 7,
+            "netK": 0,
+            "netPct": 0,
+            "wagePct": 0
+          },
+          "na": {
+            "grossK": 23,
+            "demandK": 16,
+            "netK": 8,
+            "netPct": 0.5,
+            "wagePct": 0
+          },
+          "hhpca": {
+            "grossK": 73,
+            "demandK": 49,
+            "netK": 24,
+            "netPct": 0.5,
+            "wagePct": 0
+          }
+        },
+        "y10": {
+          "rn": {
+            "grossK": 1778,
+            "demandK": 488,
+            "netK": 401,
+            "netPct": 9.8,
+            "wagePct": 0
+          },
+          "lpn": {
+            "grossK": 148,
+            "demandK": 94,
+            "netK": -20,
+            "netPct": -2.5,
+            "wagePct": 0
+          },
+          "na": {
+            "grossK": 252,
+            "demandK": 212,
+            "netK": 40,
+            "netPct": 2.2,
+            "wagePct": 0
+          },
+          "hhpca": {
+            "grossK": 786,
+            "demandK": 659,
+            "netK": 127,
+            "netPct": 2.3,
+            "wagePct": 0
+          }
+        },
+        "y20": {
+          "rn": {
+            "grossK": 3855,
+            "demandK": 1328,
+            "netK": 600,
+            "netPct": 12.6,
+            "wagePct": 0
+          },
+          "lpn": {
+            "grossK": 321,
+            "demandK": 256,
+            "netK": -95,
+            "netPct": -10.4,
+            "wagePct": 0
+          },
+          "na": {
+            "grossK": 546,
+            "demandK": 577,
+            "netK": -31,
+            "netPct": -1.5,
+            "wagePct": 0
+          },
+          "hhpca": {
+            "grossK": 1702,
+            "demandK": 1792,
+            "netK": -90,
+            "netPct": -1.4,
+            "wagePct": 0
+          }
+        },
+        "y35": {
+          "rn": {
+            "grossK": 7618,
+            "demandK": 3385,
+            "netK": 424,
+            "netPct": 7.6,
+            "wagePct": 0
+          },
+          "lpn": {
+            "grossK": 635,
+            "demandK": 651,
+            "netK": -334,
+            "netPct": -30.9,
+            "wagePct": 0
+          },
+          "na": {
+            "grossK": 1079,
+            "demandK": 1471,
+            "netK": -392,
+            "netPct": -16,
+            "wagePct": 0
+          },
+          "hhpca": {
+            "grossK": 3365,
+            "demandK": 4568,
+            "netK": -1204,
+            "netPct": -15.9,
+            "wagePct": 0
+          }
+        }
+      },
+      "healthPricePct": {
+        "y5": 0,
+        "y10": 0,
+        "y20": 0,
+        "y30": 0,
+        "y35": 0
+      },
+      "federalEffect": {
+        "y10": {
+          "grossSavingB": 0,
+          "taxOffsetB": 0,
+          "pctNhe": 0
+        },
+        "y20": {
+          "grossSavingB": 0,
+          "taxOffsetB": 0,
+          "pctNhe": 0
+        },
+        "y35": {
+          "grossSavingB": 0,
+          "taxOffsetB": 0,
+          "pctNhe": 0
+        }
+      },
+      "debt": {
+        "y10": 98.5,
+        "y30": 95.7,
+        "y35": 96.4,
+        "y35Change": 0
+      },
+      "healthNetOutlaysPctGdpY35": 9.39
+    },
+    {
+      "key": "low",
+      "label": "Low: nurse-heavy selection, full RN crowd-out (Cortes-Pan), inverse elasticity 0.1",
+      "healthWorkersAdded": {
+        "y1": {
+          "rn": {
+            "grossK": 123,
+            "demandK": 36,
+            "netK": -36,
+            "netPct": -1,
+            "wagePct": 0.1
+          },
+          "lpn": {
+            "grossK": 8,
+            "demandK": 7,
+            "netK": -7,
+            "netPct": -1,
+            "wagePct": 0.1
+          },
+          "na": {
+            "grossK": 8,
+            "demandK": 16,
+            "netK": -8,
+            "netPct": -0.5,
+            "wagePct": 0.05
+          },
+          "hhpca": {
+            "grossK": 25,
+            "demandK": 49,
+            "netK": -24,
+            "netPct": -0.5,
+            "wagePct": 0.05
+          }
+        },
+        "y10": {
+          "rn": {
+            "grossK": 1317,
+            "demandK": 488,
+            "netK": -488,
+            "netPct": -11.9,
+            "wagePct": 1.27
+          },
+          "lpn": {
+            "grossK": 88,
+            "demandK": 94,
+            "netK": -94,
+            "netPct": -11.9,
+            "wagePct": 1.27
+          },
+          "na": {
+            "grossK": 88,
+            "demandK": 212,
+            "netK": -124,
+            "netPct": -7,
+            "wagePct": 0.72
+          },
+          "hhpca": {
+            "grossK": 263,
+            "demandK": 659,
+            "netK": -395,
+            "netPct": -7.1,
+            "wagePct": 0.74
+          }
+        },
+        "y20": {
+          "rn": {
+            "grossK": 2855,
+            "demandK": 1328,
+            "netK": -1328,
+            "netPct": -27.9,
+            "wagePct": 3.27
+          },
+          "lpn": {
+            "grossK": 190,
+            "demandK": 256,
+            "netK": -256,
+            "netPct": -27.9,
+            "wagePct": 3.27
+          },
+          "na": {
+            "grossK": 190,
+            "demandK": 577,
+            "netK": -387,
+            "netPct": -18.7,
+            "wagePct": 2.07
+          },
+          "hhpca": {
+            "grossK": 571,
+            "demandK": 1792,
+            "netK": -1221,
+            "netPct": -19,
+            "wagePct": 2.11
+          }
+        },
+        "y35": {
+          "rn": {
+            "grossK": 5643,
+            "demandK": 3385,
+            "netK": -3385,
+            "netPct": -60.3,
+            "wagePct": 9.23
+          },
+          "lpn": {
+            "grossK": 376,
+            "demandK": 651,
+            "netK": -651,
+            "netPct": -60.3,
+            "wagePct": 9.23
+          },
+          "na": {
+            "grossK": 376,
+            "demandK": 1471,
+            "netK": -1095,
+            "netPct": -44.9,
+            "wagePct": 5.95
+          },
+          "hhpca": {
+            "grossK": 1129,
+            "demandK": 4568,
+            "netK": -3440,
+            "netPct": -45.4,
+            "wagePct": 6.05
+          }
+        }
+      },
+      "healthPricePct": {
+        "y5": 0.065,
+        "y10": 0.148,
+        "y20": 0.391,
+        "y30": 0.796,
+        "y35": 1.11
+      },
+      "federalEffect": {
+        "y10": {
+          "grossSavingB": -10.4,
+          "taxOffsetB": -3.2,
+          "pctNhe": -0.13
+        },
+        "y20": {
+          "grossSavingB": -56.7,
+          "taxOffsetB": -15.4,
+          "pctNhe": -0.36
+        },
+        "y35": {
+          "grossSavingB": -404.9,
+          "taxOffsetB": -96.1,
+          "pctNhe": -1.04
+        }
+      },
+      "debt": {
+        "y10": 98.6,
+        "y30": 96.5,
+        "y35": 96.8,
+        "y35Change": 0.4
+      },
+      "healthNetOutlaysPctGdpY35": 9.5
+    },
+    {
+      "key": "central",
+      "label": "Central: 15% health share, half RN crowd-out, no aide crowd-out, inverse elasticity 0.2",
+      "healthWorkersAdded": {
+        "y1": {
+          "rn": {
+            "grossK": 165,
+            "demandK": 36,
+            "netK": 46,
+            "netPct": 1.3,
+            "wagePct": -0.26
+          },
+          "lpn": {
+            "grossK": 14,
+            "demandK": 7,
+            "netK": 0,
+            "netPct": 0,
+            "wagePct": 0
+          },
+          "na": {
+            "grossK": 23,
+            "demandK": 16,
+            "netK": 8,
+            "netPct": 0.5,
+            "wagePct": -0.1
+          },
+          "hhpca": {
+            "grossK": 73,
+            "demandK": 49,
+            "netK": 24,
+            "netPct": 0.5,
+            "wagePct": -0.1
+          }
+        },
+        "y10": {
+          "rn": {
+            "grossK": 1778,
+            "demandK": 488,
+            "netK": 401,
+            "netPct": 9.8,
+            "wagePct": -1.86
+          },
+          "lpn": {
+            "grossK": 148,
+            "demandK": 94,
+            "netK": -20,
+            "netPct": -2.5,
+            "wagePct": 0.51
+          },
+          "na": {
+            "grossK": 252,
+            "demandK": 212,
+            "netK": 40,
+            "netPct": 2.2,
+            "wagePct": -0.44
+          },
+          "hhpca": {
+            "grossK": 786,
+            "demandK": 659,
+            "netK": 127,
+            "netPct": 2.3,
+            "wagePct": -0.45
+          }
+        },
+        "y20": {
+          "rn": {
+            "grossK": 3855,
+            "demandK": 1328,
+            "netK": 600,
+            "netPct": 12.6,
+            "wagePct": -2.37
+          },
+          "lpn": {
+            "grossK": 321,
+            "demandK": 256,
+            "netK": -95,
+            "netPct": -10.4,
+            "wagePct": 2.19
+          },
+          "na": {
+            "grossK": 546,
+            "demandK": 577,
+            "netK": -31,
+            "netPct": -1.5,
+            "wagePct": 0.3
+          },
+          "hhpca": {
+            "grossK": 1702,
+            "demandK": 1792,
+            "netK": -90,
+            "netPct": -1.4,
+            "wagePct": 0.28
+          }
+        },
+        "y35": {
+          "rn": {
+            "grossK": 7618,
+            "demandK": 3385,
+            "netK": 424,
+            "netPct": 7.6,
+            "wagePct": -1.46
+          },
+          "lpn": {
+            "grossK": 635,
+            "demandK": 651,
+            "netK": -334,
+            "netPct": -30.9,
+            "wagePct": 7.39
+          },
+          "na": {
+            "grossK": 1079,
+            "demandK": 1471,
+            "netK": -392,
+            "netPct": -16,
+            "wagePct": 3.5
+          },
+          "hhpca": {
+            "grossK": 3365,
+            "demandK": 4568,
+            "netK": -1204,
+            "netPct": -15.9,
+            "wagePct": 3.46
+          }
+        }
+      },
+      "healthPricePct": {
+        "y5": -0.105,
+        "y10": -0.161,
+        "y20": -0.145,
+        "y30": 0.009,
+        "y35": 0.142
+      },
+      "federalEffect": {
+        "y10": {
+          "grossSavingB": 12.4,
+          "taxOffsetB": 3.8,
+          "pctNhe": 0.15
+        },
+        "y20": {
+          "grossSavingB": 24.1,
+          "taxOffsetB": 6.5,
+          "pctNhe": 0.15
+        },
+        "y35": {
+          "grossSavingB": -43.4,
+          "taxOffsetB": -10.3,
+          "pctNhe": -0.11
+        }
+      },
+      "debt": {
+        "y10": 98.4,
+        "y30": 95.5,
+        "y35": 96.2,
+        "y35Change": -0.2
+      },
+      "healthNetOutlaysPctGdpY35": 9.4
+    },
+    {
+      "key": "centralNoCrowdOut",
+      "label": "Sensitivity: central with no RN crowd-out (Chung and Arends-Kuenning 2020)",
+      "healthWorkersAdded": {
+        "y1": {
+          "rn": {
+            "grossK": 165,
+            "demandK": 36,
+            "netK": 129,
+            "netPct": 3.7,
+            "wagePct": -0.72
+          },
+          "lpn": {
+            "grossK": 14,
+            "demandK": 7,
+            "netK": 7,
+            "netPct": 1,
+            "wagePct": -0.2
+          },
+          "na": {
+            "grossK": 23,
+            "demandK": 16,
+            "netK": 8,
+            "netPct": 0.5,
+            "wagePct": -0.1
+          },
+          "hhpca": {
+            "grossK": 73,
+            "demandK": 49,
+            "netK": 24,
+            "netPct": 0.5,
+            "wagePct": -0.1
+          }
+        },
+        "y10": {
+          "rn": {
+            "grossK": 1778,
+            "demandK": 488,
+            "netK": 1290,
+            "netPct": 31.4,
+            "wagePct": -5.47
+          },
+          "lpn": {
+            "grossK": 148,
+            "demandK": 94,
+            "netK": 54,
+            "netPct": 6.9,
+            "wagePct": -1.33
+          },
+          "na": {
+            "grossK": 252,
+            "demandK": 212,
+            "netK": 40,
+            "netPct": 2.2,
+            "wagePct": -0.44
+          },
+          "hhpca": {
+            "grossK": 786,
+            "demandK": 659,
+            "netK": 127,
+            "netPct": 2.3,
+            "wagePct": -0.45
+          }
+        },
+        "y20": {
+          "rn": {
+            "grossK": 3855,
+            "demandK": 1328,
+            "netK": 2527,
+            "netPct": 53.1,
+            "wagePct": -8.51
+          },
+          "lpn": {
+            "grossK": 321,
+            "demandK": 256,
+            "netK": 66,
+            "netPct": 7.2,
+            "wagePct": -1.38
+          },
+          "na": {
+            "grossK": 546,
+            "demandK": 577,
+            "netK": -31,
+            "netPct": -1.5,
+            "wagePct": 0.3
+          },
+          "hhpca": {
+            "grossK": 1702,
+            "demandK": 1792,
+            "netK": -90,
+            "netPct": -1.4,
+            "wagePct": 0.28
+          }
+        },
+        "y35": {
+          "rn": {
+            "grossK": 7618,
+            "demandK": 3385,
+            "netK": 4233,
+            "netPct": 75.4,
+            "wagePct": -11.24
+          },
+          "lpn": {
+            "grossK": 635,
+            "demandK": 651,
+            "netK": -17,
+            "netPct": -1.5,
+            "wagePct": 0.31
+          },
+          "na": {
+            "grossK": 1079,
+            "demandK": 1471,
+            "netK": -392,
+            "netPct": -16,
+            "wagePct": 3.5
+          },
+          "hhpca": {
+            "grossK": 3365,
+            "demandK": 4568,
+            "netK": -1204,
+            "netPct": -15.9,
+            "wagePct": 3.46
+          }
+        }
+      },
+      "healthPricePct": {
+        "y5": -0.27,
+        "y10": -0.454,
+        "y20": -0.65,
+        "y30": -0.698,
+        "y35": -0.675
+      },
+      "federalEffect": {
+        "y10": {
+          "grossSavingB": 34.1,
+          "taxOffsetB": 10.4,
+          "pctNhe": 0.42
+        },
+        "y20": {
+          "grossSavingB": 100.2,
+          "taxOffsetB": 27.2,
+          "pctNhe": 0.64
+        },
+        "y35": {
+          "grossSavingB": 266.3,
+          "taxOffsetB": 63.2,
+          "pctNhe": 0.68
+        }
+      },
+      "debt": {
+        "y10": 98.3,
+        "y30": 94.5,
+        "y35": 94.9,
+        "y35Change": -1.5
+      },
+      "healthNetOutlaysPctGdpY35": 9.31
+    },
+    {
+      "key": "centralBorjas",
+      "label": "Sensitivity: central with inverse elasticity 0.35 (Borjas 2003 midpoint)",
+      "healthWorkersAdded": {
+        "y1": {
+          "rn": {
+            "grossK": 165,
+            "demandK": 36,
+            "netK": 46,
+            "netPct": 1.3,
+            "wagePct": -0.46
+          },
+          "lpn": {
+            "grossK": 14,
+            "demandK": 7,
+            "netK": 0,
+            "netPct": 0,
+            "wagePct": 0
+          },
+          "na": {
+            "grossK": 23,
+            "demandK": 16,
+            "netK": 8,
+            "netPct": 0.5,
+            "wagePct": -0.17
+          },
+          "hhpca": {
+            "grossK": 73,
+            "demandK": 49,
+            "netK": 24,
+            "netPct": 0.5,
+            "wagePct": -0.18
+          }
+        },
+        "y10": {
+          "rn": {
+            "grossK": 1778,
+            "demandK": 488,
+            "netK": 401,
+            "netPct": 9.8,
+            "wagePct": -3.26
+          },
+          "lpn": {
+            "grossK": 148,
+            "demandK": 94,
+            "netK": -20,
+            "netPct": -2.5,
+            "wagePct": 0.89
+          },
+          "na": {
+            "grossK": 252,
+            "demandK": 212,
+            "netK": 40,
+            "netPct": 2.2,
+            "wagePct": -0.77
+          },
+          "hhpca": {
+            "grossK": 786,
+            "demandK": 659,
+            "netK": 127,
+            "netPct": 2.3,
+            "wagePct": -0.79
+          }
+        },
+        "y20": {
+          "rn": {
+            "grossK": 3855,
+            "demandK": 1328,
+            "netK": 600,
+            "netPct": 12.6,
+            "wagePct": -4.15
+          },
+          "lpn": {
+            "grossK": 321,
+            "demandK": 256,
+            "netK": -95,
+            "netPct": -10.4,
+            "wagePct": 3.83
+          },
+          "na": {
+            "grossK": 546,
+            "demandK": 577,
+            "netK": -31,
+            "netPct": -1.5,
+            "wagePct": 0.53
+          },
+          "hhpca": {
+            "grossK": 1702,
+            "demandK": 1792,
+            "netK": -90,
+            "netPct": -1.4,
+            "wagePct": 0.49
+          }
+        },
+        "y35": {
+          "rn": {
+            "grossK": 7618,
+            "demandK": 3385,
+            "netK": 424,
+            "netPct": 7.6,
+            "wagePct": -2.55
+          },
+          "lpn": {
+            "grossK": 635,
+            "demandK": 651,
+            "netK": -334,
+            "netPct": -30.9,
+            "wagePct": 12.94
+          },
+          "na": {
+            "grossK": 1079,
+            "demandK": 1471,
+            "netK": -392,
+            "netPct": -16,
+            "wagePct": 6.12
+          },
+          "hhpca": {
+            "grossK": 3365,
+            "demandK": 4568,
+            "netK": -1204,
+            "netPct": -15.9,
+            "wagePct": 6.05
+          }
+        }
+      },
+      "healthPricePct": {
+        "y5": -0.184,
+        "y10": -0.282,
+        "y20": -0.254,
+        "y30": 0.016,
+        "y35": 0.248
+      },
+      "federalEffect": {
+        "y10": {
+          "grossSavingB": 21.7,
+          "taxOffsetB": 6.6,
+          "pctNhe": 0.27
+        },
+        "y20": {
+          "grossSavingB": 42.2,
+          "taxOffsetB": 11.5,
+          "pctNhe": 0.27
+        },
+        "y35": {
+          "grossSavingB": -76,
+          "taxOffsetB": -18,
+          "pctNhe": -0.19
+        }
+      },
+      "debt": {
+        "y10": 98.4,
+        "y30": 95.3,
+        "y35": 96,
+        "y35Change": -0.4
+      },
+      "healthNetOutlaysPctGdpY35": 9.41
+    },
+    {
+      "key": "high",
+      "label": "High: 25% health share (half of trades-and-health abroad), no crowd-out, inverse elasticity 0.4 (Borjas upper)",
+      "healthWorkersAdded": {
+        "y1": {
+          "rn": {
+            "grossK": 207,
+            "demandK": 36,
+            "netK": 170,
+            "netPct": 4.8,
+            "wagePct": -1.89
+          },
+          "lpn": {
+            "grossK": 23,
+            "demandK": 7,
+            "netK": 16,
+            "netPct": 2.4,
+            "wagePct": -0.93
+          },
+          "na": {
+            "grossK": 55,
+            "demandK": 16,
+            "netK": 39,
+            "netPct": 2.6,
+            "wagePct": -1.02
+          },
+          "hhpca": {
+            "grossK": 175,
+            "demandK": 49,
+            "netK": 126,
+            "netPct": 2.6,
+            "wagePct": -1.04
+          }
+        },
+        "y10": {
+          "rn": {
+            "grossK": 2223,
+            "demandK": 488,
+            "netK": 1735,
+            "netPct": 42.3,
+            "wagePct": -14.1
+          },
+          "lpn": {
+            "grossK": 247,
+            "demandK": 94,
+            "netK": 153,
+            "netPct": 19.4,
+            "wagePct": -7.08
+          },
+          "na": {
+            "grossK": 593,
+            "demandK": 212,
+            "netK": 381,
+            "netPct": 21.3,
+            "wagePct": -7.74
+          },
+          "hhpca": {
+            "grossK": 1877,
+            "demandK": 659,
+            "netK": 1218,
+            "netPct": 22,
+            "wagePct": -7.95
+          }
+        },
+        "y20": {
+          "rn": {
+            "grossK": 4818,
+            "demandK": 1328,
+            "netK": 3491,
+            "netPct": 73.3,
+            "wagePct": -21.99
+          },
+          "lpn": {
+            "grossK": 535,
+            "demandK": 256,
+            "netK": 280,
+            "netPct": 30.5,
+            "wagePct": -10.66
+          },
+          "na": {
+            "grossK": 1285,
+            "demandK": 577,
+            "netK": 708,
+            "netPct": 34.2,
+            "wagePct": -11.77
+          },
+          "hhpca": {
+            "grossK": 4069,
+            "demandK": 1792,
+            "netK": 2277,
+            "netPct": 35.4,
+            "wagePct": -12.13
+          }
+        },
+        "y35": {
+          "rn": {
+            "grossK": 9522,
+            "demandK": 3385,
+            "netK": 6138,
+            "netPct": 109.3,
+            "wagePct": -29.54
+          },
+          "lpn": {
+            "grossK": 1058,
+            "demandK": 651,
+            "netK": 407,
+            "netPct": 37.6,
+            "wagePct": -12.78
+          },
+          "na": {
+            "grossK": 2539,
+            "demandK": 1471,
+            "netK": 1068,
+            "netPct": 43.8,
+            "wagePct": -14.53
+          },
+          "hhpca": {
+            "grossK": 8041,
+            "demandK": 4568,
+            "netK": 3473,
+            "netPct": 45.8,
+            "wagePct": -15.09
+          }
+        }
+      },
+      "healthPricePct": {
+        "y5": -0.908,
+        "y10": -1.559,
+        "y20": -2.414,
+        "y30": -2.964,
+        "y35": -3.164
+      },
+      "federalEffect": {
+        "y10": {
+          "grossSavingB": 116.4,
+          "taxOffsetB": 35.4,
+          "pctNhe": 1.45
+        },
+        "y20": {
+          "grossSavingB": 368.6,
+          "taxOffsetB": 100,
+          "pctNhe": 2.35
+        },
+        "y35": {
+          "grossSavingB": 1220.1,
+          "taxOffsetB": 289.5,
+          "pctNhe": 3.13
+        }
+      },
+      "debt": {
+        "y10": 97.9,
+        "y30": 91,
+        "y35": 90.5,
+        "y35Change": -5.9
+      },
+      "healthNetOutlaysPctGdpY35": 9.04
+    }
+  ]
+}

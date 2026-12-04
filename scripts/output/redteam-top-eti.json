@@ -1,0 +1,517 @@
+{
+  "generated": "2026-11-30",
+  "defaults": {
+    "incomeTaxFloorRate": 0.022,
+    "vatRate": 0.1492,
+    "prebatePerCapita": 5800,
+    "topIncomeTaxRate": 0.6112,
+    "ssAboveCap": 0.124,
+    "healthContribution": 0.0888,
+    "topCombinedInEtiFunction": 0.824,
+    "riseEnd": 288279,
+    "etiTopDefault": 0.15,
+    "etiMid": 0
+  },
+  "engineRuns": {
+    "0.15": {
+      "debtToGdp": {
+        "y1": 99.4,
+        "y10": 96,
+        "y30": 87,
+        "y35": 86.5
+      },
+      "peak1to35": 100.5,
+      "peakYear": 3,
+      "incomeTaxRevY10T": 6.683,
+      "incomeTaxRevY10PctGdp": 12.06,
+      "changeVsDefaultY10T": 0,
+      "changeVsDefaultY10PctGdp": 0,
+      "changeVsDefaultY10Pct": 0,
+      "totalRevY10PctGdp": 31.01
+    },
+    "0.25": {
+      "debtToGdp": {
+        "y1": 100.5,
+        "y10": 104.5,
+        "y30": 97.7,
+        "y35": 96
+      },
+      "peak1to35": 105.2,
+      "peakYear": 5,
+      "incomeTaxRevY10T": 6.084,
+      "incomeTaxRevY10PctGdp": 10.99,
+      "changeVsDefaultY10T": -0.599,
+      "changeVsDefaultY10PctGdp": -1.08,
+      "changeVsDefaultY10Pct": -9,
+      "totalRevY10PctGdp": 29.96
+    },
+    "0.3": {
+      "debtToGdp": {
+        "y1": 100.9,
+        "y10": 109.2,
+        "y30": 109.4,
+        "y35": 109.3
+      },
+      "peak1to35": 109.7,
+      "peakYear": 14,
+      "incomeTaxRevY10T": 5.812,
+      "incomeTaxRevY10PctGdp": 10.5,
+      "changeVsDefaultY10T": -0.871,
+      "changeVsDefaultY10PctGdp": -1.57,
+      "changeVsDefaultY10Pct": -13,
+      "totalRevY10PctGdp": 29.49
+    },
+    "0.4": {
+      "debtToGdp": {
+        "y1": 101.8,
+        "y10": 117.7,
+        "y30": 134.2,
+        "y35": 138.2
+      },
+      "peak1to35": 138.2,
+      "peakYear": 35,
+      "incomeTaxRevY10T": 5.317,
+      "incomeTaxRevY10PctGdp": 9.61,
+      "changeVsDefaultY10T": -1.366,
+      "changeVsDefaultY10PctGdp": -2.47,
+      "changeVsDefaultY10Pct": -20.4,
+      "totalRevY10PctGdp": 28.62
+    },
+    "textbook 0.15": {
+      "debtToGdp": {
+        "y1": 100.1,
+        "y10": 100.5,
+        "y30": 97.3,
+        "y35": 96.4
+      },
+      "peak1to35": 103.1,
+      "peakYear": 5,
+      "incomeTaxRevY10T": 6.32,
+      "incomeTaxRevY10PctGdp": 11.41,
+      "changeVsDefaultY10T": -0.363,
+      "changeVsDefaultY10PctGdp": -0.66,
+      "changeVsDefaultY10Pct": -5.4,
+      "totalRevY10PctGdp": 30.37
+    },
+    "textbook 0.25": {
+      "debtToGdp": {
+        "y1": 101.4,
+        "y10": 113.5,
+        "y30": 121.7,
+        "y35": 123.5
+      },
+      "peak1to35": 123.5,
+      "peakYear": 35,
+      "incomeTaxRevY10T": 5.561,
+      "incomeTaxRevY10PctGdp": 10.05,
+      "changeVsDefaultY10T": -1.122,
+      "changeVsDefaultY10PctGdp": -2.03,
+      "changeVsDefaultY10Pct": -16.8,
+      "totalRevY10PctGdp": 29.05
+    },
+    "textbook 0.3": {
+      "debtToGdp": {
+        "y1": 102,
+        "y10": 119.2,
+        "y30": 138.7,
+        "y35": 143.5
+      },
+      "peak1to35": 143.5,
+      "peakYear": 35,
+      "incomeTaxRevY10T": 5.232,
+      "incomeTaxRevY10PctGdp": 9.46,
+      "changeVsDefaultY10T": -1.451,
+      "changeVsDefaultY10PctGdp": -2.62,
+      "changeVsDefaultY10Pct": -21.7,
+      "totalRevY10PctGdp": 28.47
+    },
+    "textbook + Medicare and state 0.15": {
+      "debtToGdp": {
+        "y1": 101,
+        "y10": 109.9,
+        "y30": 111.6,
+        "y35": 111.9
+      },
+      "peak1to35": 112,
+      "peakYear": 33,
+      "incomeTaxRevY10T": 5.766,
+      "incomeTaxRevY10PctGdp": 10.42,
+      "changeVsDefaultY10T": -0.917,
+      "changeVsDefaultY10PctGdp": -1.66,
+      "changeVsDefaultY10Pct": -13.7,
+      "totalRevY10PctGdp": 29.4
+    },
+    "engine form + Medicare and state 0.15": {
+      "debtToGdp": {
+        "y1": 100.2,
+        "y10": 101.8,
+        "y30": 97.2,
+        "y35": 96.7
+      },
+      "peak1to35": 103.8,
+      "peakYear": 5,
+      "incomeTaxRevY10T": 6.244,
+      "incomeTaxRevY10PctGdp": 11.28,
+      "changeVsDefaultY10T": -0.439,
+      "changeVsDefaultY10PctGdp": -0.79,
+      "changeVsDefaultY10Pct": -6.6,
+      "totalRevY10PctGdp": 30.24
+    }
+  },
+  "factorByBracket": {
+    "eti015": [
+      {
+        "label": "$200-500K",
+        "mAccord": 0.673,
+        "mCurrentLaw": 0.273,
+        "factor": 0.833
+      },
+      {
+        "label": "$500K-1M",
+        "mAccord": 0.824,
+        "mCurrentLaw": 0.355,
+        "factor": 0.824
+      },
+      {
+        "label": "$1-2M",
+        "mAccord": 0.824,
+        "mCurrentLaw": 0.37,
+        "factor": 0.826
+      },
+      {
+        "label": "$2-5M",
+        "mAccord": 0.824,
+        "mCurrentLaw": 0.37,
+        "factor": 0.826
+      },
+      {
+        "label": "$5-15M",
+        "mAccord": 0.824,
+        "mCurrentLaw": 0.37,
+        "factor": 0.826
+      },
+      {
+        "label": "$15M+",
+        "mAccord": 0.824,
+        "mCurrentLaw": 0.37,
+        "factor": 0.826
+      }
+    ],
+    "eti030": [
+      {
+        "label": "$200-500K",
+        "mAccord": 0.673,
+        "mCurrentLaw": 0.273,
+        "factor": 0.695
+      },
+      {
+        "label": "$500K-1M",
+        "mAccord": 0.824,
+        "mCurrentLaw": 0.355,
+        "factor": 0.678
+      },
+      {
+        "label": "$1-2M",
+        "mAccord": 0.824,
+        "mCurrentLaw": 0.37,
+        "factor": 0.682
+      },
+      {
+        "label": "$2-5M",
+        "mAccord": 0.824,
+        "mCurrentLaw": 0.37,
+        "factor": 0.682
+      },
+      {
+        "label": "$5-15M",
+        "mAccord": 0.824,
+        "mCurrentLaw": 0.37,
+        "factor": 0.682
+      },
+      {
+        "label": "$15M+",
+        "mAccord": 0.824,
+        "mCurrentLaw": 0.37,
+        "factor": 0.682
+      }
+    ]
+  },
+  "responseForm": {
+    "0.15": {
+      "engineMedicareStateLossPct": 24.3,
+      "engineMedicareStateVatLossPct": 25.3,
+      "textbookMedicareStateLossPct": 32,
+      "staticNoResponseB": 3087.6,
+      "engineFormB": 2558,
+      "engineLossPct": 17.2,
+      "textbookFormB": 2375.9,
+      "textbookLossPct": 23,
+      "textbookFixedPointB": 2394.2,
+      "engineFormGainsBlendB": 2535,
+      "engineGainsBlendLossPct": 17.9,
+      "textbookGainsBlendB": 2351.2,
+      "textbookGainsBlendLossPct": 23.9
+    },
+    "0.25": {
+      "engineMedicareStateLossPct": 37,
+      "engineMedicareStateVatLossPct": 38.4,
+      "textbookMedicareStateLossPct": 47.3,
+      "staticNoResponseB": 3087.6,
+      "engineFormB": 2257.6,
+      "engineLossPct": 26.9,
+      "textbookFormB": 1995.5,
+      "textbookLossPct": 35.4,
+      "textbookFixedPointB": 2001,
+      "engineFormGainsBlendB": 2224,
+      "engineGainsBlendLossPct": 28,
+      "textbookGainsBlendB": 1959.5,
+      "textbookGainsBlendLossPct": 36.5
+    },
+    "0.3": {
+      "engineMedicareStateLossPct": 42.5,
+      "engineMedicareStateVatLossPct": 44.1,
+      "textbookMedicareStateLossPct": 53.4,
+      "staticNoResponseB": 3087.6,
+      "engineFormB": 2121.2,
+      "engineLossPct": 31.3,
+      "textbookFormB": 1830.8,
+      "textbookLossPct": 40.7,
+      "textbookFixedPointB": 1833,
+      "engineFormGainsBlendB": 2083.5,
+      "engineGainsBlendLossPct": 32.5,
+      "textbookGainsBlendB": 1790.5,
+      "textbookGainsBlendLossPct": 42
+    },
+    "0.4": {
+      "engineMedicareStateLossPct": 52.1,
+      "engineMedicareStateVatLossPct": 53.8,
+      "textbookMedicareStateLossPct": 63.4,
+      "staticNoResponseB": 3087.6,
+      "engineFormB": 1873.4,
+      "engineLossPct": 39.3,
+      "textbookFormB": 1545.1,
+      "textbookLossPct": 50,
+      "textbookFixedPointB": 1545.6,
+      "engineFormGainsBlendB": 1829.3,
+      "engineGainsBlendLossPct": 40.8,
+      "textbookGainsBlendB": 1498.4,
+      "textbookGainsBlendLossPct": 51.5
+    }
+  },
+  "paretoTable": [
+    {
+      "threshold": 200000,
+      "filersM": 9.61,
+      "meanIncome": 577523,
+      "a": 1.53
+    },
+    {
+      "threshold": 288279,
+      "filersM": 5.61,
+      "meanIncome": 820389,
+      "a": 1.542
+    },
+    {
+      "threshold": 500000,
+      "filersM": 1.61,
+      "meanIncome": 1956522,
+      "a": 1.343
+    },
+    {
+      "threshold": 1000000,
+      "filersM": 0.61,
+      "meanIncome": 4049180,
+      "a": 1.328
+    },
+    {
+      "threshold": 5000000,
+      "filersM": 0.09,
+      "meanIncome": 16777778,
+      "a": 1.425
+    }
+  ],
+  "saezRevenueMaxCombinedRate": {
+    "0.15": {
+      "aEngineData": 0.812,
+      "a1_5": 0.816,
+      "a2_0": 0.769
+    },
+    "0.25": {
+      "aEngineData": 0.722,
+      "a1_5": 0.727,
+      "a2_0": 0.667
+    },
+    "0.3": {
+      "aEngineData": 0.684,
+      "a1_5": 0.69,
+      "a2_0": 0.625
+    },
+    "0.4": {
+      "aEngineData": 0.619,
+      "a1_5": 0.625,
+      "a2_0": 0.556
+    },
+    "0.57": {
+      "aEngineData": 0.532,
+      "a1_5": 0.539,
+      "a2_0": 0.467
+    }
+  },
+  "laffer": {
+    "0.15": {
+      "engineForm": {
+        "peakTopRate": 0.9,
+        "peakCombined": 1.113,
+        "revAtPeakB": 2735.2,
+        "peakBelowFloorTopRate": 0.64,
+        "peakBelowFloorCombined": 0.853,
+        "revAtDefaultB": 2558,
+        "revAt50B": 2445.7
+      },
+      "textbookForm": {
+        "peakTopRate": 0.6,
+        "peakCombined": 0.813,
+        "revAtPeakB": 2398,
+        "peakBelowFloorTopRate": 0.6,
+        "peakBelowFloorCombined": 0.813,
+        "revAtDefaultB": 2394.2,
+        "revAt50B": 2334.6
+      }
+    },
+    "0.25": {
+      "engineForm": {
+        "peakTopRate": 0.56,
+        "peakCombined": 0.773,
+        "revAtPeakB": 2277.9,
+        "peakBelowFloorTopRate": 0.56,
+        "peakBelowFloorCombined": 0.773,
+        "revAtDefaultB": 2257.6,
+        "revAt50B": 2259
+      },
+      "textbookForm": {
+        "peakTopRate": 0.47,
+        "peakCombined": 0.683,
+        "revAtPeakB": 2094.4,
+        "peakBelowFloorTopRate": 0.47,
+        "peakBelowFloorCombined": 0.683,
+        "revAtDefaultB": 2001,
+        "revAt50B": 2089.7
+      }
+    },
+    "0.3": {
+      "engineForm": {
+        "peakTopRate": 0.52,
+        "peakCombined": 0.733,
+        "revAtPeakB": 2174,
+        "peakBelowFloorTopRate": 0.52,
+        "peakBelowFloorCombined": 0.733,
+        "revAtDefaultB": 2121.2,
+        "revAt50B": 2171.2
+      },
+      "textbookForm": {
+        "peakTopRate": 0.42,
+        "peakCombined": 0.633,
+        "revAtPeakB": 1998.3,
+        "peakBelowFloorTopRate": 0.42,
+        "peakBelowFloorCombined": 0.633,
+        "revAtDefaultB": 1833,
+        "revAt50B": 1977.7
+      }
+    },
+    "0.4": {
+      "engineForm": {
+        "peakTopRate": 0.46,
+        "peakCombined": 0.673,
+        "revAtPeakB": 2014.1,
+        "peakBelowFloorTopRate": 0.46,
+        "peakBelowFloorCombined": 0.673,
+        "revAtDefaultB": 1873.4,
+        "revAt50B": 2005.9
+      },
+      "textbookForm": {
+        "peakTopRate": 0.41,
+        "peakCombined": 0.623,
+        "revAtPeakB": 1875.7,
+        "peakBelowFloorTopRate": 0.41,
+        "peakBelowFloorCombined": 0.623,
+        "revAtDefaultB": 1545.6,
+        "revAt50B": 1773.3
+      }
+    }
+  },
+  "factorShape": [
+    {
+      "m": 0.5,
+      "factor015": 0.9659,
+      "factor030": 0.933
+    },
+    {
+      "m": 0.7,
+      "factor015": 0.8947,
+      "factor030": 0.8005
+    },
+    {
+      "m": 0.8,
+      "factor015": 0.8419,
+      "factor030": 0.7088
+    },
+    {
+      "m": 0.9,
+      "factor015": 0.7588,
+      "factor030": 0.5757
+    },
+    {
+      "m": 0.94,
+      "factor015": 0.7028,
+      "factor030": 0.4939
+    },
+    {
+      "m": 0.95,
+      "factor015": 0.6838,
+      "factor030": 0.4676
+    },
+    {
+      "m": 0.96,
+      "factor015": 0.6838,
+      "factor030": 0.4676
+    },
+    {
+      "m": 0.99,
+      "factor015": 0.6838,
+      "factor030": 0.4676
+    },
+    {
+      "m": 1,
+      "factor015": 0.6838,
+      "factor030": 0.4676
+    }
+  ],
+  "jump200": {
+    "mAccordAt200K": 0.462,
+    "mCurrentLawAt200K": 0.227,
+    "factorJustAbove": 0.947
+  },
+  "shelter": [
+    {
+      "years": 10,
+      "return": 0.07,
+      "accordRetainVsPay": 2.14,
+      "accordRetainAfterGrowthTaxVsPay": 1.69,
+      "currentLawRetainVsPay": 1.33
+    },
+    {
+      "years": 20,
+      "return": 0.07,
+      "accordRetainVsPay": 3.28,
+      "accordRetainAfterGrowthTaxVsPay": 2.59,
+      "currentLawRetainVsPay": 1.33
+    },
+    {
+      "years": 30,
+      "return": 0.07,
+      "accordRetainVsPay": 4.49,
+      "accordRetainAfterGrowthTaxVsPay": 3.54,
+      "currentLawRetainVsPay": 1.33
+    }
+  ]
+}

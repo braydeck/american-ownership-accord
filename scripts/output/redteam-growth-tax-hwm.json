@@ -1,0 +1,104 @@
+{
+  "notes": "Engine baseline BASE_PARAMS on the working tree at run time; seed 42.",
+  "runs": [
+    {
+      "hwmYears": 3,
+      "label": "engine groups",
+      "debtY35": 48.1,
+      "amcfOwnPct": {
+        "y10": 8.3,
+        "y20": 15.7
+      },
+      "growthTaxPctGdpY10": 3.81,
+      "grantY30Real": 1172
+    },
+    {
+      "hwmYears": 3,
+      "label": "1,000 firms, no swings",
+      "debtY35": 47.6,
+      "amcfOwnPct": {
+        "y10": 7.8,
+        "y20": 14.6
+      },
+      "growthTaxPctGdpY10": 3.78,
+      "grantY30Real": 1601
+    },
+    {
+      "hwmYears": 3,
+      "label": "1,000 firms, 31% swings",
+      "debtY35": 45.5,
+      "amcfOwnPct": {
+        "y10": 16.1,
+        "y20": 20.4
+      },
+      "growthTaxPctGdpY10": 6.21,
+      "grantY30Real": 1601
+    },
+    {
+      "hwmYears": 5,
+      "label": "engine groups",
+      "debtY35": 48.1,
+      "amcfOwnPct": {
+        "y10": 8.3,
+        "y20": 15.7
+      },
+      "growthTaxPctGdpY10": 3.81,
+      "grantY30Real": 1172
+    },
+    {
+      "hwmYears": 5,
+      "label": "1,000 firms, no swings",
+      "debtY35": 47.6,
+      "amcfOwnPct": {
+        "y10": 7.8,
+        "y20": 14.6
+      },
+      "growthTaxPctGdpY10": 3.78,
+      "grantY30Real": 1601
+    },
+    {
+      "hwmYears": 5,
+      "label": "1,000 firms, 31% swings",
+      "debtY35": 45.7,
+      "amcfOwnPct": {
+        "y10": 15.3,
+        "y20": 19.9
+      },
+      "growthTaxPctGdpY10": 5.78,
+      "grantY30Real": 1601
+    },
+    {
+      "hwmYears": 35,
+      "label": "engine groups",
+      "debtY35": 48.1,
+      "amcfOwnPct": {
+        "y10": 8.3,
+        "y20": 15.7
+      },
+      "growthTaxPctGdpY10": 3.81,
+      "grantY30Real": 1172
+    },
+    {
+      "hwmYears": 35,
+      "label": "1,000 firms, no swings",
+      "debtY35": 47.6,
+      "amcfOwnPct": {
+        "y10": 7.8,
+        "y20": 14.6
+      },
+      "growthTaxPctGdpY10": 3.78,
+      "grantY30Real": 1601
+    },
+    {
+      "hwmYears": 35,
+      "label": "1,000 firms, 31% swings",
+      "debtY35": 46.1,
+      "amcfOwnPct": {
+        "y10": 14.9,
+        "y20": 18.9
+      },
+      "growthTaxPctGdpY10": 5.29,
+      "grantY30Real": 1601
+    }
+  ]
+}

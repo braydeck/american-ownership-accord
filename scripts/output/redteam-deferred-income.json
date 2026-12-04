@@ -1,0 +1,265 @@
+{
+  "inputs": {
+    "R": 0.07,
+    "TAU": 0.82,
+    "COMMON": 0.09659999999999999
+  },
+  "runs": [
+    {
+      "label": "Engine now (0.15 on the tax bill)",
+      "eti": 0.15,
+      "rulings": false,
+      "d": 0,
+      "rho": 0.05,
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 98.3,
+        "y20": 95.1,
+        "y30": 94.7,
+        "y35": 95.1
+      },
+      "peak": 101.7,
+      "peakYear": 4
+    },
+    {
+      "label": "Rulings, 0.15, nothing postponed",
+      "eti": 0.15,
+      "rulings": true,
+      "d": 0,
+      "rho": 0.05,
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 114.1,
+        "y20": 118.9,
+        "y30": 122.4,
+        "y35": 124
+      },
+      "peak": 124,
+      "peakYear": 35
+    },
+    {
+      "label": "Rulings, 0.25, nothing postponed",
+      "eti": 0.25,
+      "rulings": true,
+      "d": 0,
+      "rho": 0.05,
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 130.6,
+        "y20": 152.3,
+        "y30": 174.5,
+        "y35": 187.1
+      },
+      "peak": 187.1,
+      "peakYear": 35
+    },
+    {
+      "label": "Rulings, 0.25, 40% postponed, 5% realized a year (central)",
+      "eti": 0.25,
+      "rulings": true,
+      "d": 0.4,
+      "rho": 0.05,
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 126,
+        "y20": 135.3,
+        "y30": 138.6,
+        "y35": 138.9
+      },
+      "peak": 139.1,
+      "peakYear": 33,
+      "lostIncomeY10PctGdp": 6.84,
+      "deferredTaxRevPctGdp": {
+        "y10": 0.86,
+        "y20": 1.49,
+        "y35": 2.06
+      },
+      "balanceY35PctGdp": 50.23,
+      "taxStillOwedY35PctGdp": 41.39
+    },
+    {
+      "label": "Central, realized only at death (3% a year)",
+      "eti": 0.25,
+      "rulings": true,
+      "d": 0.4,
+      "rho": 0.03,
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 127.7,
+        "y20": 140.9,
+        "y30": 148.9,
+        "y35": 151.7
+      },
+      "peak": 151.7,
+      "peakYear": 35,
+      "lostIncomeY10PctGdp": 6.84,
+      "deferredTaxRevPctGdp": {
+        "y10": 0.56,
+        "y20": 1.06,
+        "y35": 1.64
+      },
+      "balanceY35PctGdp": 66.93,
+      "taxStillOwedY35PctGdp": 55.15
+    },
+    {
+      "label": "Central, realized faster (10% a year)",
+      "eti": 0.25,
+      "rulings": true,
+      "d": 0.4,
+      "rho": 0.1,
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 122.6,
+        "y20": 126.1,
+        "y30": 124.6,
+        "y35": 123.2
+      },
+      "peak": 126.1,
+      "peakYear": 19,
+      "lostIncomeY10PctGdp": 6.84,
+      "deferredTaxRevPctGdp": {
+        "y10": 1.42,
+        "y20": 2.05,
+        "y35": 2.35
+      },
+      "balanceY35PctGdp": 28.42,
+      "taxStillOwedY35PctGdp": 23.42
+    },
+    {
+      "label": "Central, 25% postponed",
+      "eti": 0.25,
+      "rulings": true,
+      "d": 0.25,
+      "rho": 0.05,
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 127.7,
+        "y20": 141.6,
+        "y30": 151.7,
+        "y35": 156.2
+      },
+      "peak": 156.2,
+      "peakYear": 35,
+      "lostIncomeY10PctGdp": 6.84,
+      "deferredTaxRevPctGdp": {
+        "y10": 0.54,
+        "y20": 0.93,
+        "y35": 1.29
+      },
+      "balanceY35PctGdp": 31.47,
+      "taxStillOwedY35PctGdp": 25.93
+    },
+    {
+      "label": "Central, 55% postponed",
+      "eti": 0.25,
+      "rulings": true,
+      "d": 0.55,
+      "rho": 0.05,
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 124.4,
+        "y20": 129.1,
+        "y30": 125.9,
+        "y35": 122.6
+      },
+      "peak": 129.1,
+      "peakYear": 19,
+      "lostIncomeY10PctGdp": 6.84,
+      "deferredTaxRevPctGdp": {
+        "y10": 1.19,
+        "y20": 2.05,
+        "y35": 2.83
+      },
+      "balanceY35PctGdp": 68.9,
+      "taxStillOwedY35PctGdp": 56.77
+    },
+    {
+      "label": "Rulings, 0.15, 40% postponed (favorable)",
+      "eti": 0.15,
+      "rulings": true,
+      "d": 0.4,
+      "rho": 0.05,
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 111.1,
+        "y20": 108.5,
+        "y30": 101.9,
+        "y35": 98
+      },
+      "peak": 111.3,
+      "peakYear": 11,
+      "lostIncomeY10PctGdp": 4.48,
+      "deferredTaxRevPctGdp": {
+        "y10": 0.56,
+        "y20": 0.97,
+        "y35": 1.34
+      },
+      "balanceY35PctGdp": 32.66,
+      "taxStillOwedY35PctGdp": 26.91
+    },
+    {
+      "label": "Rulings, 0.50, 40% postponed (harsh)",
+      "eti": 0.5,
+      "rulings": true,
+      "d": 0.4,
+      "rho": 0.05,
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 149.3,
+        "y20": 179.5,
+        "y30": 205.6,
+        "y35": 219.4
+      },
+      "peak": 219.4,
+      "peakYear": 35,
+      "lostIncomeY10PctGdp": 11.13,
+      "deferredTaxRevPctGdp": {
+        "y10": 1.4,
+        "y20": 2.44,
+        "y35": 3.4
+      },
+      "balanceY35PctGdp": 82.86,
+      "taxStillOwedY35PctGdp": 68.28
+    },
+    {
+      "label": "Engine now, low growth",
+      "eti": 0.15,
+      "rulings": false,
+      "d": 0,
+      "rho": 0.05,
+      "growthCase": "low",
+      "debtToGdp": {
+        "y10": 103.3,
+        "y20": 98.7,
+        "y30": 98.4,
+        "y35": 98
+      },
+      "peak": 104.4,
+      "peakYear": 5
+    },
+    {
+      "label": "Central, low growth",
+      "eti": 0.25,
+      "rulings": true,
+      "d": 0.4,
+      "rho": 0.05,
+      "growthCase": "low",
+      "debtToGdp": {
+        "y10": 131.4,
+        "y20": 145,
+        "y30": 151.8,
+        "y35": 154
+      },
+      "peak": 154,
+      "peakYear": 35,
+      "lostIncomeY10PctGdp": 6.84,
+      "deferredTaxRevPctGdp": {
+        "y10": 0.87,
+        "y20": 1.5,
+        "y35": 2.06
+      },
+      "balanceY35PctGdp": 50.24,
+      "taxStillOwedY35PctGdp": 41.4
+    }
+  ]
+}

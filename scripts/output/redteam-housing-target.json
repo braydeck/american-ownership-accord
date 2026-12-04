@@ -1,0 +1,842 @@
+{
+  "noCost_sized": {
+    "shortageClosedYear": null,
+    "debtY35": 84.7,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": 3.4,
+      "y10": 1.1,
+      "y20": -1.3,
+      "y35": -1.8
+    },
+    "shortageM": {
+      "y5": 6.69,
+      "y10": 5.01,
+      "y35": 1.55
+    },
+    "per1000": {
+      "y5": 8.8,
+      "y10": 9.4,
+      "y20": 8.4,
+      "max": 9.7
+    },
+    "nhcStockY30M": 18.4,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 67,
+      "shortage": 33,
+      "target": 0
+    },
+    "extraConstructionWorkersM": {
+      "y5": 1.98,
+      "y10": 2.56,
+      "pctOfResPayrollY10": 77
+    },
+    "debtY35NhcOnBooks": 86,
+    "peakNhcOnBooks": 101.3
+  },
+  "noCost_12.6": {
+    "shortageClosedYear": 8,
+    "debtY35": 86.1,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": -1,
+      "y10": -8.7,
+      "y20": -22,
+      "y35": -38.5
+    },
+    "shortageM": {
+      "y5": 3.2,
+      "y10": -4.07,
+      "y35": -58.47
+    },
+    "per1000": {
+      "y5": 12.4,
+      "y10": 12.4,
+      "y20": 12.4,
+      "max": 12.4
+    },
+    "nhcStockY30M": 80.7,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 15,
+      "shortage": 1,
+      "target": 85
+    },
+    "extraConstructionWorkersM": {
+      "y5": 3.6,
+      "y10": 4.02,
+      "pctOfResPayrollY10": 120
+    },
+    "debtY35NhcOnBooks": 93.2,
+    "peakNhcOnBooks": 102.3
+  },
+  "noCost_14": {
+    "shortageClosedYear": 6,
+    "debtY35": 86.6,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": -2.8,
+      "y10": -12.9,
+      "y20": -29.4,
+      "y35": -48.3
+    },
+    "shortageM": {
+      "y5": 1.7,
+      "y10": -8.23,
+      "y35": -79.48
+    },
+    "per1000": {
+      "y5": 13.8,
+      "y10": 13.8,
+      "y20": 13.8,
+      "max": 13.8
+    },
+    "nhcStockY30M": 103.3,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 11,
+      "shortage": 0,
+      "target": 88
+    },
+    "extraConstructionWorkersM": {
+      "y5": 4.23,
+      "y10": 4.7,
+      "pctOfResPayrollY10": 141
+    },
+    "debtY35NhcOnBooks": 95.1,
+    "peakNhcOnBooks": 102.9
+  },
+  "noCost_16": {
+    "shortageClosedYear": 5,
+    "debtY35": 87.2,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": -5.3,
+      "y10": -18.6,
+      "y20": -39,
+      "y35": -60.6
+    },
+    "shortageM": {
+      "y5": -0.43,
+      "y10": -14.17,
+      "y35": -109.48
+    },
+    "per1000": {
+      "y5": 15.8,
+      "y10": 15.8,
+      "y20": 15.8,
+      "max": 15.8
+    },
+    "nhcStockY30M": 135,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 9,
+      "shortage": 0,
+      "target": 91
+    },
+    "extraConstructionWorkersM": {
+      "y5": 5.13,
+      "y10": 5.68,
+      "pctOfResPayrollY10": 170
+    },
+    "debtY35NhcOnBooks": 97.2,
+    "peakNhcOnBooks": 103.7
+  },
+  "cost_sized": {
+    "shortageClosedYear": null,
+    "debtY35": 85.9,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": 3.7,
+      "y10": 1.5,
+      "y20": -1.2,
+      "y35": -2
+    },
+    "shortageM": {
+      "y5": 6.95,
+      "y10": 5.32,
+      "y35": 1.33
+    },
+    "per1000": {
+      "y5": 8.6,
+      "y10": 9.5,
+      "y20": 8.5,
+      "max": 9.8
+    },
+    "nhcStockY30M": 34.6,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 82,
+      "shortage": 18,
+      "target": 0
+    },
+    "extraConstructionWorkersM": {
+      "y5": 1.87,
+      "y10": 2.59,
+      "pctOfResPayrollY10": 77
+    },
+    "debtY35NhcOnBooks": 89.3,
+    "peakNhcOnBooks": 101.5
+  },
+  "cost_12.6": {
+    "shortageClosedYear": 8,
+    "debtY35": 87,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": -1,
+      "y10": -8.7,
+      "y20": -22,
+      "y35": -38.5
+    },
+    "shortageM": {
+      "y5": 3.2,
+      "y10": -4.07,
+      "y35": -58.47
+    },
+    "per1000": {
+      "y5": 12.4,
+      "y10": 12.4,
+      "y20": 12.4,
+      "max": 12.4
+    },
+    "nhcStockY30M": 93.3,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 35,
+      "shortage": 1,
+      "target": 64
+    },
+    "extraConstructionWorkersM": {
+      "y5": 3.6,
+      "y10": 4.02,
+      "pctOfResPayrollY10": 120
+    },
+    "debtY35NhcOnBooks": 96.6,
+    "peakNhcOnBooks": 103.5
+  },
+  "cost_14": {
+    "shortageClosedYear": 6,
+    "debtY35": 87.3,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": -2.8,
+      "y10": -12.9,
+      "y20": -29.4,
+      "y35": -48.3
+    },
+    "shortageM": {
+      "y5": 1.7,
+      "y10": -8.23,
+      "y35": -79.48
+    },
+    "per1000": {
+      "y5": 13.8,
+      "y10": 13.8,
+      "y20": 13.8,
+      "max": 13.8
+    },
+    "nhcStockY30M": 113.5,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 30,
+      "shortage": 0,
+      "target": 70
+    },
+    "extraConstructionWorkersM": {
+      "y5": 4.23,
+      "y10": 4.7,
+      "pctOfResPayrollY10": 141
+    },
+    "debtY35NhcOnBooks": 97.5,
+    "peakNhcOnBooks": 104.7
+  },
+  "cost_16": {
+    "shortageClosedYear": 5,
+    "debtY35": 87.6,
+    "peak": 100.8,
+    "rentPct": {
+      "y5": -5.3,
+      "y10": -18.6,
+      "y20": -39,
+      "y35": -60.6
+    },
+    "shortageM": {
+      "y5": -0.43,
+      "y10": -14.17,
+      "y35": -109.48
+    },
+    "per1000": {
+      "y5": 15.8,
+      "y10": 15.8,
+      "y20": 15.8,
+      "max": 15.8
+    },
+    "nhcStockY30M": 141.4,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 25,
+      "shortage": 0,
+      "target": 75
+    },
+    "extraConstructionWorkersM": {
+      "y5": 5.13,
+      "y10": 5.68,
+      "pctOfResPayrollY10": 170
+    },
+    "debtY35NhcOnBooks": 96.9,
+    "peakNhcOnBooks": 107.4
+  },
+  "front_noCost_12.6": {
+    "shortageClosedYear": 8,
+    "debtY35": 84.8,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": -1,
+      "y10": -5.1,
+      "y20": -4.6,
+      "y35": -3.9
+    },
+    "shortageM": {
+      "y5": 3.2,
+      "y10": -0.66,
+      "y35": -1.18
+    },
+    "per1000": {
+      "y5": 12.4,
+      "y10": 8.1,
+      "y20": 7.7,
+      "max": 12.4
+    },
+    "nhcStockY30M": 25.9,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 53,
+      "shortage": 3,
+      "target": 44
+    },
+    "extraConstructionWorkersM": {
+      "y5": 3.6,
+      "y10": 1.89,
+      "pctOfResPayrollY10": 57
+    },
+    "debtY35NhcOnBooks": 85.7,
+    "peakNhcOnBooks": 102.3
+  },
+  "front_noCost_14": {
+    "shortageClosedYear": 6,
+    "debtY35": 84.8,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": -2.8,
+      "y10": -6,
+      "y20": -6.1,
+      "y35": -3.1
+    },
+    "shortageM": {
+      "y5": 1.7,
+      "y10": -1.51,
+      "y35": -0.16
+    },
+    "per1000": {
+      "y5": 13.8,
+      "y10": 8,
+      "y20": 13.8,
+      "max": 13.8
+    },
+    "nhcStockY30M": 25.3,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 54,
+      "shortage": 2,
+      "target": 44
+    },
+    "extraConstructionWorkersM": {
+      "y5": 4.23,
+      "y10": 1.85,
+      "pctOfResPayrollY10": 55
+    },
+    "debtY35NhcOnBooks": 85.6,
+    "peakNhcOnBooks": 102.9
+  },
+  "front_noCost_16": {
+    "shortageClosedYear": 5,
+    "debtY35": 84.9,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": -5.3,
+      "y10": -6.7,
+      "y20": -4,
+      "y35": -4.1
+    },
+    "shortageM": {
+      "y5": -0.43,
+      "y10": -2.15,
+      "y35": -1.57
+    },
+    "per1000": {
+      "y5": 15.8,
+      "y10": 7.9,
+      "y20": 7.8,
+      "max": 15.8
+    },
+    "nhcStockY30M": 27.3,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 50,
+      "shortage": 2,
+      "target": 48
+    },
+    "extraConstructionWorkersM": {
+      "y5": 5.13,
+      "y10": 1.82,
+      "pctOfResPayrollY10": 55
+    },
+    "debtY35NhcOnBooks": 85.8,
+    "peakNhcOnBooks": 103.7
+  },
+  "front_cost_12.6": {
+    "shortageClosedYear": 8,
+    "debtY35": 86.1,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": -1,
+      "y10": -5.3,
+      "y20": -5.4,
+      "y35": -3.3
+    },
+    "shortageM": {
+      "y5": 3.2,
+      "y10": -0.79,
+      "y35": -0.43
+    },
+    "per1000": {
+      "y5": 12.4,
+      "y10": 8.2,
+      "y20": 7.8,
+      "max": 12.4
+    },
+    "nhcStockY30M": 39.2,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 75,
+      "shortage": 2,
+      "target": 23
+    },
+    "extraConstructionWorkersM": {
+      "y5": 3.6,
+      "y10": 1.97,
+      "pctOfResPayrollY10": 59
+    },
+    "debtY35NhcOnBooks": 88.4,
+    "peakNhcOnBooks": 103.5
+  },
+  "front_cost_14": {
+    "shortageClosedYear": 6,
+    "debtY35": 86.1,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": -2.8,
+      "y10": -6.2,
+      "y20": -4.2,
+      "y35": -4.7
+    },
+    "shortageM": {
+      "y5": 1.7,
+      "y10": -1.67,
+      "y35": -2.3
+    },
+    "per1000": {
+      "y5": 13.8,
+      "y10": 8.2,
+      "y20": 7.9,
+      "max": 13.8
+    },
+    "nhcStockY30M": 41.5,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 71,
+      "shortage": 1,
+      "target": 27
+    },
+    "extraConstructionWorkersM": {
+      "y5": 4.23,
+      "y10": 1.95,
+      "pctOfResPayrollY10": 58
+    },
+    "debtY35NhcOnBooks": 88.8,
+    "peakNhcOnBooks": 104.6
+  },
+  "front_cost_16": {
+    "shortageClosedYear": 5,
+    "debtY35": 86.1,
+    "peak": 100.8,
+    "rentPct": {
+      "y5": -5.3,
+      "y10": -6.9,
+      "y20": -4.7,
+      "y35": -6.3
+    },
+    "shortageM": {
+      "y5": -0.43,
+      "y10": -2.31,
+      "y35": -4.51
+    },
+    "per1000": {
+      "y5": 15.8,
+      "y10": 8.2,
+      "y20": 7.9,
+      "max": 15.8
+    },
+    "nhcStockY30M": 38.6,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 68,
+      "shortage": 1,
+      "target": 31
+    },
+    "extraConstructionWorkersM": {
+      "y5": 5.13,
+      "y10": 1.93,
+      "pctOfResPayrollY10": 58
+    },
+    "debtY35NhcOnBooks": 89.4,
+    "peakNhcOnBooks": 105.6
+  },
+  "front_cost_14_surplus2M": {
+    "shortageClosedYear": 6,
+    "debtY35": 86.2,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": -2.8,
+      "y10": -8.4,
+      "y20": -5.8,
+      "y35": -5.3
+    },
+    "shortageM": {
+      "y5": 1.7,
+      "y10": -3.81,
+      "y35": -3.12
+    },
+    "per1000": {
+      "y5": 13.8,
+      "y10": 8.1,
+      "y20": 7.8,
+      "max": 13.8
+    },
+    "nhcStockY30M": 43.4,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 69,
+      "shortage": 1,
+      "target": 30
+    },
+    "extraConstructionWorkersM": {
+      "y5": 4.23,
+      "y10": 1.88,
+      "pctOfResPayrollY10": 56
+    },
+    "debtY35NhcOnBooks": 88.4,
+    "peakNhcOnBooks": 104.7
+  },
+  "front_cost_14_surplus4M": {
+    "shortageClosedYear": 6,
+    "debtY35": 86.2,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": -2.8,
+      "y10": -10.7,
+      "y20": -7.3,
+      "y35": -6.1
+    },
+    "shortageM": {
+      "y5": 1.7,
+      "y10": -5.99,
+      "y35": -4.3
+    },
+    "per1000": {
+      "y5": 13.8,
+      "y10": 13.8,
+      "y20": 7.7,
+      "max": 13.8
+    },
+    "nhcStockY30M": 45.6,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 66,
+      "shortage": 1,
+      "target": 33
+    },
+    "extraConstructionWorkersM": {
+      "y5": 4.23,
+      "y10": 4.7,
+      "pctOfResPayrollY10": 141
+    },
+    "debtY35NhcOnBooks": 88.6,
+    "peakNhcOnBooks": 104.7
+  },
+  "ruled_noCost_lvtRent0.0": {
+    "shortageClosedYear": 6,
+    "debtY35": 85,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": -2.8,
+      "y10": -8.2,
+      "y20": -7.3,
+      "y35": -5.9
+    },
+    "shortageM": {
+      "y5": 1.7,
+      "y10": -3.63,
+      "y35": -3.97
+    },
+    "per1000": {
+      "y5": 13.8,
+      "y10": 7.8,
+      "y20": 7.5,
+      "max": 13.8
+    },
+    "nhcStockY30M": 31,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 45,
+      "shortage": 2,
+      "target": 53
+    },
+    "extraConstructionWorkersM": {
+      "y5": 4.23,
+      "y10": 1.76,
+      "pctOfResPayrollY10": 52
+    },
+    "debtY35NhcOnBooks": 86.1,
+    "peakNhcOnBooks": 102.9
+  },
+  "ruled_noCost_lvtRent2.4": {
+    "shortageClosedYear": 6,
+    "debtY35": 88.6,
+    "peak": 100.6,
+    "rentPct": {
+      "y5": -2.8,
+      "y10": -8.2,
+      "y20": -7.3,
+      "y35": -5.9
+    },
+    "shortageM": {
+      "y5": 1.7,
+      "y10": -3.63,
+      "y35": -3.97
+    },
+    "per1000": {
+      "y5": 13.8,
+      "y10": 7.8,
+      "y20": 7.5,
+      "max": 13.8
+    },
+    "nhcStockY30M": 31,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 45,
+      "shortage": 2,
+      "target": 53
+    },
+    "extraConstructionWorkersM": {
+      "y5": 4.23,
+      "y10": 1.76,
+      "pctOfResPayrollY10": 52
+    },
+    "debtY35NhcOnBooks": 89.4,
+    "peakNhcOnBooks": 102.9
+  },
+  "ruled_cost_lvtRent0.0": {
+    "shortageClosedYear": 6,
+    "debtY35": 86.2,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": -2.8,
+      "y10": -8.4,
+      "y20": -5.8,
+      "y35": -5.3
+    },
+    "shortageM": {
+      "y5": 1.7,
+      "y10": -3.81,
+      "y35": -3.12
+    },
+    "per1000": {
+      "y5": 13.8,
+      "y10": 8.1,
+      "y20": 7.8,
+      "max": 13.8
+    },
+    "nhcStockY30M": 43.4,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 69,
+      "shortage": 1,
+      "target": 30
+    },
+    "extraConstructionWorkersM": {
+      "y5": 4.23,
+      "y10": 1.88,
+      "pctOfResPayrollY10": 56
+    },
+    "debtY35NhcOnBooks": 88.4,
+    "peakNhcOnBooks": 104.7
+  },
+  "ruled_cost_lvtRent2.4": {
+    "shortageClosedYear": 6,
+    "debtY35": 89.8,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": -2.8,
+      "y10": -8.4,
+      "y20": -5.8,
+      "y35": -5.3
+    },
+    "shortageM": {
+      "y5": 1.7,
+      "y10": -3.81,
+      "y35": -3.12
+    },
+    "per1000": {
+      "y5": 13.8,
+      "y10": 8.1,
+      "y20": 7.8,
+      "max": 13.8
+    },
+    "nhcStockY30M": 43.4,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 69,
+      "shortage": 1,
+      "target": 30
+    },
+    "extraConstructionWorkersM": {
+      "y5": 4.23,
+      "y10": 1.88,
+      "pctOfResPayrollY10": 56
+    },
+    "debtY35NhcOnBooks": 91.6,
+    "peakNhcOnBooks": 105
+  },
+  "sized_cost_lvtRent1.0": {
+    "shortageClosedYear": null,
+    "debtY35": 86.1,
+    "peak": 100.6,
+    "rentPct": {
+      "y5": 3.7,
+      "y10": 1.5,
+      "y20": -1.2,
+      "y35": -2
+    },
+    "shortageM": {
+      "y5": 6.95,
+      "y10": 5.32,
+      "y35": 1.33
+    },
+    "per1000": {
+      "y5": 8.6,
+      "y10": 9.5,
+      "y20": 8.5,
+      "max": 9.8
+    },
+    "nhcStockY30M": 34.6,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 82,
+      "shortage": 18,
+      "target": 0
+    },
+    "extraConstructionWorkersM": {
+      "y5": 1.87,
+      "y10": 2.59,
+      "pctOfResPayrollY10": 77
+    },
+    "debtY35NhcOnBooks": 89.6,
+    "peakNhcOnBooks": 101.4
+  },
+  "front_cost_14_lvtRent1.0": {
+    "shortageClosedYear": 6,
+    "debtY35": 87.2,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": -2.8,
+      "y10": -6.2,
+      "y20": -4.2,
+      "y35": -4.7
+    },
+    "shortageM": {
+      "y5": 1.7,
+      "y10": -1.67,
+      "y35": -2.3
+    },
+    "per1000": {
+      "y5": 13.8,
+      "y10": 8.2,
+      "y20": 7.9,
+      "max": 13.8
+    },
+    "nhcStockY30M": 41.5,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 71,
+      "shortage": 1,
+      "target": 27
+    },
+    "extraConstructionWorkersM": {
+      "y5": 4.23,
+      "y10": 1.95,
+      "pctOfResPayrollY10": 58
+    },
+    "debtY35NhcOnBooks": 89.9,
+    "peakNhcOnBooks": 104.7
+  },
+  "sized_cost_lvtRent2.4": {
+    "shortageClosedYear": null,
+    "debtY35": 86.1,
+    "peak": 100.4,
+    "rentPct": {
+      "y5": 3.7,
+      "y10": 1.5,
+      "y20": -1.2,
+      "y35": -2
+    },
+    "shortageM": {
+      "y5": 6.95,
+      "y10": 5.32,
+      "y35": 1.33
+    },
+    "per1000": {
+      "y5": 8.6,
+      "y10": 9.5,
+      "y20": 8.5,
+      "max": 9.8
+    },
+    "nhcStockY30M": 34.6,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 82,
+      "shortage": 18,
+      "target": 0
+    },
+    "extraConstructionWorkersM": {
+      "y5": 1.87,
+      "y10": 2.59,
+      "pctOfResPayrollY10": 77
+    },
+    "debtY35NhcOnBooks": 89.6,
+    "peakNhcOnBooks": 101.2
+  },
+  "front_cost_14_lvtRent2.4": {
+    "shortageClosedYear": 6,
+    "debtY35": 88.8,
+    "peak": 100.7,
+    "rentPct": {
+      "y5": -2.8,
+      "y10": -6.2,
+      "y20": -4.2,
+      "y35": -4.7
+    },
+    "shortageM": {
+      "y5": 1.7,
+      "y10": -1.67,
+      "y35": -2.3
+    },
+    "per1000": {
+      "y5": 13.8,
+      "y10": 8.2,
+      "y20": 7.9,
+      "max": 13.8
+    },
+    "nhcStockY30M": 41.5,
+    "nhcShareYears1to35Pct": {
+      "newHouseholds": 71,
+      "shortage": 1,
+      "target": 27
+    },
+    "extraConstructionWorkersM": {
+      "y5": 4.23,
+      "y10": 1.95,
+      "pctOfResPayrollY10": 58
+    },
+    "debtY35NhcOnBooks": 91.1,
+    "peakNhcOnBooks": 104.8
+  }
+}

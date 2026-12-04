@@ -1,0 +1,193 @@
+{
+  "generated": "2026-11-30",
+  "params": "BASE_PARAMS, recessionYear 0 (normal growth), 35 years",
+  "results": [
+    {
+      "key": "engine",
+      "label": "Engine as is (average output from arrival)",
+      "debt": {
+        "y10": 96.8,
+        "y30": 90.7,
+        "y35": 90.6,
+        "peak": 100.7,
+        "peakYear": 4
+      },
+      "immLevel": {
+        "y10": 1.1239,
+        "y30": 1.4032,
+        "y35": 1.4802
+      },
+      "gdpPerCapIdx": {
+        "y10": 1.2221,
+        "y30": 1.8629,
+        "y35": 2.0677
+      },
+      "totalRevPctGdp": {
+        "y10": 30.07,
+        "y35": 27.68
+      }
+    },
+    {
+      "key": "lrCentral",
+      "label": "Lit review central, all points-selected from abroad: g 0.30, T 10",
+      "debt": {
+        "y10": 100.4,
+        "y30": 97.8,
+        "y35": 97.4,
+        "peak": 102.6,
+        "peakYear": 5
+      },
+      "immLevel": {
+        "y10": 1.103,
+        "y30": 1.3769,
+        "y35": 1.4526
+      },
+      "gdpPerCapIdx": {
+        "y10": 1.199,
+        "y30": 1.8277,
+        "y35": 2.0286
+      },
+      "totalRevPctGdp": {
+        "y10": 30.23,
+        "y35": 27.8
+      }
+    },
+    {
+      "key": "tradesAbroad",
+      "label": "Trades and health selected abroad: start 0.65, reach 1.0 at Year 10",
+      "debt": {
+        "y10": 101.1,
+        "y30": 98.2,
+        "y35": 97.1,
+        "peak": 103,
+        "peakYear": 5
+      },
+      "immLevel": {
+        "y10": 1.0995,
+        "y30": 1.3727,
+        "y35": 1.448
+      },
+      "gdpPerCapIdx": {
+        "y10": 1.1952,
+        "y30": 1.8217,
+        "y35": 2.0219
+      },
+      "totalRevPctGdp": {
+        "y10": 30.26,
+        "y35": 27.82
+      }
+    },
+    {
+      "key": "tradesPlateau",
+      "label": "Trades and health selected abroad, plateau: start 0.65, reach 0.95 at Year 10, then 0.95",
+      "debt": {
+        "y10": 101.6,
+        "y30": 99.1,
+        "y35": 98.3,
+        "peak": 103,
+        "peakYear": 5
+      },
+      "immLevel": {
+        "y10": 1.0968,
+        "y30": 1.3569,
+        "y35": 1.4285
+      },
+      "gdpPerCapIdx": {
+        "y10": 1.1922,
+        "y30": 1.8006,
+        "y35": 1.9947
+      },
+      "totalRevPctGdp": {
+        "y10": 30.28,
+        "y35": 27.9
+      }
+    },
+    {
+      "key": "halfJobOffer",
+      "label": "Half with a US job offer or license before arrival (no gap), half trades abroad",
+      "debt": {
+        "y10": 98.5,
+        "y30": 95.7,
+        "y35": 96.4,
+        "peak": 101.7,
+        "peakYear": 4
+      },
+      "immLevel": {
+        "y10": 1.1117,
+        "y30": 1.3879,
+        "y35": 1.4641
+      },
+      "gdpPerCapIdx": {
+        "y10": 1.2087,
+        "y30": 1.8424,
+        "y35": 2.045
+      },
+      "totalRevPctGdp": {
+        "y10": 30.17,
+        "y35": 27.75
+      }
+    },
+    {
+      "key": "lrOptimistic",
+      "label": "Most with a job offer or US work history: g 0.10, T 5",
+      "debt": {
+        "y10": 97.3,
+        "y30": 92.2,
+        "y35": 92.4,
+        "peak": 101.2,
+        "peakYear": 4
+      },
+      "immLevel": {
+        "y10": 1.12,
+        "y30": 1.3983,
+        "y35": 1.475
+      },
+      "gdpPerCapIdx": {
+        "y10": 1.2178,
+        "y30": 1.8564,
+        "y35": 2.0604
+      },
+      "totalRevPctGdp": {
+        "y10": 30.1,
+        "y35": 27.7
+      }
+    }
+  ],
+  "rampAverages": [
+    {
+      "key": "lrCentral",
+      "y10": 0.831,
+      "y20": 0.909,
+      "y30": 0.935,
+      "y35": 0.942
+    },
+    {
+      "key": "tradesAbroad",
+      "y10": 0.803,
+      "y20": 0.894,
+      "y30": 0.924,
+      "y35": 0.933
+    },
+    {
+      "key": "tradesPlateau",
+      "y10": 0.781,
+      "y20": 0.859,
+      "y30": 0.885,
+      "y35": 0.892
+    },
+    {
+      "key": "halfJobOffer",
+      "y10": 0.901,
+      "y20": 0.947,
+      "y30": 0.962,
+      "y35": 0.966
+    },
+    {
+      "key": "lrOptimistic",
+      "y10": 0.969,
+      "y20": 0.983,
+      "y30": 0.988,
+      "y35": 0.989
+    }
+  ]
+}

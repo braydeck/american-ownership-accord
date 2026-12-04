@@ -1,0 +1,365 @@
+{
+  "notes": "Engine baseline is BASE_PARAMS on the working tree of 2026-12-04 at run time. Sizes are differences from the engine row in the same growth case.",
+  "runs": [
+    {
+      "label": "engine",
+      "growthCase": "central",
+      "inflation": 0.025,
+      "debt": {
+        "y10": 94.5,
+        "y20": 77.2,
+        "y35": 48.1
+      },
+      "peak": 100.8,
+      "realGdpGrowthPct": {
+        "y2": 3.3,
+        "y5": 3.6,
+        "y10": 3.8,
+        "y15": 3.7,
+        "y20": 3.7,
+        "y30": 3.6,
+        "y35": 3.6
+      },
+      "realGdpGrowthAvgY2_20": 3.65,
+      "evGdp": {
+        "y1": 3.48,
+        "y20": 3.48
+      },
+      "growthTaxPctGdp": {
+        "y2": 3.5,
+        "y10": 3.81,
+        "y20": 3.1,
+        "y30": 2.29
+      },
+      "amcfOwnPct": {
+        "y10": 8.3,
+        "y20": 15.7,
+        "y35": 19.4
+      },
+      "amcfAtCapYear": ">35",
+      "fundNavPctGdp35": 67.69,
+      "unitSalePctGdp": {
+        "y10": 0.14,
+        "y20": 0.27
+      },
+      "grantY30Real": 1172,
+      "takeOfTotalReturnY10": 13.1,
+      "split20": {
+        "inflationShareOfRise": 39.9,
+        "realShareOfRise": 60.1,
+        "creditShareOfReal": 22.4,
+        "inflationShareOfBaseAfterCredit": 46.1,
+        "growthTaxOverGrossBase": 99.4
+      },
+      "split35": {
+        "inflationShareOfRise": 40.1,
+        "realShareOfRise": 59.9,
+        "creditShareOfReal": 22.6,
+        "inflationShareOfBaseAfterCredit": 46.3,
+        "growthTaxOverGrossBase": 74.5
+      }
+    },
+    {
+      "label": "credit scaled to real growth",
+      "growthCase": "central",
+      "inflation": 0.025,
+      "debt": {
+        "y10": 94.5,
+        "y20": 77.5,
+        "y35": 48.4
+      },
+      "peak": 100.7,
+      "realGdpGrowthPct": {
+        "y2": 3.3,
+        "y5": 3.6,
+        "y10": 3.8,
+        "y15": 3.7,
+        "y20": 3.7,
+        "y30": 3.6,
+        "y35": 3.6
+      },
+      "realGdpGrowthAvgY2_20": 3.65,
+      "evGdp": {
+        "y1": 3.48,
+        "y20": 3.48
+      },
+      "growthTaxPctGdp": {
+        "y2": 3.34,
+        "y10": 3.54,
+        "y20": 3.52,
+        "y30": 2.15
+      },
+      "amcfOwnPct": {
+        "y10": 7.8,
+        "y20": 15.1,
+        "y35": 19.2
+      },
+      "amcfAtCapYear": ">35",
+      "fundNavPctGdp35": 66.73,
+      "unitSalePctGdp": {
+        "y10": 0.13,
+        "y20": 0.26
+      },
+      "grantY30Real": 1137,
+      "takeOfTotalReturnY10": 13.1,
+      "split20": {
+        "inflationShareOfRise": 39.9,
+        "realShareOfRise": 60.1,
+        "creditShareOfReal": 33,
+        "inflationShareOfBaseAfterCredit": 49.8,
+        "growthTaxOverGrossBase": 101.7
+      },
+      "split35": {
+        "inflationShareOfRise": 40.1,
+        "realShareOfRise": 59.9,
+        "creditShareOfReal": 33,
+        "inflationShareOfBaseAfterCredit": 49.9,
+        "growthTaxOverGrossBase": 78.1
+      }
+    },
+    {
+      "label": "engine",
+      "growthCase": "low",
+      "inflation": 0.025,
+      "debt": {
+        "y10": 99.2,
+        "y20": 85.3,
+        "y35": 57.7
+      },
+      "peak": 103,
+      "realGdpGrowthPct": {
+        "y2": 2.8,
+        "y5": 3.5,
+        "y10": 3.6,
+        "y15": 3.7,
+        "y20": 3.7,
+        "y30": 3.7,
+        "y35": 3.6
+      },
+      "realGdpGrowthAvgY2_20": 3.56,
+      "evGdp": {
+        "y1": 3.48,
+        "y20": 3.48
+      },
+      "growthTaxPctGdp": {
+        "y2": 3.25,
+        "y10": 3.73,
+        "y20": 3.13,
+        "y30": 2.3
+      },
+      "amcfOwnPct": {
+        "y10": 8,
+        "y20": 15.5,
+        "y35": 19.4
+      },
+      "amcfAtCapYear": ">35",
+      "fundNavPctGdp35": 67.52,
+      "unitSalePctGdp": {
+        "y10": 0.13,
+        "y20": 0.27
+      },
+      "grantY30Real": 1147,
+      "takeOfTotalReturnY10": 13,
+      "split20": {
+        "inflationShareOfRise": 40.2,
+        "realShareOfRise": 59.8,
+        "creditShareOfReal": 22.7,
+        "inflationShareOfBaseAfterCredit": 46.6,
+        "growthTaxOverGrossBase": 99.5
+      },
+      "split35": {
+        "inflationShareOfRise": 40,
+        "realShareOfRise": 60,
+        "creditShareOfReal": 22.5,
+        "inflationShareOfBaseAfterCredit": 46.3,
+        "growthTaxOverGrossBase": 74.7
+      }
+    },
+    {
+      "label": "credit scaled to real growth",
+      "growthCase": "low",
+      "inflation": 0.025,
+      "debt": {
+        "y10": 99.3,
+        "y20": 85.5,
+        "y35": 58
+      },
+      "peak": 103,
+      "realGdpGrowthPct": {
+        "y2": 2.8,
+        "y5": 3.5,
+        "y10": 3.6,
+        "y15": 3.7,
+        "y20": 3.7,
+        "y30": 3.7,
+        "y35": 3.6
+      },
+      "realGdpGrowthAvgY2_20": 3.56,
+      "evGdp": {
+        "y1": 3.48,
+        "y20": 3.48
+      },
+      "growthTaxPctGdp": {
+        "y2": 3.19,
+        "y10": 3.5,
+        "y20": 3.55,
+        "y30": 2.15
+      },
+      "amcfOwnPct": {
+        "y10": 7.6,
+        "y20": 15,
+        "y35": 19.1
+      },
+      "amcfAtCapYear": ">35",
+      "fundNavPctGdp35": 66.63,
+      "unitSalePctGdp": {
+        "y10": 0.13,
+        "y20": 0.26
+      },
+      "grantY30Real": 1113,
+      "takeOfTotalReturnY10": 13,
+      "split20": {
+        "inflationShareOfRise": 40.2,
+        "realShareOfRise": 59.8,
+        "creditShareOfReal": 33,
+        "inflationShareOfBaseAfterCredit": 50.1,
+        "growthTaxOverGrossBase": 101.8
+      },
+      "split35": {
+        "inflationShareOfRise": 40,
+        "realShareOfRise": 60,
+        "creditShareOfReal": 33,
+        "inflationShareOfBaseAfterCredit": 49.9,
+        "growthTaxOverGrossBase": 78.4
+      }
+    },
+    {
+      "label": "inflation 1.5%",
+      "growthCase": "central",
+      "inflation": 0.015,
+      "debt": {
+        "y10": 102.5,
+        "y20": 93,
+        "y35": 66.9
+      },
+      "peak": 104.8,
+      "realGdpGrowthPct": {
+        "y2": 3.3,
+        "y5": 3.6,
+        "y10": 3.7,
+        "y15": 3.7,
+        "y20": 3.7,
+        "y30": 3.6,
+        "y35": 3.6
+      },
+      "realGdpGrowthAvgY2_20": 3.65,
+      "evGdp": {
+        "y1": 3.48,
+        "y20": 3.48
+      },
+      "growthTaxPctGdp": {
+        "y2": 2.94,
+        "y10": 3.21,
+        "y20": 3.17,
+        "y30": 2.16
+      },
+      "amcfOwnPct": {
+        "y10": 7,
+        "y20": 13.8,
+        "y35": 18.5
+      },
+      "amcfAtCapYear": ">35",
+      "fundNavPctGdp35": 64.55,
+      "unitSalePctGdp": {
+        "y10": 0.13,
+        "y20": 0.25
+      },
+      "grantY30Real": 1180,
+      "takeOfTotalReturnY10": 12.1,
+      "split20": {
+        "inflationShareOfRise": 28.7,
+        "realShareOfRise": 71.3,
+        "creditShareOfReal": 22.5,
+        "inflationShareOfBaseAfterCredit": 34.2,
+        "growthTaxOverGrossBase": 103.7
+      },
+      "split35": {
+        "inflationShareOfRise": 28.8,
+        "realShareOfRise": 71.2,
+        "creditShareOfReal": 22.6,
+        "inflationShareOfBaseAfterCredit": 34.3,
+        "growthTaxOverGrossBase": 85.4
+      }
+    },
+    {
+      "label": "inflation 3.5%",
+      "growthCase": "central",
+      "inflation": 0.035,
+      "debt": {
+        "y10": 85.8,
+        "y20": 63.6,
+        "y35": 36.2
+      },
+      "peak": 98.7,
+      "realGdpGrowthPct": {
+        "y2": 3.3,
+        "y5": 3.6,
+        "y10": 3.7,
+        "y15": 3.7,
+        "y20": 3.7,
+        "y30": 3.6,
+        "y35": 3.6
+      },
+      "realGdpGrowthAvgY2_20": 3.65,
+      "evGdp": {
+        "y1": 3.48,
+        "y20": 3.48
+      },
+      "growthTaxPctGdp": {
+        "y2": 4.12,
+        "y10": 4.45,
+        "y20": 3.05,
+        "y30": 2.43
+      },
+      "amcfOwnPct": {
+        "y10": 9.7,
+        "y20": 17.3,
+        "y35": 20.1
+      },
+      "amcfAtCapYear": ">35",
+      "fundNavPctGdp35": 70.19,
+      "unitSalePctGdp": {
+        "y10": 0.19,
+        "y20": 0.28
+      },
+      "grantY30Real": 1123,
+      "takeOfTotalReturnY10": 13.9,
+      "split20": {
+        "inflationShareOfRise": 47.9,
+        "realShareOfRise": 52.1,
+        "creditShareOfReal": 22.4,
+        "inflationShareOfBaseAfterCredit": 54.2,
+        "growthTaxOverGrossBase": 91.8
+      },
+      "split35": {
+        "inflationShareOfRise": 48.1,
+        "realShareOfRise": 51.9,
+        "creditShareOfReal": 22.6,
+        "inflationShareOfBaseAfterCredit": 54.5,
+        "growthTaxOverGrossBase": 65.9
+      }
+    }
+  ],
+  "growthTaxShareOfInflationEffect": {
+    "inflation 1.5%": {
+      "y35DebtChangeAll": 18.8,
+      "withoutGrowthTax": 22.8,
+      "growthTaxPart": -4
+    },
+    "inflation 3.5%": {
+      "y35DebtChangeAll": -11.9,
+      "withoutGrowthTax": -13.8,
+      "growthTaxPart": 1.9
+    }
+  }
+}

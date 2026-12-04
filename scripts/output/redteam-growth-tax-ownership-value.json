@@ -1,0 +1,757 @@
+{
+  "notes": "Ruled 4.1 equity basis on the working tree at run time. d* fields are differences from the 4.1-basis run in the same growth case.",
+  "cases": {
+    "central": {
+      "base": {
+        "debt": {
+          "y10": 94.1,
+          "y20": 77,
+          "y35": 48.2,
+          "peak": 100.7,
+          "peakYear": 3
+        },
+        "amcfPct": {
+          "y10": 9.6,
+          "y20": 16.8,
+          "y35": 19.7
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 3.6,
+          "y10": 3.7
+        },
+        "evPctGdp": {
+          "y10": 338.3,
+          "y35": 338.3
+        }
+      },
+      "SWF discount, AMCF stake": {
+        "debt": {
+          "y10": 94.2,
+          "y20": 77.1,
+          "y35": 48.5,
+          "peak": 100.7,
+          "peakYear": 3
+        },
+        "amcfPct": {
+          "y10": 9.4,
+          "y20": 16.6,
+          "y35": 19.7
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 3.49,
+          "y10": 3.56
+        },
+        "evPctGdp": {
+          "y10": 333.9,
+          "y35": 328.1
+        },
+        "dY35": 0.3,
+        "dPeak": 0,
+        "dY20": 0.1
+      },
+      "Labor voice linear, price only": {
+        "debt": {
+          "y10": 95.3,
+          "y20": 80,
+          "y35": 52.2,
+          "peak": 100.9,
+          "peakYear": 4
+        },
+        "amcfPct": {
+          "y10": 5.6,
+          "y20": 13.7,
+          "y35": 19
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 0.64,
+          "y10": 2.36
+        },
+        "evPctGdp": {
+          "y10": 232.9,
+          "y35": 214.5
+        },
+        "dY35": 4,
+        "dPeak": 0.2,
+        "dY20": 3
+      },
+      "Labor voice linear, price and payouts": {
+        "debt": {
+          "y10": 95.7,
+          "y20": 80.7,
+          "y35": 54,
+          "peak": 101,
+          "peakYear": 4
+        },
+        "amcfPct": {
+          "y10": 5.6,
+          "y20": 13.7,
+          "y35": 19
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 0.64,
+          "y10": 2.36
+        },
+        "evPctGdp": {
+          "y10": 232.9,
+          "y35": 214.5
+        },
+        "dY35": 5.8,
+        "dPeak": 0.3,
+        "dY20": 3.7
+      },
+      "Labor voice indicator, price only": {
+        "debt": {
+          "y10": 94.9,
+          "y20": 78.8,
+          "y35": 50.5,
+          "peak": 100.8,
+          "peakYear": 3
+        },
+        "amcfPct": {
+          "y10": 6.8,
+          "y20": 15.1,
+          "y35": 19.3
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 1.14,
+          "y10": 2.94
+        },
+        "evPctGdp": {
+          "y10": 268.8,
+          "y35": 268.8
+        },
+        "dY35": 2.3,
+        "dPeak": 0.1,
+        "dY20": 1.8
+      },
+      "Labor voice indicator, price and payouts": {
+        "debt": {
+          "y10": 95.1,
+          "y20": 79.3,
+          "y35": 51.9,
+          "peak": 100.9,
+          "peakYear": 4
+        },
+        "amcfPct": {
+          "y10": 6.8,
+          "y20": 15.1,
+          "y35": 19.3
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 1.14,
+          "y10": 2.94
+        },
+        "evPctGdp": {
+          "y10": 268.8,
+          "y35": 268.8
+        },
+        "dY35": 3.7,
+        "dPeak": 0.2,
+        "dY20": 2.3
+      },
+      "SWF + labor indicator, price only": {
+        "debt": {
+          "y10": 94.9,
+          "y20": 78.9,
+          "y35": 50.7,
+          "peak": 100.8,
+          "peakYear": 3
+        },
+        "amcfPct": {
+          "y10": 6.7,
+          "y20": 14.9,
+          "y35": 19.3
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 1.12,
+          "y10": 2.84
+        },
+        "evPctGdp": {
+          "y10": 266.4,
+          "y35": 260.8
+        },
+        "dY35": 2.5,
+        "dPeak": 0.1,
+        "dY20": 1.9
+      },
+      "Labor voice indicator, priced at enactment": {
+        "debt": {
+          "y10": 94.8,
+          "y20": 78.6,
+          "y35": 50.2,
+          "peak": 100.9,
+          "peakYear": 3
+        },
+        "amcfPct": {
+          "y10": 7.6,
+          "y20": 15.8,
+          "y35": 19.6
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 2.86,
+          "y10": 2.94
+        },
+        "evPctGdp": {
+          "y10": 268.8,
+          "y35": 268.8
+        },
+        "dY35": 2,
+        "dPeak": 0.2,
+        "dY20": 1.6
+      },
+      "Labor productivity, GDP": {
+        "debt": {
+          "y10": 117.1,
+          "y20": 116.6,
+          "y35": 105,
+          "peak": 118.1,
+          "peakYear": 13
+        },
+        "amcfPct": {
+          "y10": 8.4,
+          "y20": 16,
+          "y35": 19.5
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 2.62,
+          "y10": 3.62
+        },
+        "evPctGdp": {
+          "y10": 338.3,
+          "y35": 338.3
+        },
+        "dY35": 56.8,
+        "dPeak": 17.4,
+        "dY20": 39.6
+      },
+      "Codetermination productivity +2%, GDP": {
+        "debt": {
+          "y10": 90.4,
+          "y20": 70.6,
+          "y35": 39.9,
+          "peak": 100.1,
+          "peakYear": 2
+        },
+        "amcfPct": {
+          "y10": 9.9,
+          "y20": 16.9,
+          "y35": 19.7
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 3.77,
+          "y10": 3.7
+        },
+        "evPctGdp": {
+          "y10": 338.3,
+          "y35": 338.3
+        },
+        "dY35": -8.3,
+        "dPeak": -0.6,
+        "dY20": -6.4
+      },
+      "Year-end shading 5% from Year 1": {
+        "debt": {
+          "y10": 94.3,
+          "y20": 77.3,
+          "y35": 48.6,
+          "peak": 100.8,
+          "peakYear": 3
+        },
+        "amcfPct": {
+          "y10": 9,
+          "y20": 16.5,
+          "y35": 19.6
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 3.42,
+          "y10": 3.52
+        },
+        "evPctGdp": {
+          "y10": 338.3,
+          "y35": 338.3
+        },
+        "dY35": 0.4,
+        "dPeak": 0.1,
+        "dY20": 0.3
+      },
+      "Pass-through one-year appraisal lag": {
+        "debt": {
+          "y10": 94.2,
+          "y20": 77,
+          "y35": 48.3,
+          "peak": 100.7,
+          "peakYear": 3
+        },
+        "amcfPct": {
+          "y10": 9.5,
+          "y20": 16.8,
+          "y35": 19.7
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 3.58,
+          "y10": 3.68
+        },
+        "evPctGdp": {
+          "y10": 338.3,
+          "y35": 338.3
+        },
+        "dY35": 0.1,
+        "dPeak": 0,
+        "dY20": 0
+      },
+      "Year-end shading 5%, priced into fund units too": {
+        "debt": {
+          "y10": 94.3,
+          "y20": 77.4,
+          "y35": 48.8,
+          "peak": 100.8,
+          "peakYear": 3
+        },
+        "amcfPct": {
+          "y10": 9,
+          "y20": 16.5,
+          "y35": 19.6
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 3.42,
+          "y10": 3.52
+        },
+        "evPctGdp": {
+          "y10": 321.4,
+          "y35": 321.4
+        },
+        "dY35": 0.6,
+        "dPeak": 0.1,
+        "dY20": 0.4
+      }
+    },
+    "low": {
+      "base": {
+        "debt": {
+          "y10": 98.8,
+          "y20": 84.9,
+          "y35": 57.8,
+          "peak": 102.9,
+          "peakYear": 4
+        },
+        "amcfPct": {
+          "y10": 9.3,
+          "y20": 16.6,
+          "y35": 19.7
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 3.54,
+          "y10": 3.63
+        },
+        "evPctGdp": {
+          "y10": 338.3,
+          "y35": 338.3
+        }
+      },
+      "SWF discount, AMCF stake": {
+        "debt": {
+          "y10": 98.8,
+          "y20": 85,
+          "y35": 58,
+          "peak": 102.9,
+          "peakYear": 4
+        },
+        "amcfPct": {
+          "y10": 9.1,
+          "y20": 16.4,
+          "y35": 19.6
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 3.44,
+          "y10": 3.5
+        },
+        "evPctGdp": {
+          "y10": 334,
+          "y35": 328.1
+        },
+        "dY35": 0.2,
+        "dPeak": 0,
+        "dY20": 0.1
+      },
+      "Labor voice linear, price only": {
+        "debt": {
+          "y10": 100.3,
+          "y20": 88.3,
+          "y35": 62.3,
+          "peak": 103.4,
+          "peakYear": 4
+        },
+        "amcfPct": {
+          "y10": 5.4,
+          "y20": 13.6,
+          "y35": 19
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 0.63,
+          "y10": 2.32
+        },
+        "evPctGdp": {
+          "y10": 233.1,
+          "y35": 214.6
+        },
+        "dY35": 4.5,
+        "dPeak": 0.5,
+        "dY20": 3.4
+      },
+      "Labor voice linear, price and payouts": {
+        "debt": {
+          "y10": 100.8,
+          "y20": 89.3,
+          "y35": 64.6,
+          "peak": 103.6,
+          "peakYear": 5
+        },
+        "amcfPct": {
+          "y10": 5.4,
+          "y20": 13.5,
+          "y35": 19
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 0.63,
+          "y10": 2.32
+        },
+        "evPctGdp": {
+          "y10": 233.1,
+          "y35": 214.6
+        },
+        "dY35": 6.8,
+        "dPeak": 0.7,
+        "dY20": 4.4
+      },
+      "Labor voice indicator, price only": {
+        "debt": {
+          "y10": 99.7,
+          "y20": 86.9,
+          "y35": 60.3,
+          "peak": 103.2,
+          "peakYear": 4
+        },
+        "amcfPct": {
+          "y10": 6.5,
+          "y20": 14.9,
+          "y35": 19.3
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 1.12,
+          "y10": 2.88
+        },
+        "evPctGdp": {
+          "y10": 268.8,
+          "y35": 268.8
+        },
+        "dY35": 2.5,
+        "dPeak": 0.3,
+        "dY20": 2
+      },
+      "Labor voice indicator, price and payouts": {
+        "debt": {
+          "y10": 100.1,
+          "y20": 87.6,
+          "y35": 62.1,
+          "peak": 103.3,
+          "peakYear": 4
+        },
+        "amcfPct": {
+          "y10": 6.5,
+          "y20": 14.9,
+          "y35": 19.3
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 1.11,
+          "y10": 2.88
+        },
+        "evPctGdp": {
+          "y10": 268.8,
+          "y35": 268.8
+        },
+        "dY35": 4.3,
+        "dPeak": 0.4,
+        "dY20": 2.7
+      },
+      "SWF + labor indicator, price only": {
+        "debt": {
+          "y10": 99.7,
+          "y20": 87,
+          "y35": 60.5,
+          "peak": 103.2,
+          "peakYear": 4
+        },
+        "amcfPct": {
+          "y10": 6.4,
+          "y20": 14.7,
+          "y35": 19.3
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 1.1,
+          "y10": 2.79
+        },
+        "evPctGdp": {
+          "y10": 266.5,
+          "y35": 260.8
+        },
+        "dY35": 2.7,
+        "dPeak": 0.3,
+        "dY20": 2.1
+      },
+      "Labor voice indicator, priced at enactment": {
+        "debt": {
+          "y10": 99.5,
+          "y20": 86.5,
+          "y35": 59.9,
+          "peak": 103.5,
+          "peakYear": 4
+        },
+        "amcfPct": {
+          "y10": 7.5,
+          "y20": 15.7,
+          "y35": 19.5
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 2.81,
+          "y10": 2.88
+        },
+        "evPctGdp": {
+          "y10": 268.8,
+          "y35": 268.8
+        },
+        "dY35": 2.1,
+        "dPeak": 0.6,
+        "dY20": 1.6
+      },
+      "Labor productivity, GDP": {
+        "debt": {
+          "y10": 123.1,
+          "y20": 127.2,
+          "y35": 117.5,
+          "peak": 127.3,
+          "peakYear": 18
+        },
+        "amcfPct": {
+          "y10": 8,
+          "y20": 15.8,
+          "y35": 19.4
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 2.57,
+          "y10": 3.55
+        },
+        "evPctGdp": {
+          "y10": 338.3,
+          "y35": 338.3
+        },
+        "dY35": 59.7,
+        "dPeak": 24.4,
+        "dY20": 42.3
+      },
+      "Codetermination productivity +2%, GDP": {
+        "debt": {
+          "y10": 95.4,
+          "y20": 78.7,
+          "y35": 49.1,
+          "peak": 101.8,
+          "peakYear": 3
+        },
+        "amcfPct": {
+          "y10": 9.5,
+          "y20": 16.7,
+          "y35": 19.7
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 3.71,
+          "y10": 3.63
+        },
+        "evPctGdp": {
+          "y10": 338.3,
+          "y35": 338.3
+        },
+        "dY35": -8.7,
+        "dPeak": -1.1,
+        "dY20": -6.2
+      },
+      "Year-end shading 5% from Year 1": {
+        "debt": {
+          "y10": 98.9,
+          "y20": 85.2,
+          "y35": 58.2,
+          "peak": 103.1,
+          "peakYear": 4
+        },
+        "amcfPct": {
+          "y10": 8.7,
+          "y20": 16.3,
+          "y35": 19.6
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 3.37,
+          "y10": 3.45
+        },
+        "evPctGdp": {
+          "y10": 338.3,
+          "y35": 338.3
+        },
+        "dY35": 0.4,
+        "dPeak": 0.2,
+        "dY20": 0.3
+      },
+      "Pass-through one-year appraisal lag": {
+        "debt": {
+          "y10": 98.8,
+          "y20": 84.9,
+          "y35": 57.9,
+          "peak": 102.9,
+          "peakYear": 4
+        },
+        "amcfPct": {
+          "y10": 9.2,
+          "y20": 16.6,
+          "y35": 19.7
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 3.52,
+          "y10": 3.6
+        },
+        "evPctGdp": {
+          "y10": 338.3,
+          "y35": 338.3
+        },
+        "dY35": 0.1,
+        "dPeak": 0,
+        "dY20": 0
+      },
+      "Year-end shading 5%, priced into fund units too": {
+        "debt": {
+          "y10": 98.9,
+          "y20": 85.2,
+          "y35": 58.4,
+          "peak": 103.1,
+          "peakYear": 4
+        },
+        "amcfPct": {
+          "y10": 8.7,
+          "y20": 16.3,
+          "y35": 19.6
+        },
+        "workerPct": {
+          "y5": 18.8,
+          "y35": 18.8
+        },
+        "growthTaxPctGdp": {
+          "y5": 3.37,
+          "y10": 3.45
+        },
+        "evPctGdp": {
+          "y10": 321.4,
+          "y35": 321.4
+        },
+        "dY35": 0.6,
+        "dPeak": 0.2,
+        "dY20": 0.3
+      }
+    }
+  }
+}

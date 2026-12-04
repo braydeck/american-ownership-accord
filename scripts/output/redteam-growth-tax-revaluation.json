@@ -1,0 +1,649 @@
+{
+  "notes": "Ruled 4.1 equity basis on the working tree at run time. d* = difference from the engine (18%) in the same growth case, points of GDP.",
+  "cases": [
+    {
+      "growthCase": "central",
+      "label": "engine (18%)",
+      "revaluationPct": 0.18,
+      "debtY35": 48.2,
+      "debtY20": 77,
+      "peak": 100.7,
+      "peakYear": 3,
+      "grantY30Real": 962,
+      "fundSharePctY20": 16.8,
+      "enactmentEquityChangePct": 12.8,
+      "dDebtY35": 0,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "central",
+      "label": "statutory full capitalization",
+      "revaluationPct": 0.266,
+      "debtY35": 48.1,
+      "debtY20": 77,
+      "peak": 100.7,
+      "peakYear": 3,
+      "grantY30Real": 1004,
+      "fundSharePctY20": 16.8,
+      "enactmentEquityChangePct": 20.1,
+      "dDebtY35": -0.1,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "central",
+      "label": "tax paid, owners keep all, future growth included",
+      "revaluationPct": 0.186,
+      "debtY35": 48.2,
+      "debtY20": 77,
+      "peak": 100.7,
+      "peakYear": 3,
+      "grantY30Real": 965,
+      "fundSharePctY20": 16.8,
+      "enactmentEquityChangePct": 13.3,
+      "dDebtY35": 0,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "central",
+      "label": "tax paid, owners keep all, today's capital only",
+      "revaluationPct": 0.13,
+      "debtY35": 48.3,
+      "debtY20": 77,
+      "peak": 100.7,
+      "peakYear": 3,
+      "grantY30Real": 938,
+      "fundSharePctY20": 16.8,
+      "enactmentEquityChangePct": 8.5,
+      "dDebtY35": 0.1,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "central",
+      "label": "Treasury 82% owners (on 13.0%-18.6%), high",
+      "revaluationPct": 0.153,
+      "debtY35": 48.3,
+      "debtY20": 77,
+      "peak": 100.7,
+      "peakYear": 3,
+      "grantY30Real": 949,
+      "fundSharePctY20": 16.8,
+      "enactmentEquityChangePct": 10.5,
+      "dDebtY35": 0.1,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "central",
+      "label": "CBO/JCT 75% owners, high",
+      "revaluationPct": 0.14,
+      "debtY35": 48.3,
+      "debtY20": 77,
+      "peak": 100.7,
+      "peakYear": 3,
+      "grantY30Real": 943,
+      "fundSharePctY20": 16.8,
+      "enactmentEquityChangePct": 9.3,
+      "dDebtY35": 0.1,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "central",
+      "label": "CBO/JCT 75% owners, low",
+      "revaluationPct": 0.098,
+      "debtY35": 48.4,
+      "debtY20": 77,
+      "peak": 100.7,
+      "peakYear": 3,
+      "grantY30Real": 922,
+      "fundSharePctY20": 16.9,
+      "enactmentEquityChangePct": 5.8,
+      "dDebtY35": 0.2,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "central",
+      "label": "Kennedy et al. 60% owners, low",
+      "revaluationPct": 0.078,
+      "debtY35": 48.5,
+      "debtY20": 77.1,
+      "peak": 100.7,
+      "peakYear": 3,
+      "grantY30Real": 913,
+      "fundSharePctY20": 16.9,
+      "enactmentEquityChangePct": 4.1,
+      "dDebtY35": 0.3,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "central",
+      "label": "Fuest et al. 50% owners, low",
+      "revaluationPct": 0.065,
+      "debtY35": 48.5,
+      "debtY20": 77.1,
+      "peak": 100.7,
+      "peakYear": 3,
+      "grantY30Real": 907,
+      "fundSharePctY20": 16.9,
+      "enactmentEquityChangePct": 2.9,
+      "dDebtY35": 0.3,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "central",
+      "label": "TCJA market, scaled, high",
+      "revaluationPct": 0.106,
+      "debtY35": 48.4,
+      "debtY20": 77,
+      "peak": 100.7,
+      "peakYear": 3,
+      "grantY30Real": 926,
+      "fundSharePctY20": 16.9,
+      "enactmentEquityChangePct": 6.4,
+      "dDebtY35": 0.2,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "central",
+      "label": "TCJA market, scaled, low",
+      "revaluationPct": 0.025,
+      "debtY35": 48.6,
+      "debtY20": 77.2,
+      "peak": 100.7,
+      "peakYear": 3,
+      "grantY30Real": 889,
+      "fundSharePctY20": 16.9,
+      "enactmentEquityChangePct": -0.5,
+      "dDebtY35": 0.4,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "central",
+      "label": "no revaluation",
+      "revaluationPct": 0,
+      "debtY35": 48.7,
+      "debtY20": 77.2,
+      "peak": 100.6,
+      "peakYear": 3,
+      "grantY30Real": 878,
+      "fundSharePctY20": 16.9,
+      "enactmentEquityChangePct": -2.6,
+      "dDebtY35": 0.5,
+      "dPeak": -0.1
+    },
+    {
+      "growthCase": "low",
+      "label": "engine (18%)",
+      "revaluationPct": 0.18,
+      "debtY35": 57.8,
+      "debtY20": 84.9,
+      "peak": 102.9,
+      "peakYear": 4,
+      "grantY30Real": 940,
+      "fundSharePctY20": 16.6,
+      "enactmentEquityChangePct": 12.8,
+      "dDebtY35": 0,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "low",
+      "label": "statutory full capitalization",
+      "revaluationPct": 0.266,
+      "debtY35": 57.6,
+      "debtY20": 84.9,
+      "peak": 102.9,
+      "peakYear": 4,
+      "grantY30Real": 982,
+      "fundSharePctY20": 16.6,
+      "enactmentEquityChangePct": 20.1,
+      "dDebtY35": -0.2,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "low",
+      "label": "tax paid, owners keep all, future growth included",
+      "revaluationPct": 0.186,
+      "debtY35": 57.8,
+      "debtY20": 84.9,
+      "peak": 102.9,
+      "peakYear": 4,
+      "grantY30Real": 943,
+      "fundSharePctY20": 16.6,
+      "enactmentEquityChangePct": 13.3,
+      "dDebtY35": 0,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "low",
+      "label": "tax paid, owners keep all, today's capital only",
+      "revaluationPct": 0.13,
+      "debtY35": 57.9,
+      "debtY20": 84.9,
+      "peak": 102.9,
+      "peakYear": 4,
+      "grantY30Real": 916,
+      "fundSharePctY20": 16.7,
+      "enactmentEquityChangePct": 8.5,
+      "dDebtY35": 0.1,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "low",
+      "label": "Treasury 82% owners (on 13.0%-18.6%), high",
+      "revaluationPct": 0.153,
+      "debtY35": 57.9,
+      "debtY20": 84.9,
+      "peak": 102.9,
+      "peakYear": 4,
+      "grantY30Real": 927,
+      "fundSharePctY20": 16.6,
+      "enactmentEquityChangePct": 10.5,
+      "dDebtY35": 0.1,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "low",
+      "label": "CBO/JCT 75% owners, high",
+      "revaluationPct": 0.14,
+      "debtY35": 57.9,
+      "debtY20": 84.9,
+      "peak": 102.9,
+      "peakYear": 4,
+      "grantY30Real": 921,
+      "fundSharePctY20": 16.7,
+      "enactmentEquityChangePct": 9.3,
+      "dDebtY35": 0.1,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "low",
+      "label": "CBO/JCT 75% owners, low",
+      "revaluationPct": 0.098,
+      "debtY35": 58,
+      "debtY20": 84.9,
+      "peak": 102.9,
+      "peakYear": 4,
+      "grantY30Real": 901,
+      "fundSharePctY20": 16.7,
+      "enactmentEquityChangePct": 5.8,
+      "dDebtY35": 0.2,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "low",
+      "label": "Kennedy et al. 60% owners, low",
+      "revaluationPct": 0.078,
+      "debtY35": 58.1,
+      "debtY20": 85,
+      "peak": 102.9,
+      "peakYear": 4,
+      "grantY30Real": 891,
+      "fundSharePctY20": 16.7,
+      "enactmentEquityChangePct": 4.1,
+      "dDebtY35": 0.3,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "low",
+      "label": "Fuest et al. 50% owners, low",
+      "revaluationPct": 0.065,
+      "debtY35": 58.1,
+      "debtY20": 85,
+      "peak": 102.8,
+      "peakYear": 4,
+      "grantY30Real": 885,
+      "fundSharePctY20": 16.7,
+      "enactmentEquityChangePct": 2.9,
+      "dDebtY35": 0.3,
+      "dPeak": -0.1
+    },
+    {
+      "growthCase": "low",
+      "label": "TCJA market, scaled, high",
+      "revaluationPct": 0.106,
+      "debtY35": 58,
+      "debtY20": 84.9,
+      "peak": 102.9,
+      "peakYear": 4,
+      "grantY30Real": 904,
+      "fundSharePctY20": 16.7,
+      "enactmentEquityChangePct": 6.4,
+      "dDebtY35": 0.2,
+      "dPeak": 0
+    },
+    {
+      "growthCase": "low",
+      "label": "TCJA market, scaled, low",
+      "revaluationPct": 0.025,
+      "debtY35": 58.2,
+      "debtY20": 85,
+      "peak": 102.8,
+      "peakYear": 4,
+      "grantY30Real": 867,
+      "fundSharePctY20": 16.7,
+      "enactmentEquityChangePct": -0.5,
+      "dDebtY35": 0.4,
+      "dPeak": -0.1
+    },
+    {
+      "growthCase": "low",
+      "label": "no revaluation",
+      "revaluationPct": 0,
+      "debtY35": 58.3,
+      "debtY20": 85.1,
+      "peak": 102.8,
+      "peakYear": 4,
+      "grantY30Real": 856,
+      "fundSharePctY20": 16.8,
+      "enactmentEquityChangePct": -2.6,
+      "dDebtY35": 0.5,
+      "dPeak": -0.1
+    }
+  ],
+  "household": [
+    {
+      "revaluationPct": 0.18,
+      "P50": {
+        "netWorthVsCurrentLaw": {
+          "y1": -69329,
+          "y10": 3575,
+          "y30": 403981
+        },
+        "incomeVsCurrentLaw": {
+          "y1": 6884,
+          "y2": 11185,
+          "y10": 19494
+        }
+      },
+      "P80": {
+        "netWorthVsCurrentLaw": {
+          "y1": -144507,
+          "y10": -214740,
+          "y30": -513478
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -9873,
+          "y2": -6393,
+          "y10": -3404
+        }
+      },
+      "T10": {
+        "netWorthVsCurrentLaw": {
+          "y1": -503551,
+          "y10": -1630037,
+          "y30": -9391209
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -119529,
+          "y2": -123997,
+          "y10": -166932
+        }
+      },
+      "T1": {
+        "netWorthVsCurrentLaw": {
+          "y1": -2532108,
+          "y10": -18714124,
+          "y30": -134531257
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -904325,
+          "y2": -945440,
+          "y10": -1333715
+        }
+      }
+    },
+    {
+      "revaluationPct": 0.13,
+      "P50": {
+        "netWorthVsCurrentLaw": {
+          "y1": -71392,
+          "y10": 793,
+          "y30": 396872
+        },
+        "incomeVsCurrentLaw": {
+          "y1": 6802,
+          "y2": 11106,
+          "y10": 19457
+        }
+      },
+      "P80": {
+        "netWorthVsCurrentLaw": {
+          "y1": -156820,
+          "y10": -230972,
+          "y30": -554584
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -10024,
+          "y2": -6532,
+          "y10": -3521
+        }
+      },
+      "T10": {
+        "netWorthVsCurrentLaw": {
+          "y1": -553312,
+          "y10": -1694904,
+          "y30": -9555229
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -119623,
+          "y2": -124089,
+          "y10": -167033
+        }
+      },
+      "T1": {
+        "netWorthVsCurrentLaw": {
+          "y1": -2963248,
+          "y10": -19171761,
+          "y30": -135169524
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -906779,
+          "y2": -947881,
+          "y10": -1336614
+        }
+      }
+    },
+    {
+      "revaluationPct": 0.098,
+      "P50": {
+        "netWorthVsCurrentLaw": {
+          "y1": -72711,
+          "y10": -956,
+          "y30": 392202
+        },
+        "incomeVsCurrentLaw": {
+          "y1": 6751,
+          "y2": 11055,
+          "y10": 19437
+        }
+      },
+      "P80": {
+        "netWorthVsCurrentLaw": {
+          "y1": -164699,
+          "y10": -240964,
+          "y30": -582610
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -10121,
+          "y2": -6621,
+          "y10": -3591
+        }
+      },
+      "T10": {
+        "netWorthVsCurrentLaw": {
+          "y1": -585158,
+          "y10": -1734523,
+          "y30": -9668912
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -119683,
+          "y2": -124149,
+          "y10": -167094
+        }
+      },
+      "T1": {
+        "netWorthVsCurrentLaw": {
+          "y1": -3239176,
+          "y10": -19447786,
+          "y30": -135647221
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -908350,
+          "y2": -949444,
+          "y10": -1338406
+        }
+      }
+    },
+    {
+      "revaluationPct": 0.065,
+      "P50": {
+        "netWorthVsCurrentLaw": {
+          "y1": -74073,
+          "y10": -2731,
+          "y30": 387665
+        },
+        "incomeVsCurrentLaw": {
+          "y1": 6696,
+          "y2": 11002,
+          "y10": 19418
+        }
+      },
+      "P80": {
+        "netWorthVsCurrentLaw": {
+          "y1": -172827,
+          "y10": -251238,
+          "y30": -609499
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -10216,
+          "y2": -6713,
+          "y10": -3666
+        }
+      },
+      "T10": {
+        "netWorthVsCurrentLaw": {
+          "y1": -618002,
+          "y10": -1775339,
+          "y30": -9776003
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -119745,
+          "y2": -124211,
+          "y10": -167168
+        }
+      },
+      "T1": {
+        "netWorthVsCurrentLaw": {
+          "y1": -3523729,
+          "y10": -19733641,
+          "y30": -136059315
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -909970,
+          "y2": -951056,
+          "y10": -1340259
+        }
+      }
+    },
+    {
+      "revaluationPct": 0.025,
+      "P50": {
+        "netWorthVsCurrentLaw": {
+          "y1": -75714,
+          "y10": -4957,
+          "y30": 382274
+        },
+        "incomeVsCurrentLaw": {
+          "y1": 6632,
+          "y2": 10945,
+          "y10": 19403
+        }
+      },
+      "P80": {
+        "netWorthVsCurrentLaw": {
+          "y1": -182667,
+          "y10": -264270,
+          "y30": -641959
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -10331,
+          "y2": -6824,
+          "y10": -3754
+        }
+      },
+      "T10": {
+        "netWorthVsCurrentLaw": {
+          "y1": -657803,
+          "y10": -1827430,
+          "y30": -9905430
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -119821,
+          "y2": -124301,
+          "y10": -167248
+        }
+      },
+      "T1": {
+        "netWorthVsCurrentLaw": {
+          "y1": -3868635,
+          "y10": -20100529,
+          "y30": -136557626
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -911933,
+          "y2": -953009,
+          "y10": -1342606
+        }
+      }
+    },
+    {
+      "revaluationPct": 0,
+      "P50": {
+        "netWorthVsCurrentLaw": {
+          "y1": -76745,
+          "y10": -6280,
+          "y30": 379029
+        },
+        "incomeVsCurrentLaw": {
+          "y1": 6591,
+          "y2": 10905,
+          "y10": 19394
+        }
+      },
+      "P80": {
+        "netWorthVsCurrentLaw": {
+          "y1": -188824,
+          "y10": -272024,
+          "y30": -662098
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -10407,
+          "y2": -6893,
+          "y10": -3805
+        }
+      },
+      "T10": {
+        "netWorthVsCurrentLaw": {
+          "y1": -682684,
+          "y10": -1858277,
+          "y30": -9985559
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -119868,
+          "y2": -124347,
+          "y10": -167295
+        }
+      },
+      "T1": {
+        "netWorthVsCurrentLaw": {
+          "y1": -4084203,
+          "y10": -20316390,
+          "y30": -136857981
+        },
+        "incomeVsCurrentLaw": {
+          "y1": -913161,
+          "y2": -954231,
+          "y10": -1344009
+        }
+      }
+    }
+  ]
+}

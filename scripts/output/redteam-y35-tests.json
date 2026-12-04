@@ -1,0 +1,46 @@
+{
+  "normal": {
+    "y10": 95.8,
+    "y30": 90.9,
+    "y35": 91.2,
+    "y50": 91.7,
+    "y75": 109.6,
+    "maxDebtTo35": 100,
+    "maxRealIntY20to35": 0.64,
+    "pass35": true,
+    "pass75": false
+  },
+  "recessionY5": {
+    "y10": 114.4,
+    "y30": 124.1,
+    "y35": 129.1,
+    "y50": 146.8,
+    "y75": 234,
+    "maxDebtTo35": 129.1,
+    "maxRealIntY20to35": 1.55,
+    "pass35": false,
+    "pass75": false
+  },
+  "recessionY12": {
+    "y10": 95.8,
+    "y30": 116.5,
+    "y35": 121.3,
+    "y50": 137.1,
+    "y75": 208.2,
+    "maxDebtTo35": 121.3,
+    "maxRealIntY20to35": 1.21,
+    "pass35": false,
+    "pass75": false
+  },
+  "lowGrowth": {
+    "y10": 100.5,
+    "y30": 97.3,
+    "y35": 98.3,
+    "y50": 101.5,
+    "y75": 125.7,
+    "maxDebtTo35": 102.2,
+    "maxRealIntY20to35": 0.68,
+    "pass35": false,
+    "pass75": false
+  }
+}

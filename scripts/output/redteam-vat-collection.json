@@ -1,0 +1,262 @@
+{
+  "generated": "2026-11-30",
+  "fceGdp": 0.8142,
+  "variants": {
+    "base": {
+      "year1": {
+        "totalRevPctGdp": 33.24,
+        "currentLawRevPctGdp": 17.54,
+        "healthMoneyPctGdp": 7.11,
+        "newSystemsPctGdp": 11.3,
+        "byLine": {
+          "vatGross": 4.82,
+          "fatRev": 0.86,
+          "lvtRev": 3.18,
+          "carbonRev": 1.32,
+          "stableTaxRev": 1.12,
+          "healthContribution": 3.65,
+          "healthWageRev": 0.58,
+          "healthClawback": 1.05,
+          "healthEmployerTransition": 1.83,
+          "incomeTax": 5.06,
+          "capGainsTax": 2.14,
+          "payrollFix": 1.21,
+          "payrollTax": 5.4,
+          "otherTax": 1,
+          "realizationRev": 0.08,
+          "prebateSpend": 6.49
+        }
+      },
+      "vatPctGdp": {
+        "y1": 4.82,
+        "y2": 4.99,
+        "y3": 5.15,
+        "y7": 5.79,
+        "y10": 5.79,
+        "y35": 5.79
+      },
+      "vrrVatOnly": {
+        "y1": 0.397,
+        "y10": 0.477
+      },
+      "vrrWithFat": {
+        "y1": 0.468,
+        "y10": 0.548
+      },
+      "debtToGdp": {
+        "y1": 99.4,
+        "y2": 100.3,
+        "y3": 100.5,
+        "y5": 100,
+        "y10": 96,
+        "y30": 87,
+        "y35": 86.5
+      },
+      "peak1to35": 100.5,
+      "peakYear": 3,
+      "meta": {
+        "vatBase": 0.4312,
+        "publicHealthPce": 0.1218,
+        "vatRate": 0.1492
+      },
+      "deltaVsBase": {
+        "y10": 0,
+        "y30": 0,
+        "y35": 0,
+        "peak": 0
+      }
+    },
+    "lag18_prebateDay1": {
+      "year1": {
+        "totalRevPctGdp": 27.56,
+        "currentLawRevPctGdp": 17.54,
+        "healthMoneyPctGdp": 7.11,
+        "newSystemsPctGdp": 5.62,
+        "byLine": {
+          "vatGross": 0,
+          "fatRev": 0,
+          "lvtRev": 3.18,
+          "carbonRev": 1.32,
+          "stableTaxRev": 1.12,
+          "healthContribution": 3.65,
+          "healthWageRev": 0.58,
+          "healthClawback": 1.05,
+          "healthEmployerTransition": 1.83,
+          "incomeTax": 5.06,
+          "capGainsTax": 2.14,
+          "payrollFix": 1.21,
+          "payrollTax": 5.4,
+          "otherTax": 1,
+          "realizationRev": 0.08,
+          "prebateSpend": 6.49
+        }
+      },
+      "vatPctGdp": {
+        "y1": 0,
+        "y2": 2.41,
+        "y3": 4.99,
+        "y7": 5.63,
+        "y10": 5.79,
+        "y35": 5.79
+      },
+      "vrrVatOnly": {
+        "y1": 0,
+        "y10": 0.477
+      },
+      "vrrWithFat": {
+        "y1": 0,
+        "y10": 0.548
+      },
+      "debtToGdp": {
+        "y1": 105.1,
+        "y2": 108.8,
+        "y3": 109.1,
+        "y5": 108.9,
+        "y10": 103.2,
+        "y30": 91,
+        "y35": 90.2
+      },
+      "peak1to35": 109.3,
+      "peakYear": 4,
+      "meta": {
+        "vatBase": 0.4312,
+        "publicHealthPce": 0.1218,
+        "vatRate": 0.1492
+      },
+      "deltaVsBase": {
+        "y10": 7.2,
+        "y30": 4,
+        "y35": 3.7,
+        "peak": 8.8
+      }
+    },
+    "lag18_together": {
+      "year1": {
+        "totalRevPctGdp": 27.56,
+        "currentLawRevPctGdp": 17.54,
+        "healthMoneyPctGdp": 7.11,
+        "newSystemsPctGdp": 5.62,
+        "byLine": {
+          "vatGross": 0,
+          "fatRev": 0,
+          "lvtRev": 3.18,
+          "carbonRev": 1.32,
+          "stableTaxRev": 1.12,
+          "healthContribution": 3.65,
+          "healthWageRev": 0.58,
+          "healthClawback": 1.05,
+          "healthEmployerTransition": 1.83,
+          "incomeTax": 5.06,
+          "capGainsTax": 2.14,
+          "payrollFix": 1.21,
+          "payrollTax": 5.4,
+          "otherTax": 1,
+          "realizationRev": 0.08,
+          "prebateSpend": 0
+        }
+      },
+      "vatPctGdp": {
+        "y1": 0,
+        "y2": 2.41,
+        "y3": 4.99,
+        "y7": 5.63,
+        "y10": 5.79,
+        "y35": 5.79
+      },
+      "vrrVatOnly": {
+        "y1": 0,
+        "y10": 0.477
+      },
+      "vrrWithFat": {
+        "y1": 0,
+        "y10": 0.548
+      },
+      "debtToGdp": {
+        "y1": 99.2,
+        "y2": 100.1,
+        "y3": 100.5,
+        "y5": 100.3,
+        "y10": 96.6,
+        "y30": 87.5,
+        "y35": 86.9
+      },
+      "peak1to35": 100.7,
+      "peakYear": 4,
+      "meta": {
+        "vatBase": 0.4312,
+        "publicHealthPce": 0.1218,
+        "vatRate": 0.1492
+      },
+      "deltaVsBase": {
+        "y10": 0.6,
+        "y30": 0.5,
+        "y35": 0.4,
+        "peak": 0.2
+      }
+    },
+    "steady86": {
+      "year1": {
+        "totalRevPctGdp": 33.24,
+        "currentLawRevPctGdp": 17.54,
+        "healthMoneyPctGdp": 7.11,
+        "newSystemsPctGdp": 11.3,
+        "byLine": {
+          "vatGross": 4.82,
+          "fatRev": 0.86,
+          "lvtRev": 3.18,
+          "carbonRev": 1.32,
+          "stableTaxRev": 1.12,
+          "healthContribution": 3.65,
+          "healthWageRev": 0.58,
+          "healthClawback": 1.05,
+          "healthEmployerTransition": 1.83,
+          "incomeTax": 5.06,
+          "capGainsTax": 2.14,
+          "payrollFix": 1.21,
+          "payrollTax": 5.4,
+          "otherTax": 1,
+          "realizationRev": 0.08,
+          "prebateSpend": 6.49
+        }
+      },
+      "vatPctGdp": {
+        "y1": 4.82,
+        "y2": 4.99,
+        "y3": 5.15,
+        "y7": 5.53,
+        "y10": 5.53,
+        "y35": 5.53
+      },
+      "vrrVatOnly": {
+        "y1": 0.397,
+        "y10": 0.455
+      },
+      "vrrWithFat": {
+        "y1": 0.468,
+        "y10": 0.526
+      },
+      "debtToGdp": {
+        "y1": 99.4,
+        "y2": 100.3,
+        "y3": 100.5,
+        "y5": 100,
+        "y10": 97.1,
+        "y30": 92.1,
+        "y35": 92.4
+      },
+      "peak1to35": 100.5,
+      "peakYear": 3,
+      "meta": {
+        "vatBase": 0.4312,
+        "publicHealthPce": 0.1218,
+        "vatRate": 0.1492
+      },
+      "deltaVsBase": {
+        "y10": 1.1,
+        "y30": 5.1,
+        "y35": 5.9,
+        "peak": 0
+      }
+    }
+  }
+}

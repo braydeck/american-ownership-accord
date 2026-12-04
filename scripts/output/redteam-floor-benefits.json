@@ -1,0 +1,220 @@
+{
+  "years": [
+    10,
+    35,
+    50,
+    75
+  ],
+  "defaults": {
+    "on": [
+      95.8,
+      91.2,
+      91.7,
+      109.6
+    ],
+    "off": [
+      104.3,
+      102.4,
+      99.4,
+      85.6
+    ],
+    "floorAddsDebtFrom": 60,
+    "perAdded": [
+      {
+        "year": 10,
+        "primaryGapGdpPct": 0.63,
+        "netPerAdded": 6289,
+        "taxesPerAdded": 17855,
+        "prebatePerAdded": 6804,
+        "healthPerAdded": 12134,
+        "servicesPerAdded": 3056
+      },
+      {
+        "year": 35,
+        "primaryGapGdpPct": 2.2,
+        "netPerAdded": 12598,
+        "taxesPerAdded": 30036,
+        "prebatePerAdded": 10077,
+        "healthPerAdded": 24722,
+        "servicesPerAdded": 6499
+      },
+      {
+        "year": 50,
+        "primaryGapGdpPct": 3.27,
+        "netPerAdded": 19603,
+        "taxesPerAdded": 40740,
+        "prebatePerAdded": 12721,
+        "healthPerAdded": 36532,
+        "servicesPerAdded": 9828
+      },
+      {
+        "year": 75,
+        "primaryGapGdpPct": 5.23,
+        "netPerAdded": 40468,
+        "taxesPerAdded": 67603,
+        "prebatePerAdded": 18730,
+        "healthPerAdded": 70225,
+        "servicesPerAdded": 17965
+      }
+    ]
+  },
+  "healthSupplementOff": {
+    "on": [
+      65,
+      25,
+      25,
+      25
+    ],
+    "off": [
+      74.6,
+      34.3,
+      25,
+      25.4
+    ],
+    "floorAddsDebtFrom": null,
+    "perAdded": [
+      {
+        "year": 10,
+        "primaryGapGdpPct": -0.28,
+        "netPerAdded": -2789,
+        "taxesPerAdded": 16434,
+        "prebatePerAdded": 6787,
+        "healthPerAdded": 0,
+        "servicesPerAdded": 4673
+      },
+      {
+        "year": 35,
+        "primaryGapGdpPct": 0.93,
+        "netPerAdded": 5285,
+        "taxesPerAdded": 27615,
+        "prebatePerAdded": 11929,
+        "healthPerAdded": 0,
+        "servicesPerAdded": 11140
+      },
+      {
+        "year": 50,
+        "primaryGapGdpPct": 0.68,
+        "netPerAdded": 4098,
+        "taxesPerAdded": 37503,
+        "prebatePerAdded": 15989,
+        "healthPerAdded": 0,
+        "servicesPerAdded": 16475
+      },
+      {
+        "year": 75,
+        "primaryGapGdpPct": 0.61,
+        "netPerAdded": 4679,
+        "taxesPerAdded": 62459,
+        "prebatePerAdded": 26157,
+        "healthPerAdded": 0,
+        "servicesPerAdded": 29544
+      }
+    ]
+  },
+  "noPrebate": {
+    "on": [
+      40.6,
+      25,
+      25,
+      25.5
+    ],
+    "off": [
+      45.9,
+      25,
+      25,
+      25
+    ],
+    "floorAddsDebtFrom": 73,
+    "perAdded": [
+      {
+        "year": 10,
+        "primaryGapGdpPct": -0.07,
+        "netPerAdded": -657,
+        "taxesPerAdded": 17908,
+        "prebatePerAdded": 0,
+        "healthPerAdded": 12099,
+        "servicesPerAdded": 3091
+      },
+      {
+        "year": 35,
+        "primaryGapGdpPct": 0.53,
+        "netPerAdded": 3049,
+        "taxesPerAdded": 30128,
+        "prebatePerAdded": 0,
+        "healthPerAdded": 24666,
+        "servicesPerAdded": 6551
+      },
+      {
+        "year": 50,
+        "primaryGapGdpPct": 0.65,
+        "netPerAdded": 3949,
+        "taxesPerAdded": 40905,
+        "prebatePerAdded": 0,
+        "healthPerAdded": 36477,
+        "servicesPerAdded": 9905
+      },
+      {
+        "year": 75,
+        "primaryGapGdpPct": 0.9,
+        "netPerAdded": 7036,
+        "taxesPerAdded": 68103,
+        "prebatePerAdded": 0,
+        "healthPerAdded": 70245,
+        "servicesPerAdded": 18109
+      }
+    ]
+  },
+  "both": {
+    "on": [
+      25,
+      25,
+      25,
+      25
+    ],
+    "off": [
+      25,
+      25,
+      25,
+      25
+    ],
+    "floorAddsDebtFrom": null,
+    "perAdded": [
+      {
+        "year": 10,
+        "primaryGapGdpPct": 0.42,
+        "netPerAdded": 4246,
+        "taxesPerAdded": 16629,
+        "prebatePerAdded": 0,
+        "healthPerAdded": 0,
+        "servicesPerAdded": 4726
+      },
+      {
+        "year": 35,
+        "primaryGapGdpPct": 0.53,
+        "netPerAdded": 3047,
+        "taxesPerAdded": 27908,
+        "prebatePerAdded": 0,
+        "healthPerAdded": 0,
+        "servicesPerAdded": 11229
+      },
+      {
+        "year": 50,
+        "primaryGapGdpPct": 0.65,
+        "netPerAdded": 3943,
+        "taxesPerAdded": 37876,
+        "prebatePerAdded": 0,
+        "healthPerAdded": 0,
+        "servicesPerAdded": 16602
+      },
+      {
+        "year": 75,
+        "primaryGapGdpPct": 0.66,
+        "netPerAdded": 5115,
+        "taxesPerAdded": 63019,
+        "prebatePerAdded": 0,
+        "healthPerAdded": 0,
+        "servicesPerAdded": 29756
+      }
+    ]
+  }
+}

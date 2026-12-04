@@ -1,0 +1,250 @@
+{
+ "hospitals": 4507,
+ "matchedToImpactFile": 3056,
+ "sch": 428,
+ "rrc": 957,
+ "ruralRrc": 699,
+ "privateShare": 0.629,
+ "bases": {
+  "engine basis (all residual commercial, uninsured collect 0)": {
+   "grossSaving$B": 231.7,
+   "grossSavingPctNhe": 4.39,
+   "sets": {
+    "narrow (CAH + safety net)": {
+     "protectedHospitals": 2153,
+     "topUpShareOfSaving": 0.158,
+     "topUp$B": 36.7,
+     "topUpPctNhe": 0.69,
+     "ruralUnprotected": 957,
+     "ruralUnprotectedPctOfRural": 37.7,
+     "hospitalsLosingOver10pctRevenue": 1248
+    },
+    "narrow + SCH": {
+     "protectedHospitals": 2482,
+     "topUpShareOfSaving": 0.238,
+     "topUp$B": 55.1,
+     "topUpPctNhe": 1.04,
+     "ruralUnprotected": 650,
+     "ruralUnprotectedPctOfRural": 25.6,
+     "hospitalsLosingOver10pctRevenue": 1044
+    },
+    "narrow + SCH + rural RRC": {
+     "protectedHospitals": 2904,
+     "topUpShareOfSaving": 0.567,
+     "topUp$B": 131.3,
+     "topUpPctNhe": 2.49,
+     "ruralUnprotected": 228,
+     "ruralUnprotectedPctOfRural": 9.0,
+     "hospitalsLosingOver10pctRevenue": 809
+    },
+    "narrow + SCH + all RRC": {
+     "protectedHospitals": 3097,
+     "topUpShareOfSaving": 0.67,
+     "topUp$B": 155.3,
+     "topUpPctNhe": 2.94,
+     "ruralUnprotected": 228,
+     "ruralUnprotectedPctOfRural": 9.0,
+     "hospitalsLosingOver10pctRevenue": 698
+    },
+    "broad (all rural + safety net)": {
+     "protectedHospitals": 3032,
+     "topUpShareOfSaving": 0.581,
+     "topUp$B": 134.6,
+     "topUpPctNhe": 2.55,
+     "ruralUnprotected": 0,
+     "ruralUnprotectedPctOfRural": 0.0,
+     "hospitalsLosingOver10pctRevenue": 752
+    }
+   }
+  },
+  "private-only basis (FINDINGS 3.7, uninsured collect 0.8x)": {
+   "grossSaving$B": 75.7,
+   "grossSavingPctNhe": 1.43,
+   "sets": {
+    "narrow (CAH + safety net)": {
+     "protectedHospitals": 2153,
+     "topUpShareOfSaving": 0.181,
+     "topUp$B": 13.7,
+     "topUpPctNhe": 0.26,
+     "ruralUnprotected": 957,
+     "ruralUnprotectedPctOfRural": 37.7,
+     "hospitalsLosingOver10pctRevenue": 723
+    },
+    "narrow + SCH": {
+     "protectedHospitals": 2482,
+     "topUpShareOfSaving": 0.29,
+     "topUp$B": 21.9,
+     "topUpPctNhe": 0.42,
+     "ruralUnprotected": 650,
+     "ruralUnprotectedPctOfRural": 25.6,
+     "hospitalsLosingOver10pctRevenue": 614
+    },
+    "narrow + SCH + rural RRC": {
+     "protectedHospitals": 2904,
+     "topUpShareOfSaving": 0.774,
+     "topUp$B": 58.6,
+     "topUpPctNhe": 1.11,
+     "ruralUnprotected": 228,
+     "ruralUnprotectedPctOfRural": 9.0,
+     "hospitalsLosingOver10pctRevenue": 509
+    },
+    "narrow + SCH + all RRC": {
+     "protectedHospitals": 3097,
+     "topUpShareOfSaving": 0.93,
+     "topUp$B": 70.4,
+     "topUpPctNhe": 1.33,
+     "ruralUnprotected": 228,
+     "ruralUnprotectedPctOfRural": 9.0,
+     "hospitalsLosingOver10pctRevenue": 441
+    },
+    "broad (all rural + safety net)": {
+     "protectedHospitals": 3032,
+     "topUpShareOfSaving": 0.797,
+     "topUp$B": 60.4,
+     "topUpPctNhe": 1.14,
+     "ruralUnprotected": 0,
+     "ruralUnprotectedPctOfRural": 0.0,
+     "hospitalsLosingOver10pctRevenue": 474
+    }
+   }
+  }
+ },
+ "holdHarmlessTable": {
+  "engine": {
+   "narrow": {
+    "1.23": {
+     "share": 0.178,
+     "topUpPctNhe": 1.373,
+     "savingPctNhe": 7.716
+    },
+    "1.42": {
+     "share": 0.161,
+     "topUpPctNhe": 0.867,
+     "savingPctNhe": 5.375
+    },
+    "1.5": {
+     "share": 0.158,
+     "topUpPctNhe": 0.694,
+     "savingPctNhe": 4.389
+    },
+    "1.6": {
+     "share": 0.167,
+     "topUpPctNhe": 0.527,
+     "savingPctNhe": 3.157
+    }
+   },
+   "broad": {
+    "1.23": {
+     "share": 0.544,
+     "topUpPctNhe": 4.197,
+     "savingPctNhe": 7.716
+    },
+    "1.42": {
+     "share": 0.556,
+     "topUpPctNhe": 2.989,
+     "savingPctNhe": 5.375
+    },
+    "1.5": {
+     "share": 0.581,
+     "topUpPctNhe": 2.55,
+     "savingPctNhe": 4.389
+    },
+    "1.6": {
+     "share": 0.66,
+     "topUpPctNhe": 2.082,
+     "savingPctNhe": 3.157
+    }
+   },
+   "narrow-sch": {
+    "1.23": {
+     "share": 0.243,
+     "topUpPctNhe": 1.871,
+     "savingPctNhe": 7.716
+    },
+    "1.42": {
+     "share": 0.234,
+     "topUpPctNhe": 1.259,
+     "savingPctNhe": 5.375
+    },
+    "1.5": {
+     "share": 0.238,
+     "topUpPctNhe": 1.044,
+     "savingPctNhe": 4.389
+    },
+    "1.6": {
+     "share": 0.262,
+     "topUpPctNhe": 0.826,
+     "savingPctNhe": 3.157
+    }
+   }
+  },
+  "privateOnly": {
+   "narrow": {
+    "1.23": {
+     "share": 0.155,
+     "topUpPctNhe": 0.647,
+     "savingPctNhe": 4.17
+    },
+    "1.42": {
+     "share": 0.148,
+     "topUpPctNhe": 0.333,
+     "savingPctNhe": 2.245
+    },
+    "1.5": {
+     "share": 0.181,
+     "topUpPctNhe": 0.259,
+     "savingPctNhe": 1.435
+    },
+    "1.6": {
+     "share": 0.459,
+     "topUpPctNhe": 0.194,
+     "savingPctNhe": 0.422
+    }
+   },
+   "broad": {
+    "1.23": {
+     "share": 0.531,
+     "topUpPctNhe": 2.216,
+     "savingPctNhe": 4.17
+    },
+    "1.42": {
+     "share": 0.619,
+     "topUpPctNhe": 1.391,
+     "savingPctNhe": 2.245
+    },
+    "1.5": {
+     "share": 0.797,
+     "topUpPctNhe": 1.144,
+     "savingPctNhe": 1.435
+    },
+    "1.6": {
+     "share": 2.134,
+     "topUpPctNhe": 0.9,
+     "savingPctNhe": 0.422
+    }
+   },
+   "narrow-sch": {
+    "1.23": {
+     "share": 0.22,
+     "topUpPctNhe": 0.917,
+     "savingPctNhe": 4.17
+    },
+    "1.42": {
+     "share": 0.232,
+     "topUpPctNhe": 0.52,
+     "savingPctNhe": 2.245
+    },
+    "1.5": {
+     "share": 0.29,
+     "topUpPctNhe": 0.416,
+     "savingPctNhe": 1.435
+    },
+    "1.6": {
+     "share": 0.752,
+     "topUpPctNhe": 0.317,
+     "savingPctNhe": 0.422
+    }
+   }
+  }
+ }
+}

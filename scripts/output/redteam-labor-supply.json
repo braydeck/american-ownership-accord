@@ -1,0 +1,284 @@
+{
+  "generated": "2026-11-30",
+  "note": "Labor-supply effect on real GDP, percent, site defaults. Engine: src/lib/fiscal-engine.js:327-364.",
+  "gate": [
+    {
+      "year": 5,
+      "engine": -0.53,
+      "rebuild": -0.533
+    },
+    {
+      "year": 10,
+      "engine": -0.48,
+      "rebuild": -0.483
+    },
+    {
+      "year": 30,
+      "engine": -0.34,
+      "rebuild": -0.345
+    }
+  ],
+  "gateOk": true,
+  "consumptionTaxWedgeY30Pct": 12.21,
+  "byBracketY30": [
+    {
+      "bracket": "$0-10K",
+      "netWageChangePct": 4.3,
+      "incomeGainPct": 196.6
+    },
+    {
+      "bracket": "$10-15K",
+      "netWageChangePct": -11.2,
+      "incomeGainPct": 86.8
+    },
+    {
+      "bracket": "$15-25K",
+      "netWageChangePct": 3.3,
+      "incomeGainPct": 65.6
+    },
+    {
+      "bracket": "$25-40K",
+      "netWageChangePct": 9,
+      "incomeGainPct": 44
+    },
+    {
+      "bracket": "$40-55K",
+      "netWageChangePct": 8.8,
+      "incomeGainPct": 40
+    },
+    {
+      "bracket": "$55-75K",
+      "netWageChangePct": 9.6,
+      "incomeGainPct": 33.3
+    },
+    {
+      "bracket": "$75-100K",
+      "netWageChangePct": 6.9,
+      "incomeGainPct": 27.2
+    },
+    {
+      "bracket": "$100-150K",
+      "netWageChangePct": 9.1,
+      "incomeGainPct": 22.8
+    },
+    {
+      "bracket": "$150-200K",
+      "netWageChangePct": -3.8,
+      "incomeGainPct": 15.1
+    }
+  ],
+  "topFilers": {
+    "earningsShareOfRebuild": 35.07,
+    "netWageChangeY30Pct": -65.8
+  },
+  "workerFundShareOfCompY30Pct": 3.72,
+  "byBracketY30BeforeItem32": [
+    {
+      "bracket": "$0-10K",
+      "netWageChangePct": -21.2,
+      "incomeGainPct": 170.2
+    },
+    {
+      "bracket": "$10-15K",
+      "netWageChangePct": -22.2,
+      "incomeGainPct": 75.7
+    },
+    {
+      "bracket": "$15-25K",
+      "netWageChangePct": -7.9,
+      "incomeGainPct": 56
+    },
+    {
+      "bracket": "$25-40K",
+      "netWageChangePct": -1.7,
+      "incomeGainPct": 35.1
+    },
+    {
+      "bracket": "$40-55K",
+      "netWageChangePct": -4.3,
+      "incomeGainPct": 28.4
+    },
+    {
+      "bracket": "$55-75K",
+      "netWageChangePct": -2,
+      "incomeGainPct": 23
+    },
+    {
+      "bracket": "$75-100K",
+      "netWageChangePct": -3,
+      "incomeGainPct": 18.2
+    },
+    {
+      "bracket": "$100-150K",
+      "netWageChangePct": -0.4,
+      "incomeGainPct": 14.4
+    },
+    {
+      "bracket": "$150-200K",
+      "netWageChangePct": -10.1,
+      "incomeGainPct": 9.7
+    }
+  ],
+  "cases": [
+    {
+      "label": "Engine (central)",
+      "y10": -0.48,
+      "y30": -0.34,
+      "substitutionY30": 0.71,
+      "incomeY30": -1.06,
+      "topY30": 0
+    },
+    {
+      "label": "Substitution 0.1 (engine high case)",
+      "y10": -0.8,
+      "y30": -0.7,
+      "substitutionY30": 0.36,
+      "incomeY30": -1.06,
+      "topY30": 0
+    },
+    {
+      "label": "Substitution 0.3 (engine low case)",
+      "y10": -0.16,
+      "y30": 0.01,
+      "substitutionY30": 1.07,
+      "incomeY30": -1.06,
+      "topY30": 0
+    },
+    {
+      "label": "Income elasticity 0",
+      "y10": 0.64,
+      "y30": 0.71,
+      "substitutionY30": 0.71,
+      "incomeY30": 0,
+      "topY30": 0
+    },
+    {
+      "label": "Income elasticity −0.10",
+      "y10": -1.6,
+      "y30": -1.4,
+      "substitutionY30": 0.71,
+      "incomeY30": -2.12,
+      "topY30": 0
+    },
+    {
+      "label": "Income elasticity −0.20",
+      "y10": -3.84,
+      "y30": -3.52,
+      "substitutionY30": 0.71,
+      "incomeY30": -4.23,
+      "topY30": 0
+    },
+    {
+      "label": "Lost programs netted from the income gain",
+      "y10": -0.28,
+      "y30": -0.18,
+      "substitutionY30": 0.71,
+      "incomeY30": -0.89,
+      "topY30": 0
+    },
+    {
+      "label": "Workers respond to half the VAT and carbon wedge",
+      "y10": 0.26,
+      "y30": 0.37,
+      "substitutionY30": 1.44,
+      "incomeY30": -1.08,
+      "topY30": 0
+    },
+    {
+      "label": "Worker fund units and profit-sharing count as pay (+3.27% of compensation at Y10, +3.72% at Y30)",
+      "y10": -0.06,
+      "y30": 0.13,
+      "substitutionY30": 1.19,
+      "incomeY30": -1.06,
+      "topY30": 0
+    },
+    {
+      "label": "Output moves one-for-one with labor (capital adjusts)",
+      "y10": -0.74,
+      "y30": -0.53,
+      "substitutionY30": 1.1,
+      "incomeY30": -1.63,
+      "topY30": 0
+    },
+    {
+      "label": "Before item 3.2: no converted-premium raise",
+      "y10": -1.49,
+      "y30": -1.35,
+      "substitutionY30": -0.59,
+      "incomeY30": -0.77,
+      "topY30": 0
+    },
+    {
+      "label": "Converted employer premiums: raise in pay per hour only",
+      "y10": -0.19,
+      "y30": -0.05,
+      "substitutionY30": 0.71,
+      "incomeY30": -0.77,
+      "topY30": 0
+    },
+    {
+      "label": "Converted employer premiums: flat salary bump, income only",
+      "y10": -1.78,
+      "y30": -1.65,
+      "substitutionY30": -0.59,
+      "incomeY30": -1.06,
+      "topY30": 0
+    },
+    {
+      "label": "Filers above $200K respond, elasticity 0.05",
+      "y10": -1.54,
+      "y30": -1.45,
+      "substitutionY30": 0.46,
+      "incomeY30": -0.69,
+      "topY30": -1.22
+    },
+    {
+      "label": "Filers above $200K respond, elasticity 0.10",
+      "y10": -2.78,
+      "y30": -2.67,
+      "substitutionY30": 0.46,
+      "incomeY30": -0.69,
+      "topY30": -2.45
+    },
+    {
+      "label": "Filers above $200K respond, elasticity 0.20",
+      "y10": -5.24,
+      "y30": -5.12,
+      "substitutionY30": 0.46,
+      "incomeY30": -0.69,
+      "topY30": -4.9
+    }
+  ],
+  "revised": {
+    "label": "Revised central: inc −0.10, programs netted, fund units as pay, top 0.05",
+    "y10": -1.7,
+    "y30": -1.57,
+    "substitutionY30": 0.77,
+    "incomeY30": -1.16,
+    "topY30": -1.18
+  },
+  "revisedNoTop": {
+    "label": "Revised, no top response: inc −0.10, programs netted, fund units as pay",
+    "y10": -0.78,
+    "y30": -0.59,
+    "substitutionY30": 1.19,
+    "incomeY30": -1.78,
+    "topY30": 0
+  },
+  "harsh": {
+    "label": "Harsh: sub 0.3, inc −0.10, share 1.0, top 0.10",
+    "y10": -5.07,
+    "y30": -4.81,
+    "substitutionY30": 1.07,
+    "incomeY30": -2.12,
+    "topY30": -3.77
+  },
+  "kind": {
+    "label": "Favorable: sub 0.1, programs netted, fund units as pay, half salience",
+    "y10": -0.03,
+    "y30": 0.05,
+    "substitutionY30": 0.96,
+    "incomeY30": -0.91,
+    "topY30": 0
+  }
+}

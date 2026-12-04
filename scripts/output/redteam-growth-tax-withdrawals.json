@@ -1,0 +1,283 @@
+{
+  "notes": "Year-35 debt differences are against the 0.375-with-decay run in the same growth case.",
+  "runs": [
+    {
+      "label": "engine: 0.375, decaying",
+      "growthCase": "central",
+      "debt": {
+        "y10": 94.1,
+        "y20": 77,
+        "y35": 48.2
+      },
+      "peak": 100.7,
+      "withdrawalsPctGdp": {
+        "y5": 0.38,
+        "y20": 0.33,
+        "y35": 0.37
+      },
+      "unitSalesPctGdp": {
+        "y10": 0.21,
+        "y20": 0.21
+      }
+    },
+    {
+      "label": "half: 0.19, decaying",
+      "growthCase": "central",
+      "debt": {
+        "y10": 93.4,
+        "y20": 76,
+        "y35": 46.8
+      },
+      "peak": 100.4,
+      "withdrawalsPctGdp": {
+        "y5": 0.22,
+        "y20": 0.26,
+        "y35": 0.38
+      },
+      "unitSalesPctGdp": {
+        "y10": 0.27,
+        "y20": 0.27
+      },
+      "dY35": -1.4
+    },
+    {
+      "label": "1.5x: 0.56, decaying",
+      "growthCase": "central",
+      "debt": {
+        "y10": 95.8,
+        "y20": 78.9,
+        "y35": 49.7
+      },
+      "peak": 101.4,
+      "withdrawalsPctGdp": {
+        "y5": 0.55,
+        "y20": 0.38,
+        "y35": 0.35
+      },
+      "unitSalesPctGdp": {
+        "y10": 0.02,
+        "y20": 0.25
+      },
+      "dY35": 1.5
+    },
+    {
+      "label": "double: 0.75, decaying",
+      "growthCase": "central",
+      "debt": {
+        "y10": 97.6,
+        "y20": 81.4,
+        "y35": 51
+      },
+      "peak": 102.1,
+      "withdrawalsPctGdp": {
+        "y5": 0.71,
+        "y20": 0.43,
+        "y35": 0.31
+      },
+      "unitSalesPctGdp": {
+        "y10": -0.18,
+        "y20": 0.23
+      },
+      "dY35": 2.8
+    },
+    {
+      "label": "0.375, no decay",
+      "growthCase": "central",
+      "debt": {
+        "y10": 94.7,
+        "y20": 77.9,
+        "y35": 49.2
+      },
+      "peak": 100.8,
+      "withdrawalsPctGdp": {
+        "y5": 0.44,
+        "y20": 0.42,
+        "y35": 0.42
+      },
+      "unitSalesPctGdp": {
+        "y10": 0.1,
+        "y20": 0.22
+      },
+      "dY35": 1
+    },
+    {
+      "label": "every adult grant sold (0.78), no decay",
+      "growthCase": "central",
+      "debt": {
+        "y10": 98.7,
+        "y20": 84.7,
+        "y35": 54.1
+      },
+      "peak": 102.3,
+      "withdrawalsPctGdp": {
+        "y5": 0.81,
+        "y20": 0.59,
+        "y35": 0.36
+      },
+      "unitSalesPctGdp": {
+        "y10": -0.39,
+        "y20": -0.06
+      },
+      "dY35": 5.9
+    },
+    {
+      "label": "none withdrawn",
+      "growthCase": "central",
+      "debt": {
+        "y10": 93.3,
+        "y20": 75.2,
+        "y35": 46
+      },
+      "peak": 100.4,
+      "withdrawalsPctGdp": {
+        "y5": 0.05,
+        "y20": 0.2,
+        "y35": 0.37
+      },
+      "unitSalesPctGdp": {
+        "y10": 0.28,
+        "y20": 0.43
+      },
+      "dY35": -2.2
+    },
+    {
+      "label": "engine: 0.375, decaying",
+      "growthCase": "low",
+      "debt": {
+        "y10": 98.8,
+        "y20": 84.9,
+        "y35": 57.8
+      },
+      "peak": 102.9,
+      "withdrawalsPctGdp": {
+        "y5": 0.36,
+        "y20": 0.32,
+        "y35": 0.36
+      },
+      "unitSalesPctGdp": {
+        "y10": 0.2,
+        "y20": 0.2
+      }
+    },
+    {
+      "label": "half: 0.19, decaying",
+      "growthCase": "low",
+      "debt": {
+        "y10": 98.2,
+        "y20": 84,
+        "y35": 56.3
+      },
+      "peak": 102.7,
+      "withdrawalsPctGdp": {
+        "y5": 0.2,
+        "y20": 0.26,
+        "y35": 0.37
+      },
+      "unitSalesPctGdp": {
+        "y10": 0.26,
+        "y20": 0.27
+      },
+      "dY35": -1.5
+    },
+    {
+      "label": "1.5x: 0.56, decaying",
+      "growthCase": "low",
+      "debt": {
+        "y10": 100.1,
+        "y20": 86.5,
+        "y35": 59.1
+      },
+      "peak": 103.5,
+      "withdrawalsPctGdp": {
+        "y5": 0.52,
+        "y20": 0.38,
+        "y35": 0.34
+      },
+      "unitSalesPctGdp": {
+        "y10": 0.01,
+        "y20": 0.24
+      },
+      "dY35": 1.3
+    },
+    {
+      "label": "double: 0.75, decaying",
+      "growthCase": "low",
+      "debt": {
+        "y10": 101.3,
+        "y20": 88.7,
+        "y35": 60.2
+      },
+      "peak": 104.1,
+      "withdrawalsPctGdp": {
+        "y5": 0.68,
+        "y20": 0.43,
+        "y35": 0.31
+      },
+      "unitSalesPctGdp": {
+        "y10": -0.18,
+        "y20": 0.22
+      },
+      "dY35": 2.4
+    },
+    {
+      "label": "0.375, no decay",
+      "growthCase": "low",
+      "debt": {
+        "y10": 99.3,
+        "y20": 85.8,
+        "y35": 58.8
+      },
+      "peak": 103,
+      "withdrawalsPctGdp": {
+        "y5": 0.42,
+        "y20": 0.41,
+        "y35": 0.42
+      },
+      "unitSalesPctGdp": {
+        "y10": 0.1,
+        "y20": 0.22
+      },
+      "dY35": 1
+    },
+    {
+      "label": "every adult grant sold (0.78), no decay",
+      "growthCase": "low",
+      "debt": {
+        "y10": 102.4,
+        "y20": 92,
+        "y35": 63.5
+      },
+      "peak": 104.4,
+      "withdrawalsPctGdp": {
+        "y5": 0.78,
+        "y20": 0.6,
+        "y35": 0.36
+      },
+      "unitSalesPctGdp": {
+        "y10": -0.39,
+        "y20": -0.07
+      },
+      "dY35": 5.7
+    },
+    {
+      "label": "none withdrawn",
+      "growthCase": "low",
+      "debt": {
+        "y10": 98.1,
+        "y20": 83.2,
+        "y35": 55.5
+      },
+      "peak": 102.7,
+      "withdrawalsPctGdp": {
+        "y5": 0.04,
+        "y20": 0.19,
+        "y35": 0.36
+      },
+      "unitSalesPctGdp": {
+        "y10": 0.27,
+        "y20": 0.42
+      },
+      "dY35": -2.3
+    }
+  ]
+}

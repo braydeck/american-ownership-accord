@@ -1,0 +1,419 @@
+{
+  "grid": [
+    {
+      "label": "Engine now",
+      "eti": 0.15,
+      "rulings": false,
+      "d": 0,
+      "rho": 0.05,
+      "med": "both",
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 98,
+        "y20": 94.6,
+        "y30": 94,
+        "y35": 94.4
+      },
+      "peak": 101.6,
+      "peakYear": 4
+    },
+    {
+      "label": "swap e0.15 d0.4",
+      "eti": 0.15,
+      "rulings": true,
+      "d": 0.4,
+      "rho": 0.05,
+      "med": "swap",
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 110.1,
+        "y20": 106.5,
+        "y30": 99.3,
+        "y35": 97.1
+      },
+      "peak": 110.1,
+      "peakYear": 10,
+      "lostIncomeY10PctGdp": 4.36,
+      "deferredTaxRevPctGdp": {
+        "y10": 0.55,
+        "y20": 0.95,
+        "y35": 1.3
+      },
+      "balanceY35PctGdp": 31.77,
+      "taxStillOwedY35PctGdp": 26.18
+    },
+    {
+      "label": "swap e0.15 d0.6",
+      "eti": 0.15,
+      "rulings": true,
+      "d": 0.6,
+      "rho": 0.05,
+      "med": "swap",
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 108.7,
+        "y20": 101.5,
+        "y30": 96.2,
+        "y35": 94.4
+      },
+      "peak": 108.8,
+      "peakYear": 8,
+      "lostIncomeY10PctGdp": 4.36,
+      "deferredTaxRevPctGdp": {
+        "y10": 0.82,
+        "y20": 1.42,
+        "y35": 1.95
+      },
+      "balanceY35PctGdp": 47.63,
+      "taxStillOwedY35PctGdp": 39.25
+    },
+    {
+      "label": "swap e0.15 d0.75",
+      "eti": 0.15,
+      "rulings": true,
+      "d": 0.75,
+      "rho": 0.05,
+      "med": "swap",
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 107.6,
+        "y20": 98.6,
+        "y30": 92.4,
+        "y35": 88.9
+      },
+      "peak": 108.2,
+      "peakYear": 7,
+      "lostIncomeY10PctGdp": 4.36,
+      "deferredTaxRevPctGdp": {
+        "y10": 1.03,
+        "y20": 1.78,
+        "y35": 2.44
+      },
+      "balanceY35PctGdp": 59.53,
+      "taxStillOwedY35PctGdp": 49.05
+    },
+    {
+      "label": "swap e0.2 d0.4",
+      "eti": 0.2,
+      "rulings": true,
+      "d": 0.4,
+      "rho": 0.05,
+      "med": "swap",
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 117.9,
+        "y20": 120.4,
+        "y30": 117.8,
+        "y35": 115.5
+      },
+      "peak": 120.5,
+      "peakYear": 17,
+      "lostIncomeY10PctGdp": 5.57,
+      "deferredTaxRevPctGdp": {
+        "y10": 0.7,
+        "y20": 1.21,
+        "y35": 1.67
+      },
+      "balanceY35PctGdp": 40.72,
+      "taxStillOwedY35PctGdp": 33.56
+    },
+    {
+      "label": "swap e0.2 d0.6",
+      "eti": 0.2,
+      "rulings": true,
+      "d": 0.6,
+      "rho": 0.05,
+      "med": "swap",
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 116.1,
+        "y20": 113.8,
+        "y30": 105,
+        "y35": 99.3
+      },
+      "peak": 116.6,
+      "peakYear": 12,
+      "lostIncomeY10PctGdp": 5.57,
+      "deferredTaxRevPctGdp": {
+        "y10": 1.05,
+        "y20": 1.82,
+        "y35": 2.5
+      },
+      "balanceY35PctGdp": 60.94,
+      "taxStillOwedY35PctGdp": 50.21
+    },
+    {
+      "label": "swap e0.2 d0.75",
+      "eti": 0.2,
+      "rulings": true,
+      "d": 0.75,
+      "rho": 0.05,
+      "med": "swap",
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 114.7,
+        "y20": 109,
+        "y30": 97.5,
+        "y35": 94.3
+      },
+      "peak": 114.8,
+      "peakYear": 11,
+      "lostIncomeY10PctGdp": 5.57,
+      "deferredTaxRevPctGdp": {
+        "y10": 1.32,
+        "y20": 2.27,
+        "y35": 3.12
+      },
+      "balanceY35PctGdp": 76.09,
+      "taxStillOwedY35PctGdp": 62.7
+    },
+    {
+      "label": "swap e0.25 d0.4",
+      "eti": 0.25,
+      "rulings": true,
+      "d": 0.4,
+      "rho": 0.05,
+      "med": "swap",
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 124.7,
+        "y20": 132.9,
+        "y30": 135.1,
+        "y35": 134.9
+      },
+      "peak": 135.2,
+      "peakYear": 31,
+      "lostIncomeY10PctGdp": 6.67,
+      "deferredTaxRevPctGdp": {
+        "y10": 0.84,
+        "y20": 1.46,
+        "y35": 2.01
+      },
+      "balanceY35PctGdp": 48.97,
+      "taxStillOwedY35PctGdp": 40.35
+    },
+    {
+      "label": "swap e0.25 d0.6",
+      "eti": 0.25,
+      "rulings": true,
+      "d": 0.6,
+      "rho": 0.05,
+      "med": "swap",
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 122.6,
+        "y20": 124.8,
+        "y30": 118.8,
+        "y35": 114.1
+      },
+      "peak": 125.3,
+      "peakYear": 16,
+      "lostIncomeY10PctGdp": 6.67,
+      "deferredTaxRevPctGdp": {
+        "y10": 1.26,
+        "y20": 2.18,
+        "y35": 3
+      },
+      "balanceY35PctGdp": 73.23,
+      "taxStillOwedY35PctGdp": 60.34
+    },
+    {
+      "label": "swap e0.25 d0.75",
+      "eti": 0.25,
+      "rulings": true,
+      "d": 0.75,
+      "rho": 0.05,
+      "med": "swap",
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 120.9,
+        "y20": 118.8,
+        "y30": 107.1,
+        "y35": 99.3
+      },
+      "peak": 121.9,
+      "peakYear": 13,
+      "lostIncomeY10PctGdp": 6.67,
+      "deferredTaxRevPctGdp": {
+        "y10": 1.58,
+        "y20": 2.73,
+        "y35": 3.74
+      },
+      "balanceY35PctGdp": 91.34,
+      "taxStillOwedY35PctGdp": 75.26
+    },
+    {
+      "label": "swap e0.2 d0.6 rho0.03",
+      "eti": 0.2,
+      "rulings": true,
+      "d": 0.6,
+      "rho": 0.03,
+      "med": "swap",
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 118.1,
+        "y20": 120.4,
+        "y30": 116.3,
+        "y35": 112.7
+      },
+      "peak": 120.6,
+      "peakYear": 17,
+      "lostIncomeY10PctGdp": 5.57,
+      "deferredTaxRevPctGdp": {
+        "y10": 0.68,
+        "y20": 1.29,
+        "y35": 1.98
+      },
+      "balanceY35PctGdp": 81.16,
+      "taxStillOwedY35PctGdp": 66.88
+    },
+    {
+      "label": "swap e0.2 d0.6 rho0.1",
+      "eti": 0.2,
+      "rulings": true,
+      "d": 0.6,
+      "rho": 0.1,
+      "med": "swap",
+      "growthCase": "normal",
+      "debtToGdp": {
+        "y10": 111.9,
+        "y20": 103.1,
+        "y30": 96.3,
+        "y35": 94.3
+      },
+      "peak": 112.1,
+      "peakYear": 8,
+      "lostIncomeY10PctGdp": 5.57,
+      "deferredTaxRevPctGdp": {
+        "y10": 1.74,
+        "y20": 2.5,
+        "y35": 2.86
+      },
+      "balanceY35PctGdp": 34.58,
+      "taxStillOwedY35PctGdp": 28.49
+    },
+    {
+      "label": "swap e0.2 d0.6 low growth",
+      "eti": 0.2,
+      "rulings": true,
+      "d": 0.6,
+      "rho": 0.05,
+      "med": "swap",
+      "growthCase": "low",
+      "debtToGdp": {
+        "y10": 121.3,
+        "y20": 122.9,
+        "y30": 116.5,
+        "y35": 111.8
+      },
+      "peak": 123.7,
+      "peakYear": 15,
+      "lostIncomeY10PctGdp": 5.57,
+      "deferredTaxRevPctGdp": {
+        "y10": 1.06,
+        "y20": 1.82,
+        "y35": 2.5
+      },
+      "balanceY35PctGdp": 60.93,
+      "taxStillOwedY35PctGdp": 50.21
+    }
+  ],
+  "sweep": {
+    "e15d60": [
+      {
+        "topRate": 0.4,
+        "y10": 114.6,
+        "y35": 117,
+        "peak": 117.7
+      },
+      {
+        "topRate": 0.45,
+        "y10": 111.3,
+        "y35": 103.6,
+        "peak": 111.7
+      },
+      {
+        "topRate": 0.5,
+        "y10": 108.8,
+        "y35": 96.9,
+        "peak": 108.8
+      },
+      {
+        "topRate": 0.55,
+        "y10": 107.5,
+        "y35": 96.9,
+        "peak": 107.6
+      },
+      {
+        "topRate": 0.6112,
+        "y10": 108.7,
+        "y35": 94.4,
+        "peak": 108.8
+      }
+    ],
+    "e20d60": [
+      {
+        "topRate": 0.4,
+        "y10": 117.1,
+        "y35": 122.2,
+        "peak": 122.6
+      },
+      {
+        "topRate": 0.45,
+        "y10": 114.6,
+        "y35": 110.6,
+        "peak": 116
+      },
+      {
+        "topRate": 0.5,
+        "y10": 113.1,
+        "y35": 102.1,
+        "peak": 113.5
+      },
+      {
+        "topRate": 0.55,
+        "y10": 113,
+        "y35": 97.3,
+        "peak": 113.2
+      },
+      {
+        "topRate": 0.6112,
+        "y10": 116.1,
+        "y35": 99.3,
+        "peak": 116.6
+      }
+    ],
+    "e25d40": [
+      {
+        "topRate": 0.4,
+        "y10": 120.3,
+        "y35": 135.6,
+        "peak": 135.6
+      },
+      {
+        "topRate": 0.45,
+        "y10": 118.7,
+        "y35": 127.4,
+        "peak": 127.5
+      },
+      {
+        "topRate": 0.5,
+        "y10": 118.4,
+        "y35": 123.1,
+        "peak": 123.7
+      },
+      {
+        "topRate": 0.55,
+        "y10": 119.7,
+        "y35": 123.6,
+        "peak": 124.9
+      },
+      {
+        "topRate": 0.6112,
+        "y10": 124.7,
+        "y35": 134.9,
+        "peak": 135.2
+      }
+    ]
+  }
+}

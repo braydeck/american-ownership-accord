@@ -1,0 +1,50 @@
+{
+  "total_net_gains_2013_2015_bn": 1956.5,
+  "shares_of_total": {
+    "passthrough": 0.472,
+    "corporate_stock": 0.194,
+    "cg_distributions": 0.108,
+    "entity_interests": 0.053,
+    "other_assets": 0.039,
+    "unidentifiable": 0.026,
+    "residential_rental": 0.025,
+    "dep_real": 0.018,
+    "mutual_funds": 0.016,
+    "other_land": 0.012,
+    "residences": 0.011,
+    "futures": 0.009,
+    "livestock": 0.005,
+    "farmland": 0.004,
+    "state_local": 0.002,
+    "timber": 0.002,
+    "options": 0.002,
+    "dep_personal": 0.002,
+    "involuntary": 0.0,
+    "us_gov": 0.0,
+    "other_bonds": -0.001,
+    "tax_exempt_funds": -0.001
+  },
+  "partnership_securities_share": 0.9,
+  "foreign_share": {
+    "central": 0.17,
+    "2013-15": 0.22,
+    "2024": 0.159
+  },
+  "affected": {
+    "central": {
+      "affected_share_unknown_excluded": 0.718,
+      "affected_share_unknown_prorata": 0.768,
+      "no_foreign_adjustment": 0.903
+    },
+    "2013-15": {
+      "affected_share_unknown_excluded": 0.68,
+      "affected_share_unknown_prorata": 0.728,
+      "no_foreign_adjustment": 0.903
+    },
+    "2024": {
+      "affected_share_unknown_excluded": 0.726,
+      "affected_share_unknown_prorata": 0.777,
+      "no_foreign_adjustment": 0.903
+    }
+  }
+}

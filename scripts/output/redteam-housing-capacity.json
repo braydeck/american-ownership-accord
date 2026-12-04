@@ -1,0 +1,1889 @@
+{
+  "generated": "2026-11-30",
+  "params": "BASE_PARAMS, recessionYear 0, 35 years",
+  "inputs": {
+    "RES_PAYROLL_2024": 3343700,
+    "NEW_SHARE": 0.603,
+    "VALUE_PER_UNIT": 345000,
+    "WORKERS_PER_UNIT": 1.24,
+    "WORKERS_PER_NHC_UNIT": 0.93,
+    "ADDED_EMPLOYED_SHARE": 0.544,
+    "COST_INV_ELASTICITY": 0.3333333333333333,
+    "NHC_COST": 260000,
+    "NHC_RENTAL_SHARE": 0.5,
+    "CARRY_CLAIM": 0.025,
+    "usRecordResPayrollGrowth": "2,649.0K Dec 2001 to 3,395.3K Dec 2005, +28% in 4 years (BLS CES)"
+  },
+  "variants": {
+    "engine": {
+      "y35Debt": 86.5,
+      "peakRentPct": 3.2,
+      "peakRentYear": 4,
+      "rentY10": -0.1,
+      "rentY30": -4.2,
+      "rentY35": -4.6,
+      "shortageY35M": -2.17,
+      "nhcStockY30M": 20.9,
+      "peakPer1000": 10.2,
+      "rows": [
+        {
+          "variant": "engine",
+          "year": 1,
+          "nhcK": 207,
+          "privExtraK": 130,
+          "totalK": 1974,
+          "per1000": 5.7,
+          "costGapPct": 6.4,
+          "extraWorkersM": [
+            0.31,
+            0.42
+          ],
+          "extraWorkersPctOfResPayroll": [
+            9,
+            12
+          ],
+          "shareOfAddedEmployedPct": [
+            14,
+            19
+          ],
+          "shortageM": 5.15,
+          "rentPct": 1.5,
+          "nhcStockM": 0.2,
+          "debtToGdp": 99.4,
+          "zoningSpendT": 0.001
+        },
+        {
+          "variant": "engine",
+          "year": 3,
+          "nhcK": 600,
+          "privExtraK": 488,
+          "totalK": 2738,
+          "per1000": 7.7,
+          "costGapPct": 18.4,
+          "extraWorkersM": [
+            1.01,
+            1.35
+          ],
+          "extraWorkersPctOfResPayroll": [
+            30,
+            40
+          ],
+          "shareOfAddedEmployedPct": [
+            15,
+            20
+          ],
+          "shortageM": 6.39,
+          "rentPct": 3.1,
+          "nhcStockM": 1.2,
+          "debtToGdp": 100.5,
+          "zoningSpendT": 0.005
+        },
+        {
+          "variant": "engine",
+          "year": 5,
+          "nhcK": 875,
+          "privExtraK": 872,
+          "totalK": 3410,
+          "per1000": 9.2,
+          "costGapPct": 27,
+          "extraWorkersM": [
+            1.63,
+            2.16
+          ],
+          "extraWorkersPctOfResPayroll": [
+            49,
+            65
+          ],
+          "shareOfAddedEmployedPct": [
+            14,
+            19
+          ],
+          "shortageM": 6.35,
+          "rentPct": 2.9,
+          "nhcStockM": 2.9,
+          "debtToGdp": 100,
+          "zoningSpendT": 0.01
+        },
+        {
+          "variant": "engine",
+          "year": 8,
+          "nhcK": 864,
+          "privExtraK": 1391,
+          "totalK": 3938,
+          "per1000": 10.2,
+          "costGapPct": 32.8,
+          "extraWorkersM": [
+            2.1,
+            2.79
+          ],
+          "extraWorkersPctOfResPayroll": [
+            63,
+            83
+          ],
+          "shareOfAddedEmployedPct": [
+            11,
+            15
+          ],
+          "shortageM": 4.89,
+          "rentPct": 1,
+          "nhcStockM": 5.6,
+          "debtToGdp": 97.5,
+          "zoningSpendT": 0.017
+        },
+        {
+          "variant": "engine",
+          "year": 10,
+          "nhcK": 805,
+          "privExtraK": 1383,
+          "totalK": 3884,
+          "per1000": 9.7,
+          "costGapPct": 31.8,
+          "extraWorkersM": [
+            2.04,
+            2.71
+          ],
+          "extraWorkersPctOfResPayroll": [
+            61,
+            81
+          ],
+          "shareOfAddedEmployedPct": [
+            9,
+            11
+          ],
+          "shortageM": 3.88,
+          "rentPct": -0.1,
+          "nhcStockM": 7.2,
+          "debtToGdp": 96,
+          "zoningSpendT": 0.018
+        },
+        {
+          "variant": "engine",
+          "year": 15,
+          "nhcK": 710,
+          "privExtraK": 1469,
+          "totalK": 3910,
+          "per1000": 9.1,
+          "costGapPct": 31.2,
+          "extraWorkersM": [
+            2.03,
+            2.7
+          ],
+          "extraWorkersPctOfResPayroll": [
+            61,
+            81
+          ],
+          "shareOfAddedEmployedPct": [
+            5,
+            7
+          ],
+          "shortageM": 2,
+          "rentPct": -2,
+          "nhcStockM": 10.9,
+          "debtToGdp": 92.3,
+          "zoningSpendT": 0.021
+        },
+        {
+          "variant": "engine",
+          "year": 20,
+          "nhcK": 658,
+          "privExtraK": 1575,
+          "totalK": 3998,
+          "per1000": 8.6,
+          "costGapPct": 31.3,
+          "extraWorkersM": [
+            2.08,
+            2.76
+          ],
+          "extraWorkersPctOfResPayroll": [
+            62,
+            83
+          ],
+          "shareOfAddedEmployedPct": [
+            4,
+            5
+          ],
+          "shortageM": 0.65,
+          "rentPct": -3.1,
+          "nhcStockM": 14.3,
+          "debtToGdp": 89.6,
+          "zoningSpendT": 0.026
+        },
+        {
+          "variant": "engine",
+          "year": 25,
+          "nhcK": 646,
+          "privExtraK": 1687,
+          "totalK": 4134,
+          "per1000": 8.3,
+          "costGapPct": 31.9,
+          "extraWorkersM": [
+            2.17,
+            2.89
+          ],
+          "extraWorkersPctOfResPayroll": [
+            65,
+            86
+          ],
+          "shareOfAddedEmployedPct": [
+            3,
+            4
+          ],
+          "shortageM": -0.33,
+          "rentPct": -3.7,
+          "nhcStockM": 17.5,
+          "debtToGdp": 87.9,
+          "zoningSpendT": 0.031
+        },
+        {
+          "variant": "engine",
+          "year": 30,
+          "nhcK": 696,
+          "privExtraK": 1807,
+          "totalK": 4340,
+          "per1000": 8,
+          "costGapPct": 33.2,
+          "extraWorkersM": [
+            2.33,
+            3.1
+          ],
+          "extraWorkersPctOfResPayroll": [
+            70,
+            93
+          ],
+          "shareOfAddedEmployedPct": [
+            3,
+            4
+          ],
+          "shortageM": -1.24,
+          "rentPct": -4.2,
+          "nhcStockM": 20.9,
+          "debtToGdp": 87,
+          "zoningSpendT": 0.038
+        },
+        {
+          "variant": "engine",
+          "year": 35,
+          "nhcK": 749,
+          "privExtraK": 1935,
+          "totalK": 4558,
+          "per1000": 7.9,
+          "costGapPct": 34.5,
+          "extraWorkersM": [
+            2.5,
+            3.32
+          ],
+          "extraWorkersPctOfResPayroll": [
+            75,
+            99
+          ],
+          "shareOfAddedEmployedPct": [
+            2,
+            3
+          ],
+          "shortageM": -2.17,
+          "rentPct": -4.6,
+          "nhcStockM": 24.6,
+          "debtToGdp": 86.5,
+          "zoningSpendT": 0.046
+        }
+      ]
+    },
+    "symmetricRent": {
+      "y35Debt": 86.5,
+      "peakRentPct": 3.2,
+      "peakRentYear": 4,
+      "rentY10": -0.1,
+      "rentY30": -3.2,
+      "rentY35": -3.2,
+      "shortageY35M": -0.31,
+      "nhcStockY30M": 21.3,
+      "peakPer1000": 10.2,
+      "rows": [
+        {
+          "variant": "symmetricRent",
+          "year": 1,
+          "nhcK": 207,
+          "privExtraK": 130,
+          "totalK": 1974,
+          "per1000": 5.7,
+          "costGapPct": 6.4,
+          "extraWorkersM": [
+            0.31,
+            0.42
+          ],
+          "extraWorkersPctOfResPayroll": [
+            9,
+            12
+          ],
+          "shareOfAddedEmployedPct": [
+            14,
+            19
+          ],
+          "shortageM": 5.15,
+          "rentPct": 1.5,
+          "nhcStockM": 0.2,
+          "debtToGdp": 99.4,
+          "zoningSpendT": 0.001
+        },
+        {
+          "variant": "symmetricRent",
+          "year": 3,
+          "nhcK": 600,
+          "privExtraK": 488,
+          "totalK": 2738,
+          "per1000": 7.7,
+          "costGapPct": 18.4,
+          "extraWorkersM": [
+            1.01,
+            1.35
+          ],
+          "extraWorkersPctOfResPayroll": [
+            30,
+            40
+          ],
+          "shareOfAddedEmployedPct": [
+            15,
+            20
+          ],
+          "shortageM": 6.39,
+          "rentPct": 3.1,
+          "nhcStockM": 1.2,
+          "debtToGdp": 100.5,
+          "zoningSpendT": 0.005
+        },
+        {
+          "variant": "symmetricRent",
+          "year": 5,
+          "nhcK": 875,
+          "privExtraK": 872,
+          "totalK": 3410,
+          "per1000": 9.2,
+          "costGapPct": 27,
+          "extraWorkersM": [
+            1.63,
+            2.16
+          ],
+          "extraWorkersPctOfResPayroll": [
+            49,
+            65
+          ],
+          "shareOfAddedEmployedPct": [
+            14,
+            19
+          ],
+          "shortageM": 6.35,
+          "rentPct": 2.9,
+          "nhcStockM": 2.9,
+          "debtToGdp": 100,
+          "zoningSpendT": 0.01
+        },
+        {
+          "variant": "symmetricRent",
+          "year": 8,
+          "nhcK": 864,
+          "privExtraK": 1391,
+          "totalK": 3938,
+          "per1000": 10.2,
+          "costGapPct": 32.8,
+          "extraWorkersM": [
+            2.1,
+            2.79
+          ],
+          "extraWorkersPctOfResPayroll": [
+            63,
+            83
+          ],
+          "shareOfAddedEmployedPct": [
+            11,
+            15
+          ],
+          "shortageM": 4.89,
+          "rentPct": 1,
+          "nhcStockM": 5.6,
+          "debtToGdp": 97.5,
+          "zoningSpendT": 0.017
+        },
+        {
+          "variant": "symmetricRent",
+          "year": 10,
+          "nhcK": 805,
+          "privExtraK": 1383,
+          "totalK": 3884,
+          "per1000": 9.7,
+          "costGapPct": 31.8,
+          "extraWorkersM": [
+            2.04,
+            2.71
+          ],
+          "extraWorkersPctOfResPayroll": [
+            61,
+            81
+          ],
+          "shareOfAddedEmployedPct": [
+            9,
+            11
+          ],
+          "shortageM": 3.88,
+          "rentPct": -0.1,
+          "nhcStockM": 7.2,
+          "debtToGdp": 96,
+          "zoningSpendT": 0.018
+        },
+        {
+          "variant": "symmetricRent",
+          "year": 15,
+          "nhcK": 717,
+          "privExtraK": 1412,
+          "totalK": 3860,
+          "per1000": 9,
+          "costGapPct": 30.7,
+          "extraWorkersM": [
+            1.98,
+            2.63
+          ],
+          "extraWorkersPctOfResPayroll": [
+            59,
+            79
+          ],
+          "shareOfAddedEmployedPct": [
+            5,
+            7
+          ],
+          "shortageM": 2.15,
+          "rentPct": -1.9,
+          "nhcStockM": 11,
+          "debtToGdp": 92.3,
+          "zoningSpendT": 0.02
+        },
+        {
+          "variant": "symmetricRent",
+          "year": 20,
+          "nhcK": 684,
+          "privExtraK": 1483,
+          "totalK": 3932,
+          "per1000": 8.5,
+          "costGapPct": 30.6,
+          "extraWorkersM": [
+            2.02,
+            2.68
+          ],
+          "extraWorkersPctOfResPayroll": [
+            60,
+            80
+          ],
+          "shareOfAddedEmployedPct": [
+            4,
+            5
+          ],
+          "shortageM": 1.11,
+          "rentPct": -2.7,
+          "nhcStockM": 14.4,
+          "debtToGdp": 89.6,
+          "zoningSpendT": 0.024
+        },
+        {
+          "variant": "symmetricRent",
+          "year": 25,
+          "nhcK": 684,
+          "privExtraK": 1578,
+          "totalK": 4063,
+          "per1000": 8.1,
+          "costGapPct": 31.2,
+          "extraWorkersM": [
+            2.11,
+            2.8
+          ],
+          "extraWorkersPctOfResPayroll": [
+            63,
+            84
+          ],
+          "shareOfAddedEmployedPct": [
+            3,
+            4
+          ],
+          "shortageM": 0.46,
+          "rentPct": -3.1,
+          "nhcStockM": 17.8,
+          "debtToGdp": 87.9,
+          "zoningSpendT": 0.029
+        },
+        {
+          "variant": "symmetricRent",
+          "year": 30,
+          "nhcK": 702,
+          "privExtraK": 1690,
+          "totalK": 4229,
+          "per1000": 7.8,
+          "costGapPct": 32,
+          "extraWorkersM": [
+            2.23,
+            2.96
+          ],
+          "extraWorkersPctOfResPayroll": [
+            67,
+            88
+          ],
+          "shareOfAddedEmployedPct": [
+            3,
+            4
+          ],
+          "shortageM": 0.03,
+          "rentPct": -3.2,
+          "nhcStockM": 21.3,
+          "debtToGdp": 87,
+          "zoningSpendT": 0.035
+        },
+        {
+          "variant": "symmetricRent",
+          "year": 35,
+          "nhcK": 749,
+          "privExtraK": 1814,
+          "totalK": 4437,
+          "per1000": 7.6,
+          "costGapPct": 33.3,
+          "extraWorkersM": [
+            2.39,
+            3.17
+          ],
+          "extraWorkersPctOfResPayroll": [
+            71,
+            95
+          ],
+          "shareOfAddedEmployedPct": [
+            2,
+            3
+          ],
+          "shortageM": -0.31,
+          "rentPct": -3.2,
+          "nhcStockM": 24.9,
+          "debtToGdp": 86.5,
+          "zoningSpendT": 0.043
+        }
+      ]
+    },
+    "specTarget": {
+      "y35Debt": 86.5,
+      "peakRentPct": 3.4,
+      "peakRentYear": 4,
+      "rentY10": 1.1,
+      "rentY30": -2.2,
+      "rentY35": -2.3,
+      "shortageY35M": 0.89,
+      "nhcStockY30M": 18.2,
+      "peakPer1000": 9.7,
+      "rows": [
+        {
+          "variant": "specTarget",
+          "year": 1,
+          "nhcK": 203,
+          "privExtraK": 130,
+          "totalK": 1970,
+          "per1000": 5.7,
+          "costGapPct": 6.4,
+          "extraWorkersM": [
+            0.31,
+            0.41
+          ],
+          "extraWorkersPctOfResPayroll": [
+            9,
+            12
+          ],
+          "shareOfAddedEmployedPct": [
+            14,
+            19
+          ],
+          "shortageM": 5.15,
+          "rentPct": 1.5,
+          "nhcStockM": 0.2,
+          "debtToGdp": 99.4,
+          "zoningSpendT": 0.001
+        },
+        {
+          "variant": "specTarget",
+          "year": 3,
+          "nhcK": 542,
+          "privExtraK": 489,
+          "totalK": 2681,
+          "per1000": 7.5,
+          "costGapPct": 17.6,
+          "extraWorkersM": [
+            0.96,
+            1.28
+          ],
+          "extraWorkersPctOfResPayroll": [
+            29,
+            38
+          ],
+          "shareOfAddedEmployedPct": [
+            14,
+            19
+          ],
+          "shortageM": 6.48,
+          "rentPct": 3.2,
+          "nhcStockM": 1.1,
+          "debtToGdp": 100.5,
+          "zoningSpendT": 0.005
+        },
+        {
+          "variant": "specTarget",
+          "year": 5,
+          "nhcK": 721,
+          "privExtraK": 878,
+          "totalK": 3262,
+          "per1000": 8.8,
+          "costGapPct": 25.2,
+          "extraWorkersM": [
+            1.49,
+            1.98
+          ],
+          "extraWorkersPctOfResPayroll": [
+            45,
+            59
+          ],
+          "shareOfAddedEmployedPct": [
+            13,
+            17
+          ],
+          "shortageM": 6.69,
+          "rentPct": 3.4,
+          "nhcStockM": 2.5,
+          "debtToGdp": 100,
+          "zoningSpendT": 0.01
+        },
+        {
+          "variant": "specTarget",
+          "year": 8,
+          "nhcK": 654,
+          "privExtraK": 1419,
+          "totalK": 3756,
+          "per1000": 9.7,
+          "costGapPct": 30.7,
+          "extraWorkersM": [
+            1.93,
+            2.56
+          ],
+          "extraWorkersPctOfResPayroll": [
+            58,
+            77
+          ],
+          "shareOfAddedEmployedPct": [
+            10,
+            14
+          ],
+          "shortageM": 5.75,
+          "rentPct": 2.1,
+          "nhcStockM": 4.7,
+          "debtToGdp": 97.5,
+          "zoningSpendT": 0.017
+        },
+        {
+          "variant": "specTarget",
+          "year": 10,
+          "nhcK": 649,
+          "privExtraK": 1423,
+          "totalK": 3768,
+          "per1000": 9.4,
+          "costGapPct": 30.5,
+          "extraWorkersM": [
+            1.93,
+            2.56
+          ],
+          "extraWorkersPctOfResPayroll": [
+            58,
+            77
+          ],
+          "shareOfAddedEmployedPct": [
+            8,
+            11
+          ],
+          "shortageM": 5.01,
+          "rentPct": 1.1,
+          "nhcStockM": 6,
+          "debtToGdp": 96,
+          "zoningSpendT": 0.018
+        },
+        {
+          "variant": "specTarget",
+          "year": 15,
+          "nhcK": 636,
+          "privExtraK": 1469,
+          "totalK": 3836,
+          "per1000": 8.9,
+          "costGapPct": 30.4,
+          "extraWorkersM": [
+            1.96,
+            2.6
+          ],
+          "extraWorkersPctOfResPayroll": [
+            59,
+            78
+          ],
+          "shareOfAddedEmployedPct": [
+            5,
+            7
+          ],
+          "shortageM": 3.55,
+          "rentPct": -0.5,
+          "nhcStockM": 9.2,
+          "debtToGdp": 92.3,
+          "zoningSpendT": 0.021
+        },
+        {
+          "variant": "specTarget",
+          "year": 20,
+          "nhcK": 602,
+          "privExtraK": 1575,
+          "totalK": 3942,
+          "per1000": 8.5,
+          "costGapPct": 30.7,
+          "extraWorkersM": [
+            2.03,
+            2.69
+          ],
+          "extraWorkersPctOfResPayroll": [
+            61,
+            81
+          ],
+          "shareOfAddedEmployedPct": [
+            4,
+            5
+          ],
+          "shortageM": 2.51,
+          "rentPct": -1.4,
+          "nhcStockM": 12.2,
+          "debtToGdp": 89.6,
+          "zoningSpendT": 0.026
+        },
+        {
+          "variant": "specTarget",
+          "year": 25,
+          "nhcK": 593,
+          "privExtraK": 1687,
+          "totalK": 4081,
+          "per1000": 8.1,
+          "costGapPct": 31.3,
+          "extraWorkersM": [
+            2.13,
+            2.82
+          ],
+          "extraWorkersPctOfResPayroll": [
+            64,
+            84
+          ],
+          "shareOfAddedEmployedPct": [
+            3,
+            4
+          ],
+          "shortageM": 1.78,
+          "rentPct": -1.9,
+          "nhcStockM": 15.2,
+          "debtToGdp": 87.9,
+          "zoningSpendT": 0.031
+        },
+        {
+          "variant": "specTarget",
+          "year": 30,
+          "nhcK": 602,
+          "privExtraK": 1807,
+          "totalK": 4246,
+          "per1000": 7.9,
+          "costGapPct": 32.2,
+          "extraWorkersM": [
+            2.25,
+            2.98
+          ],
+          "extraWorkersPctOfResPayroll": [
+            67,
+            89
+          ],
+          "shareOfAddedEmployedPct": [
+            3,
+            4
+          ],
+          "shortageM": 1.26,
+          "rentPct": -2.2,
+          "nhcStockM": 18.2,
+          "debtToGdp": 87,
+          "zoningSpendT": 0.038
+        },
+        {
+          "variant": "specTarget",
+          "year": 35,
+          "nhcK": 625,
+          "privExtraK": 1935,
+          "totalK": 4434,
+          "per1000": 7.6,
+          "costGapPct": 33.2,
+          "extraWorkersM": [
+            2.39,
+            3.17
+          ],
+          "extraWorkersPctOfResPayroll": [
+            71,
+            95
+          ],
+          "shareOfAddedEmployedPct": [
+            2,
+            3
+          ],
+          "shortageM": 0.89,
+          "rentPct": -2.3,
+          "nhcStockM": 21.3,
+          "debtToGdp": 86.5,
+          "zoningSpendT": 0.046
+        }
+      ]
+    },
+    "specAndSymmetric": {
+      "y35Debt": 86.5,
+      "peakRentPct": 3.4,
+      "peakRentYear": 4,
+      "rentY10": 1.1,
+      "rentY30": -1.8,
+      "rentY35": -1.8,
+      "shortageY35M": 1.55,
+      "nhcStockY30M": 18.4,
+      "peakPer1000": 9.7,
+      "rows": [
+        {
+          "variant": "specAndSymmetric",
+          "year": 1,
+          "nhcK": 203,
+          "privExtraK": 130,
+          "totalK": 1970,
+          "per1000": 5.7,
+          "costGapPct": 6.4,
+          "extraWorkersM": [
+            0.31,
+            0.41
+          ],
+          "extraWorkersPctOfResPayroll": [
+            9,
+            12
+          ],
+          "shareOfAddedEmployedPct": [
+            14,
+            19
+          ],
+          "shortageM": 5.15,
+          "rentPct": 1.5,
+          "nhcStockM": 0.2,
+          "debtToGdp": 99.4,
+          "zoningSpendT": 0.001
+        },
+        {
+          "variant": "specAndSymmetric",
+          "year": 3,
+          "nhcK": 542,
+          "privExtraK": 489,
+          "totalK": 2681,
+          "per1000": 7.5,
+          "costGapPct": 17.6,
+          "extraWorkersM": [
+            0.96,
+            1.28
+          ],
+          "extraWorkersPctOfResPayroll": [
+            29,
+            38
+          ],
+          "shareOfAddedEmployedPct": [
+            14,
+            19
+          ],
+          "shortageM": 6.48,
+          "rentPct": 3.2,
+          "nhcStockM": 1.1,
+          "debtToGdp": 100.5,
+          "zoningSpendT": 0.005
+        },
+        {
+          "variant": "specAndSymmetric",
+          "year": 5,
+          "nhcK": 721,
+          "privExtraK": 878,
+          "totalK": 3262,
+          "per1000": 8.8,
+          "costGapPct": 25.2,
+          "extraWorkersM": [
+            1.49,
+            1.98
+          ],
+          "extraWorkersPctOfResPayroll": [
+            45,
+            59
+          ],
+          "shareOfAddedEmployedPct": [
+            13,
+            17
+          ],
+          "shortageM": 6.69,
+          "rentPct": 3.4,
+          "nhcStockM": 2.5,
+          "debtToGdp": 100,
+          "zoningSpendT": 0.01
+        },
+        {
+          "variant": "specAndSymmetric",
+          "year": 8,
+          "nhcK": 654,
+          "privExtraK": 1419,
+          "totalK": 3756,
+          "per1000": 9.7,
+          "costGapPct": 30.7,
+          "extraWorkersM": [
+            1.93,
+            2.56
+          ],
+          "extraWorkersPctOfResPayroll": [
+            58,
+            77
+          ],
+          "shareOfAddedEmployedPct": [
+            10,
+            14
+          ],
+          "shortageM": 5.75,
+          "rentPct": 2.1,
+          "nhcStockM": 4.7,
+          "debtToGdp": 97.5,
+          "zoningSpendT": 0.017
+        },
+        {
+          "variant": "specAndSymmetric",
+          "year": 10,
+          "nhcK": 649,
+          "privExtraK": 1423,
+          "totalK": 3768,
+          "per1000": 9.4,
+          "costGapPct": 30.5,
+          "extraWorkersM": [
+            1.93,
+            2.56
+          ],
+          "extraWorkersPctOfResPayroll": [
+            58,
+            77
+          ],
+          "shareOfAddedEmployedPct": [
+            8,
+            11
+          ],
+          "shortageM": 5.01,
+          "rentPct": 1.1,
+          "nhcStockM": 6,
+          "debtToGdp": 96,
+          "zoningSpendT": 0.018
+        },
+        {
+          "variant": "specAndSymmetric",
+          "year": 15,
+          "nhcK": 636,
+          "privExtraK": 1462,
+          "totalK": 3829,
+          "per1000": 8.9,
+          "costGapPct": 30.3,
+          "extraWorkersM": [
+            1.96,
+            2.6
+          ],
+          "extraWorkersPctOfResPayroll": [
+            58,
+            78
+          ],
+          "shareOfAddedEmployedPct": [
+            5,
+            7
+          ],
+          "shortageM": 3.56,
+          "rentPct": -0.5,
+          "nhcStockM": 9.2,
+          "debtToGdp": 92.3,
+          "zoningSpendT": 0.021
+        },
+        {
+          "variant": "specAndSymmetric",
+          "year": 20,
+          "nhcK": 609,
+          "privExtraK": 1534,
+          "totalK": 3908,
+          "per1000": 8.4,
+          "costGapPct": 30.3,
+          "extraWorkersM": [
+            2,
+            2.65
+          ],
+          "extraWorkersPctOfResPayroll": [
+            60,
+            79
+          ],
+          "shareOfAddedEmployedPct": [
+            4,
+            5
+          ],
+          "shortageM": 2.65,
+          "rentPct": -1.3,
+          "nhcStockM": 12.3,
+          "debtToGdp": 89.6,
+          "zoningSpendT": 0.025
+        },
+        {
+          "variant": "specAndSymmetric",
+          "year": 25,
+          "nhcK": 612,
+          "privExtraK": 1630,
+          "totalK": 4043,
+          "per1000": 8.1,
+          "costGapPct": 30.9,
+          "extraWorkersM": [
+            2.09,
+            2.77
+          ],
+          "extraWorkersPctOfResPayroll": [
+            63,
+            83
+          ],
+          "shareOfAddedEmployedPct": [
+            3,
+            4
+          ],
+          "shortageM": 2.11,
+          "rentPct": -1.7,
+          "nhcStockM": 15.3,
+          "debtToGdp": 87.9,
+          "zoningSpendT": 0.03
+        },
+        {
+          "variant": "specAndSymmetric",
+          "year": 30,
+          "nhcK": 634,
+          "privExtraK": 1742,
+          "totalK": 4213,
+          "per1000": 7.8,
+          "costGapPct": 31.9,
+          "extraWorkersM": [
+            2.21,
+            2.94
+          ],
+          "extraWorkersPctOfResPayroll": [
+            66,
+            88
+          ],
+          "shareOfAddedEmployedPct": [
+            3,
+            3
+          ],
+          "shortageM": 1.77,
+          "rentPct": -1.8,
+          "nhcStockM": 18.4,
+          "debtToGdp": 87,
+          "zoningSpendT": 0.037
+        },
+        {
+          "variant": "specAndSymmetric",
+          "year": 35,
+          "nhcK": 667,
+          "privExtraK": 1866,
+          "totalK": 4407,
+          "per1000": 7.6,
+          "costGapPct": 33,
+          "extraWorkersM": [
+            2.36,
+            3.13
+          ],
+          "extraWorkersPctOfResPayroll": [
+            71,
+            94
+          ],
+          "shareOfAddedEmployedPct": [
+            2,
+            3
+          ],
+          "shortageM": 1.55,
+          "rentPct": -1.8,
+          "nhcStockM": 21.7,
+          "debtToGdp": 86.5,
+          "zoningSpendT": 0.044
+        }
+      ]
+    },
+    "costResponse": {
+      "y35Debt": 86.3,
+      "peakRentPct": 3.6,
+      "peakRentYear": 4,
+      "rentY10": 2.6,
+      "rentY30": 2,
+      "rentY35": 2.3,
+      "shortageY35M": 7.01,
+      "nhcStockY30M": 27.8,
+      "peakPer1000": 9.1,
+      "rows": [
+        {
+          "variant": "costResponse",
+          "year": 1,
+          "nhcK": 207,
+          "privExtraK": 122,
+          "totalK": 1966,
+          "per1000": 5.7,
+          "costGapPct": 6.3,
+          "extraWorkersM": [
+            0.31,
+            0.41
+          ],
+          "extraWorkersPctOfResPayroll": [
+            9,
+            12
+          ],
+          "shareOfAddedEmployedPct": [
+            14,
+            18
+          ],
+          "shortageM": 5.16,
+          "rentPct": 1.5,
+          "nhcStockM": 0.2,
+          "debtToGdp": 99.4,
+          "zoningSpendT": 0.001
+        },
+        {
+          "variant": "costResponse",
+          "year": 3,
+          "nhcK": 602,
+          "privExtraK": 394,
+          "totalK": 2646,
+          "per1000": 7.4,
+          "costGapPct": 17.1,
+          "extraWorkersM": [
+            0.93,
+            1.23
+          ],
+          "extraWorkersPctOfResPayroll": [
+            28,
+            37
+          ],
+          "shareOfAddedEmployedPct": [
+            14,
+            18
+          ],
+          "shortageM": 6.53,
+          "rentPct": 3.3,
+          "nhcStockM": 1.2,
+          "debtToGdp": 100.5,
+          "zoningSpendT": 0.004
+        },
+        {
+          "variant": "costResponse",
+          "year": 5,
+          "nhcK": 888,
+          "privExtraK": 622,
+          "totalK": 3173,
+          "per1000": 8.6,
+          "costGapPct": 24,
+          "extraWorkersM": [
+            1.41,
+            1.87
+          ],
+          "extraWorkersPctOfResPayroll": [
+            42,
+            56
+          ],
+          "shareOfAddedEmployedPct": [
+            12,
+            16
+          ],
+          "shortageM": 6.89,
+          "rentPct": 3.6,
+          "nhcStockM": 2.9,
+          "debtToGdp": 100,
+          "zoningSpendT": 0.007
+        },
+        {
+          "variant": "costResponse",
+          "year": 8,
+          "nhcK": 945,
+          "privExtraK": 882,
+          "totalK": 3510,
+          "per1000": 9.1,
+          "costGapPct": 27.8,
+          "extraWorkersM": [
+            1.7,
+            2.26
+          ],
+          "extraWorkersPctOfResPayroll": [
+            51,
+            68
+          ],
+          "shareOfAddedEmployedPct": [
+            9,
+            12
+          ],
+          "shortageM": 6.53,
+          "rentPct": 3,
+          "nhcStockM": 5.8,
+          "debtToGdp": 97.5,
+          "zoningSpendT": 0.011
+        },
+        {
+          "variant": "costResponse",
+          "year": 10,
+          "nhcK": 940,
+          "privExtraK": 897,
+          "totalK": 3533,
+          "per1000": 8.9,
+          "costGapPct": 27.7,
+          "extraWorkersM": [
+            1.71,
+            2.27
+          ],
+          "extraWorkersPctOfResPayroll": [
+            51,
+            68
+          ],
+          "shareOfAddedEmployedPct": [
+            7,
+            10
+          ],
+          "shortageM": 6.26,
+          "rentPct": 2.6,
+          "nhcStockM": 7.6,
+          "debtToGdp": 95.9,
+          "zoningSpendT": 0.011
+        },
+        {
+          "variant": "costResponse",
+          "year": 15,
+          "nhcK": 952,
+          "privExtraK": 941,
+          "totalK": 3624,
+          "per1000": 8.4,
+          "costGapPct": 27.9,
+          "extraWorkersM": [
+            1.76,
+            2.34
+          ],
+          "extraWorkersPctOfResPayroll": [
+            53,
+            70
+          ],
+          "shareOfAddedEmployedPct": [
+            5,
+            6
+          ],
+          "shortageM": 5.9,
+          "rentPct": 2,
+          "nhcStockM": 12.4,
+          "debtToGdp": 92.2,
+          "zoningSpendT": 0.014
+        },
+        {
+          "variant": "costResponse",
+          "year": 20,
+          "nhcK": 990,
+          "privExtraK": 992,
+          "totalK": 3747,
+          "per1000": 8.1,
+          "costGapPct": 28.5,
+          "extraWorkersM": [
+            1.85,
+            2.45
+          ],
+          "extraWorkersPctOfResPayroll": [
+            55,
+            73
+          ],
+          "shareOfAddedEmployedPct": [
+            4,
+            5
+          ],
+          "shortageM": 5.87,
+          "rentPct": 1.8,
+          "nhcStockM": 17.2,
+          "debtToGdp": 89.5,
+          "zoningSpendT": 0.016
+        },
+        {
+          "variant": "costResponse",
+          "year": 25,
+          "nhcK": 1047,
+          "privExtraK": 1048,
+          "totalK": 3896,
+          "per1000": 7.8,
+          "costGapPct": 29.3,
+          "extraWorkersM": [
+            1.95,
+            2.59
+          ],
+          "extraWorkersPctOfResPayroll": [
+            58,
+            78
+          ],
+          "shareOfAddedEmployedPct": [
+            3,
+            4
+          ],
+          "shortageM": 6.08,
+          "rentPct": 1.8,
+          "nhcStockM": 22.3,
+          "debtToGdp": 87.7,
+          "zoningSpendT": 0.019
+        },
+        {
+          "variant": "costResponse",
+          "year": 30,
+          "nhcK": 1121,
+          "privExtraK": 1107,
+          "totalK": 4065,
+          "per1000": 7.5,
+          "costGapPct": 30.3,
+          "extraWorkersM": [
+            2.08,
+            2.76
+          ],
+          "extraWorkersPctOfResPayroll": [
+            62,
+            82
+          ],
+          "shareOfAddedEmployedPct": [
+            2,
+            3
+          ],
+          "shortageM": 6.47,
+          "rentPct": 2,
+          "nhcStockM": 27.8,
+          "debtToGdp": 86.8,
+          "zoningSpendT": 0.023
+        },
+        {
+          "variant": "costResponse",
+          "year": 35,
+          "nhcK": 1208,
+          "privExtraK": 1169,
+          "totalK": 4251,
+          "per1000": 7.3,
+          "costGapPct": 31.4,
+          "extraWorkersM": [
+            2.22,
+            2.94
+          ],
+          "extraWorkersPctOfResPayroll": [
+            66,
+            88
+          ],
+          "shareOfAddedEmployedPct": [
+            2,
+            3
+          ],
+          "shortageM": 7.01,
+          "rentPct": 2.3,
+          "nhcStockM": 33.7,
+          "debtToGdp": 86.3,
+          "zoningSpendT": 0.028
+        }
+      ]
+    },
+    "costResponseSpec": {
+      "y35Debt": 86.3,
+      "peakRentPct": 5.2,
+      "peakRentYear": 35,
+      "rentY10": 4,
+      "rentY30": 4.8,
+      "rentY35": 5.2,
+      "shortageY35M": 10.64,
+      "nhcStockY30M": 22.9,
+      "peakPer1000": 8.6,
+      "rows": [
+        {
+          "variant": "costResponseSpec",
+          "year": 1,
+          "nhcK": 203,
+          "privExtraK": 122,
+          "totalK": 1962,
+          "per1000": 5.7,
+          "costGapPct": 6.2,
+          "extraWorkersM": [
+            0.3,
+            0.4
+          ],
+          "extraWorkersPctOfResPayroll": [
+            9,
+            12
+          ],
+          "shareOfAddedEmployedPct": [
+            14,
+            18
+          ],
+          "shortageM": 5.16,
+          "rentPct": 1.6,
+          "nhcStockM": 0.2,
+          "debtToGdp": 99.4,
+          "zoningSpendT": 0.001
+        },
+        {
+          "variant": "costResponseSpec",
+          "year": 3,
+          "nhcK": 543,
+          "privExtraK": 399,
+          "totalK": 2592,
+          "per1000": 7.2,
+          "costGapPct": 16.3,
+          "extraWorkersM": [
+            0.88,
+            1.17
+          ],
+          "extraWorkersPctOfResPayroll": [
+            26,
+            35
+          ],
+          "shareOfAddedEmployedPct": [
+            13,
+            17
+          ],
+          "shortageM": 6.62,
+          "rentPct": 3.4,
+          "nhcStockM": 1.1,
+          "debtToGdp": 100.5,
+          "zoningSpendT": 0.004
+        },
+        {
+          "variant": "costResponseSpec",
+          "year": 5,
+          "nhcK": 727,
+          "privExtraK": 642,
+          "totalK": 3032,
+          "per1000": 8.2,
+          "costGapPct": 22.2,
+          "extraWorkersM": [
+            1.28,
+            1.69
+          ],
+          "extraWorkersPctOfResPayroll": [
+            38,
+            51
+          ],
+          "shareOfAddedEmployedPct": [
+            11,
+            15
+          ],
+          "shortageM": 7.21,
+          "rentPct": 4,
+          "nhcStockM": 2.5,
+          "debtToGdp": 100,
+          "zoningSpendT": 0.007
+        },
+        {
+          "variant": "costResponseSpec",
+          "year": 8,
+          "nhcK": 684,
+          "privExtraK": 937,
+          "totalK": 3304,
+          "per1000": 8.5,
+          "costGapPct": 25.2,
+          "extraWorkersM": [
+            1.51,
+            2.01
+          ],
+          "extraWorkersPctOfResPayroll": [
+            45,
+            60
+          ],
+          "shareOfAddedEmployedPct": [
+            8,
+            11
+          ],
+          "shortageM": 7.41,
+          "rentPct": 4.1,
+          "nhcStockM": 4.7,
+          "debtToGdp": 97.5,
+          "zoningSpendT": 0.011
+        },
+        {
+          "variant": "costResponseSpec",
+          "year": 10,
+          "nhcK": 705,
+          "privExtraK": 956,
+          "totalK": 3357,
+          "per1000": 8.4,
+          "costGapPct": 25.6,
+          "extraWorkersM": [
+            1.55,
+            2.05
+          ],
+          "extraWorkersPctOfResPayroll": [
+            46,
+            61
+          ],
+          "shareOfAddedEmployedPct": [
+            6,
+            9
+          ],
+          "shortageM": 7.51,
+          "rentPct": 4,
+          "nhcStockM": 6.1,
+          "debtToGdp": 95.9,
+          "zoningSpendT": 0.012
+        },
+        {
+          "variant": "costResponseSpec",
+          "year": 15,
+          "nhcK": 761,
+          "privExtraK": 1007,
+          "totalK": 3499,
+          "per1000": 8.1,
+          "costGapPct": 26.4,
+          "extraWorkersM": [
+            1.65,
+            2.19
+          ],
+          "extraWorkersPctOfResPayroll": [
+            49,
+            65
+          ],
+          "shareOfAddedEmployedPct": [
+            4,
+            6
+          ],
+          "shortageM": 7.87,
+          "rentPct": 4.1,
+          "nhcStockM": 9.8,
+          "debtToGdp": 92.2,
+          "zoningSpendT": 0.015
+        },
+        {
+          "variant": "costResponseSpec",
+          "year": 20,
+          "nhcK": 825,
+          "privExtraK": 1061,
+          "totalK": 3651,
+          "per1000": 7.9,
+          "costGapPct": 27.4,
+          "extraWorkersM": [
+            1.76,
+            2.33
+          ],
+          "extraWorkersPctOfResPayroll": [
+            53,
+            70
+          ],
+          "shareOfAddedEmployedPct": [
+            3,
+            5
+          ],
+          "shortageM": 8.37,
+          "rentPct": 4.3,
+          "nhcStockM": 13.8,
+          "debtToGdp": 89.5,
+          "zoningSpendT": 0.017
+        },
+        {
+          "variant": "costResponseSpec",
+          "year": 25,
+          "nhcK": 897,
+          "privExtraK": 1120,
+          "totalK": 3818,
+          "per1000": 7.6,
+          "costGapPct": 28.5,
+          "extraWorkersM": [
+            1.88,
+            2.49
+          ],
+          "extraWorkersPctOfResPayroll": [
+            56,
+            75
+          ],
+          "shareOfAddedEmployedPct": [
+            3,
+            4
+          ],
+          "shortageM": 9,
+          "rentPct": 4.5,
+          "nhcStockM": 18.1,
+          "debtToGdp": 87.7,
+          "zoningSpendT": 0.021
+        },
+        {
+          "variant": "costResponseSpec",
+          "year": 30,
+          "nhcK": 978,
+          "privExtraK": 1181,
+          "totalK": 3996,
+          "per1000": 7.4,
+          "costGapPct": 29.6,
+          "extraWorkersM": [
+            2.01,
+            2.67
+          ],
+          "extraWorkersPctOfResPayroll": [
+            60,
+            80
+          ],
+          "shareOfAddedEmployedPct": [
+            2,
+            3
+          ],
+          "shortageM": 9.76,
+          "rentPct": 4.8,
+          "nhcStockM": 22.9,
+          "debtToGdp": 86.8,
+          "zoningSpendT": 0.025
+        },
+        {
+          "variant": "costResponseSpec",
+          "year": 35,
+          "nhcK": 1068,
+          "privExtraK": 1244,
+          "totalK": 4186,
+          "per1000": 7.2,
+          "costGapPct": 30.7,
+          "extraWorkersM": [
+            2.16,
+            2.86
+          ],
+          "extraWorkersPctOfResPayroll": [
+            64,
+            86
+          ],
+          "shareOfAddedEmployedPct": [
+            2,
+            3
+          ],
+          "shortageM": 10.64,
+          "rentPct": 5.2,
+          "nhcStockM": 28,
+          "debtToGdp": 86.3,
+          "zoningSpendT": 0.03
+        }
+      ]
+    }
+  },
+  "nhcOnBudget": {
+    "carryClaim": [
+      {
+        "year": 1,
+        "debtT": 0.03,
+        "pctGdp": 0.1,
+        "capitalBn": 55
+      },
+      {
+        "year": 5,
+        "debtT": 0.39,
+        "pctGdp": 1,
+        "capitalBn": 257
+      },
+      {
+        "year": 10,
+        "debtT": 0.99,
+        "pctGdp": 1.8,
+        "capitalBn": 268
+      },
+      {
+        "year": 20,
+        "debtT": 1.83,
+        "pctGdp": 1.8,
+        "capitalBn": 280
+      },
+      {
+        "year": 30,
+        "debtT": 2.36,
+        "pctGdp": 1.3,
+        "capitalBn": 380
+      },
+      {
+        "year": 35,
+        "debtT": 2.58,
+        "pctGdp": 1,
+        "capitalBn": 462
+      }
+    ],
+    "zeroCarry": [
+      {
+        "year": 1,
+        "debtT": 0.03,
+        "pctGdp": 0.1,
+        "capitalBn": 55
+      },
+      {
+        "year": 5,
+        "debtT": 0.41,
+        "pctGdp": 1,
+        "capitalBn": 257
+      },
+      {
+        "year": 10,
+        "debtT": 1.1,
+        "pctGdp": 2,
+        "capitalBn": 268
+      },
+      {
+        "year": 20,
+        "debtT": 2.45,
+        "pctGdp": 2.4,
+        "capitalBn": 280
+      },
+      {
+        "year": 30,
+        "debtT": 4.07,
+        "pctGdp": 2.2,
+        "capitalBn": 380
+      },
+      {
+        "year": 35,
+        "debtT": 5.14,
+        "pctGdp": 2,
+        "capitalBn": 462
+      }
+    ],
+    "carryClaimCostResponse": [
+      {
+        "year": 1,
+        "debtT": 0.03,
+        "pctGdp": 0.1,
+        "capitalBn": 59
+      },
+      {
+        "year": 5,
+        "debtT": 0.47,
+        "pctGdp": 1.2,
+        "capitalBn": 324
+      },
+      {
+        "year": 10,
+        "debtT": 1.32,
+        "pctGdp": 2.4,
+        "capitalBn": 400
+      },
+      {
+        "year": 20,
+        "debtT": 2.93,
+        "pctGdp": 2.9,
+        "capitalBn": 542
+      },
+      {
+        "year": 30,
+        "debtT": 4.55,
+        "pctGdp": 2.4,
+        "capitalBn": 797
+      },
+      {
+        "year": 35,
+        "debtT": 5.35,
+        "pctGdp": 2.1,
+        "capitalBn": 979
+      }
+    ],
+    "zeroCarryCostResponse": [
+      {
+        "year": 1,
+        "debtT": 0.03,
+        "pctGdp": 0.1,
+        "capitalBn": 59
+      },
+      {
+        "year": 5,
+        "debtT": 0.49,
+        "pctGdp": 1.2,
+        "capitalBn": 324
+      },
+      {
+        "year": 10,
+        "debtT": 1.45,
+        "pctGdp": 2.6,
+        "capitalBn": 400
+      },
+      {
+        "year": 20,
+        "debtT": 3.8,
+        "pctGdp": 3.7,
+        "capitalBn": 542
+      },
+      {
+        "year": 30,
+        "debtT": 7.15,
+        "pctGdp": 3.8,
+        "capitalBn": 797
+      },
+      {
+        "year": 35,
+        "debtT": 9.41,
+        "pctGdp": 3.7,
+        "capitalBn": 979
+      }
+    ]
+  },
+  "vatNewHomesGap": {
+    "privateOnly": [
+      {
+        "year": 1,
+        "revBn": 5,
+        "revPctGdp": 0.01,
+        "debtPctGdp": 0
+      },
+      {
+        "year": 5,
+        "revBn": 42,
+        "revPctGdp": 0.1,
+        "debtPctGdp": -0.3
+      },
+      {
+        "year": 10,
+        "revBn": 84,
+        "revPctGdp": 0.15,
+        "debtPctGdp": -0.9
+      },
+      {
+        "year": 20,
+        "revBn": 125,
+        "revPctGdp": 0.12,
+        "debtPctGdp": -1.8
+      },
+      {
+        "year": 30,
+        "revBn": 186,
+        "revPctGdp": 0.1,
+        "debtPctGdp": -2.3
+      },
+      {
+        "year": 35,
+        "revBn": 225,
+        "revPctGdp": 0.09,
+        "debtPctGdp": -2.4
+      }
+    ],
+    "withNhc": [
+      {
+        "year": 1,
+        "revBn": 11,
+        "revPctGdp": 0.03,
+        "debtPctGdp": 0
+      },
+      {
+        "year": 5,
+        "revBn": 77,
+        "revPctGdp": 0.19,
+        "debtPctGdp": -0.5
+      },
+      {
+        "year": 10,
+        "revBn": 126,
+        "revPctGdp": 0.23,
+        "debtPctGdp": -1.6
+      },
+      {
+        "year": 20,
+        "revBn": 179,
+        "revPctGdp": 0.18,
+        "debtPctGdp": -2.9
+      },
+      {
+        "year": 30,
+        "revBn": 277,
+        "revPctGdp": 0.15,
+        "debtPctGdp": -3.4
+      },
+      {
+        "year": 35,
+        "revBn": 349,
+        "revPctGdp": 0.14,
+        "debtPctGdp": -3.6
+      }
+    ]
+  }
+}

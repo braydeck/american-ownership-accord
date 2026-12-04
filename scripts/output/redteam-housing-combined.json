@@ -1,0 +1,202 @@
+{
+  "engine": {
+    "debt": {
+      "y10": 96,
+      "y20": 89.6,
+      "y30": 87,
+      "y35": 86.5
+    },
+    "peak": 100.5,
+    "rentPct": {
+      "y10": -0.1,
+      "y30": -4.2,
+      "y35": -4.6
+    },
+    "shortageM": {
+      "y10": 3.88,
+      "y35": -2.17
+    },
+    "nhcStockY30M": 20.9,
+    "nhcRentalCapitalPctGdpY20": null
+  },
+  "threeHousingFixes": {
+    "debt": {
+      "y10": 95.9,
+      "y20": 89.4,
+      "y30": 86.8,
+      "y35": 86.3
+    },
+    "peak": 100.5,
+    "rentPct": {
+      "y10": 1.5,
+      "y30": -1.9,
+      "y35": -2
+    },
+    "shortageM": {
+      "y10": 5.32,
+      "y35": 1.33
+    },
+    "nhcStockY30M": 34.6,
+    "nhcRentalCapitalPctGdpY20": null
+  },
+  "housingPlusVatHomes": {
+    "debt": {
+      "y10": 95.5,
+      "y20": 88.5,
+      "y30": 85.7,
+      "y35": 85.2
+    },
+    "peak": 100.4,
+    "rentPct": {
+      "y10": 1.5,
+      "y30": -1.9,
+      "y35": -2
+    },
+    "shortageM": {
+      "y10": 5.32,
+      "y35": 1.33
+    },
+    "nhcStockY30M": 34.6,
+    "nhcRentalCapitalPctGdpY20": null
+  },
+  "allFive_nhcCarry25": {
+    "debt": {
+      "y10": 98.1,
+      "y20": 92.5,
+      "y30": 89.6,
+      "y35": 88.8
+    },
+    "peak": 101.1,
+    "rentPct": {
+      "y10": 1.5,
+      "y30": -1.9,
+      "y35": -2
+    },
+    "shortageM": {
+      "y10": 5.32,
+      "y35": 1.33
+    },
+    "nhcStockY30M": 34.6,
+    "nhcRentalCapitalPctGdpY20": 4.7
+  },
+  "allFive_nhcCarry0": {
+    "debt": {
+      "y10": 98.4,
+      "y20": 93.7,
+      "y30": 91.6,
+      "y35": 91.2
+    },
+    "peak": 101.2,
+    "rentPct": {
+      "y10": 1.5,
+      "y30": -1.9,
+      "y35": -2
+    },
+    "shortageM": {
+      "y10": 5.32,
+      "y35": 1.33
+    },
+    "nhcStockY30M": 34.6,
+    "nhcRentalCapitalPctGdpY20": 4.7
+  },
+  "allFive_nhcCarry25_nhcPaysVat": {
+    "debt": {
+      "y10": 97.5,
+      "y20": 91.1,
+      "y30": 87.4,
+      "y35": 86.4
+    },
+    "peak": 101,
+    "rentPct": {
+      "y10": 1.5,
+      "y30": -1.9,
+      "y35": -2
+    },
+    "shortageM": {
+      "y10": 5.32,
+      "y35": 1.33
+    },
+    "nhcStockY30M": 34.6,
+    "nhcRentalCapitalPctGdpY20": 4.7
+  },
+  "noCostResponse_specSym_vat": {
+    "debt": {
+      "y10": 95.4,
+      "y20": 87.8,
+      "y30": 84.6,
+      "y35": 83.9
+    },
+    "peak": 100.4,
+    "rentPct": {
+      "y10": 1.1,
+      "y30": -1.8,
+      "y35": -1.8
+    },
+    "shortageM": {
+      "y10": 5.01,
+      "y35": 1.55
+    },
+    "nhcStockY30M": 18.4,
+    "nhcRentalCapitalPctGdpY20": null
+  },
+  "costResponseAlone": {
+    "debt": {
+      "y10": 95.9,
+      "y20": 89.4,
+      "y30": 86.8,
+      "y35": 86.3
+    },
+    "peak": 100.5,
+    "rentPct": {
+      "y10": 0.6,
+      "y30": -3.2,
+      "y35": -3.4
+    },
+    "shortageM": {
+      "y10": 4.56,
+      "y35": -0.54
+    },
+    "nhcStockY30M": 36.2,
+    "nhcRentalCapitalPctGdpY20": null
+  },
+  "vatHomesAlone": {
+    "debt": {
+      "y10": 95.4,
+      "y20": 87.9,
+      "y30": 84.6,
+      "y35": 83.9
+    },
+    "peak": 100.4,
+    "rentPct": {
+      "y10": -0.1,
+      "y30": -4.2,
+      "y35": -4.6
+    },
+    "shortageM": {
+      "y10": 3.88,
+      "y35": -2.17
+    },
+    "nhcStockY30M": 20.9,
+    "nhcRentalCapitalPctGdpY20": null
+  },
+  "nhcCarry25Alone": {
+    "debt": {
+      "y10": 97.7,
+      "y20": 91.6,
+      "y30": 88.7,
+      "y35": 88
+    },
+    "peak": 101.2,
+    "rentPct": {
+      "y10": -0.1,
+      "y30": -4.2,
+      "y35": -4.6
+    },
+    "shortageM": {
+      "y10": 3.88,
+      "y35": -2.17
+    },
+    "nhcStockY30M": 20.9,
+    "nhcRentalCapitalPctGdpY20": 2.4
+  }
+}

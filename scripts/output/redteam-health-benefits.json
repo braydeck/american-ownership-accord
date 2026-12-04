@@ -1,0 +1,406 @@
+{
+  "generated": "2026-12-02",
+  "params": "BASE_PARAMS (working tree), recessionYear 0, 35 years",
+  "baseline": {
+    "debtY10": 98.28,
+    "debtY35": 95.12,
+    "debtY35Rounded": 95.1,
+    "addedResidentsM": {
+      "y1": 4.09,
+      "y10": 44,
+      "y35": 188.3
+    }
+  },
+  "inputs": {
+    "vacancyCap": {
+      "low": 0.086,
+      "central": 0.086,
+      "high": 0.17
+    },
+    "hospExcessPremiumB": 1.64,
+    "nfExcessPremiumB": 4.76,
+    "contractHighShareNhePct": 0.121,
+    "deathsPerWorker": {
+      "low": 0,
+      "central": 0.06916197183098591,
+      "high": 0.10834236186348863
+    },
+    "extraYears": {
+      "low": 1,
+      "central": 1,
+      "high": 3
+    },
+    "ssPerBenOverGdpPc": 0.272,
+    "medicarePerBenOverGdpPc": 0.171,
+    "readmitShareNhePct": 1.53,
+    "readmitPerPct": {
+      "low": 0,
+      "central": 0.0033,
+      "high": 0.007
+    },
+    "homeCareCostPctNhePerDoubling": {
+      "central": 1.45,
+      "high": 1.7
+    },
+    "daughtersPer40h": {
+      "low": 0,
+      "central": 0.5499999999999999,
+      "high": 0.6875
+    },
+    "aideHours": {
+      "low": 0,
+      "central": 30,
+      "high": 35
+    },
+    "daughterRelWage": 0.736
+  },
+  "supplyCases": {
+    "low": {
+      "h": 0.1,
+      "lic": 0.8,
+      "mix": {
+        "rn": 0.75,
+        "lpn": 0.05,
+        "na": 0.05,
+        "hhpca": 0.15
+      },
+      "crowd": {
+        "rn": 1,
+        "lpn": 1,
+        "na": 0,
+        "hhpca": 0
+      }
+    },
+    "central": {
+      "h": 0.15,
+      "lic": 0.9,
+      "mix": {
+        "rn": 0.6,
+        "lpn": 0.05,
+        "na": 0.085,
+        "hhpca": 0.265
+      },
+      "crowd": {
+        "rn": 0.5,
+        "lpn": 0.5,
+        "na": 0,
+        "hhpca": 0
+      }
+    },
+    "high": {
+      "h": 0.25,
+      "lic": 0.9,
+      "mix": {
+        "rn": 0.45,
+        "lpn": 0.05,
+        "na": 0.12,
+        "hhpca": 0.38
+      },
+      "crowd": {
+        "rn": 0,
+        "lpn": 0,
+        "na": 0,
+        "hhpca": 0
+      }
+    }
+  },
+  "results": {
+    "low": {
+      "staffing": {
+        "y1": {
+          "netWorkersK": -75,
+          "pctAll": -0.7,
+          "rnPct": -1,
+          "aidePct": -0.5,
+          "hhpcaNetK": -24
+        },
+        "y10": {
+          "netWorkersK": -1102,
+          "pctAll": -9,
+          "rnPct": -11.9,
+          "aidePct": -7.1,
+          "hhpcaNetK": -395
+        },
+        "y20": {
+          "netWorkersK": -3191,
+          "pctAll": -22.5,
+          "rnPct": -27.9,
+          "aidePct": -19,
+          "hhpcaNetK": -1221
+        },
+        "y35": {
+          "netWorkersK": -8570,
+          "pctAll": -51.3,
+          "rnPct": -60.3,
+          "aidePct": -45.4,
+          "hhpcaNetK": -3440
+        }
+      },
+      "elderlyDeathsAverted": {
+        "y1": 0,
+        "y10": 0,
+        "y20": 0,
+        "y35": 0
+      },
+      "survivorsAlive": {
+        "y10": 0,
+        "y35": 0
+      },
+      "fullTimeDaughtersK": {
+        "y1": 0,
+        "y10": 0,
+        "y20": 0,
+        "y35": 0
+      },
+      "readmissionShareNhePct": {
+        "y10": 0,
+        "y35": 0
+      },
+      "channels": {
+        "contract": {
+          "debtY35": 95.12,
+          "y35Change": 0,
+          "y10Change": 0,
+          "pctGdpY10": 0,
+          "pctGdpY35": 0,
+          "unit": "health price, % (+ = lower)"
+        },
+        "mortality": {
+          "debtY35": 95.12,
+          "y35Change": 0,
+          "y10Change": 0,
+          "pctGdpY10": 0,
+          "pctGdpY35": 0,
+          "unit": "outlays, % of GDP (+ = cost)"
+        },
+        "readmissions": {
+          "debtY35": 95.12,
+          "y35Change": 0,
+          "y10Change": 0,
+          "pctGdpY10": 0,
+          "pctGdpY35": 0,
+          "unit": "outlays, % of GDP (+ = cost)"
+        },
+        "caregivers": {
+          "debtY35": 95.12,
+          "y35Change": 0,
+          "y10Change": 0,
+          "pctGdpY10": 0,
+          "pctGdpY35": 0,
+          "unit": "GDP level, %"
+        },
+        "homeCare": {
+          "debtY35": 95.12,
+          "y35Change": 0,
+          "y10Change": 0,
+          "pctGdpY10": 0,
+          "pctGdpY35": 0,
+          "unit": "outlays, % of GDP (+ = cost)"
+        },
+        "all": {
+          "debtY35": 95.12,
+          "y35Change": 0,
+          "y10Change": 0
+        }
+      }
+    },
+    "central": {
+      "staffing": {
+        "y1": {
+          "netWorkersK": 78,
+          "pctAll": 0.7,
+          "rnPct": 1.3,
+          "aidePct": 0.5,
+          "hhpcaNetK": 24
+        },
+        "y10": {
+          "netWorkersK": 500,
+          "pctAll": 4.1,
+          "rnPct": 8.6,
+          "aidePct": 2.3,
+          "hhpcaNetK": 127
+        },
+        "y20": {
+          "netWorkersK": 194,
+          "pctAll": 1.4,
+          "rnPct": 8.6,
+          "aidePct": -1.4,
+          "hhpcaNetK": -90
+        },
+        "y35": {
+          "netWorkersK": -1505,
+          "pctAll": -9,
+          "rnPct": 7.6,
+          "aidePct": -15.9,
+          "hhpcaNetK": -1204
+        }
+      },
+      "elderlyDeathsAverted": {
+        "y1": 5396,
+        "y10": 34563,
+        "y20": 13429,
+        "y35": 0
+      },
+      "survivorsAlive": {
+        "y10": 34563,
+        "y35": 0
+      },
+      "fullTimeDaughtersK": {
+        "y1": 10,
+        "y10": 52,
+        "y20": 0,
+        "y35": 0
+      },
+      "readmissionShareNhePct": {
+        "y10": 0.0434,
+        "y35": 0.0416
+      },
+      "channels": {
+        "contract": {
+          "debtY35": 95.12,
+          "y35Change": 0,
+          "y10Change": 0,
+          "pctGdpY10": 0,
+          "pctGdpY35": 0,
+          "unit": "health price, % (+ = lower)"
+        },
+        "mortality": {
+          "debtY35": 95.14,
+          "y35Change": 0.02,
+          "y10Change": 0,
+          "pctGdpY10": 0.0024,
+          "pctGdpY35": 0,
+          "unit": "outlays, % of GDP (+ = cost)"
+        },
+        "readmissions": {
+          "debtY35": 94.91,
+          "y35Change": -0.2,
+          "y10Change": -0.06,
+          "pctGdpY10": -0.0091,
+          "pctGdpY35": -0.0107,
+          "unit": "outlays, % of GDP (+ = cost)"
+        },
+        "caregivers": {
+          "debtY35": 95.1,
+          "y35Change": -0.02,
+          "y10Change": -0.03,
+          "pctGdpY10": 0.0141,
+          "pctGdpY35": 0,
+          "unit": "GDP level, %"
+        },
+        "homeCare": {
+          "debtY35": 95.17,
+          "y35Change": 0.05,
+          "y10Change": 0.04,
+          "pctGdpY10": 0.0069,
+          "pctGdpY35": 0,
+          "unit": "outlays, % of GDP (+ = cost)"
+        },
+        "all": {
+          "debtY35": 94.97,
+          "y35Change": -0.15,
+          "y10Change": -0.01
+        }
+      }
+    },
+    "high": {
+      "staffing": {
+        "y1": {
+          "netWorkersK": 351,
+          "pctAll": 3.3,
+          "rnPct": 4.8,
+          "aidePct": 2.6,
+          "hhpcaNetK": 126
+        },
+        "y10": {
+          "netWorkersK": 2078,
+          "pctAll": 17,
+          "rnPct": 17,
+          "aidePct": 17,
+          "hhpcaNetK": 942
+        },
+        "y20": {
+          "netWorkersK": 2410,
+          "pctAll": 17,
+          "rnPct": 17,
+          "aidePct": 17,
+          "hhpcaNetK": 1093
+        },
+        "y35": {
+          "netWorkersK": 2842,
+          "pctAll": 17,
+          "rnPct": 17,
+          "aidePct": 17,
+          "hhpcaNetK": 1288
+        }
+      },
+      "elderlyDeathsAverted": {
+        "y1": 38077,
+        "y10": 225103,
+        "y20": 261077,
+        "y35": 307872
+      },
+      "survivorsAlive": {
+        "y10": 612708,
+        "y35": 905472
+      },
+      "fullTimeDaughtersK": {
+        "y1": 76,
+        "y10": 567,
+        "y20": 657,
+        "y35": 775
+      },
+      "readmissionShareNhePct": {
+        "y10": 0.1822,
+        "y35": 0.1822
+      },
+      "channels": {
+        "contract": {
+          "debtY35": 94.68,
+          "y35Change": -0.44,
+          "y10Change": -0.11,
+          "pctGdpY10": 0.1212,
+          "pctGdpY35": 0.1212,
+          "unit": "health price, % (+ = lower)"
+        },
+        "mortality": {
+          "debtY35": 96.57,
+          "y35Change": 1.46,
+          "y10Change": 0.36,
+          "pctGdpY10": 0.0679,
+          "pctGdpY35": 0.069,
+          "unit": "outlays, % of GDP (+ = cost)"
+        },
+        "readmissions": {
+          "debtY35": 94.22,
+          "y35Change": -0.9,
+          "y10Change": -0.26,
+          "pctGdpY10": -0.038,
+          "pctGdpY35": -0.047,
+          "unit": "outlays, % of GDP (+ = cost)"
+        },
+        "caregivers": {
+          "debtY35": 94.26,
+          "y35Change": -0.85,
+          "y10Change": -0.32,
+          "pctGdpY10": 0.153,
+          "pctGdpY35": 0.1894,
+          "unit": "GDP level, %"
+        },
+        "homeCare": {
+          "debtY35": 96.52,
+          "y35Change": 1.4,
+          "y10Change": 0.36,
+          "pctGdpY10": 0.0601,
+          "pctGdpY35": 0.0744,
+          "unit": "outlays, % of GDP (+ = cost)"
+        },
+        "all": {
+          "debtY35": 95.77,
+          "y35Change": 0.65,
+          "y10Change": 0.07
+        }
+      }
+    }
+  }
+}

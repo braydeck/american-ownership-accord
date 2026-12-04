@@ -1,0 +1,265 @@
+{
+  "notes": "Engine baseline is BASE_PARAMS on the working tree of 2026-12-04, before the 12-03 retune lands. Effects are differences from the engine row in the same growth case.",
+  "runs": [
+    {
+      "label": "engine",
+      "growthCase": "central",
+      "debt": {
+        "y10": 81.5,
+        "y20": 56.4,
+        "y30": 35.7,
+        "y35": 27.8
+      },
+      "peak": 98.2,
+      "incomeBasedRevPctGdp": {
+        "y10": 12,
+        "y35": 12.03
+      },
+      "prebateY30": 9375
+    },
+    {
+      "label": "double count only (flat payouts, no offsets)",
+      "growthCase": "central",
+      "debt": {
+        "y10": 83.5,
+        "y20": 61.4,
+        "y30": 43.2,
+        "y35": 36.1
+      },
+      "peak": 98.2,
+      "incomeBasedRevPctGdp": {
+        "y10": 11.7,
+        "y35": 11.58
+      },
+      "prebateY30": 9292,
+      "netAgiRemovedPctGdp": {
+        "y5": {
+          "dividends": 0.29,
+          "passThrough": 0.2,
+          "added": 0
+        },
+        "y10": {
+          "dividends": 0.35,
+          "passThrough": 0.25,
+          "added": 0
+        },
+        "y20": {
+          "dividends": 0.44,
+          "passThrough": 0.37,
+          "added": 0
+        },
+        "y35": {
+          "dividends": 0.49,
+          "passThrough": 0.41,
+          "added": 0
+        }
+      }
+    },
+    {
+      "label": "flat payouts + offsets",
+      "growthCase": "central",
+      "debt": {
+        "y10": 82.3,
+        "y20": 58.9,
+        "y30": 39.8,
+        "y35": 32.4
+      },
+      "peak": 98.2,
+      "incomeBasedRevPctGdp": {
+        "y10": 11.86,
+        "y35": 11.76
+      },
+      "prebateY30": 9331,
+      "netAgiRemovedPctGdp": {
+        "y5": {
+          "dividends": 0.29,
+          "passThrough": 0.2,
+          "added": 0.53
+        },
+        "y10": {
+          "dividends": 0.35,
+          "passThrough": 0.25,
+          "added": 0.57
+        },
+        "y20": {
+          "dividends": 0.44,
+          "passThrough": 0.37,
+          "added": 0.64
+        },
+        "y35": {
+          "dividends": 0.49,
+          "passThrough": 0.41,
+          "added": 0.64
+        }
+      }
+    },
+    {
+      "label": "payout rise + offsets (engine-consistent)",
+      "growthCase": "central",
+      "debt": {
+        "y10": 82,
+        "y20": 57.8,
+        "y30": 37.9,
+        "y35": 30.3
+      },
+      "peak": 98.2,
+      "incomeBasedRevPctGdp": {
+        "y10": 11.91,
+        "y35": 11.86
+      },
+      "prebateY30": 9350,
+      "netAgiRemovedPctGdp": {
+        "y5": {
+          "dividends": 0.21,
+          "passThrough": 0.2,
+          "added": 0.53
+        },
+        "y10": {
+          "dividends": 0.2,
+          "passThrough": 0.25,
+          "added": 0.57
+        },
+        "y20": {
+          "dividends": 0.17,
+          "passThrough": 0.37,
+          "added": 0.64
+        },
+        "y35": {
+          "dividends": 0.24,
+          "passThrough": 0.41,
+          "added": 0.64
+        }
+      }
+    },
+    {
+      "label": "engine",
+      "growthCase": "low",
+      "debt": {
+        "y10": 86.4,
+        "y20": 64,
+        "y30": 43.9,
+        "y35": 35.7
+      },
+      "peak": 99.1,
+      "incomeBasedRevPctGdp": {
+        "y10": 12,
+        "y35": 12.03
+      },
+      "prebateY30": 9141
+    },
+    {
+      "label": "double count only (flat payouts, no offsets)",
+      "growthCase": "low",
+      "debt": {
+        "y10": 88.4,
+        "y20": 69.1,
+        "y30": 51.7,
+        "y35": 44.3
+      },
+      "peak": 99.2,
+      "incomeBasedRevPctGdp": {
+        "y10": 11.71,
+        "y35": 11.58
+      },
+      "prebateY30": 9080,
+      "netAgiRemovedPctGdp": {
+        "y5": {
+          "dividends": 0.29,
+          "passThrough": 0.2,
+          "added": 0
+        },
+        "y10": {
+          "dividends": 0.35,
+          "passThrough": 0.25,
+          "added": 0
+        },
+        "y20": {
+          "dividends": 0.44,
+          "passThrough": 0.37,
+          "added": 0
+        },
+        "y35": {
+          "dividends": 0.49,
+          "passThrough": 0.41,
+          "added": 0
+        }
+      }
+    },
+    {
+      "label": "flat payouts + offsets",
+      "growthCase": "low",
+      "debt": {
+        "y10": 87.2,
+        "y20": 66.5,
+        "y30": 48,
+        "y35": 40.4
+      },
+      "peak": 99.1,
+      "incomeBasedRevPctGdp": {
+        "y10": 11.86,
+        "y35": 11.76
+      },
+      "prebateY30": 9107,
+      "netAgiRemovedPctGdp": {
+        "y5": {
+          "dividends": 0.29,
+          "passThrough": 0.2,
+          "added": 0.53
+        },
+        "y10": {
+          "dividends": 0.35,
+          "passThrough": 0.25,
+          "added": 0.56
+        },
+        "y20": {
+          "dividends": 0.44,
+          "passThrough": 0.37,
+          "added": 0.64
+        },
+        "y35": {
+          "dividends": 0.49,
+          "passThrough": 0.41,
+          "added": 0.64
+        }
+      }
+    },
+    {
+      "label": "payout rise + offsets (engine-consistent)",
+      "growthCase": "low",
+      "debt": {
+        "y10": 86.9,
+        "y20": 65.4,
+        "y30": 46.1,
+        "y35": 38.3
+      },
+      "peak": 99.1,
+      "incomeBasedRevPctGdp": {
+        "y10": 11.92,
+        "y35": 11.86
+      },
+      "prebateY30": 9122,
+      "netAgiRemovedPctGdp": {
+        "y5": {
+          "dividends": 0.21,
+          "passThrough": 0.2,
+          "added": 0.53
+        },
+        "y10": {
+          "dividends": 0.19,
+          "passThrough": 0.25,
+          "added": 0.56
+        },
+        "y20": {
+          "dividends": 0.17,
+          "passThrough": 0.37,
+          "added": 0.64
+        },
+        "y35": {
+          "dividends": 0.24,
+          "passThrough": 0.41,
+          "added": 0.64
+        }
+      }
+    }
+  ]
+}

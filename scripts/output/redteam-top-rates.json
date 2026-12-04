@@ -1,0 +1,117 @@
+{
+  "topRateFrom": 288279,
+  "rows": [
+    {
+      "income": 100000,
+      "marginal": {
+        "accordSsHealth": 11.1,
+        "plusMedicare": 14,
+        "plusCalifornia": 23.3
+      },
+      "average": {
+        "accordSsHealth": 10.4,
+        "plusMedicare": 13.3,
+        "plusCalifornia": 19.1
+      },
+      "currentLawMarginalFederalIncomeTax": 22
+    },
+    {
+      "income": 200000,
+      "marginal": {
+        "accordSsHealth": 46.2,
+        "plusMedicare": 50,
+        "plusCalifornia": 59.3
+      },
+      "average": {
+        "accordSsHealth": 16.3,
+        "plusMedicare": 19.2,
+        "plusCalifornia": 26.7
+      },
+      "currentLawMarginalFederalIncomeTax": 24
+    },
+    {
+      "income": 288279,
+      "marginal": {
+        "accordSsHealth": 82.4,
+        "plusMedicare": 86.2,
+        "plusCalifornia": 95.5
+      },
+      "average": {
+        "accordSsHealth": 30.5,
+        "plusMedicare": 33.6,
+        "plusCalifornia": 41.7
+      },
+      "currentLawMarginalFederalIncomeTax": 35
+    },
+    {
+      "income": 500000,
+      "marginal": {
+        "accordSsHealth": 82.4,
+        "plusMedicare": 86.2,
+        "plusCalifornia": 97.5
+      },
+      "average": {
+        "accordSsHealth": 52.5,
+        "plusMedicare": 55.9,
+        "plusCalifornia": 64.9
+      },
+      "currentLawMarginalFederalIncomeTax": 35
+    },
+    {
+      "income": 1000000,
+      "marginal": {
+        "accordSsHealth": 82.4,
+        "plusMedicare": 86.2,
+        "plusCalifornia": 99.5
+      },
+      "average": {
+        "accordSsHealth": 67.4,
+        "plusMedicare": 71,
+        "plusCalifornia": 81.5
+      },
+      "currentLawMarginalFederalIncomeTax": 37
+    },
+    {
+      "income": 2000000,
+      "marginal": {
+        "accordSsHealth": 82.4,
+        "plusMedicare": 86.2,
+        "plusCalifornia": 99.5
+      },
+      "average": {
+        "accordSsHealth": 74.9,
+        "plusMedicare": 78.6,
+        "plusCalifornia": 90.5
+      },
+      "currentLawMarginalFederalIncomeTax": 37
+    },
+    {
+      "income": 5000000,
+      "marginal": {
+        "accordSsHealth": 82.4,
+        "plusMedicare": 86.2,
+        "plusCalifornia": 99.5
+      },
+      "average": {
+        "accordSsHealth": 79.4,
+        "plusMedicare": 83.2,
+        "plusCalifornia": 95.9
+      },
+      "currentLawMarginalFederalIncomeTax": 37
+    },
+    {
+      "income": 20000000,
+      "marginal": {
+        "accordSsHealth": 82.4,
+        "plusMedicare": 86.2,
+        "plusCalifornia": 99.5
+      },
+      "average": {
+        "accordSsHealth": 81.7,
+        "plusMedicare": 85.4,
+        "plusCalifornia": 98.6
+      },
+      "currentLawMarginalFederalIncomeTax": 37
+    }
+  ]
+}

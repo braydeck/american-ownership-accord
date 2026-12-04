@@ -1,0 +1,123 @@
+{
+  "generated": "2026-11-30",
+  "note": "Normal growth, working-tree defaults. Debt held by the public, % of GDP.",
+  "runs": [
+    {
+      "label": "Engine default",
+      "eti": 0.15,
+      "form": "engine (tax x factor)",
+      "medicareAndState": false,
+      "debtToGdp": {
+        "y10": 96.8,
+        "y30": 90.7,
+        "y35": 90.6
+      },
+      "peak1to35": 100.7,
+      "peakYear": 4,
+      "incomeTaxRevY10PctGdp": 12.06
+    },
+    {
+      "label": "Engine form, central value",
+      "eti": 0.25,
+      "form": "engine (tax x factor)",
+      "medicareAndState": false,
+      "debtToGdp": {
+        "y10": 106.2,
+        "y30": 101.5,
+        "y35": 100.2
+      },
+      "peak1to35": 106.2,
+      "peakYear": 10,
+      "incomeTaxRevY10PctGdp": 10.99
+    },
+    {
+      "label": "Income form, low",
+      "eti": 0.15,
+      "form": "income",
+      "medicareAndState": false,
+      "debtToGdp": {
+        "y10": 102.1,
+        "y30": 97.1,
+        "y35": 96.5
+      },
+      "peak1to35": 103.5,
+      "peakYear": 5,
+      "incomeTaxRevY10PctGdp": 11.41
+    },
+    {
+      "label": "Income form, central",
+      "eti": 0.25,
+      "form": "income",
+      "medicareAndState": false,
+      "debtToGdp": {
+        "y10": 115.2,
+        "y30": 127,
+        "y35": 129.5
+      },
+      "peak1to35": 129.5,
+      "peakYear": 35,
+      "incomeTaxRevY10PctGdp": 10.05
+    },
+    {
+      "label": "Income form, high",
+      "eti": 0.5,
+      "form": "income",
+      "medicareAndState": false,
+      "debtToGdp": {
+        "y10": 139.2,
+        "y30": 207.8,
+        "y35": 230.2
+      },
+      "peak1to35": 230.2,
+      "peakYear": 35,
+      "incomeTaxRevY10PctGdp": 7.6
+    },
+    {
+      "label": "Income form + Medicare and state, low",
+      "eti": 0.15,
+      "form": "income",
+      "medicareAndState": true,
+      "debtToGdp": {
+        "y10": 111.6,
+        "y30": 116.7,
+        "y35": 117.6
+      },
+      "peak1to35": 117.6,
+      "peakYear": 35,
+      "incomeTaxRevY10PctGdp": 10.42
+    },
+    {
+      "label": "Income form + Medicare and state, central",
+      "eti": 0.25,
+      "form": "income",
+      "medicareAndState": true,
+      "debtToGdp": {
+        "y10": 128,
+        "y30": 167.4,
+        "y35": 178.3
+      },
+      "peak1to35": 178.3,
+      "peakYear": 35,
+      "incomeTaxRevY10PctGdp": 8.74
+    },
+    {
+      "label": "Income form + Medicare and state, high",
+      "eti": 0.5,
+      "form": "income",
+      "medicareAndState": true,
+      "debtToGdp": {
+        "y10": 154,
+        "y30": 270.3,
+        "y35": 318.1
+      },
+      "peak1to35": 318.1,
+      "peakYear": 35,
+      "incomeTaxRevY10PctGdp": 6.13
+    }
+  ],
+  "equivalent": {
+    "engineDefaultTopRevenueB": 2558,
+    "noResponseTopRevenueB": 3087.6,
+    "incomeFormEtiMatchingEngine015": 0.108
+  }
+}

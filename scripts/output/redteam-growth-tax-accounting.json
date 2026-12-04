@@ -1,0 +1,505 @@
+{
+  "notes": "Engine baseline is BASE_PARAMS on the working tree of 2026-12-04, before the 12-03 retune lands.",
+  "runs": [
+    {
+      "label": "engine",
+      "growthCase": "central",
+      "debt": {
+        "y10": 81.5,
+        "y20": 56.4,
+        "y30": 35.7,
+        "y35": 27.8
+      },
+      "peak": 98.2,
+      "amcfOwnPct": {
+        "y10": 8.3,
+        "y20": 15.7,
+        "y35": 19.4
+      },
+      "workerOwnPct": {
+        "y5": 18.8,
+        "y35": 18.8
+      },
+      "fundNavPctGdp": {
+        "y10": 29.48,
+        "y35": 68.97
+      },
+      "amcfCashPctGdp": {
+        "y10": 0.75,
+        "y35": 2
+      },
+      "unitSalePctGdp": {
+        "y10": 0.14,
+        "y35": 0.32
+      },
+      "growthTaxPctGdp": {
+        "y1": 3.4,
+        "y20": 3.16,
+        "y35": 2.22
+      },
+      "grantY30Real": 1195,
+      "prebateY30": 9375,
+      "creditBalancePctGdp": {
+        "y1": 12.7,
+        "y5": 56.3,
+        "y6": 52.2,
+        "y10": 38,
+        "y20": 14.8,
+        "y30": 4.2,
+        "y35": 1.1
+      },
+      "creditDrainYear": ">35",
+      "creditUsedShareOfGtY10": 0.2
+    },
+    {
+      "label": "equity (debt 23.1%)",
+      "growthCase": "central",
+      "debt": {
+        "y10": 81,
+        "y20": 55.8,
+        "y30": 36,
+        "y35": 27.4
+      },
+      "peak": 98.2,
+      "amcfOwnPct": {
+        "y10": 9.8,
+        "y20": 16.9,
+        "y35": 19.7
+      },
+      "workerOwnPct": {
+        "y5": 18.8,
+        "y35": 18.8
+      },
+      "fundNavPctGdp": {
+        "y10": 28.4,
+        "y35": 60.75
+      },
+      "amcfCashPctGdp": {
+        "y10": 0.94,
+        "y35": 2.27
+      },
+      "unitSalePctGdp": {
+        "y10": 0.22,
+        "y35": 0.48
+      },
+      "growthTaxPctGdp": {
+        "y1": 3.4,
+        "y20": 2.65,
+        "y35": 2.13
+      },
+      "grantY30Real": 988,
+      "prebateY30": 9382,
+      "creditBalancePctGdp": {
+        "y1": 10.2,
+        "y5": 45.3,
+        "y6": 41.8,
+        "y10": 29.9,
+        "y20": 11.2,
+        "y30": 2.7,
+        "y35": 0.1
+      },
+      "creditDrainYear": ">35",
+      "creditUsedShareOfGtY10": 0.2
+    },
+    {
+      "label": "equity+reval (debt 23.1%)",
+      "growthCase": "central",
+      "debt": {
+        "y10": 81,
+        "y20": 55.9,
+        "y30": 36.1,
+        "y35": 27.5
+      },
+      "peak": 98.2,
+      "amcfOwnPct": {
+        "y10": 9.6,
+        "y20": 16.8,
+        "y35": 19.7
+      },
+      "workerOwnPct": {
+        "y5": 18.8,
+        "y35": 18.8
+      },
+      "fundNavPctGdp": {
+        "y10": 27.83,
+        "y35": 60.61
+      },
+      "amcfCashPctGdp": {
+        "y10": 0.92,
+        "y35": 2.26
+      },
+      "unitSalePctGdp": {
+        "y10": 0.21,
+        "y35": 0.47
+      },
+      "growthTaxPctGdp": {
+        "y1": 3.3,
+        "y20": 2.58,
+        "y35": 2.07
+      },
+      "grantY30Real": 984,
+      "prebateY30": 9381,
+      "creditBalancePctGdp": {
+        "y1": 10.2,
+        "y5": 45.4,
+        "y6": 41.9,
+        "y10": 30.1,
+        "y20": 11.2,
+        "y30": 2.8,
+        "y35": 0.2
+      },
+      "creditDrainYear": ">35",
+      "creditUsedShareOfGtY10": 0.2
+    },
+    {
+      "label": "equity+reval (debt 17.4%, 2025Q4)",
+      "growthCase": "central",
+      "debt": {
+        "y10": 81.1,
+        "y20": 56,
+        "y30": 36,
+        "y35": 27.6
+      },
+      "peak": 98.2,
+      "amcfOwnPct": {
+        "y10": 9.3,
+        "y20": 16.5,
+        "y35": 19.7
+      },
+      "workerOwnPct": {
+        "y5": 18.8,
+        "y35": 18.8
+      },
+      "fundNavPctGdp": {
+        "y10": 28.42,
+        "y35": 62.19
+      },
+      "amcfCashPctGdp": {
+        "y10": 0.88,
+        "y35": 2.17
+      },
+      "unitSalePctGdp": {
+        "y10": 0.19,
+        "y35": 0.44
+      },
+      "growthTaxPctGdp": {
+        "y1": 3.32,
+        "y20": 2.59,
+        "y35": 2.17
+      },
+      "grantY30Real": 1012,
+      "prebateY30": 9379,
+      "creditBalancePctGdp": {
+        "y1": 10.8,
+        "y5": 48.1,
+        "y6": 44.4,
+        "y10": 32,
+        "y20": 12.1,
+        "y30": 3.2,
+        "y35": 0.4
+      },
+      "creditDrainYear": ">35",
+      "creditUsedShareOfGtY10": 0.2
+    },
+    {
+      "label": "credits per firm",
+      "growthCase": "central",
+      "debt": {
+        "y10": 81.4,
+        "y20": 56.4,
+        "y30": 35.6,
+        "y35": 27.7
+      },
+      "peak": 98.2,
+      "amcfOwnPct": {
+        "y10": 8.5,
+        "y20": 15.7,
+        "y35": 19.4
+      },
+      "workerOwnPct": {
+        "y5": 18.8,
+        "y35": 18.8
+      },
+      "fundNavPctGdp": {
+        "y10": 30.21,
+        "y35": 68.95
+      },
+      "amcfCashPctGdp": {
+        "y10": 0.77,
+        "y35": 2
+      },
+      "unitSalePctGdp": {
+        "y10": 0.15,
+        "y35": 0.34
+      },
+      "growthTaxPctGdp": {
+        "y1": 3.4,
+        "y20": 3.16,
+        "y35": 2.22
+      },
+      "grantY30Real": 1195,
+      "prebateY30": 9374,
+      "creditBalancePctGdp": {
+        "y1": 12.9,
+        "y5": 57.3,
+        "y6": 53.4,
+        "y10": 39.9,
+        "y20": 18.3,
+        "y30": 9,
+        "y35": 6.5
+      },
+      "creditDrainYear": ">35",
+      "creditUsedShareOfGtY10": 0.13
+    },
+    {
+      "label": "engine",
+      "growthCase": "low",
+      "debt": {
+        "y10": 86.4,
+        "y20": 64,
+        "y30": 43.9,
+        "y35": 35.7
+      },
+      "peak": 99.1,
+      "amcfOwnPct": {
+        "y10": 8,
+        "y20": 15.5,
+        "y35": 19.4
+      },
+      "workerOwnPct": {
+        "y5": 18.8,
+        "y35": 18.8
+      },
+      "fundNavPctGdp": {
+        "y10": 28.38,
+        "y35": 68.8
+      },
+      "amcfCashPctGdp": {
+        "y10": 0.72,
+        "y35": 1.99
+      },
+      "unitSalePctGdp": {
+        "y10": 0.14,
+        "y35": 0.33
+      },
+      "growthTaxPctGdp": {
+        "y1": 3.01,
+        "y20": 3.19,
+        "y35": 2.23
+      },
+      "grantY30Real": 1171,
+      "prebateY30": 9141,
+      "creditBalancePctGdp": {
+        "y1": 12.7,
+        "y5": 56.7,
+        "y6": 52.6,
+        "y10": 38.6,
+        "y20": 15.1,
+        "y30": 4.3,
+        "y35": 1.2
+      },
+      "creditDrainYear": ">35",
+      "creditUsedShareOfGtY10": 0.2
+    },
+    {
+      "label": "equity (debt 23.1%)",
+      "growthCase": "low",
+      "debt": {
+        "y10": 85.9,
+        "y20": 63.4,
+        "y30": 44.1,
+        "y35": 35.3
+      },
+      "peak": 99,
+      "amcfOwnPct": {
+        "y10": 9.5,
+        "y20": 16.8,
+        "y35": 19.7
+      },
+      "workerOwnPct": {
+        "y5": 18.8,
+        "y35": 18.8
+      },
+      "fundNavPctGdp": {
+        "y10": 27.35,
+        "y35": 60.56
+      },
+      "amcfCashPctGdp": {
+        "y10": 0.91,
+        "y35": 2.26
+      },
+      "unitSalePctGdp": {
+        "y10": 0.21,
+        "y35": 0.47
+      },
+      "growthTaxPctGdp": {
+        "y1": 3.01,
+        "y20": 2.68,
+        "y35": 2.14
+      },
+      "grantY30Real": 968,
+      "prebateY30": 9146,
+      "creditBalancePctGdp": {
+        "y1": 10.3,
+        "y5": 45.7,
+        "y6": 42.2,
+        "y10": 30.4,
+        "y20": 11.2,
+        "y30": 2.7,
+        "y35": 0.1
+      },
+      "creditDrainYear": ">35",
+      "creditUsedShareOfGtY10": 0.2
+    },
+    {
+      "label": "equity+reval (debt 23.1%)",
+      "growthCase": "low",
+      "debt": {
+        "y10": 85.9,
+        "y20": 63.5,
+        "y30": 44.2,
+        "y35": 35.4
+      },
+      "peak": 99,
+      "amcfOwnPct": {
+        "y10": 9.3,
+        "y20": 16.6,
+        "y35": 19.7
+      },
+      "workerOwnPct": {
+        "y5": 18.8,
+        "y35": 18.8
+      },
+      "fundNavPctGdp": {
+        "y10": 26.81,
+        "y35": 60.41
+      },
+      "amcfCashPctGdp": {
+        "y10": 0.89,
+        "y35": 2.26
+      },
+      "unitSalePctGdp": {
+        "y10": 0.21,
+        "y35": 0.47
+      },
+      "growthTaxPctGdp": {
+        "y1": 2.92,
+        "y20": 2.6,
+        "y35": 2.08
+      },
+      "grantY30Real": 963,
+      "prebateY30": 9146,
+      "creditBalancePctGdp": {
+        "y1": 10.3,
+        "y5": 45.8,
+        "y6": 42.3,
+        "y10": 30.6,
+        "y20": 11.5,
+        "y30": 2.8,
+        "y35": 0.2
+      },
+      "creditDrainYear": ">35",
+      "creditUsedShareOfGtY10": 0.2
+    },
+    {
+      "label": "equity+reval (debt 17.4%, 2025Q4)",
+      "growthCase": "low",
+      "debt": {
+        "y10": 86,
+        "y20": 63.6,
+        "y30": 44.1,
+        "y35": 35.5
+      },
+      "peak": 99,
+      "amcfOwnPct": {
+        "y10": 9,
+        "y20": 16.3,
+        "y35": 19.6
+      },
+      "workerOwnPct": {
+        "y5": 18.8,
+        "y35": 18.8
+      },
+      "fundNavPctGdp": {
+        "y10": 27.39,
+        "y35": 61.99
+      },
+      "amcfCashPctGdp": {
+        "y10": 0.84,
+        "y35": 2.16
+      },
+      "unitSalePctGdp": {
+        "y10": 0.19,
+        "y35": 0.44
+      },
+      "growthTaxPctGdp": {
+        "y1": 2.94,
+        "y20": 2.62,
+        "y35": 2.18
+      },
+      "grantY30Real": 992,
+      "prebateY30": 9144,
+      "creditBalancePctGdp": {
+        "y1": 10.9,
+        "y5": 48.5,
+        "y6": 44.9,
+        "y10": 32.6,
+        "y20": 12.3,
+        "y30": 3.2,
+        "y35": 0.4
+      },
+      "creditDrainYear": ">35",
+      "creditUsedShareOfGtY10": 0.2
+    },
+    {
+      "label": "credits per firm",
+      "growthCase": "low",
+      "debt": {
+        "y10": 86.3,
+        "y20": 64,
+        "y30": 43.8,
+        "y35": 35.6
+      },
+      "peak": 99.1,
+      "amcfOwnPct": {
+        "y10": 8.2,
+        "y20": 15.5,
+        "y35": 19.4
+      },
+      "workerOwnPct": {
+        "y5": 18.8,
+        "y35": 18.8
+      },
+      "fundNavPctGdp": {
+        "y10": 29.16,
+        "y35": 68.79
+      },
+      "amcfCashPctGdp": {
+        "y10": 0.74,
+        "y35": 1.99
+      },
+      "unitSalePctGdp": {
+        "y10": 0.14,
+        "y35": 0.34
+      },
+      "growthTaxPctGdp": {
+        "y1": 3.01,
+        "y20": 3.19,
+        "y35": 2.23
+      },
+      "grantY30Real": 1171,
+      "prebateY30": 9141,
+      "creditBalancePctGdp": {
+        "y1": 13,
+        "y5": 57.7,
+        "y6": 53.8,
+        "y10": 40.5,
+        "y20": 18.6,
+        "y30": 9,
+        "y35": 6.5
+      },
+      "creditDrainYear": ">35",
+      "creditUsedShareOfGtY10": 0.13
+    }
+  ]
+}

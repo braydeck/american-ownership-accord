@@ -1,0 +1,314 @@
+{
+  "generated": "2026-11-30",
+  "params": "BASE_PARAMS, recessionYear 0 (normal growth), 35 years",
+  "results": [
+    {
+      "key": "engine",
+      "label": "Engine as is (average output from arrival)",
+      "debt": {
+        "y10": 96.8,
+        "y30": 90.7,
+        "y35": 90.6,
+        "peak": 100.7,
+        "peakYear": 4
+      },
+      "immLevel": {
+        "y10": 1.1239,
+        "y30": 1.4032,
+        "y35": 1.4802
+      },
+      "gdpPerCapIdx": {
+        "y10": 1.2221,
+        "y30": 1.8629,
+        "y35": 2.0677
+      },
+      "totalRevPctGdp": {
+        "y10": 30.07,
+        "y35": 27.68
+      }
+    },
+    {
+      "key": "floorOff",
+      "label": "Floor off",
+      "debt": {
+        "y10": 111.1,
+        "y30": 119.1,
+        "y35": 119.6,
+        "peak": 119.7,
+        "peakYear": 33
+      },
+      "immLevel": {
+        "y10": 1,
+        "y30": 1,
+        "y35": 1
+      },
+      "gdpPerCapIdx": {
+        "y10": 1.2208,
+        "y30": 1.8501,
+        "y35": 2.0498
+      },
+      "totalRevPctGdp": {
+        "y10": 30.92,
+        "y35": 30.52
+      }
+    },
+    {
+      "key": "lrCentral",
+      "label": "Lit review central: points-selected, mostly one-step, g 0.30, T 10",
+      "debt": {
+        "y10": 100.4,
+        "y30": 97.8,
+        "y35": 97.4,
+        "peak": 102.6,
+        "peakYear": 5
+      },
+      "immLevel": {
+        "y10": 1.103,
+        "y30": 1.3769,
+        "y35": 1.4526
+      },
+      "gdpPerCapIdx": {
+        "y10": 1.199,
+        "y30": 1.8277,
+        "y35": 2.0286
+      },
+      "totalRevPctGdp": {
+        "y10": 30.23,
+        "y35": 27.8
+      }
+    },
+    {
+      "key": "lrOptimistic",
+      "label": "Lit review optimistic: job offer or prior US work for most admits, g 0.10, T 5",
+      "debt": {
+        "y10": 97.3,
+        "y30": 92.2,
+        "y35": 92.4,
+        "peak": 101.2,
+        "peakYear": 4
+      },
+      "immLevel": {
+        "y10": 1.12,
+        "y30": 1.3983,
+        "y35": 1.475
+      },
+      "gdpPerCapIdx": {
+        "y10": 1.2178,
+        "y30": 1.8564,
+        "y35": 2.0604
+      },
+      "totalRevPctGdp": {
+        "y10": 30.1,
+        "y35": 27.7
+      }
+    },
+    {
+      "key": "lrPessimistic",
+      "label": "Lit review pessimistic: one-step at scale, slow licensing, g 0.45, T 15",
+      "debt": {
+        "y10": 104,
+        "y30": 99.2,
+        "y35": 98.3,
+        "peak": 104,
+        "peakYear": 5
+      },
+      "immLevel": {
+        "y10": 1.0844,
+        "y30": 1.3474,
+        "y35": 1.4214
+      },
+      "gdpPerCapIdx": {
+        "y10": 1.1785,
+        "y30": 1.7869,
+        "y35": 1.9833
+      },
+      "totalRevPctGdp": {
+        "y10": 30.37,
+        "y35": 27.93
+      }
+    },
+    {
+      "key": "lrCentralT8",
+      "label": "Sensitivity: central gap, CBO 8-year timing, g 0.30, T 8",
+      "debt": {
+        "y10": 99.8,
+        "y30": 97.5,
+        "y35": 96.9,
+        "peak": 102.5,
+        "peakYear": 5
+      },
+      "immLevel": {
+        "y10": 1.1066,
+        "y30": 1.3815,
+        "y35": 1.4574
+      },
+      "gdpPerCapIdx": {
+        "y10": 1.203,
+        "y30": 1.8338,
+        "y35": 2.0354
+      },
+      "totalRevPctGdp": {
+        "y10": 30.2,
+        "y35": 27.77
+      }
+    },
+    {
+      "key": "lrCentralT15",
+      "label": "Sensitivity: central gap, 15-year timing, g 0.30, T 15",
+      "debt": {
+        "y10": 101.2,
+        "y30": 98.8,
+        "y35": 98.1,
+        "peak": 102.7,
+        "peakYear": 5
+      },
+      "immLevel": {
+        "y10": 1.0976,
+        "y30": 1.366,
+        "y35": 1.4409
+      },
+      "gdpPerCapIdx": {
+        "y10": 1.1931,
+        "y30": 1.8129,
+        "y35": 2.0122
+      },
+      "totalRevPctGdp": {
+        "y10": 30.27,
+        "y35": 27.85
+      }
+    },
+    {
+      "key": "rt312Central",
+      "label": "FINDINGS 3.12 central: g 0.125, T 20",
+      "debt": {
+        "y10": 98.3,
+        "y30": 96.8,
+        "y35": 97,
+        "peak": 101.5,
+        "peakYear": 4
+      },
+      "immLevel": {
+        "y10": 1.1118,
+        "y30": 1.3833,
+        "y35": 1.4593
+      },
+      "gdpPerCapIdx": {
+        "y10": 1.2088,
+        "y30": 1.8364,
+        "y35": 2.0383
+      },
+      "totalRevPctGdp": {
+        "y10": 30.16,
+        "y35": 27.77
+      }
+    },
+    {
+      "key": "rt312Optimistic",
+      "label": "FINDINGS 3.12 optimistic: g 0.15, T 8",
+      "debt": {
+        "y10": 97.9,
+        "y30": 94.1,
+        "y35": 94.6,
+        "peak": 101.5,
+        "peakYear": 4
+      },
+      "immLevel": {
+        "y10": 1.1152,
+        "y30": 1.3923,
+        "y35": 1.4688
+      },
+      "gdpPerCapIdx": {
+        "y10": 1.2126,
+        "y30": 1.8484,
+        "y35": 2.0516
+      },
+      "totalRevPctGdp": {
+        "y10": 30.14,
+        "y35": 27.73
+      }
+    },
+    {
+      "key": "rt312Pessimistic",
+      "label": "FINDINGS 3.12 pessimistic: g 0.215, T 20",
+      "debt": {
+        "y10": 100,
+        "y30": 98.1,
+        "y35": 97.3,
+        "peak": 102.1,
+        "peakYear": 5
+      },
+      "immLevel": {
+        "y10": 1.1031,
+        "y30": 1.3691,
+        "y35": 1.4441
+      },
+      "gdpPerCapIdx": {
+        "y10": 1.1992,
+        "y30": 1.8172,
+        "y35": 2.017
+      },
+      "totalRevPctGdp": {
+        "y10": 30.23,
+        "y35": 27.83
+      }
+    }
+  ],
+  "rampAverages": [
+    {
+      "key": "lrCentral",
+      "y10": 0.831,
+      "y20": 0.909,
+      "y30": 0.935,
+      "y35": 0.942
+    },
+    {
+      "key": "lrOptimistic",
+      "y10": 0.969,
+      "y20": 0.983,
+      "y30": 0.988,
+      "y35": 0.989
+    },
+    {
+      "key": "lrPessimistic",
+      "y10": 0.681,
+      "y20": 0.807,
+      "y30": 0.862,
+      "y35": 0.877
+    },
+    {
+      "key": "lrCentralT8",
+      "y10": 0.86,
+      "y20": 0.925,
+      "y30": 0.946,
+      "y35": 0.952
+    },
+    {
+      "key": "lrCentralT15",
+      "y10": 0.787,
+      "y20": 0.871,
+      "y30": 0.908,
+      "y35": 0.918
+    },
+    {
+      "key": "rt312Central",
+      "y10": 0.902,
+      "y20": 0.931,
+      "y30": 0.951,
+      "y35": 0.956
+    },
+    {
+      "key": "rt312Optimistic",
+      "y10": 0.93,
+      "y20": 0.962,
+      "y30": 0.973,
+      "y35": 0.976
+    },
+    {
+      "key": "rt312Pessimistic",
+      "y10": 0.832,
+      "y20": 0.882,
+      "y30": 0.915,
+      "y35": 0.925
+    }
+  ]
+}

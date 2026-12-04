@@ -1,0 +1,50 @@
+{
+  "engine": {
+    "default": {
+      "y10": 96,
+      "y30": 87,
+      "y35": 86.5,
+      "peak": 100.5,
+      "peakYear": 3,
+      "shortageMaxM": 6.52,
+      "ceilingBindsYears": 0
+    },
+    "eti39PhaseIn": {
+      "y10": 96,
+      "y30": 86.8,
+      "y35": 86.2,
+      "peak": 100.4,
+      "peakYear": 3,
+      "shortageMaxM": 6.52,
+      "ceilingBindsYears": 0
+    },
+    "eti39NoFloor": {
+      "y10": 96,
+      "y30": 87,
+      "y35": 86.5,
+      "peak": 100.5,
+      "peakYear": 3,
+      "shortageMaxM": 6.52,
+      "ceilingBindsYears": 0
+    },
+    "housing311Ceiling": {
+      "y10": 96,
+      "y30": 87,
+      "y35": 86.5,
+      "peak": 100.5,
+      "peakYear": 3,
+      "shortageMaxM": 6.52,
+      "ceilingBindsYears": 8
+    }
+  },
+  "costOfLivingY1": {
+    "withAbatementCost": {
+      "allItemsPct": 8.8,
+      "carbonPts": 4.24
+    },
+    "priceOnTonsLeftOnly": {
+      "allItemsPct": 8.1,
+      "carbonPts": 3.53
+    }
+  }
+}
