@@ -125,6 +125,12 @@ const out = {
     engineNow: [1, 5, 10, 20, 30, 35].map((y) => [y, r2(engineNow[y - 1] * shareUnder / shareAdultUnder)]) },
   byGroup: Object.fromEntries(CUTS.map(([k]) => [k, { now: r2(AMCF_LIQ_BASE[k] * HM.pressureDecay(1)), y1: r2(main.groups[k][0]), y10: r2(main.groups[k][9]), y30: r2(main.groups[k][29]), y35: r2(main.groups[k][34]),
     nowY30: r2(AMCF_LIQ_BASE[k] * HM.pressureDecay(30)) }])),
+  // Ruled default 2026-12-04: top fifth keeps the model's shares. Full paths for the engine and household model.
+  ruledDefault: {
+    note: 'Year 1..75. byGroupByYear: share of each adult grant sold. engineLiqRate: replaces 0.375*(0.5+0.5*exp(-yr/15)), a share of all under-65 grants.',
+    byGroupByYear: Object.fromEntries(CUTS.map(([k]) => [k, topKept.groups[k].map(r2)])),
+    engineLiqRate: toEngine(topKept.adultUnder65).map((v) => +v.toFixed(4)),
+  },
   runs: [],
 };
 for (const gc of ['central', 'low']) {
