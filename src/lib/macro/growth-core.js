@@ -7,18 +7,17 @@
 // (codetermination, housing, entrepreneurship, the high case's late drift, health job mobility).
 //   L: native population (current law) or native population plus added residents weighted by the
 //      engine's arrival-output path, times the hours response from the engine's labor-supply channel.
-//   K: private nonresidential fixed capital, set by saving with partial openness. Investment demand
-//      Id follows a target at the world return (the Year-1 real rate, held fixed): it moves with its
-//      target's expected growth and closes CAPITAL_ADJUSTMENT_SPEED of the gap each year. Target:
-//      K* = c (A / uc)^(1/(1-alpha)) L, c set so Year-0 capital is at its current-law target. Net
-//      investment is I = (1 - beta) Id + beta (domestic saving available + baseline foreign
-//      financing), beta = SAVING_RETENTION, so a change in domestic saving moves investment by beta
-//      and the rest is financed from abroad. Domestic saving available for business capital is net
-//      private saving (NET_PRIVATE_SAVING_RATE x national income) plus federal saving (minus the
-//      deficit, unit-sale proceeds excluded as asset sales), less a residual share of GDP for
-//      everything else national saving finances, set so current law's Year-1 investment equals its
-//      demand with FOREIGN_FINANCED_SHARE of gross business investment financed from abroad. Saving in year t finances
-//      investment decided in year t + 1 (the corporate block runs before the budget).
+//   K: private nonresidential fixed capital. Net investment follows a target at the user cost of the
+//      US real rate plus the equity premium: capital moves with its target's expected growth and
+//      closes CAPITAL_ADJUSTMENT_SPEED of the gap each year (error-correction form). Target:
+//      K* = c (A / uc)^(1/(1-alpha)) L, c set so Year-0 capital is at its current-law target.
+//   Open economy: domestic saving (NET_PRIVATE_SAVING_RATE x national income plus federal saving,
+//      minus the change in debt with unit-sale proceeds excluded as asset sales) less domestic
+//      investment (business net investment plus a residual share of GDP for other investment net of
+//      other saving, set so current law's Year-1 borrowing from abroad is FOREIGN_BORROWING_GDP) is
+//      borrowed from abroad and added to net foreign liabilities. The US real rate (interest-rate.js)
+//      is the world rate plus a premium on net foreign liabilities over GDP above the Year-0 level,
+//      measured at the start of the year on last year's GDP.
 //   uc: user cost (interest-rate.js), depreciation plus the required real return over the share
 //      owners keep. The Accord removes the federal tax; the public fund and worker trust add a
 //      dilution wedge on equity-financed projects (red-team FINDINGS 3.6, credited design).
@@ -26,13 +25,13 @@
 //      growth (CBO's economic projections, cbo-baseline.js CBO_ECON, or the engine's
 //      baseRealGdpGrowth): the residual Y_target / (K^alpha L^(1-alpha)) on the previous pass's
 //      current-law capital, or, on the first pass, growth of (1-alpha)(g_target - population growth).
-// Interest rate: interest-rate.js, from alpha Y / K of capital in place.
-// National income = GDP less net income paid abroad: a Year-0 residual share of GDP, the foreign
-// share of federal interest, and the foreign share of after-tax corporate profits, diluted by the
-// public fund and worker trusts; the foreign share of capital moves with each year's foreign
-// financing of net investment (signed: a domestic saving surplus lowers it).
+// National income = GDP less net income paid abroad: the Year-0 foreign portfolio scaled with GDP
+// (a Year-0 residual share of GDP, FOREIGN_DEBT_SHARE of Year-0 debt at this year's Treasury rate, and
+// FOREIGN_EQUITY_SHARE of after-tax corporate profits, diluted by the public fund and worker
+// trusts) plus this year's Treasury rate on net foreign liabilities above their Year-0 ratio to GDP
+// [U: marginal liabilities earn the US rate].
 import * as I from '@/lib/macro/inputs';
-import { closureRate, userCost } from '@/lib/macro/interest-rate';
+import { closureRate, userCost, worldRealRate } from '@/lib/macro/interest-rate';
 import { valuePath, impliedPremium } from '@/lib/macro/valuation';
 import { cboEcon } from '@/lib/cbo-baseline';
 
@@ -71,28 +70,23 @@ export function initMacro(p, exp) {
   const nfcEq0 = (p.macroEquityTarget === 'q3_2025' ? I.NFC_EQUITY_GDP.q3_2025 : I.NFC_EQUITY_GDP.avg2015_2025) * Y0;
   const finEq0 = p.financialGrowthTaxOn ? p.financialEquityGdp * Y0 : 0;
   const passEq0 = p.passThroughGrowthTaxOn ? p.passThroughEquityGdp * Y0 : 0;
-  const r0 = p.baseInterestRate - p.inflationRate;
-  // Equity premium: a fixed value (macroErp), the ruled central case (default), Damodaran's mean, or
-  // the premium that makes Year-0 current-law value equal Z.1 ('implied'; solved on the previous
-  // pass's payouts, on the first pass by Gordon on current law's Year-1 payout share and trend growth).
-  let erp = typeof p.macroErp === 'number' ? p.macroErp : p.macroErpMode === 'damodaran' ? I.EQUITY_PREMIUM_DAMODARAN.mean
-    : p.macroErpMode === 'implied' ? null : I.EQUITY_PREMIUM_CASES.central;
+  const r0 = worldRealRate(p, 1);
+  // Equity premium: a fixed value (macroErp), Damodaran's mean, or the premium that makes Year-0
+  // current-law value equal Z.1 ('implied', default; solved on the previous pass's payouts, on the
+  // first pass by Gordon on current law's Year-1 payout share and trend growth).
+  let erp = typeof p.macroErp === 'number' ? p.macroErp : p.macroErpMode === 'damodaran' ? I.EQUITY_PREMIUM_DAMODARAN.mean : null;
   if (erp == null && exp) erp = exp.erp;
   if (erp == null) {
     const g = (1 + targetGrowth(p, 1)) * (1 + p.inflationRate) - 1;
     erp = I.NFC_PAYOUT_GDP * (1 + g) / (nfcEq0 / Y0) + g - p.inflationRate - r0;
   }
   const K1 = K0 * Math.exp(Math.log(tfp[1] / A0) / (1 - ALPHA) + Math.log(1 + p.populationGrowthRate));
-  // Return share m: current law's Year-1 Treasury rate equals the engine's base rate (inputs.js).
-  const L1 = L0 * (1 + p.populationGrowthRate);
-  const mpk1 = ALPHA * tfp[1] * Math.pow(K1, ALPHA) * Math.pow(L1, 1 - ALPHA) / K1;
-  const m = userCost(r0 + erp, I.FEDERAL_CORP_TAX_RATE, 0) / mpk1;
-  const path = () => ({ K: K1, Lprev: L0, debtPrev: I.NFC_DEBT_GDP * Y0, rRealPrev: r0, sPrev: 0, f: I.FOREIGN_EQUITY_SHARE, sDomPrev: null,
-    out: { K: [K0], D: [0], Dnr: [0], rReal: [r0], s: [0], V: [], EV: [], nfp: [], ni: [], sDom: [] } });
-  // sDom0, fin0: current law's Year-1 domestic and foreign financing of net investment, shares of GDP;
-  // o: residual share of GDP of national saving not available for business capital (set in savingYear).
-  return { p, exp, Y0, L0, K0, K1, A0, tfp, yTarget, nfcEq0, finEq0, passEq0, erp, r0, m, mpk1,
-    lnc: null, X: null, nfpOther: null, sDom0: null, fin0: null, o: null, A: path(), C: path() };
+  const n0 = I.NET_FOREIGN_LIABILITIES_T_2025Q3 * 1e12 / Y0;
+  const path = () => ({ K: K1, Lprev: L0, debtPrev: I.NFC_DEBT_GDP * Y0, rRealPrev: r0, sPrev: 0, nfl: n0 * Y0, yPrevNom: Y0,
+    out: { K: [K0], D: [0], Dnr: [0], rReal: [r0], s: [0], V: [], EV: [], nfp: [], ni: [], nfl: [n0] } });
+  // o: other domestic investment net of other saving, share of GDP (set in savingYear).
+  return { p, exp, Y0, L0, K0, K1, A0, tfp, yTarget, nfcEq0, finEq0, passEq0, erp, r0, n0,
+    lnc: null, X: null, nfpOther: null, o: null, A: path(), C: path() };
 }
 
 const tfpAt = (M, yr) => M.tfp[Math.min(M.tfp.length - 1, yr)];
@@ -115,26 +109,20 @@ export function corporateYear(M, key, yr, q) {
     const uc0 = userCost(M.r0 + M.erp, I.FEDERAL_CORP_TAX_RATE, 0);
     M.lnc = Math.log(M.K0) - (Math.log(M.A0) - Math.log(uc0)) / (1 - ALPHA) - Math.log(M.L0);
   }
-  // Investment demand answers to the world return, held at the Year-1 real rate.
-  const rE = M.r0 + M.erp;
+  // This year's US rate, from net foreign liabilities at the start of the year.
+  const nflGap = S.nfl / S.yPrevNom - M.n0;
+  const rate = closureRate(p, yr, nflGap);
+  S.rateNow = { ...rate, nflGap };
+  const rE = rate.real + M.erp;
   const omega = key === 'A' ? dilutionWedge(S.sPrev, q.sExpPath, yr, rE) : 0;
   const uc = userCost(rE, q.tauFed, omega);
   const lnTarget = M.lnc + (Math.log(tfpAt(M, yr)) - Math.log(uc)) / (1 - ALPHA) + Math.log(q.labor);
   const gap = lnTarget - Math.log(S.K);
   const expGrowth = Math.log(tfpAt(M, yr + 1) / tfpAt(M, yr)) / (1 - ALPHA) + Math.log(q.labor / S.Lprev);
-  const Kdemand = S.K * Math.exp(expGrowth + (p.macroAdjustmentSpeed ?? I.CAPITAL_ADJUSTMENT_SPEED) * gap);
   const Pl = q.priceLevel, Ynom = q.realGdp * Pl;
-  const demandInv = (Kdemand - S.K) * Pl;
-  if (M.sDom0 == null && key === 'C' && yr === 1) {
-    M.fin0 = I.FOREIGN_FINANCED_SHARE * (demandInv + DELTA * S.K * Pl) / Ynom; // the source's share is of gross investment
-    M.sDom0 = demandInv / Ynom - M.fin0;
-  }
-  const beta = p.macroSavingRetention ?? I.SAVING_RETENTION;
-  const sDom = S.sDomPrev ?? M.sDom0; // domestic saving available this year, share of GDP
-  const netInvRaw = (1 - beta) * demandInv + beta * (sDom + M.fin0) * Ynom;
-  const netInv = Math.max(-DELTA * S.K * Pl, netInvRaw); // gross investment cannot be negative
-  const Knext = S.K + netInv / Pl;
-  const foreignFinancing = netInv - sDom * Ynom;
+  // Gross investment cannot be negative.
+  const Knext = Math.max((1 - DELTA) * S.K, S.K * Math.exp(expGrowth + (p.macroAdjustmentSpeed ?? I.CAPITAL_ADJUSTMENT_SPEED) * gap));
+  const netInv = (Knext - S.K) * Pl;
   // NFC debt held at its Year-0 ratio to capital, so new borrowing finances net investment at that ratio.
   const nfcDebt = I.NFC_DEBT_GDP * M.Y0 * Knext / M.K1 * Pl;
   const newDebt = nfcDebt - S.debtPrev;
@@ -144,30 +132,23 @@ export function corporateYear(M, key, yr, q) {
   if (M.X == null && key === 'C' && yr === 1) M.X = (afterTax - PSI_N * netInv + newDebt) / Ynom - I.NFC_PAYOUT_GDP;
   const payouts = afterTax - PSI_N * netInv + newDebt - M.X * Ynom;
   const payoutsNoRepeal = payouts - (I.FEDERAL_CORP_TAX_RATE - q.tauFed) * profits;
-  // Foreign financing buys business capital up to this year's gross investment (and a domestic
-  // surplus buys back foreign-held capital down to none); the rest is held as federal debt beyond the
-  // FOREIGN_DEBT_SHARE of debt, earning the path's Treasury rate (signed). Depreciation falls on
-  // foreign and domestic owners alike.
-  const foreignKept = S.f * (1 - DELTA) * S.K * Pl;
-  const toCapital = Math.min(netInv + DELTA * S.K * Pl, Math.max(-foreignKept, foreignFinancing));
-  const toDebt = foreignFinancing - toCapital;
-  const fNext = (foreignKept + toCapital) / (Knext * Pl);
-  const res = { K: S.K, Knext, Kdemand, uc, omega, rE, gap, demandInv, netInv, sDom, foreignFinancing, toCapital, toDebt, extraForeignDebt: S.xd ?? 0, nfcDebt, newDebt, profits, afterTax, payouts, payoutsNoRepeal, f: S.f };
-  S.Lprev = q.labor; S.debtPrev = nfcDebt; S.Kcur = S.K; S.K = Knext; S.fCur = S.f; S.f = fNext;
-  S.xdCur = S.xd ?? 0; S.xd = S.xdCur + toDebt;
+  const res = { K: S.K, Knext, uc, omega, rE, gap, netInv, nfcDebt, newDebt, profits, afterTax, payouts, payoutsNoRepeal, nfl: S.nfl, nflGap };
+  S.Lprev = q.labor; S.debtPrev = nfcDebt; S.Kcur = S.K; S.K = Knext; S.netInvNow = netInv;
   S.out.K[yr] = res.K; S.out.D[yr] = payouts; S.out.Dnr[yr] = payoutsNoRepeal;
   return res;
 }
 
-// Domestic saving available for business capital, as a share of GDP, recorded at the end of year
-// yr for next year's investment. publicSaving: minus the federal deficit (nominal).
+// End of year yr: saving, investment and borrowing from abroad (nominal), which moves net foreign
+// liabilities for next year's rate. publicSaving: federal saving (nominal).
 export function savingYear(M, key, yr, { nominalGdp, nationalIncome, publicSaving }) {
   const S = M[key];
-  const gross = ((M.p.macroNetPrivateSaving ?? I.NET_PRIVATE_SAVING_RATE) * nationalIncome + publicSaving) / nominalGdp;
-  if (M.o == null && key === 'C' && yr === 1) M.o = gross - M.sDom0;
-  const sDom = gross - M.o;
-  S.sDomPrev = sDom; S.out.sDom[yr] = sDom;
-  return { sDom, privateSaving: (M.p.macroNetPrivateSaving ?? I.NET_PRIVATE_SAVING_RATE) * nationalIncome / nominalGdp, publicSaving: publicSaving / nominalGdp };
+  const privateSaving = (M.p.macroNetPrivateSaving ?? I.NET_PRIVATE_SAVING_RATE) * nationalIncome;
+  const saving = privateSaving + publicSaving;
+  if (M.o == null && key === 'C' && yr === 1) M.o = (I.FOREIGN_BORROWING_GDP * nominalGdp - S.netInvNow + saving) / nominalGdp;
+  const investment = S.netInvNow + M.o * nominalGdp;
+  const borrowing = investment - saving;
+  S.nfl += borrowing; S.yPrevNom = nominalGdp; S.out.nfl[yr] = S.nfl / nominalGdp;
+  return { privateSaving, publicSaving, saving, businessInvestment: S.netInvNow, investment, borrowing, nflEnd: S.nfl };
 }
 
 // Equity and enterprise values for a path in year yr (nominal, end of year). Uses the previous
@@ -199,18 +180,16 @@ export function valuesYear0(M, key, lvtFactor = 1) {
   return { equity, ev, lam: equity / ev, nfc: vN };
 }
 
-// Interest rate for a path from capital in place this year: yPot is potential output (real).
-// Records the real rate for valuation and next pass's expectations.
-export function rateYear(M, key, yr, { yPot, tauFed, omega }) {
-  const S = M[key];
-  const mpk = ALPHA * yPot / S.Kcur;
-  const r = closureRate(M.p, { mpk, m: M.m, tauFed, omega, erp: M.erp });
+// Interest rate for a path in year yr (set in corporateYear). Records the real rate for valuation
+// and the next pass's expectations.
+export function rateYear(M, key, yr) {
+  const S = M[key], r = S.rateNow;
   S.rRealPrev = r.real; S.out.rReal[yr] = r.real;
-  return { ...r, mpk };
+  return r;
 }
 
 // Net income paid abroad and national income (nominal) for a path in year yr.
-export function nationalIncomeYear(M, key, yr, { nominalGdp, interest, rate, profits, tauFed, s }) {
+export function nationalIncomeYear(M, key, yr, { nominalGdp, rate, profits, tauFed, s }) {
   const corpProfitsAfterTax = profits * (1 + M.finEq0 / M.nfcEq0) * (1 - tauFed - I.STATE_CORP_TAX_RATE);
   const S = M[key];
   if (M.nfpOther == null) {
@@ -218,9 +197,9 @@ export function nationalIncomeYear(M, key, yr, { nominalGdp, interest, rate, pro
     const prof0 = I.NFC_PROFIT_GDP * M.Y0 * (1 + M.finEq0 / M.nfcEq0) * (1 - I.FEDERAL_CORP_TAX_RATE - I.STATE_CORP_TAX_RATE);
     M.nfpOther = I.NET_INCOME_PAID_ABROAD_GDP_2025 - (I.FOREIGN_DEBT_SHARE * interest0 + I.FOREIGN_EQUITY_SHARE * prof0) / M.Y0;
   }
-  const parts = { other: M.nfpOther * nominalGdp, interest: I.FOREIGN_DEBT_SHARE * interest, equity: S.fCur * (1 - s) * corpProfitsAfterTax,
-    extraDebt: S.xdCur * rate };
-  const nfp = parts.other + parts.interest + parts.equity + parts.extraDebt;
+  const parts = { other: M.nfpOther * nominalGdp, interest: I.FOREIGN_DEBT_SHARE * rate * M.p.startingDebt / M.Y0 * nominalGdp,
+    equity: I.FOREIGN_EQUITY_SHARE * (1 - s) * corpProfitsAfterTax, liabilitiesAboveYear0: rate * (S.nfl - M.n0 * S.yPrevNom) };
+  const nfp = parts.other + parts.interest + parts.equity + parts.liabilitiesAboveYear0;
   S.out.nfp[yr] = nfp; S.out.ni[yr] = nominalGdp - nfp;
   return { nfp, nationalIncome: nominalGdp - nfp, parts };
 }

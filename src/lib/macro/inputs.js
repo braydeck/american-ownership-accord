@@ -63,51 +63,58 @@ export const NFC_PAYOUT_GDP = 0.0575;
 export const NFC_EQUITY_GDP = { avg2015_2025: 1.689, q3_2025: 70.397 / 30.36 };
 // Equity premium over the rate on federal debt. Damodaran's implied US premium over the 10-year
 // Treasury, January 2005-2025: mean 5.1%, range 4.1%-6.4% (histimpl.xls, quoted in red-team FINDINGS
-// 4.10) [S]. The core's default premium is EQUITY_PREMIUM_CASES.central below; macroErpMode
-// 'implied' solves for the premium that makes Year-0 current-law equity equal Z.1.
+// 4.10) [S]. Check only; the core's default (macroErpMode 'implied') solves for the premium that
+// makes Year-0 current-law equity equal Z.1.
 export const EQUITY_PREMIUM_DAMODARAN = { mean: 0.051, low: 0.041, high: 0.064 };
 
 // ── Open economy ──
-// Share of investment financed from abroad: minus (private plus government net lending, NIPA Table
-// 5.1, FRED W994RC1A027NBEA + AD01RC1A027NBEA) over gross domestic investment (W170RC1A027NBEA),
-// mean 2015-2024 = 0.132 [S/D]. The core applies it to current law's Year-1 gross business investment
-// to set the baseline split of business investment between domestic and foreign financing; changes
-// from there follow SAVING_RETENTION.
-export const FOREIGN_FINANCED_SHARE = 0.132;
 // Rest of the world's share of US corporate equities at market value, 2025Q3: Z.1 L.133
 // (BOGZ1LM263064105Q) over all domestic sectors' corporate equity liabilities (BOGZ1LM883164105Q)
-// = 0.206 [S/D].
+// = 0.206 [S/D]. Part of the Year-0 foreign portfolio, held at this share and diluted by the public
+// fund and worker trusts.
 export const FOREIGN_EQUITY_SHARE = 0.206;
 // Foreign and international holdings of federal debt held by the public, 2025Q3: FRED FDHBFIN over
-// FYGFDPUN = 0.305 [S/D]. Held at this share of debt on both paths.
+// FYGFDPUN = 0.305 [S/D]. Part of the Year-0 foreign portfolio, held at this share of Year-0 debt
+// scaled with GDP.
 export const FOREIGN_DEBT_SHARE = 0.305;
 // GNP less GDP, 2025 (FRED GNPA - GDPA): -$15.2B, -0.05% of GDP [S]. Net income paid abroad at Year 0.
 export const NET_INCOME_PAID_ABROAD_GDP_2025 = -(30_846.099 - 30_861.292) / 30_861.292;
+// Net foreign liabilities at Year 0: minus the US net international investment position at the end
+// of FY2025 (BEA, FRED IIPUSNETIQ, 2025Q3) $22.04T, over FY2025 GDP (startingGdp) [S/D]. The
+// position moves only with net borrowing from abroad; valuation changes are not modeled [U].
+export const NET_FOREIGN_LIABILITIES_T_2025Q3 = 22.041007;
+// Net borrowing from abroad, minus (private plus government net lending, NIPA Table 5.1, FRED
+// W994RC1A027NBEA + AD01RC1A027NBEA) over GDP (GDPA), mean 2015-2024 = 2.84% [S/D]. Current law's
+// Year-1 borrowing from abroad is set to it (calibrates the residual for investment outside the
+// core's business capital, net of saving outside private and federal saving).
+export const FOREIGN_BORROWING_GDP = 0.0284;
 
-// ── Interest-rate closure (ruled 2026-12-07) ──
-// The Treasury rate is the return on capital less the equity premium. Capital is set partly by
-// national saving (Solow-style) and partly by investment that answers to a world return (partial
-// openness), so deficits and faster labor growth raise the return through capital per worker.
+// ── Interest-rate closure (ruled 2026-12-07, second ruling) ──
+// US real rate = world real rate + a premium that rises with net foreign liabilities over GDP above
+// their Year-0 level (the debt-elastic premium of Schmitt-Grohe and Uribe 2003, JIE). Business
+// investment follows the user cost at that rate plus the equity premium; domestic saving less
+// domestic investment is borrowed from abroad. Treasury rate = US real rate + inflation, clamped.
 // Net private saving, held at a constant share: gross private saving (NIPA Table 5.1, FRED
 // A126RC1A027NBEA) 22.38% of GDP less private consumption of fixed capital (A024RC1A027NBEA) 13.47%
 // = 8.91% of GDP, mean 2015-2024; NIPA's net private saving (W202RC1A027NBEA) gives the same 8.91%
 // [S/D]. Applied to national income.
 export const NET_PRIVATE_SAVING_RATE = 0.0891;
-// Saving retention: the share of a change in domestic net saving that stays in domestic investment.
-// OLS slope of the yearly change in net domestic investment / GDP (FRED W171RC1A027NBEA) on the
-// change in net national saving / GDP (W201RC1A027NBEA), US 1990-2024 = 0.69 [D from S]. The original
-// Feldstein and Horioka estimate (NBER WP 310, 1979, published Economic Journal 1980; 16 OECD
-// countries 1960-74) is 0.89 on gross and 0.94 on net flows, 0.867 with gross saving as the
-// instrument for net (pp. 18-19) [S, earlier period]. The rest of investment follows the user-cost
-// target at a world return held at the Year-1 rate.
-export const SAVING_RETENTION = 0.69;
-// The premium of the return on capital over the Treasury rate is the equity premium (EQUITY_PREMIUM
-// cases below). The production function's net marginal product (alpha Y/K - depreciation, about 19.7%
-// at Year 0) is far above any measured return to capital, because alpha Y includes returns to land,
-// unmeasured intangibles and rents. The return to reproducible capital is taken as a fixed share of
-// alpha Y/K, set so current law's Year-1 Treasury rate equals the engine's 3.5% nominal (CBO: 3.44% in
-// FY2026, cbo-baseline.js) [D, calibrated].
-// Equity premium cases (ruled 2026-12-07): central 3.84%, the premium that made Year-0 current-law
-// equity equal Z.1 under the core's first closure (core report of 2026-12-07, commit 4769a8f), kept
-// as a fixed value; low 3%, high 5%. macroErpMode 'implied' re-solves it on the current closure.
-export const EQUITY_PREMIUM_CASES = { central: 0.0384, low: 0.03, high: 0.05 };
+// World real rate: 1%, held flat [U, calibrated]. It is the engine's base rate on federal debt (3.5%)
+// less its inflation (2.5%), so current law's Year-1 Treasury rate is the engine's 3.5% (CBO's
+// FY2026 average rate on debt held by the public is 3.44%, cbo-baseline.js). No world-rate series
+// was sourced. Case 'cbo' (macroWorldRate): CBO's average rate on debt less CBO's GDP price
+// inflation (CBO_ECON), 0.77% in 2026 rising to 2.17% by 2056, a US projection used as a stand-in.
+export const WORLD_REAL_RATE = 0.01;
+// Premium slope, basis points of US real rate per point of net foreign liabilities to GDP above the
+// Year-0 level [U]. No US estimate was verified for this build. Schmitt-Grohe and Uribe (2003) set
+// their slope small on purpose, to make the model stationary without changing its dynamics. Central
+// 1 bp; cases 0.1 and 3 bp.
+export const NFL_PREMIUM_BP = { central: 1, low: 0.1, high: 3 };
+// Equity premium (ruled 2026-12-07, second ruling): central = the premium that makes Year-0
+// current-law equity equal Z.1, re-solved on this closure (macroErpMode 'implied'); low and high
+// cases are 1 point either side (macroErp).
+export const EQUITY_PREMIUM_CASE_SPREAD = 0.01;
+// Saving-investment validation target only (not used in the model): OLS slope of the yearly change
+// in net domestic investment / GDP (FRED W171RC1A027NBEA) on the change in net national saving / GDP
+// (W201RC1A027NBEA), US 1990-2024 = 0.69 [D from S]; Feldstein and Horioka (1980) 0.89 gross, 0.94 net.
+export const SAVING_INVESTMENT_SLOPE_US = 0.69;

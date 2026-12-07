@@ -104,6 +104,11 @@ const out = {
     const mx = mean(xs), my = mean(ys);
     return xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0) / xs.reduce((a, x) => a + (x - mx) ** 2, 0);
   })(),
+  // Open economy (closure ruled 2026-12-07): the nation's net borrowing from abroad, minus private
+  // plus government net lending (NIPA 5.1) over GDP, and the net international investment position
+  // at the end of FY2025 (2025Q3).
+  netBorrowingFromAbroad_pctGdp_2015_2024_mean: mean(range(2015, 2024).map(y => -(yr('W994RC1A027NBEA', y) + yr('AD01RC1A027NBEA', y)) / yr('GDPA', y))),
+  niip_2025q3_T: data.IIPUSNETIQ['2025-07-01'] / 1e6,
   gdpa_last: Object.entries(data.GDPA).at(-1), gnpa_last: Object.entries(data.GNPA).at(-1),
   netFactorIncome_pctGdp_2025: (yr('GNPA', 2025) - yr('GDPA', 2025)) / yr('GDPA', 2025),
   nfcEquity_over_gdp_2015_2025_mean: mean(range(2015, 2025).map(y => annualAvg('NCBEILQ027S', y) / 1e3 / yr('GDPA', y))),
