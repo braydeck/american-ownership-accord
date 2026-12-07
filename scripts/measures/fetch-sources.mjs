@@ -34,6 +34,10 @@ const SERIES = {
   B075RC1Q027SBEA: 'BEA NIPA 3.2: federal taxes on corporate income ($B SAAR)',
   A054RC1Q027SBEA: 'BEA NIPA 1.12: taxes on corporate income, all levels ($B SAAR)',
   PNFIA: 'BEA NIPA 1.1.5: private nonresidential fixed investment ($B)',
+  A024RC1A027NBEA: 'BEA NIPA 5.1: consumption of fixed capital, private ($B)',
+  W202RC1A027NBEA: 'BEA NIPA 5.1: net private saving ($B)',
+  W201RC1A027NBEA: 'BEA NIPA 5.1: net saving, national ($B)',
+  W171RC1A027NBEA: 'BEA NIPA 5.1: net domestic investment ($B)',
 };
 
 mkdirSync('scripts/measures/data', { recursive: true });
@@ -86,6 +90,20 @@ const out = {
   nfcDebtGrowth_pctGdp_2015_2025_mean: mean(range(2015, 2025).map(y => (annualAvg('BCNSDODNS', y) - annualAvg('BCNSDODNS', y - 1)) / 1e3 / yr('GDPA', y))),
   nfcDebt_over_gdp_2015_2025_mean: mean(range(2015, 2025).map(y => annualAvg('BCNSDODNS', y) / 1e3 / yr('GDPA', y))),
   z1_2025q3: { nfcEquity_T: data.NCBEILQ027S['2025-07-01'] / 1e6, nfcDebt_T: data.BCNSDODNS['2025-07-01'] / 1e6 },
+  grossPrivateSavingLessPrivateCfc_pctGdp_2015_2024_mean: mean(range(2015, 2024).map(y => (yr('A126RC1A027NBEA', y) - yr('A024RC1A027NBEA', y)) / yr('GDPA', y))),
+  netPrivateSaving_pctGdp_2015_2024_mean: mean(range(2015, 2024).map(y => yr('W202RC1A027NBEA', y) / yr('GDPA', y))),
+  privateCfc_pctGdp_2015_2024_mean: mean(range(2015, 2024).map(y => yr('A024RC1A027NBEA', y) / yr('GDPA', y))),
+  // Saving-retention check on US annual data, 1990-2024: OLS slope of the change in net domestic
+  // investment / GDP on the change in net national saving / GDP (first differences avoid the trend).
+  usSavingRetention_diff_1990_2024: (() => {
+    const xs = [], ys = [];
+    for (const y of range(1990, 2024)) {
+      xs.push(yr('W201RC1A027NBEA', y) / yr('GDPA', y) - yr('W201RC1A027NBEA', y - 1) / yr('GDPA', y - 1));
+      ys.push(yr('W171RC1A027NBEA', y) / yr('GDPA', y) - yr('W171RC1A027NBEA', y - 1) / yr('GDPA', y - 1));
+    }
+    const mx = mean(xs), my = mean(ys);
+    return xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0) / xs.reduce((a, x) => a + (x - mx) ** 2, 0);
+  })(),
   gdpa_last: Object.entries(data.GDPA).at(-1), gnpa_last: Object.entries(data.GNPA).at(-1),
   netFactorIncome_pctGdp_2025: (yr('GNPA', 2025) - yr('GDPA', 2025)) / yr('GDPA', 2025),
   nfcEquity_over_gdp_2015_2025_mean: mean(range(2015, 2025).map(y => annualAvg('NCBEILQ027S', y) / 1e3 / yr('GDPA', y))),
