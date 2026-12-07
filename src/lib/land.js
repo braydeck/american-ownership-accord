@@ -22,60 +22,88 @@
 import { BRACKETS, LVT_NET_BASE } from '@/lib/brackets';
 
 // ─── SECTOR LAND VALUES (pre-tax market value P0, $) ─────────────────────────
-// Σ p0 ≈ $33T total private taxable-eligible land. Only owner-occupied residential
-// carries the homeowner exemption. Owner-occupied gross (~$14.5T) is set so that the
-// shielded portion lands at ~$13T, leaving ~$20T taxable after the exemption.
+// Rebuilt 2026-12-04 on the Fed Financial Accounts (Z.1) 2024 land series, scaled from 2024 GDP
+// ($29.38T) to LAND_REF_GDP (docs/lvt-research/2026-12-04-lvt-literature.md, section 5) [S]:
+// household land (owner-occupied real estate less household residential structures) $17.09T;
+// household vacant land $1.33T; noncorporate business $8.27T, nonfinancial corporate $1.71T and
+// corporate farm $0.86T of land. Agricultural land is kept at $3.0T (USDA farm real estate $3.60T
+// with structures) [D]; the remaining business land ($7.84T) splits rental:commercial 1:2, the
+// previous model's ratio [U]. REIT, nonprofit and government land are left out (Z.1 residual
+// method; transaction-based estimates run higher, Albouy, Ehrlich and Shin 2018) [S].
+// `yield` is the pre-federal-tax ground-rent yield, rent / price, gross of local property tax:
+//   residential (owner-occupied, rental): net housing discount rate 1.9-3.5% real, central 2.7%,
+//     plus local property tax on land about 0.8% (0.55-1.0%) = 3.5% [D from S];
+//   commercial: ground-lease cap rates 4.5-5.5% (low confidence), 4.0% [D];
+//   agricultural: USDA cropland cash rent / value 2.7%, pasture 0.8%, 2.5% [D from S];
+//   vacant: current rent about 0; priced on rent expected from VACANT_DEVELOPMENT_YEARS on, at the
+//     residential yield (see sectorPriceFactor) [D].
+const Z1_TO_REF = 28.7 / 29.38;
+const BUSINESS_LAND_Z1 = 8.27e12 + 1.71e12 + 0.86e12;
 export const LAND_SECTORS = [
-  { key: 'ownerOcc',     label: 'Owner-occupied residential', p0: 14.5e12, exempt: true  },
-  { key: 'rental',       label: 'Rental / multifamily',       p0:  4.0e12, exempt: false },
-  { key: 'commercial',   label: 'Commercial',                 p0:  8.0e12, exempt: false },
-  { key: 'agricultural', label: 'Agricultural',               p0:  3.0e12, exempt: false },
-  { key: 'vacant',       label: 'Vacant / speculative',       p0:  3.5e12, exempt: false },
+  { key: 'ownerOcc',     label: 'Owner-occupied residential', p0: 17.09e12 * Z1_TO_REF,                    exempt: true,  yield: 0.035, residential: true },
+  { key: 'rental',       label: 'Rental / multifamily',       p0: (BUSINESS_LAND_Z1 - 3.0e12 / Z1_TO_REF) / 3 * Z1_TO_REF, exempt: false, yield: 0.035, residential: true },
+  { key: 'commercial',   label: 'Commercial',                 p0: (BUSINESS_LAND_Z1 - 3.0e12 / Z1_TO_REF) * 2 / 3 * Z1_TO_REF, exempt: false, yield: 0.040 },
+  { key: 'agricultural', label: 'Agricultural',               p0: 3.0e12,                                 exempt: false, yield: 0.025 },
+  { key: 'vacant',       label: 'Vacant / speculative',       p0: 1.33e12 * Z1_TO_REF,                     exempt: false, yield: 0.035, vacant: true },
 ];
+// Share of business land (rental, commercial, agricultural) held by corporations: Z.1 nonfinancial
+// corporate + corporate farm over all business land, 2024 [D from S]. The capitalized loss on it
+// lowers corporate equity value.
+export const CORPORATE_SHARE_OF_BUSINESS_LAND = (1.71e12 + 0.86e12) / BUSINESS_LAND_Z1;
+// Existing state and local property tax on land, share of land value: 0.55% (Kumhof et al. 2021)
+// to about 1.0% (state-local property tax receipts over Z.1 land plus structures, 2025) [D from S].
+// A federal LVT shrinks this base; the federal side makes the localities whole (decided 2026-12-04).
+export const LOCAL_LAND_TAX_RATE = 0.008;
+// Years until vacant land earns rent [U].
+export const VACANT_DEVELOPMENT_YEARS = 10;
 
 export const TOTAL_LAND_P0   = LAND_SECTORS.reduce((s, x) => s + x.p0, 0); // ≈ $33T
-export const GROUND_RENT_YIELD = 0.04;     // i — ground-rent yield / capitalization discount
+export const GROUND_RENT_YIELD = 0.035;    // residential ground-rent yield (LAND_SECTORS); sectors carry their own
 export const EXEMPTION_AMOUNT  = 500_000;  // $/home owner-occupied primary-residence exemption (when applied)
 export const POPULATION        = 335e6;    // for prebate-per-capita conversion
 export const LAND_REF_GDP      = 28.7e12;  // Year-1 nominal GDP the sector P0 values are anchored to
 export const PREBATE_BASE      = 5000;     // $/person/yr universal prebate (pre-redirect)
 
-// Land-base growth coupling to nominal GDP. The historical housing/land literature
-// (Knoll-Schularick-Steger 2017) finds land has matched or outpaced GDP — but a high
-// LVT is explicitly anti-speculative and "deflationary for land", so the *taxed* base
-// should grow SLOWER than GDP. Default 0.7 (land grows ~30% slower than nominal GDP);
-// 1.0 = tracks GDP (legacy behavior); <0.7 = stronger suppression.
-export const LAND_GROWTH_ELASTICITY = 0.7;
+// Land-base growth coupling to nominal GDP. 1.0 (decided 2026-12-04): a land tax lowers the price
+// of land once (sectorPriceFactor) and leaves the growth of rents alone; US housing rents grew
+// 1.08-1.11x as fast as nominal GDP over 1960-2025 and land values rose relative to GDP (Knoll,
+// Schularick and Steger 2017) [S, docs/lvt-research/2026-12-04-lvt-literature.md section 6]. Rent
+// changes from new building come through the housing module's rent path only.
+export const LAND_GROWTH_ELASTICITY = 1.0;
 
 // DEFAULT POLICY SCENARIO: the homeowner exemption is OFF and the recovered revenue is
 // redirected into a higher prebate. Toggle the exemption back ON (EXEMPTION_AMOUNT) to
 // restore the original $500k shield and the base prebate.
 export const EXEMPTION_DEFAULT = 0;        // default scenario: no homeowner exemption
 
-// ─── PER-HOME LAND DISTRIBUTION (shape only; scaled to ownerOcc p0) ──────────
-// Land value per owner-occupied home by income bracket ($), parallel to BRACKETS.
-// homes_i = BRACKETS[i].filers * BRACKETS[i].own. These define the *shape* of the
-// distribution; ownerOccTaxable() rescales them so the weighted total equals the
-// ownerOcc sector p0, making the exemption math robust to the absolute level.
+// ─── PER-HOME LAND DISTRIBUTION (scaled to ownerOcc p0) ──────────────────────
+// Land under an owner-occupied home by income bracket ($), parallel to BRACKETS, and owner families
+// per bracket. Rebuilt 2026-12-04 (docs/lvt-research/2026-12-04-home-land-by-income.md): SCF 2022 and
+// 2025 primary-residence values by family income at the BRACKETS boundaries, times the land share
+// (midpoint of the FHFA tract land-share curve by home value and the flat Z.1 share), scaled to
+// $16.69T and averaged over the two waves [D from S]. $0-10K: the SCF figure ($125K) rests on 34-57
+// families, so the $15-25K value is used [judgment]. Owner families are SCF counts (87.6M), not tax
+// filers x ownership (101M, which counted two filers in one home as two homes).
 export const HOME_LAND_BY_BRACKET = [
-     25_000,   //  $0-10K
-     40_000,   //  $10-15K
-     55_000,   //  $15-25K
-     70_000,   //  $25-40K
-     85_000,   //  $40-55K
-    100_000,   //  $55-75K   (≈ national median per-home land)
-    120_000,   //  $75-100K
-    150_000,   //  $100-150K
-    200_000,   //  $150-200K
-    320_000,   //  $200-500K
-    600_000,   //  $500K-1M   ← first bracket above the $500k exemption
-  1_100_000,   //  $1-2M
-  2_200_000,   //  $2-5M
-  4_500_000,   //  $5-15M
- 11_000_000,   //  $15M+
+     57_000,   //  $0-10K
+     51_400,   //  $10-15K
+     56_800,   //  $15-25K
+     72_900,   //  $25-40K
+     92_900,   //  $40-55K
+    107_600,   //  $55-75K
+    124_600,   //  $75-100K
+    144_500,   //  $100-150K
+    182_900,   //  $150-200K
+    312_200,   //  $200-500K
+    608_600,   //  $500K-1M
+    871_200,   //  $1-2M
+  1_567_400,   //  $2-5M
+  2_219_900,   //  $5-15M
+  3_447_100,   //  $15M+
 ];
+export const OWNER_FAMILIES_BY_BRACKET = [1.003e6, 1.163e6, 4.386e6, 6.345e6, 7.728e6, 10.373e6, 10.323e6, 18.105e6, 9.081e6, 14.268e6, 2.934e6, 1.291e6, 0.485e6, 0.110e6, 0.014e6];
 
-const HOMES_BY_BRACKET = BRACKETS.map(b => b.filers * b.own);
+const HOMES_BY_BRACKET = OWNER_FAMILIES_BY_BRACKET;
 
 // ─── OWNER-OCCUPIED EXEMPTION MATH ───────────────────────────────────────────
 // Returns owner-occupied land split by a per-home exemption, in $:
@@ -106,7 +134,8 @@ export function taxableBaseP0({ exemption = EXEMPTION_DEFAULT } = {}) {
 }
 
 // ─── CAPITALIZATION ──────────────────────────────────────────────────────────
-// Market (assessed) value of pre-tax land value `p0` under a permanent LVT at rate t.
+// Market (assessed) value of pre-tax land value `p0` under a permanent LVT at rate t on market value:
+// price = rent / (yield + t), so value = p0 * i/(i+t) (Høj, Jørgensen and Schou 2018).
 //   'capitalized' → p0 * i/(i+t)   (realistic — buyers capitalize the carrying cost)
 //   'preTax'      → p0             (naive — assumes assessment ignores the tax)
 export function capitalizedValue(p0, rate, {
@@ -115,6 +144,15 @@ export function capitalizedValue(p0, rate, {
 } = {}) {
   if (assessmentBasis === 'preTax') return p0;
   return p0 * (groundRentYield / (groundRentYield + rate));
+}
+// Price factor for one sector. Vacant land earns its rent only from year T on, so its untaxed price
+// is R e^(-iT)/i and its taxed price R e^(-(i+t)T)/(i+t): the factor is e^(-tT) i/(i+t) [D, review
+// section 8]. `yieldOverride` (a single yield for every sector) keeps the old single-yield runs.
+export function sectorPriceFactor(sector, rate, { assessmentBasis = 'capitalized', yieldOverride = null } = {}) {
+  if (assessmentBasis === 'preTax') return 1;
+  const i = yieldOverride ?? sector.yield;
+  const base = i / (i + rate);
+  return sector.vacant ? Math.exp(-rate * VACANT_DEVELOPMENT_YEARS) * base : base;
 }
 
 export function landPremiumFactor(year) {
@@ -132,7 +170,7 @@ export function lvtRevenue({
   year = 1,
   exemption = EXEMPTION_DEFAULT,
   assessmentBasis = 'capitalized',
-  groundRentYield = GROUND_RENT_YIELD,
+  groundRentYield = null,
   coverage = 1.0,
 } = {}) {
   const landPremium = landPremiumFactor(year);
@@ -140,15 +178,15 @@ export function lvtRevenue({
   const bySector = LAND_SECTORS.map(s => {
     const taxableP0 = s.exempt ? ownerTaxable : s.p0;
     const assessed = taxableP0 * landPremium * coverage;
-    const value = capitalizedValue(assessed, rate, { assessmentBasis, groundRentYield });
-    const revenue = Math.min(rate * value, groundRentYield * assessed);
+    const value = assessed * sectorPriceFactor(s, rate, { assessmentBasis, yieldOverride: groundRentYield });
+    const revenue = Math.min(rate * value, (groundRentYield ?? s.yield) * assessed);
     return { key: s.key, label: s.label, revenue };
   });
   const total = bySector.reduce((sum, x) => sum + x.revenue, 0);
   return {
     total,
     bySector,
-    capFactor: assessmentBasis === 'preTax' ? 1 : groundRentYield / (groundRentYield + rate),
+    capFactor: assessmentBasis === 'preTax' ? 1 : (groundRentYield ?? GROUND_RENT_YIELD) / ((groundRentYield ?? GROUND_RENT_YIELD) + rate),
     landPremium,
     base: taxableBaseP0({ exemption }),
   };
@@ -215,9 +253,12 @@ export function lvtNetBurdenByBracket({
 //                    (what a RENTING household saves as LVT expands housing supply; ramps over years)
 //   net_i          = own_i · ownerLvt_i − (1−own_i) · renterRelief_i   (SIGNED — low brackets go
 //                    net-negative: renters made better off, which the old floored array hid)
-// ownerScalar ≈ 0.70 calibrates the first-principles owner LVT (which overshoots the top tail) so the
-// blended net at rate 10% / exemption 0 / full ramp tracks the legacy LVT_NET_BASE for mid/upper brackets.
-export const LVT_OWNER_SCALAR   = 0.70;  // owner LVT calibration vs first-principles
+// Homeowners pay what the budget collects from owner-occupied land (decided 2026-12-04; the earlier
+// 0.70 calibration to LVT_NET_BASE left about 30% of that revenue unpaid). With `ownerPerP0` (the
+// engine's net owner-occupied LVT per dollar of LAND_SECTORS ownerOcc p0, real, per Year-0
+// household: federal LVT less the local property tax owners no longer pay on the lost land value)
+// each home pays its land's share of that total.
+export const LVT_OWNER_SCALAR   = 1.0;
 export const LVT_RENT_MAX       = 0.25;  // max rent reduction at full ramp (matches RacialWealthGap)
 export const LVT_RENT_RAMP_YRS  = 10;    // years to full housing-supply rent relief
 export const LVT_RENT_SAVE_FRAC = 0.5;   // half the rent relief is "kept" (matches RacialWealthGap)
@@ -239,6 +280,7 @@ export function lvtIncidenceByBracket({
   rentMax = LVT_RENT_MAX,
   rentRampYrs = LVT_RENT_RAMP_YRS,
   rentGap = null, // real rents vs current law from the housing module (fraction); replaces the assumed rent relief
+  ownerPerP0 = null,
 } = {}) {
   const sector = LAND_SECTORS.find(s => s.key === 'ownerOcc');
   const rawGross = HOME_LAND_BY_BRACKET.reduce((s, land, i) => s + land * HOMES_BY_BRACKET[i], 0);
@@ -249,7 +291,7 @@ export function lvtIncidenceByBracket({
     const own = b.own;
     const perHome = HOME_LAND_BY_BRACKET[i] * scale;
     const taxableLand = Math.max(perHome - exemption, 0);
-    const ownerLvt = taxableLand * rate * capFactor * ownerScalar;
+    const ownerLvt = ownerPerP0 != null ? taxableLand * ownerPerP0 : taxableLand * rate * capFactor * ownerScalar;
     const annualRent = BRACKET_INCOME[i] * RENT_INCOME_SHARE;
     // With the housing module, renters gain (or lose) exactly the modeled change in rents.
     const renterRelief = rentGap == null ? annualRent * rentMax * LVT_RENT_SAVE_FRAC * rampFrac : -annualRent * rentGap;
@@ -287,25 +329,51 @@ export function investmentLandLvtTotal({ rate = 0.10, groundRentYield = GROUND_R
 // base ~30% slower than GDP to reflect the LVT's anti-speculation suppression of land
 // prices. Off-10% the rate follows the concave capitalized curve. model='legacy'
 // reproduces the old constant exactly (for side-by-side comparison).
-export function lvtRevForFiscal({
+export function lvtFiscalBreakdown({
   rate,
   year,
   nominalGdp,
   model = 'capitalized',
   exemption = EXEMPTION_DEFAULT,
   assessmentBasis = 'capitalized',
-  groundRentYield = GROUND_RENT_YIELD,
+  groundRentYield = null,
   landGrowthElasticity = LAND_GROWTH_ELASTICITY,
 }) {
   if (model === 'legacy') {
-    return nominalGdp * 0.20 * landPremiumFactor(year) * rate;
+    const total = nominalGdp * 0.20 * landPremiumFactor(year) * rate;
+    return { total, ownerOcc: 0, nonRes: total, residential: 0, ownerLoss: 0, nonResLoss: 0, corpLoss: 0, residentialLoss: 0, backfill: 0, backfillOwner: 0, backfillResidential: 0 };
   }
-  const base = taxableBaseP0({ exemption });
   const landGrowth = Math.pow(nominalGdp / LAND_REF_GDP, landGrowthElasticity);
-  const assessed = base * landGrowth;
-  const value = capitalizedValue(assessed, rate, { assessmentBasis, groundRentYield });
-  return Math.min(rate * value, groundRentYield * assessed);
+  const ownerTaxable = ownerOccTaxable(exemption).taxable;
+  const out = { total: 0, ownerOcc: 0, nonRes: 0, residential: 0, ownerLoss: 0, nonResLoss: 0, corpLoss: 0, residentialLoss: 0, ownerP0: 0 };
+  for (const s of LAND_SECTORS) {
+    const assessed = (s.exempt ? ownerTaxable : s.p0) * landGrowth;
+    const factor = sectorPriceFactor(s, rate, { assessmentBasis, yieldOverride: groundRentYield });
+    const revenue = Math.min(rate * assessed * factor, (groundRentYield ?? s.yield) * assessed);
+    const loss = assessed * (1 - factor);
+    out.total += revenue;
+    if (s.exempt) { out.ownerOcc += revenue; out.ownerLoss += loss; out.ownerP0 += assessed; } else { out.nonRes += revenue; out.nonResLoss += loss; }
+    if (s.residential) { out.residential += revenue; out.residentialLoss += loss; }
+    if (!s.exempt && !s.vacant) out.corpLoss += loss * CORPORATE_SHARE_OF_BUSINESS_LAND;
+  }
+  // The local property-tax base on land falls by the capitalized loss (localities keep their rates).
+  out.backfill = LOCAL_LAND_TAX_RATE * (out.ownerLoss + out.nonResLoss);
+  out.backfillOwner = LOCAL_LAND_TAX_RATE * out.ownerLoss;
+  out.backfillResidential = LOCAL_LAND_TAX_RATE * out.residentialLoss;
+  return out;
 }
+// Total federal LVT revenue. The land base grows with nominal GDP raised to `landGrowthElasticity`
+// (1.0 default). model='legacy' reproduces the old `nomGdp * 0.20 * landPremium * rate` constant.
+export function lvtRevForFiscal(opts) {
+  return lvtFiscalBreakdown(opts).total;
+}
+// Owner-occupied land per home in bracket i at LAND_SECTORS ownerOcc p0 ($).
+export function ownerLandPerHome(i) {
+  const sector = LAND_SECTORS.find(s => s.key === 'ownerOcc');
+  const rawGross = HOME_LAND_BY_BRACKET.reduce((s, land, j) => s + land * HOMES_BY_BRACKET[j], 0);
+  return HOME_LAND_BY_BRACKET[i] * sector.p0 / rawGross;
+}
+export const OWNER_OCC_P0 = LAND_SECTORS.find(s => s.key === 'ownerOcc').p0;
 
 // Default-scenario prebate: base $5,000 plus the per-capita value of the revenue recovered
 // by removing the homeowner exemption. The exact deficit-neutral figure is ~$6,122

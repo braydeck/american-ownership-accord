@@ -2,8 +2,9 @@
 // scripts/design-search.mjs. Lever ranges were signed off by Brayden on 2026-10-16
 // (docs/engine-spec-2026-10-07.md, "Design search").
 import { runFiscalSimulation, BASE_PARAMS, realGrantSeries, householdFiscalSeries } from '@/lib/fiscal-engine';
-import { getInc, getNW, BASE_ONLY, computeGini } from '@/lib/household-model';
-import { DEMO_KEYS, POP } from '@/lib/demographics';
+import { getInc, getNW, BASE_ONLY, computeGini, householdFlowsAt, amcfG, liqRate, workerEquityAt } from '@/lib/household-model';
+import { DEMO_KEYS, POP, DEMOS } from '@/lib/demographics';
+import { POVERTY_2025, TO_2024 } from '@/lib/current-law-benefits';
 import { stableRentFrac, RENT_TAX_DEFAULTS } from '@/lib/rent-taxes';
 
 const ALL = new Set(['BASE', 'TAX', 'PRE', 'AMCF', 'PSU_D', 'PSU_C']);
@@ -85,7 +86,8 @@ export function evaluate(design) {
   let minIncomeGain = Infinity, minNwGain = Infinity, worstIncome = '', worstNw = '';
   for (const y of CHECK_YEARS) for (const k of BOTTOM_80) {
     const di = getInc(k, y, ALL, fx).total - getInc(k, y, BASE_ONLY, fx).total;
-    const dn = getNW(k, y, ALL, fx).total - getNW(k, y, BASE_ONLY, fx).total;
+    // Usable net worth: the owner-occupied home's change in value is reported, not tested (2026-12-04).
+    const dn = getNW(k, y, ALL, fx).usable - getNW(k, y, BASE_ONLY, fx).usable;
     if (di < minIncomeGain) { minIncomeGain = di; worstIncome = `${k} Yr ${y}`; }
     if (dn < minNwGain) { minNwGain = dn; worstNw = `${k} Yr ${y}`; }
   }
@@ -118,6 +120,7 @@ export function groupGains(design, k, years) {
     year: y,
     income: getInc(k, y, ALL, fx).total - getInc(k, y, BASE_ONLY, fx).total,
     netWorth: getNW(k, y, ALL, fx).total - getNW(k, y, BASE_ONLY, fx).total,
+    netWorthUsable: getNW(k, y, ALL, fx).usable - getNW(k, y, BASE_ONLY, fx).usable,
   }));
 }
 
@@ -152,5 +155,29 @@ export function gainsTable(design, groups, years) {
   return Object.fromEntries(groups.map(k => [k, years.map(y => ({
     income: getInc(k, y, ALL, fx).total - getInc(k, y, BASE_ONLY, fx).total,
     netWorth: getNW(k, y, ALL, fx).total - getNW(k, y, BASE_ONLY, fx).total,
+    netWorthUsable: getNW(k, y, ALL, fx).usable - getNW(k, y, BASE_ONLY, fx).usable,
   }))]));
+}
+
+// Family-type grid (Brayden, 2026-12-03): net gain vs current law for each family type at an income
+// group's average income, with AMCF cash-outs and worker trust cash. Coverage today: Medicaid at or
+// under 138% of the 2025 poverty line for the family size, employer otherwise; the 65+ couple keeps
+// Medicare and earns no wages. Returns { [group]: { [type]: [net by year] } }.
+export const FAMILY_TYPES = [['single', 1, 0], ['single+1', 1, 1], ['single+2', 1, 2], ['married', 2, 0], ['married+2', 2, 2], ['married+3', 2, 3], ['couple65', 2, 0, true], ['single65', 1, 0, true]];
+export function familyGrid(design, groups, years) {
+  const p = { ...BASE_PARAMS, ...design };
+  const fx = { ...p, grants: realGrantSeries(p), hh: householdFiscalSeries(p) };
+  return Object.fromEntries(groups.map(k => {
+    const income = DEMOS[k].income;
+    return [k, Object.fromEntries(FAMILY_TYPES.map(([t, adults, children, over65]) => {
+      const size = adults + children, medicaid = !over65 && income <= 1.38 * POVERTY_2025(size) * TO_2024;
+      const family = { adults, children, childrenUnder5: children > 0 ? 1 : 0, earnings: over65 ? 0 : income, ...(over65 ? {} : { coverage: medicaid ? 'medicaid' : 'employer' }) };
+      return [t, years.map(y => {
+        const f = householdFlowsAt({ income, family, over65: !!over65, wageIncome: !over65 }, y, fx);
+        const amcf = adults * amcfG(y, fx) * liqRate(k, y);
+        const we = over65 ? 0 : workerEquityAt(income, y, fx).cash;
+        return f.net + amcf + we;
+      })];
+    }))];
+  }));
 }

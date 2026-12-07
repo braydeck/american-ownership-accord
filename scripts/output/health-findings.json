@@ -1,8 +1,8 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-07",
   "settings": {
-    "contributionRate": 0.0888,
-    "contributionExemptPerFiler": 8000,
+    "contributionRate": 0,
+    "contributionExemptPerFiler": 0,
     "paymentLevel": "rate150-narrow-sch",
     "paymentLevelCut": 1.05,
     "adminSaving": 0.38,
@@ -14,11 +14,11 @@
   "fiscal": [
     {
       "year": 1,
-      "fundSpend": 9.99,
-      "netOutlays": 7.71,
-      "contribution": 3.65,
-      "convertedWageTaxes": 0.58,
-      "stateClawback": 1.05,
+      "fundSpend": 10.01,
+      "netOutlays": 8.36,
+      "contribution": 0,
+      "convertedWageTaxes": 0.5,
+      "stateClawback": 1.06,
       "employerTransition": 1.83,
       "paymentSavings": 0,
       "adminSavings": 0,
@@ -31,236 +31,236 @@
     },
     {
       "year": 2,
-      "fundSpend": 9.99,
-      "netOutlays": 7.81,
-      "contribution": 3.65,
-      "convertedWageTaxes": 1.17,
+      "fundSpend": 10.03,
+      "netOutlays": 8.38,
+      "contribution": 0,
+      "convertedWageTaxes": 1.02,
       "stateClawback": 1.04,
       "employerTransition": 0,
       "paymentSavings": 0.04,
       "adminSavings": 0.01,
       "medicareSavings": 0.02,
-      "immigrantCoverage": 0.24,
+      "immigrantCoverage": 0.25,
       "healthcareReserve": 0.01,
-      "healthcareReserveRealB": 3,
+      "healthcareReserveRealB": 2,
       "nhePctGdpCurrentLaw": 18.81,
       "nhePctGdpAccord": 18.66
     },
     {
       "year": 6,
-      "fundSpend": 9.88,
-      "netOutlays": 7.92,
-      "contribution": 3.65,
-      "convertedWageTaxes": 1.18,
-      "stateClawback": 0.95,
+      "fundSpend": 9.98,
+      "netOutlays": 8.31,
+      "contribution": 0,
+      "convertedWageTaxes": 1.03,
+      "stateClawback": 0.96,
       "employerTransition": 0,
       "paymentSavings": 0.19,
       "adminSavings": 0.07,
       "medicareSavings": 0.09,
-      "immigrantCoverage": 0.75,
-      "healthcareReserve": 0.03,
+      "immigrantCoverage": 0.76,
+      "healthcareReserve": 0.02,
       "healthcareReserveRealB": 9,
       "nhePctGdpCurrentLaw": 19.81,
       "nhePctGdpAccord": 19.06
     },
     {
       "year": 10,
-      "fundSpend": 9.71,
-      "netOutlays": 8.2,
-      "contribution": 3.65,
-      "convertedWageTaxes": 1.18,
-      "stateClawback": 0.85,
+      "fundSpend": 9.83,
+      "netOutlays": 8.62,
+      "contribution": 0,
+      "convertedWageTaxes": 1.03,
+      "stateClawback": 0.86,
       "employerTransition": 0,
       "paymentSavings": 0.19,
       "adminSavings": 0.07,
       "medicareSavings": 0.16,
-      "immigrantCoverage": 1.28,
+      "immigrantCoverage": 1.29,
       "healthcareReserve": 0.04,
-      "healthcareReserveRealB": 19,
+      "healthcareReserveRealB": 18,
       "nhePctGdpCurrentLaw": 20.86,
       "nhePctGdpAccord": 19.69
     },
     {
       "year": 20,
-      "fundSpend": 9.17,
-      "netOutlays": 8.85,
-      "contribution": 3.65,
-      "convertedWageTaxes": 1.17,
-      "stateClawback": 0.81,
+      "fundSpend": 9.27,
+      "netOutlays": 9.27,
+      "contribution": 0,
+      "convertedWageTaxes": 1.02,
+      "stateClawback": 0.82,
       "employerTransition": 0,
       "paymentSavings": 0.18,
       "adminSavings": 0.06,
-      "medicareSavings": 0.34,
-      "immigrantCoverage": 2.62,
-      "healthcareReserve": 0.08,
-      "healthcareReserveRealB": 52,
+      "medicareSavings": 0.35,
+      "immigrantCoverage": 2.65,
+      "healthcareReserve": 0.09,
+      "healthcareReserveRealB": 53,
       "nhePctGdpCurrentLaw": 23.25,
       "nhePctGdpAccord": 20.92
     },
     {
       "year": 30,
-      "fundSpend": 8.42,
-      "netOutlays": 9.22,
-      "contribution": 3.65,
-      "convertedWageTaxes": 1.13,
-      "stateClawback": 0.74,
+      "fundSpend": 8.52,
+      "netOutlays": 9.63,
+      "contribution": 0,
+      "convertedWageTaxes": 0.99,
+      "stateClawback": 0.75,
       "employerTransition": 0,
       "paymentSavings": 0.16,
       "adminSavings": 0.06,
       "medicareSavings": 0.5,
-      "immigrantCoverage": 3.78,
+      "immigrantCoverage": 3.83,
       "healthcareReserve": 0.09,
-      "healthcareReserveRealB": 80,
+      "healthcareReserveRealB": 82,
       "nhePctGdpCurrentLaw": 25.06,
       "nhePctGdpAccord": 21.51
     },
     {
       "year": 35,
-      "fundSpend": 8.03,
-      "netOutlays": 9.29,
-      "contribution": 3.65,
-      "convertedWageTaxes": 1.1,
+      "fundSpend": 8.12,
+      "netOutlays": 9.69,
+      "contribution": 0,
+      "convertedWageTaxes": 0.96,
       "stateClawback": 0.71,
       "employerTransition": 0,
       "paymentSavings": 0.16,
       "adminSavings": 0.06,
-      "medicareSavings": 0.55,
-      "immigrantCoverage": 4.24,
+      "medicareSavings": 0.56,
+      "immigrantCoverage": 4.29,
       "healthcareReserve": 0.09,
-      "healthcareReserveRealB": 94,
+      "healthcareReserveRealB": 98,
       "nhePctGdpCurrentLaw": 25.82,
       "nhePctGdpAccord": 21.65
     }
   ],
   "withoutSupplement": {
     "debt35": {
-      "on": 86.5,
+      "on": 94,
       "off": 25
     },
     "intToRev35": {
-      "on": 8.3,
-      "off": 1.6
+      "on": 8.9,
+      "off": 1.3
     },
     "bottomHalfAvgGain1to30": {
-      "on": 22085,
-      "off": 11448
+      "on": 23137,
+      "off": 7984
     },
     "bottom80AvgGain1to30": {
-      "on": 24272,
-      "off": 13350
+      "on": 24911,
+      "off": 6140
     }
   },
   "households": {
     "B10": {
       "2": {
-        "newWages": 1773,
-        "premiumsAndCostSharingRemoved": 1235,
-        "contributionAndTaxes": 899,
-        "coverageValue": 1157,
-        "net": 3266
+        "newWages": 1789,
+        "premiumsAndCostSharingRemoved": 1229,
+        "contributionAndTaxes": -140,
+        "coverageValue": 1152,
+        "net": 4311
       },
       "10": {
-        "newWages": 2321,
-        "premiumsAndCostSharingRemoved": 1587,
-        "contributionAndTaxes": 922,
-        "coverageValue": 1457,
-        "net": 4442
+        "newWages": 2322,
+        "premiumsAndCostSharingRemoved": 1566,
+        "contributionAndTaxes": -89,
+        "coverageValue": 1438,
+        "net": 5415
       }
     },
     "P20": {
       "2": {
-        "newWages": 6741,
-        "premiumsAndCostSharingRemoved": 4075,
-        "contributionAndTaxes": 4156,
-        "coverageValue": 1285,
-        "net": 7945
+        "newWages": 6803,
+        "premiumsAndCostSharingRemoved": 4058,
+        "contributionAndTaxes": -173,
+        "coverageValue": 1279,
+        "net": 12313
       },
       "10": {
-        "newWages": 8825,
-        "premiumsAndCostSharingRemoved": 5297,
-        "contributionAndTaxes": 4702,
-        "coverageValue": 1619,
-        "net": 11038
+        "newWages": 8829,
+        "premiumsAndCostSharingRemoved": 5228,
+        "contributionAndTaxes": -3,
+        "coverageValue": 1597,
+        "net": 15658
       }
     },
     "P40": {
       "2": {
-        "newWages": 7933,
-        "premiumsAndCostSharingRemoved": 4602,
-        "contributionAndTaxes": 6592,
-        "coverageValue": 1209,
-        "net": 7153
+        "newWages": 8006,
+        "premiumsAndCostSharingRemoved": 4582,
+        "contributionAndTaxes": -551,
+        "coverageValue": 1204,
+        "net": 14344
       },
       "10": {
-        "newWages": 10386,
-        "premiumsAndCostSharingRemoved": 5986,
-        "contributionAndTaxes": 7528,
-        "coverageValue": 1523,
-        "net": 10366
+        "newWages": 10390,
+        "premiumsAndCostSharingRemoved": 5908,
+        "contributionAndTaxes": -420,
+        "coverageValue": 1503,
+        "net": 18221
       }
     },
     "P50": {
       "2": {
-        "newWages": 9200,
-        "premiumsAndCostSharingRemoved": 5022,
-        "contributionAndTaxes": 8226,
-        "coverageValue": 1004,
-        "net": 7000
+        "newWages": 9285,
+        "premiumsAndCostSharingRemoved": 5000,
+        "contributionAndTaxes": -406,
+        "coverageValue": 1000,
+        "net": 15691
       },
       "10": {
-        "newWages": 12044,
-        "premiumsAndCostSharingRemoved": 6534,
-        "contributionAndTaxes": 9508,
-        "coverageValue": 1265,
-        "net": 10334
+        "newWages": 12049,
+        "premiumsAndCostSharingRemoved": 6449,
+        "contributionAndTaxes": -287,
+        "coverageValue": 1248,
+        "net": 20033
       }
     },
     "P70": {
       "2": {
-        "newWages": 11965,
-        "premiumsAndCostSharingRemoved": 5985,
-        "contributionAndTaxes": 13227,
-        "coverageValue": 513,
-        "net": 5235
+        "newWages": 12075,
+        "premiumsAndCostSharingRemoved": 5959,
+        "contributionAndTaxes": 456,
+        "coverageValue": 510,
+        "net": 18088
       },
       "10": {
-        "newWages": 15663,
-        "premiumsAndCostSharingRemoved": 7792,
-        "contributionAndTaxes": 16011,
-        "coverageValue": 646,
-        "net": 8090
+        "newWages": 15670,
+        "premiumsAndCostSharingRemoved": 7690,
+        "contributionAndTaxes": 968,
+        "coverageValue": 637,
+        "net": 23030
       }
     },
     "P80": {
       "2": {
-        "newWages": 12320,
-        "premiumsAndCostSharingRemoved": 6226,
-        "contributionAndTaxes": 21525,
-        "coverageValue": 532,
-        "net": -2446
+        "newWages": 12434,
+        "premiumsAndCostSharingRemoved": 6199,
+        "contributionAndTaxes": 701,
+        "coverageValue": 530,
+        "net": 18462
       },
       "10": {
-        "newWages": 16128,
-        "premiumsAndCostSharingRemoved": 8107,
-        "contributionAndTaxes": 27665,
-        "coverageValue": 671,
-        "net": -2759
+        "newWages": 16135,
+        "premiumsAndCostSharingRemoved": 8001,
+        "contributionAndTaxes": 1492,
+        "coverageValue": 662,
+        "net": 23306
       }
     },
     "T10": {
       "2": {
-        "newWages": 12675,
-        "premiumsAndCostSharingRemoved": 6451,
-        "contributionAndTaxes": 40255,
-        "coverageValue": 532,
-        "net": -20597
+        "newWages": 12792,
+        "premiumsAndCostSharingRemoved": 6423,
+        "contributionAndTaxes": -722,
+        "coverageValue": 530,
+        "net": 20467
       },
       "10": {
-        "newWages": 16594,
-        "premiumsAndCostSharingRemoved": 8400,
-        "contributionAndTaxes": 52454,
-        "coverageValue": 671,
-        "net": -26790
+        "newWages": 16601,
+        "premiumsAndCostSharingRemoved": 8290,
+        "contributionAndTaxes": -1177,
+        "coverageValue": 662,
+        "net": 26730
       }
     }
   },

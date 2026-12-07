@@ -48,6 +48,29 @@ const HEALTH_RATE_MAX = Number(process.env.HEALTH_RATE_MAX ?? 0.25);
 // pre-Supplement default, counting coverage gained by the previously uninsured as income.
 const BOTTOM_HALF_GUARD = !!process.env.BOTTOM_HALF_GUARD;
 const BOTTOM_HALF = ['B10', 'P10', 'P20', 'P30', 'P40'];
+// FAMILY_GUARD (Brayden, 2026-12-03): no family type in B10 behind current law in any year from
+// Year 1, and none in P10-P40 behind from FAMILY_GUARD_FROM (default 3). Family types, coverage and
+// cash layers as in E.familyGrid, the 65+ couple included.
+const FAMILY_GUARD = !!process.env.FAMILY_GUARD;
+const FAMILY_GUARD_FROM = Number(process.env.FAMILY_GUARD_FROM ?? 3);
+function familyShort(des) {
+  if (!FAMILY_GUARD) return { max: 0, mean: 0 };
+  const g = E.familyGrid(des, BOTTOM_HALF, YEARS_FOR_FAMILY);
+  const s = BOTTOM_HALF.flatMap(k => Object.values(g[k]).flatMap(v => v.map((x, i) => (k === 'B10' || YEARS_FOR_FAMILY[i] >= FAMILY_GUARD_FROM) ? Math.max(0, -x) : 0)));
+  return { max: Math.max(...s), mean: avg(s) };
+}
+// Income-tax top-rate bound: 62% with a dedicated health contribution; with health folded into
+// the income tax (HEALTH_RATE_MAX=0) the bound rises so the combined cap, not the bound, binds.
+const FOLDED = Number(process.env.HEALTH_RATE_MAX ?? 0.25) === 0;
+// PROGRAM_PHASE=search: the optimizer chooses how many years SNAP, EITC, CTC, TANF and WIC take to
+// phase out (5-15; tried 2026-12-03). A number fixes it.
+const PHASE_SEARCH = process.env.PROGRAM_PHASE === 'search';
+// PROGRAM_PHASE=split (decided 2026-12-03): the child tax credit ends in Year 1; the EITC and SNAP
+// (with TANF and WIC) each get their own phase-out, searched over 5-25 years.
+const PHASE_SPLIT = process.env.PROGRAM_PHASE === 'split';
+const TOP_MAX = Number(process.env.TOP_MAX ?? (FOLDED ? 0.70 : 0.62));
+// The zero family's base rate carries the health money too when it is folded in.
+const BASE_RATE_MAX = Number(process.env.BASE_RATE_MAX ?? (FOLDED ? 0.25 : 0.08));
 // OBJECTIVE=bottomHalf climbs on the bottom half's (B10-P40) average income gain, Years 1-30, in place
 // of the average for all eight groups below P80; every condition is unchanged.
 const OBJECTIVE = process.env.OBJECTIVE ?? 'below80';
@@ -57,6 +80,27 @@ const ZERO_SHAPE_MAX = Number(process.env.ZERO_SHAPE_MAX ?? 3);
 // FTT_MAX caps the FTT rate in percent (Brayden, 2026-11-05: 0.25%, where the volume response is
 // best measured; starts above it are lowered to it).
 const FTT_MAX = Number(process.env.FTT_MAX ?? 0.5);
+// CARBON_MAX caps the carbon tax ($/ton). 0 since the carbon tax and dividend were dropped (Brayden, 2026-11-30).
+const CARBON_MAX = Number(process.env.CARBON_MAX ?? 0);
+// TOP_CAP (Brayden, 2026-12-02): a top rate that starts below TOP_CAP_BELOW may not push the combined
+// top marginal rate (income tax + 12.4% Social Security + health contribution + the 5.86% average
+// state top rate) above TOP_CAP, so early top rates stay near peer countries. 0 turns it off.
+const TOP_CAP = Number(process.env.TOP_CAP ?? 0);
+// VAT_MAX: the VAT ceiling the search may reach (default 15%, the standing ceiling).
+const VAT_MAX = Number(process.env.VAT_MAX ?? 0.15);
+const TOP_CAP_BELOW = Number(process.env.TOP_CAP_BELOW ?? 500e3);
+const topStartIncome = x => x.fam === 'zero' ? x.zeroEnd * x.zeroEndRatio : x.fam === 'curve' ? x.start * x.endRatio : x.threshold;
+const combinedTop = x => x.top + 0.124 + (x.healthRate ?? 0) + 0.0586;
+// PEER_CAP (Brayden, 2026-12-03): at every income, as a multiple of the average wage, the combined
+// marginal rate may not exceed the highest peer-country all-in rate there (src/lib/peer-cap.js).
+const PEER_CAP = !!process.env.PEER_CAP;
+const PC = await server.ssrLoadModule('/src/lib/peer-cap.js');
+const IT = await server.ssrLoadModule('/src/lib/income-tax.js');
+const peerBreach = x => { const d = toDesign(x);
+  return PC.peerCapBreach(IT.accordSchedule({ brackets: d.incomeTaxBrackets, floorRate: d.incomeTaxFloorRate }), d.healthContributionRate ?? 0); };
+const PEER_TOP = 0.6004; // Belgium, the highest peer top rate
+const breaksTopCap = x => (TOP_CAP > 0 && topStartIncome(x) < TOP_CAP_BELOW && combinedTop(x) > TOP_CAP + 1e-9) || (PEER_CAP && peerBreach(x) > 1e-9);
+const capBreachSize = x => Math.max(TOP_CAP > 0 && topStartIncome(x) < TOP_CAP_BELOW ? combinedTop(x) - TOP_CAP : 0, PEER_CAP ? peerBreach(x) : 0);
 const { makeRng } = await server.ssrLoadModule('/src/lib/prng.js');
 const { stableRentFrac, RENT_TAX_DEFAULTS } = await server.ssrLoadModule('/src/lib/rent-taxes.js');
 const B = JSON.parse(readFileSync('src/data/design-search.json', 'utf8'));
@@ -65,6 +109,9 @@ const Z = JSON.parse(readFileSync('src/data/zero-curve-search.json', 'utf8'));
 const FAMS = (process.argv[6] ?? 'two,curve,zero').split(',');
 // Lowest LVT allowed (Brayden, 2026-10-18: ideally 10% or above). Starts below it are raised to it.
 const LVT_MIN = Number(process.argv[7] ?? 0);
+// Highest LVT allowed (LVT_MAX env, default 15%); LVT_MAX = LVT_MIN fixes the rate (2026-12-04: 5% vs 10%).
+const LVT_MAX = Number(process.env.LVT_MAX ?? 0.15);
+const LVT_FIXED = Math.abs(LVT_MAX - LVT_MIN) < 1e-9;
 // Narrowest rise allowed for the curve, as end income ÷ start income (Brayden, 2026-10-19: no
 // near-jumps like 4148's; 2.5 spreads the rise over at least a 2.5× income range).
 const MIN_RISE = Number(process.argv[8] ?? 1.2);
@@ -76,16 +123,17 @@ const normal = () => Math.sqrt(-2 * Math.log(1 - rng.next())) * Math.cos(2 * Mat
 
 const BELOW = ['B10', 'P10', 'P20', 'P30', 'P40', 'P50', 'P60', 'P70'];
 const YEARS = Array.from({ length: 35 }, (_, i) => i + 1);
+const YEARS_FOR_FAMILY = YEARS;
 const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
 const BOUNDS = {
-  low: [0.10, 0.25], top: [0.40, 0.62], threshold: [100e3, 400e3], start: [100e3, 300e3], endRatio: [MIN_RISE, 10], shape: [0.33, 1.5],
-  baseRate: [0, 0.08], zeroEnd: [15e3, 150e3], zeroEndRatio: [3, 60], zeroShape: [0.5, ZERO_SHAPE_MAX],
-  healthRate: [0, HEALTH_RATE_MAX], healthExempt: [0, 80e3], exemptJoint: [30e3, 80e3], vatRate: [0, 0.15], lvtRate: [LVT_MIN, 0.15], carbonRate: [0, 190], prebate: [3000, 10000], fttPct: [0, FTT_MAX],
+  low: [0.10, 0.25], top: [0.40, TOP_MAX], threshold: [100e3, 400e3], start: [100e3, 300e3], endRatio: [MIN_RISE, 10], shape: [0.33, 1.5],
+  baseRate: [0, BASE_RATE_MAX], zeroEnd: [15e3, 150e3], zeroEndRatio: [3, 60], zeroShape: [0.5, ZERO_SHAPE_MAX],
+  phaseYears: [5, 15], eitcYears: [5, 25], snapYears: [5, 25], healthRate: [0, HEALTH_RATE_MAX], healthExempt: [0, 80e3], exemptJoint: [30e3, 80e3], vatRate: [0, VAT_MAX], lvtRate: [LVT_MIN, Math.max(LVT_MIN, LVT_MAX)], carbonRate: [0, CARBON_MAX], prebate: [3000, 10000], fttPct: [0, FTT_MAX],
 };
 const LOG = new Set(['threshold', 'start', 'endRatio', 'shape', 'zeroEnd', 'zeroEndRatio', 'zeroShape']);
 const INDEX = { prebateIndex: E.PREBATE_INDEX_OPTIONS, floorIndex: E.FLOOR_INDEX_OPTIONS };
 const keysFor = fam => [...(fam === 'two' ? ['low', 'top', 'threshold'] : fam === 'zero' ? ['top', 'baseRate', 'zeroEnd', 'zeroEndRatio', 'zeroShape']
-  : ['low', 'top', 'start', 'endRatio', 'shape']), ...(fam === 'zero' ? [] : ['exemptJoint']), 'vatRate', 'lvtRate', 'carbonRate', 'prebate', 'fttPct', ...(FIX_PREBATE_INDEX != null ? [] : ['prebateIndex']), 'floorIndex', ...(HEALTH_PAYMENT && HEALTH_RATE_MAX > 0 ? ['healthRate', ...(FIX_HEALTH_EXEMPT != null ? [] : ['healthExempt'])] : [])];
+  : ['low', 'top', 'start', 'endRatio', 'shape']), ...(fam === 'zero' ? [] : ['exemptJoint']), 'vatRate', ...(LVT_FIXED ? [] : ['lvtRate']), 'carbonRate', 'prebate', 'fttPct', ...(PHASE_SEARCH ? ['phaseYears'] : []), ...(PHASE_SPLIT ? ['eitcYears', 'snapYears'] : []), ...(FIX_PREBATE_INDEX != null ? [] : ['prebateIndex']), 'floorIndex', ...(HEALTH_PAYMENT && HEALTH_RATE_MAX > 0 ? ['healthRate', ...(FIX_HEALTH_EXEMPT != null ? [] : ['healthExempt'])] : [])];
 
 function schedule(x) {
   if (x.fam === 'two') return [[x.threshold, x.low], [Infinity, x.top]];
@@ -102,6 +150,8 @@ function toDesign(x) {
     incomeTaxExemptJoint: x.exemptJoint, incomeTaxExemptSingle: x.exemptJoint / 2, vatRate: x.vatRate, lvtRate: x.lvtRate,
     carbonRate: x.carbonRate, prebatePerCapita: x.prebate, prebateIndex: FIX_PREBATE_INDEX ?? x.prebateIndex, citizenFloorIndex: x.floorIndex,
     fttPct: x.fttPct, stableTaxFrac: stableRentFrac({ ...RENT_TAX_DEFAULTS, fttPct: x.fttPct }),
+    ...(PHASE_SPLIT ? { programPhase: { ctc: 0, eitc: Math.round(x.eitcYears ?? 15), snap: Math.round(x.snapYears ?? 15) } } : {}),
+    ...(PHASE_SEARCH ? { replacedProgramsPhaseYears: Math.round(x.phaseYears ?? 10) } : process.env.PROGRAM_PHASE ? { replacedProgramsPhaseYears: Number(process.env.PROGRAM_PHASE) } : {}),
     ...(HEALTH_PAYMENT ? { healthContributionRate: Math.min(HEALTH_RATE_MAX, x.healthRate ?? 0), healthContribExempt: FIX_HEALTH_EXEMPT ?? x.healthExempt ?? 0, healthPaymentLevel: HEALTH_PAYMENT } : {}),
   };
 }
@@ -184,11 +234,14 @@ function litMiss(des) {
     if (!pass) miss += 10;
     return { d35: dy(35), maxDebt, intToRev35: rows[34].intToRev, intGdp35: rows[34].interest / rows[34].nominalGdp * 100, realIntGdpMax20: Math.max(...realInt) };
   });
-  return { miss, cases };
+  // Floating-point residue (a design that meets a 0.1-point margin exactly can miss by 1e-15) is not a miss.
+  return { miss: miss > 1e-9 ? miss : 0, cases };
 }
 const GOAL_DEBT = process.env.GOAL === 'debt' || GOAL_TRAJ || GOAL_LIT;
 const DEBT_MAX = 30;
 const P80_TOLERANCE = Number(process.env.P80_TOLERANCE ?? 1000);
+// P80 net-worth guard; P80_NW_TOLERANCE=off drops it and keeps only the P80 income guard.
+const P80_NW_TOLERANCE = process.env.P80_NW_TOLERANCE === 'off' ? Infinity : Number(process.env.P80_NW_TOLERANCE ?? P80_TOLERANCE);
 const STRESS = [{ recessionYear: 5 }, { recessionYear: 12 }, { growthCase: 'low' }];
 const STRESS_CASES = STRESS;
 const PRE_SUPPLEMENT = BOTTOM_HALF_GUARD ? E.gainsTable({ healthSupplementOn: false }, BOTTOM_HALF, YEARS) : null;
@@ -214,8 +267,9 @@ function scoreDebtGoal(x) {
   const g = E.gainsTable(des, [...BELOW, 'P80'], YEARS);
   const p80IncMin = Math.min(...g.P80.map(v => v.income));
   const p80NwMin = Math.min(...g.P80.slice(RECOVER_BY - 1).map(v => v.netWorth));
-  if (p80IncMin < -P80_TOLERANCE || p80NwMin < -P80_TOLERANCE) return null;
+  if (p80IncMin < -P80_TOLERANCE || p80NwMin < -P80_NW_TOLERANCE) return null;
   if (bottomHalfShort(g).max > 0) return null;
+  if (familyShort(des).max > 0) return null;
   if (GOAL_TRAJ || GOAL_LIT) {
     const t = GOAL_LIT ? litMiss(des) : trajMiss(des);
     if (t.miss > 0) return null;
@@ -251,6 +305,7 @@ function scoreDebtGoal(x) {
 
 // null when the design fails a condition; otherwise its scores.
 function score(x) {
+  if (breaksTopCap(x)) return null;
   if (GOAL_DEBT) return scoreDebtGoal(x);
   const des = toDesign(x);
   const r = E.evaluate(des);
@@ -318,7 +373,12 @@ const better = (s, c) => s.p80NeverBehind && !c.p80NeverBehind ? true
 // Starts per family: the 5 robust designs with the highest P80 net-worth floor and the 3 with the
 // largest gain below P80, plus the named designs (4148, 1976, 14007, 13610, 21877) when their family runs.
 const pool = [...[...B.passing, ...C.passing, ...Z.passing].filter(d => d.robust).map(d => fromRecord(d)).filter(Boolean), ...SEEDS]
-  .filter(x => FAMS.includes(x.fam)).map(x => ({ ...x, lvtRate: Math.max(x.lvtRate, LVT_MIN), fttPct: Math.min(x.fttPct, FTT_MAX), ...(x.endRatio ? { endRatio: Math.max(x.endRatio, MIN_RISE) } : {}) }));
+  .filter(x => FAMS.includes(x.fam))
+  .map(x => PHASE_SEARCH && x.phaseYears == null ? { ...x, phaseYears: 10 } : x)
+  .map(x => PHASE_SPLIT && x.eitcYears == null ? { ...x, eitcYears: 15, snapYears: 15 } : x)
+  // Folded runs: a seed's health rate moves onto its income-tax schedule, so it keeps the revenue.
+  .map(x => FOLDED && (x.healthRate ?? 0) > 0 ? { ...x, top: x.top + x.healthRate, ...(x.fam === 'zero' ? { baseRate: Math.min(BASE_RATE_MAX, (x.baseRate ?? 0) + x.healthRate) } : { low: Math.min(0.25, x.low + x.healthRate) }) } : x)
+  .map(x => breaksTopCap(x) ? { ...x, top: +((PEER_CAP ? PEER_TOP : TOP_CAP) - 0.124 - (x.healthRate ?? 0) - 0.0586).toFixed(4) } : x).map(x => ({ ...x, lvtRate: Math.min(Math.max(LVT_MIN, LVT_MAX), Math.max(x.lvtRate, LVT_MIN)), fttPct: Math.min(x.fttPct, FTT_MAX), vatRate: Math.min(x.vatRate, VAT_MAX), carbonRate: Math.min(x.carbonRate ?? 0, CARBON_MAX), ...(x.endRatio ? { endRatio: Math.max(x.endRatio, MIN_RISE) } : {}) }));
 const NAMED_IDS = [4148, 1976, 14007, 13610, 21877];
 function withLowestPassingRate(x) {
   for (let r = 0; r <= HEALTH_RATE_MAX + 1e-9; r += 0.01) {
@@ -337,9 +397,12 @@ function violation(x) {
     const bh = bottomHalfShort(E.gainsTable(des, BOTTOM_HALF, YEARS));
     const p80Nw = Math.min(...p80g.slice(RECOVER_BY - 1).map(v => v.netWorth));
     const dist = Math.max(0, 1000 - r.minIncomeGain) / 2000 + Math.max(0, 1000 - r.minNwGain) / 2000 + Math.max(0, -P80_TOLERANCE - p80) / 2000
-      + Math.max(0, -P80_TOLERANCE - p80Nw) / 2000
-      + (bh.max + 10 * bh.mean) / 2000;
-    return dist > 0 ? dist + 50 : (GOAL_LIT ? litMiss(des) : GOAL_TRAJ ? trajMiss(des) : debtMiss(des)).miss / 10;
+      + Math.max(0, -P80_NW_TOLERANCE - p80Nw) / 2000
+      + (bh.max + 10 * bh.mean) / 2000 + ((fs => (fs.max + 10 * fs.mean) / 2000)(familyShort(des))) + (breaksTopCap(x) ? 1 + 20 * capBreachSize(x) : 0);
+    // The fiscal miss counts while household conditions still fail, so the climb cannot pass them by
+    // cutting revenue (2026-12-03: without it, repair reached Year-35 debt of 767% of GDP).
+    const fm = (GOAL_LIT ? litMiss(des) : GOAL_TRAJ ? trajMiss(des) : debtMiss(des)).miss;
+    return dist > 0 ? dist + 50 + fm / 20 : fm / 10;
   }
   const miss = (e, by) => e.fiscalGoalYear == null ? 30 + e.debtToGdpY30 / 10 : Math.max(0, e.fiscalGoalYear - by);
   const base = miss(r, 10) + Math.max(0, 1000 - r.minIncomeGain) / 2000 + Math.max(0, 1000 - r.minNwGain) / 2000 + Math.max(0, -p80) / 2000;
@@ -362,6 +425,23 @@ function repair(x) {
   return { x: cur.x, s, v: cur.v };
 }
 const healthStarts = HEALTH_PAYMENT ? pool.filter(x => SEEDS.some(sd => sd.from === x.from) || NAMED_IDS.includes(x.from)) : [];
+// DIAG='<design JSON from the log>' prints how far that design misses each condition, then exits.
+if (process.env.DIAG) {
+  const x = JSON.parse(process.env.DIAG), des = toDesign(x), r = E.evaluate(des);
+  const g = E.gainsTable(des, [...BELOW, 'P80'], YEARS);
+  const fam = E.familyGrid(des, BOTTOM_HALF, YEARS);
+  const famMiss = Object.entries(fam).flatMap(([k, t]) => Object.entries(t).flatMap(([n, v]) => v.map((z, i) => [k, n, i + 1, z])))
+    .filter(([k, , y, z]) => z < 0 && (k === 'B10' || y >= FAMILY_GUARD_FROM));
+  console.log(JSON.stringify({
+    minIncomeGain: r.minIncomeGain, minNwGain: r.minNwGain,
+    p80MinIncome: Math.round(Math.min(...g.P80.map(v => v.income))),
+    bottomHalfShort: bottomHalfShort(g), familyMisses: famMiss.length,
+    worstFamily: famMiss.sort((a, b) => a[3] - b[3]).slice(0, 6).map(([k, n, y, z]) => `${k} ${n} Y${y} ${Math.round(z)}`),
+    capBreach: breaksTopCap(x) ? capBreachSize(x) : 0,
+    fiscal: GOAL_LIT ? litMiss(des) : null,
+  }, null, 1));
+  await server.close(); process.exit(0);
+}
 const scored = HEALTH_PAYMENT
   ? healthStarts.map(withLowestPassingRate).map((o, i) => o.s ? o : repair({ ...healthStarts[i], healthRate: Math.min(HEALTH_RATE_MAX, healthStarts[i].healthRate ?? 0.12), healthExempt: healthStarts[i].healthExempt ?? 0 }))
     .map(o => { if (!o.s) console.log(`no passing design from ${o.x.from}: violation ${o.v?.toFixed(2)} ${JSON.stringify(o.x)}`); return o; }).filter(o => o.s)
@@ -390,6 +470,6 @@ for (const st of starts.filter((_, i) => i % SHARDS === SHARD)) {
   console.log(`from ${st.x.from} (${st.x.fam}): ${st.s.objective} → ${cur.s.objective} | P80 min inc ${cur.s.p80MinIncome} nw ${cur.s.p80MinNetWorth} | goal ${cur.s.fiscalGoalYear} | health ${cur.x.healthRate ?? '-'} | Gini ${cur.s.incomeGiniY30} ${cur.s.nwGiniY30}`);
 }
 results.sort((a, b) => (b.p80NeverBehind - a.p80NeverBehind) || (b.p80NeverBehind ? climbScore(b) - climbScore(a) : b.p80MinNetWorth - a.p80MinNetWorth));
-writeFileSync(`scripts/output/optimize-below-p80${NW_FLOOR ? `-${-NW_FLOOR}` : ''}${RECOVER_BY > 1 ? `-recover${RECOVER_BY}` : ''}${process.argv[6] ? `-${FAMS.join('-')}` : ''}${LVT_MIN ? `-lvt${Math.round(LVT_MIN * 100)}` : ''}${MIN_RISE > 1.2 ? `-rise${MIN_RISE}` : ''}${NET_CREDITOR_BY ? `-nc${NET_CREDITOR_BY}` : ''}${LONGRUN_GUARD ? '-guard' : ''}${FIX_PREBATE_INDEX != null ? `-pi${FIX_PREBATE_INDEX}` : ''}${FIX_HEALTH_EXEMPT != null ? `-hx${FIX_HEALTH_EXEMPT}` : ''}${HEALTH_PAYMENT ? `-health-${HEALTH_PAYMENT}` : ''}${GOAL_LIT ? `-literature35r${DEBT_CEILING ? `-ceil${DEBT_CEILING}` : '-noceil'}${DEBT_TARGET ? `-debt${DEBT_TARGET}` : ''}` : GOAL_TRAJ ? `-trajectory${DEBT_TARGET ? `-debt${DEBT_TARGET}` : ''}` : GOAL_DEBT ? '-debtgoal' : ''}${HEALTH_RATE_MAX < 0.25 ? `-rate${HEALTH_RATE_MAX}` : ''}${BOTTOM_HALF_GUARD ? '-bhguard' : ''}${P80_TOLERANCE !== 1000 ? `-p80tol${P80_TOLERANCE}` : ''}${OBJECTIVE !== 'below80' ? `-obj${OBJECTIVE}` : ''}${ZERO_SHAPE_MAX !== 3 ? `-zshape${ZERO_SHAPE_MAX}` : ''}${FTT_MAX !== 0.5 ? `-ftt${FTT_MAX}` : ''}${SHARDS > 1 ? `-${SHARD}` : ''}.json`, JSON.stringify(results, null, 1));
+writeFileSync(`scripts/output/optimize-below-p80${NW_FLOOR ? `-${-NW_FLOOR}` : ''}${RECOVER_BY > 1 ? `-recover${RECOVER_BY}` : ''}${process.argv[6] ? `-${FAMS.join('-')}` : ''}${LVT_MIN ? `-lvt${Math.round(LVT_MIN * 100)}` : ''}${LVT_MAX < 0.15 ? `-lvtmax${Math.round(LVT_MAX * 1000) / 10}` : ''}${MIN_RISE > 1.2 ? `-rise${MIN_RISE}` : ''}${NET_CREDITOR_BY ? `-nc${NET_CREDITOR_BY}` : ''}${LONGRUN_GUARD ? '-guard' : ''}${FIX_PREBATE_INDEX != null ? `-pi${FIX_PREBATE_INDEX}` : ''}${FIX_HEALTH_EXEMPT != null ? `-hx${FIX_HEALTH_EXEMPT}` : ''}${HEALTH_PAYMENT ? `-health-${HEALTH_PAYMENT}` : ''}${GOAL_LIT ? `-literature35r${DEBT_CEILING ? `-ceil${DEBT_CEILING}` : '-noceil'}${DEBT_TARGET ? `-debt${DEBT_TARGET}` : ''}` : GOAL_TRAJ ? `-trajectory${DEBT_TARGET ? `-debt${DEBT_TARGET}` : ''}` : GOAL_DEBT ? '-debtgoal' : ''}${HEALTH_RATE_MAX < 0.25 ? `-rate${HEALTH_RATE_MAX}` : ''}${BOTTOM_HALF_GUARD ? '-bhguard' : ''}${FAMILY_GUARD ? `-famguard${FAMILY_GUARD_FROM}` : ''}${P80_TOLERANCE !== 1000 ? `-p80tol${P80_TOLERANCE}` : ''}${P80_NW_TOLERANCE !== P80_TOLERANCE ? `-p80nw${P80_NW_TOLERANCE === Infinity ? 'off' : P80_NW_TOLERANCE}` : ''}${OBJECTIVE !== 'below80' ? `-obj${OBJECTIVE}` : ''}${ZERO_SHAPE_MAX !== 3 ? `-zshape${ZERO_SHAPE_MAX}` : ''}${FTT_MAX !== 0.5 ? `-ftt${FTT_MAX}` : ''}${TOP_CAP ? `-cap${TOP_CAP}${TOP_CAP_BELOW !== 500e3 ? `-below${TOP_CAP_BELOW >= 1e12 ? 'all' : TOP_CAP_BELOW}` : ''}` : ''}${PEER_CAP ? '-peercap' : ''}${process.env.PROGRAM_PHASE ? `-phase${process.env.PROGRAM_PHASE}` : ''}${VAT_MAX !== 0.15 ? `-vat${VAT_MAX}` : ''}${SHARDS > 1 ? `-${SHARD}` : ''}.json`, JSON.stringify(results, null, 1));
 for (const r of results.slice(0, 6)) console.log(JSON.stringify(r));
 await server.close();

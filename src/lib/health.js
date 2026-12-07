@@ -38,6 +38,7 @@
 //   CBO/JCT 2026: the employer exclusion costs $471B in income and payroll taxes in FY2026 (check
 //     figure; the engine taxes converted wages bottom-up at Accord rates).
 import { BRACKETS } from '@/lib/brackets';
+import { POVERTY_2025, TO_2024 } from '@/lib/current-law-benefits';
 import { INCOME_REF_GDP, accordScheduleTax, ssAboveCapBase, SS_RATE, bracketPoints, earnersPerFiler, SS_CAP_SNAPSHOT } from '@/lib/income-tax';
 
 const GDP_2024 = 29_184e9;
@@ -56,6 +57,17 @@ export const HEALTH_2024 = {
   // 2020 under-65 share of each service (CMS age Table 12). Applying 2020 age shares to 2024 is
   // the one step without a source; CMS publishes no later age split.
   oopUnder65Package: 40.6 * 0.817 + 94.3 * 0.724 + 44.8 * 0.806 + 55.0 * 0.670,
+  // Medicare enrollees' own costs, which end when people 65+ get the Health Fund's terms (no premium,
+  // no deductible, the same cost sharing; decided 2026-12-03). docs/health-research/2026-12-03-medicare-rmd-oecd.md.
+  medicarePartBPremAged: 125.4, // [S] Part B premiums paid by enrollees 65+, CY2024, 2025 Medicare Trustees Report (incl. income-related premiums)
+  medicarePartDPrem:     19.3,  // [S] Part D enrollee premiums, CY2024, 2025 Trustees Report
+  medicarePartAPrem:     4.8,   // [S] Part A premiums of voluntary enrollees, CY2024, 2025 Trustees Report
+  medicareAgedShare:     60.3 / 67.6, // [D] enrollees 65+ / all enrollees, 2024; Part D and Part A premiums split by enrollment [U]
+  medicareAgedEnrollees: 60.3e6,      // [S] 2024
+  // [D] 65+ out-of-pocket on the package's services: the same 2024 OOP by service as oopUnder65Package
+  // times the 2020 65+ share (1 - under-65 share). Medigap premiums ($37.6B, NAIC 2024) prepay part
+  // of this and are not counted on top.
+  oop65Package: 40.6 * (1 - 0.817) + 94.3 * (1 - 0.724) + 44.8 * (1 - 0.806) + 55.0 * (1 - 0.670),
   // [D] Lawfully present uninsured under 65: KFF 0-64 uninsured 26.7M (ACS 2024) less MPI
   // unauthorized uninsured 6.61M (2023). Different years and age bases; no direct count exists.
   lawfulUninsured:   26.7e6 - 6.61e6,
@@ -166,18 +178,32 @@ export const HEALTH_GDP_2024 = {
   // Per insured person under 65, the package's spending, times the newly insured's use.
   newCoverage: share(H.lawfulUninsured * NEWLY_INSURED_USE * packageInsured / insuredUnder65),
   oopUnder65: share(H.oopUnder65Package),
+  medicare65Premiums: share(H.medicarePartBPremAged + (H.medicarePartDPrem + H.medicarePartAPrem) * H.medicareAgedShare),
+  medicare65Oop: share(H.oop65Package),
 };
+// Per enrollee 65+, 2024 dollars: premiums ended and the package out-of-pocket (before the cost-sharing design).
+export const MEDICARE_TERMS_PER_ENROLLEE = {
+  premiums: (H.medicarePartBPremAged + (H.medicarePartDPrem + H.medicarePartAPrem) * H.medicareAgedShare) * 1e9 / H.medicareAgedEnrollees,
+  oop: H.oop65Package * 1e9 / H.medicareAgedEnrollees,
+};
+
+// Income exempt from the health contribution for a household of `hhSz` people, in 2024 dollars.
+export const healthExemptFor = (p, hhSz) => p.healthExemptFpl > 0
+  ? p.healthExemptFpl * POVERTY_2025(hhSz) * TO_2024 : p.healthContribExempt;
 
 export const HEALTH_DEFAULTS = {
   healthSupplementOn:      true,
-  healthContributionRate:  0.0888,   // dedicated contribution on all income; 0 = the Fund is paid from general revenue
-  healthContribExempt:     8000,   // $ of income per filer exempt from the contribution
+  healthContributionRate:  0,        // dedicated contribution on all income; 0 = the Fund is paid from general revenue. Folded into the income tax in the 2026-12-07 default
+  healthContribExempt:     0,      // $ of income per filer exempt from the contribution (unused while the rate is 0)
+  healthExemptFpl:         0,      // > 0: the exemption is this multiple of the 2025 poverty line for the household's size (1.38 = the ACA Medicaid adult limit), in place of healthContribExempt
   healthPaymentLevel:      'rate150-narrow-sch', // key of PAYMENT_LEVEL_CUT: 150% of Medicare under 65, critical access, safety-net and sole community hospitals held harmless (default 2026-11-30)
   healthHospitalPrices:    'central', // key of HOSPITAL_PRICES: today's private and Medicaid hospital prices relative to Medicare
   healthAdminSaving:       'low',  // key of ADMIN_SAVING
   healthCapCut:            0.006,  // a year by which capped spending grows below current law (Maryland, RTI 2019) [S]
   healthCapCutYears:       null,   // years the cut lasts (5 = Maryland's measured span); null = every year [U beyond 5]
   healthCapScope:          0.81,   // share of personal health care spending in capped categories (CMS NHE Table 2) [D]
+  healthMedicareAdvantageEndOn: true, // the Fund's single plan replaces Medicare Advantage's private plans (decided 2026-12-04)
+  healthMedicareTermsOn:   true,   // people 65+ get the Fund's terms: no Part B/D premium, no deductible, the same cost sharing (decided 2026-12-03)
   healthCapMedicareOn:     true,   // the all-payer schedule covers Medicare's provider payments (Maryland's waiver precedent)
   healthCostSharing:       'copays', // 'copays' (draft) or 'zero'
   healthImmigrantAgeFactor: 1,     // multiplier on added residents' cost; their age mix is in the engine's arrivals weighting (fiscal-engine.js, IMMIGRANT_HEALTH_WEIGHT)
@@ -266,7 +292,8 @@ export function healthCapFactor(yr, p) {
 }
 // CBO extended baseline, Medicare net outlays as a share of GDP. [S]
 const MEDICARE_POINTS = [[2026, 0.03332], [2036, 0.04216], [2046, 0.05001], [2056, 0.05454]];
-function medicareGdp(fy) {
+const MA_SHARE = 0.54, MA_EXCESS = 0.20;
+export function medicareGdp(fy) {
   if (fy <= MEDICARE_POINTS[0][0]) return MEDICARE_POINTS[0][1];
   for (let i = 1; i < MEDICARE_POINTS.length; i++) {
     const [y1, v1] = MEDICARE_POINTS[i], [y0, v0] = MEDICARE_POINTS[i - 1];
@@ -298,10 +325,12 @@ export const workerPremiumPerFiler = bi => rawPolicy(BRACKETS[bi], bi, KFF_WORKE
 export const ESI_CALIBRATION = ESI_SCALE;
 
 // Compensation is unchanged: employers convert the contribution into wages plus the employer's
-// payroll tax on them, so cash wages rise by contribution / 1.0765.
+// payroll tax on them, so cash wages rise by contribution / 1.0765, or / 1.062 once Medicare's
+// payroll tax is folded into the health contribution.
 export const EMPLOYER_PAYROLL = 0.0765;
+const SS_EMPLOYER_PAYROLL = 0.062; // employer payroll tax once Medicare's share is folded into the health contribution
 export const FICA_RATE = 0.153;
-export const convertedWagePerFiler = bi => employerContributionPerFiler(bi) / (1 + EMPLOYER_PAYROLL);
+export const convertedWagePerFiler = (bi, medicareFolded = false) => employerContributionPerFiler(bi) / (1 + (medicareFolded ? SS_EMPLOYER_PAYROLL : EMPLOYER_PAYROLL));
 
 // Accord income tax and the Social Security contribution above the cap on converted wages, as a
 // share of those wages, plus the share of converted wages under the payroll cap. Computed at the
@@ -351,15 +380,25 @@ export function healthFiscalYear({ yr, p, trendNomGdp, immigrantsUnder65 }) {
   // Employers convert half their contribution in Year 1 and pay the other half to the Health Fund.
   const conversion = Math.min(1, yr / 2);
   const employerCL = g.esiEmployer * cl;
-  const convertedWages = employerCL * conversion / (1 + EMPLOYER_PAYROLL);
+  const convertedWages = employerCL * conversion / (1 + (p.medicareFolded ? SS_EMPLOYER_PAYROLL : EMPLOYER_PAYROLL));
   const employerTransition = employerCL * (1 - conversion);
   const t = Math.min(1, Math.max(0, (yr - 1) / Math.max(1, p.healthClawbackYears - 1)));
   const clawbackShare = p.healthClawbackStart + (p.healthClawbackEnd - p.healthClawbackStart) * t;
   // The state payment follows the capped program, as the Part D clawback follows Part D spending.
   const clawback = g.medicaidState * cl * capped * clawbackShare;
+  // Medicare enrollees' premiums and package cost sharing, paid by the Fund; they follow Medicare
+  // spending (CBO path) and the all-payer cap.
+  const medicareTerms = p.healthMedicareTermsOn
+    ? (g.medicare65Premiums + g.medicare65Oop * costShareAbsorbed(p)) * medicareGdp(fy) / medicareGdp(2024) * trendNomGdp * capped : 0;
+  // Ending Medicare Advantage: Medicare pays about 20% more per MA enrollee than for the same people
+  // in traditional Medicare (MedPAC, March 2025, ch. 11) [S]; 54% of beneficiaries are in MA (KFF,
+  // 2025) [S]. The overpayment, 54% x 0.2/1.2 of Medicare's gross cost (net outlays plus premiums),
+  // ends as enrollees move into the Fund over Years 2-4 [U] (decided 2026-12-04).
+  const maSavings = p.healthMedicareAdvantageEndOn
+    ? MA_SHARE * MA_EXCESS / (1 + MA_EXCESS) * (medicareGdp(fy) * trendNomGdp * capped + g.medicare65Premiums * medicareGdp(fy) / medicareGdp(2024) * trendNomGdp * capped) * ramp(yr, 2, 4) : 0;
   return {
-    fundSpend, existingFederal, immigrantSpend, medicareSavings, paymentSavings, adminSavings,
-    netOutlays: fundSpend - existingFederal + immigrantSpend - medicareSavings - paymentSavings - adminSavings,
+    fundSpend, existingFederal, immigrantSpend, medicareSavings, paymentSavings, adminSavings, medicareTerms, maSavings,
+    netOutlays: fundSpend - existingFederal + immigrantSpend - medicareSavings - paymentSavings - adminSavings + medicareTerms - maSavings,
     convertedWages, employerTransition, clawback, perEnrollee,
     employerCL, capFactor: cap,
   };
@@ -391,6 +430,16 @@ const UNINSURED_RATE = BRACKETS.map((b, bi) => avgOverPoints(bi, uninsuredAtFpl)
 const UNINSURED_SCALE = H.lawfulUninsured / BRACKETS.reduce((s, b, bi) => s + b.filers * b.hhSz * UNINSURED_RATE[bi], 0);
 const COVERAGE_PER_PERSON = HEALTH_GDP_2024.newCoverage * INCOME_REF_GDP / H.lawfulUninsured;
 export const coverageValuePerFiler = bi => BRACKETS[bi].hhSz * UNINSURED_RATE[bi] * UNINSURED_SCALE * COVERAGE_PER_PERSON;
+
+// Household layer for a family whose makeup and coverage are given (householdFlowsAt `family`).
+// Out-of-pocket at the persona layer's per-person rates and scale: adults $1,003, children $396.
+export const oopForFamily = (adults, children) => (adults * 1003 + children * 396) * OOP_SCALE;
+// Medicaid and CHIP enrollees pay little out of pocket: under-65 mean $236 with public coverage only
+// against $656 with private coverage, among people with expenses, 2014 (MEPS Statistical Brief #495)
+// [S]. Applying the 2014 ratio to the all-coverage per-person rates above is [U].
+export const MEDICAID_OOP_RATIO = 236 / 656;
+// Value of new coverage per previously uninsured person, the rate coverageValuePerFiler uses.
+export const COVERAGE_VALUE_PER_PERSON = COVERAGE_PER_PERSON;
 
 // National health spending as a share of current-law GDP in year yr: the current-law path, and the
 // Supplement's path after the growth cap and the phased payment-level and administrative savings.

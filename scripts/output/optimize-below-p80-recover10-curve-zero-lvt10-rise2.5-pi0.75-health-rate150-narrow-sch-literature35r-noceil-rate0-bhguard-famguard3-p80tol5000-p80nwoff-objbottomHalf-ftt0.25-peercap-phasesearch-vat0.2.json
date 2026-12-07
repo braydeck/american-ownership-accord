@@ -1,0 +1,1076 @@
+[
+ {
+  "start": "near-smooth2-best",
+  "startObjective": 24413,
+  "fam": "zero",
+  "from": "near-smooth2-best",
+  "low": 0,
+  "baseRate": 0.109,
+  "top": 0.4178,
+  "zeroEnd": 55000,
+  "zeroEndRatio": 3.982,
+  "zeroShape": 2.484,
+  "exemptJoint": 0,
+  "vatRate": 0.1941,
+  "lvtRate": 0.1,
+  "carbonRate": 0,
+  "prebate": 6800,
+  "fttPct": 0.25,
+  "prebateIndex": 0.75,
+  "floorIndex": 0,
+  "healthRate": 0,
+  "healthExempt": 8000,
+  "phaseYears": 14.62647333300937,
+  "brackets": [
+   [
+    55000,
+    0.109
+   ],
+   [
+    58260,
+    0.109
+   ],
+   [
+    61712,
+    0.109
+   ],
+   [
+    65370,
+    0.109
+   ],
+   [
+    69244,
+    0.109
+   ],
+   [
+    73347,
+    0.109
+   ],
+   [
+    77694,
+    0.109
+   ],
+   [
+    82299,
+    0.109
+   ],
+   [
+    87176,
+    0.109
+   ],
+   [
+    92342,
+    0.109
+   ],
+   [
+    97815,
+    0.109
+   ],
+   [
+    103612,
+    0.109
+   ],
+   [
+    109752,
+    0.109
+   ],
+   [
+    116257,
+    0.109
+   ],
+   [
+    123146,
+    0.109
+   ],
+   [
+    130445,
+    0.1195
+   ],
+   [
+    138175,
+    0.141
+   ],
+   [
+    146364,
+    0.1647
+   ],
+   [
+    155038,
+    0.1906
+   ],
+   [
+    164226,
+    0.2189
+   ],
+   [
+    173959,
+    0.2494
+   ],
+   [
+    184269,
+    0.2824
+   ],
+   [
+    195189,
+    0.3179
+   ],
+   [
+    206757,
+    0.3559
+   ],
+   [
+    219010,
+    0.3965
+   ],
+   [
+    null,
+    0.4178
+   ]
+  ],
+  "objective": 24571,
+  "belowAvg1to10": 16544,
+  "bottomHalfAvg1to30": 22991,
+  "byGroupAvg1to30": {
+   "B10": 14098,
+   "P10": 19746,
+   "P20": 26646,
+   "P30": 26714,
+   "P40": 27749,
+   "P50": 27505,
+   "P60": 27825,
+   "P70": 26289
+  },
+  "p80MinIncome": -4374,
+  "p80MinNetWorth": -201531,
+  "p80NeverBehind": true,
+  "bottomHalfVsPreSupplementMin": 5475,
+  "cases": {
+   "base": {
+    "d35": 91.7,
+    "maxDebt": 106.6,
+    "intToRev35": 8.5,
+    "intGdp35": 2.5,
+    "realIntGdpMax20": 0.6
+   },
+   "rec5": {
+    "d35": 123.3,
+    "maxDebt": 126.4,
+    "intToRev35": 13.6,
+    "intGdp35": 4.1,
+    "realIntGdpMax20": 1.3
+   },
+   "rec12": {
+    "d35": 115.4,
+    "maxDebt": 119.3,
+    "intToRev35": 12.2,
+    "intGdp35": 3.7,
+    "realIntGdpMax20": 1.2
+   },
+   "low": {
+    "d35": 99.2,
+    "maxDebt": 110.2,
+    "intToRev35": 9.6,
+    "intGdp35": 2.9,
+    "realIntGdpMax20": 0.7
+   }
+  },
+  "incomeGiniY30": 0.5185,
+  "nwGiniY30": 0.698,
+  "laborLevelY10": 0.9901
+ },
+ {
+  "start": "later-55-at-500K",
+  "startObjective": 22298,
+  "fam": "zero",
+  "from": "later-55-at-500K",
+  "low": 0,
+  "baseRate": 0.149,
+  "top": 0.4,
+  "zeroEnd": 61000,
+  "zeroEndRatio": 5.68,
+  "zeroShape": 1.422,
+  "exemptJoint": 0,
+  "vatRate": 0.1922,
+  "lvtRate": 0.1022,
+  "carbonRate": 0,
+  "prebate": 7250,
+  "fttPct": 0.25,
+  "prebateIndex": 0.75,
+  "floorIndex": 0,
+  "healthRate": 0,
+  "healthExempt": 8000,
+  "phaseYears": 13.963974806419737,
+  "brackets": [
+   [
+    61000,
+    0.149
+   ],
+   [
+    65578,
+    0.149
+   ],
+   [
+    70500,
+    0.149
+   ],
+   [
+    75792,
+    0.149
+   ],
+   [
+    81481,
+    0.149
+   ],
+   [
+    87596,
+    0.149
+   ],
+   [
+    94171,
+    0.149
+   ],
+   [
+    101239,
+    0.149
+   ],
+   [
+    108838,
+    0.149
+   ],
+   [
+    117007,
+    0.149
+   ],
+   [
+    125789,
+    0.149
+   ],
+   [
+    135230,
+    0.149
+   ],
+   [
+    145380,
+    0.149
+   ],
+   [
+    156291,
+    0.1582
+   ],
+   [
+    168022,
+    0.1765
+   ],
+   [
+    180633,
+    0.1954
+   ],
+   [
+    194191,
+    0.2148
+   ],
+   [
+    208766,
+    0.2348
+   ],
+   [
+    224435,
+    0.2553
+   ],
+   [
+    241281,
+    0.2763
+   ],
+   [
+    259390,
+    0.2977
+   ],
+   [
+    278859,
+    0.3197
+   ],
+   [
+    299789,
+    0.3421
+   ],
+   [
+    322290,
+    0.3649
+   ],
+   [
+    346480,
+    0.3882
+   ],
+   [
+    null,
+    0.4
+   ]
+  ],
+  "objective": 22426,
+  "belowAvg1to10": 14765,
+  "bottomHalfAvg1to30": 21899,
+  "byGroupAvg1to30": {
+   "B10": 14259,
+   "P10": 19225,
+   "P20": 25514,
+   "P30": 24990,
+   "P40": 25505,
+   "P50": 24575,
+   "P60": 23954,
+   "P70": 21388
+  },
+  "p80MinIncome": -3820,
+  "p80MinNetWorth": -36859,
+  "p80NeverBehind": true,
+  "bottomHalfVsPreSupplementMin": 5147,
+  "cases": {
+   "base": {
+    "d35": 91.9,
+    "maxDebt": 106.4,
+    "intToRev35": 8.4,
+    "intGdp35": 2.6,
+    "realIntGdpMax20": 0.6
+   },
+   "rec5": {
+    "d35": 123.1,
+    "maxDebt": 126,
+    "intToRev35": 13.4,
+    "intGdp35": 4.1,
+    "realIntGdpMax20": 1.3
+   },
+   "rec12": {
+    "d35": 115.2,
+    "maxDebt": 118.9,
+    "intToRev35": 12,
+    "intGdp35": 3.7,
+    "realIntGdpMax20": 1.2
+   },
+   "low": {
+    "d35": 100.2,
+    "maxDebt": 110,
+    "intToRev35": 9.6,
+    "intGdp35": 2.9,
+    "realIntGdpMax20": 0.7
+   }
+  },
+  "incomeGiniY30": 0.5289,
+  "nwGiniY30": 0.7088,
+  "laborLevelY10": 0.9904
+ },
+ {
+  "start": "near-default-2026-11-06",
+  "startObjective": 23007,
+  "fam": "zero",
+  "from": "near-default-2026-11-06",
+  "low": 0,
+  "baseRate": 0.123,
+  "top": 0.4134,
+  "zeroEnd": 71000,
+  "zeroEndRatio": 3,
+  "zeroShape": 2.281,
+  "exemptJoint": 0,
+  "vatRate": 0.1725,
+  "lvtRate": 0.1067,
+  "carbonRate": 0,
+  "prebate": 6250,
+  "fttPct": 0.25,
+  "prebateIndex": 0.75,
+  "floorIndex": 0.5,
+  "healthRate": 0,
+  "healthExempt": 8000,
+  "phaseYears": 14.10633752229754,
+  "brackets": [
+   [
+    71000,
+    0.123
+   ],
+   [
+    74326,
+    0.123
+   ],
+   [
+    77807,
+    0.123
+   ],
+   [
+    81451,
+    0.123
+   ],
+   [
+    85267,
+    0.123
+   ],
+   [
+    89260,
+    0.123
+   ],
+   [
+    93441,
+    0.123
+   ],
+   [
+    97818,
+    0.123
+   ],
+   [
+    102400,
+    0.123
+   ],
+   [
+    107196,
+    0.123
+   ],
+   [
+    112217,
+    0.123
+   ],
+   [
+    117473,
+    0.123
+   ],
+   [
+    122976,
+    0.123
+   ],
+   [
+    128736,
+    0.123
+   ],
+   [
+    134766,
+    0.123
+   ],
+   [
+    141078,
+    0.131
+   ],
+   [
+    147686,
+    0.1525
+   ],
+   [
+    154603,
+    0.1759
+   ],
+   [
+    161845,
+    0.2011
+   ],
+   [
+    169426,
+    0.2283
+   ],
+   [
+    177362,
+    0.2574
+   ],
+   [
+    185669,
+    0.2885
+   ],
+   [
+    194366,
+    0.3217
+   ],
+   [
+    203470,
+    0.3568
+   ],
+   [
+    213000,
+    0.394
+   ],
+   [
+    null,
+    0.4134
+   ]
+  ],
+  "objective": 23076,
+  "belowAvg1to10": 15247,
+  "bottomHalfAvg1to30": 21620,
+  "byGroupAvg1to30": {
+   "B10": 13048,
+   "P10": 18508,
+   "P20": 25260,
+   "P30": 25181,
+   "P40": 26104,
+   "P50": 25695,
+   "P60": 25924,
+   "P70": 24891
+  },
+  "p80MinIncome": -4692,
+  "p80MinNetWorth": -197003,
+  "p80NeverBehind": true,
+  "bottomHalfVsPreSupplementMin": 4300,
+  "cases": {
+   "base": {
+    "d35": 90.9,
+    "maxDebt": 105.6,
+    "intToRev35": 8.5,
+    "intGdp35": 2.5,
+    "realIntGdpMax20": 0.6
+   },
+   "rec5": {
+    "d35": 121.8,
+    "maxDebt": 124.8,
+    "intToRev35": 13.6,
+    "intGdp35": 4,
+    "realIntGdpMax20": 1.3
+   },
+   "rec12": {
+    "d35": 114.1,
+    "maxDebt": 117.7,
+    "intToRev35": 12.2,
+    "intGdp35": 3.6,
+    "realIntGdpMax20": 1.1
+   },
+   "low": {
+    "d35": 97.9,
+    "maxDebt": 108.8,
+    "intToRev35": 9.5,
+    "intGdp35": 2.8,
+    "realIntGdpMax20": 0.7
+   }
+  },
+  "incomeGiniY30": 0.5239,
+  "nwGiniY30": 0.7017,
+  "laborLevelY10": 0.9928
+ },
+ {
+  "start": "near-lit-2026-11-13-default-2026-11-06-hx8000",
+  "startObjective": 21367,
+  "fam": "zero",
+  "low": 0,
+  "baseRate": 0.148,
+  "top": 0.4,
+  "zeroEnd": 74000,
+  "zeroEndRatio": 3.527,
+  "zeroShape": 2.58,
+  "exemptJoint": 0,
+  "vatRate": 0.1791,
+  "lvtRate": 0.1058,
+  "carbonRate": 0,
+  "prebate": 6750,
+  "fttPct": 0.25,
+  "prebateIndex": 0.75,
+  "floorIndex": 0,
+  "healthRate": 0,
+  "healthExempt": 8000,
+  "from": "near-lit-2026-11-13-default-2026-11-06-hx8000",
+  "phaseYears": 15,
+  "brackets": [
+   [
+    74000,
+    0.148
+   ],
+   [
+    77990,
+    0.148
+   ],
+   [
+    82196,
+    0.148
+   ],
+   [
+    86628,
+    0.148
+   ],
+   [
+    91299,
+    0.148
+   ],
+   [
+    96222,
+    0.148
+   ],
+   [
+    101411,
+    0.148
+   ],
+   [
+    106879,
+    0.148
+   ],
+   [
+    112642,
+    0.148
+   ],
+   [
+    118716,
+    0.148
+   ],
+   [
+    125117,
+    0.148
+   ],
+   [
+    131864,
+    0.148
+   ],
+   [
+    138974,
+    0.148
+   ],
+   [
+    146468,
+    0.148
+   ],
+   [
+    154366,
+    0.148
+   ],
+   [
+    162690,
+    0.148
+   ],
+   [
+    171462,
+    0.148
+   ],
+   [
+    180708,
+    0.1521
+   ],
+   [
+    190452,
+    0.1771
+   ],
+   [
+    200722,
+    0.2044
+   ],
+   [
+    211545,
+    0.2341
+   ],
+   [
+    222952,
+    0.2663
+   ],
+   [
+    234974,
+    0.3012
+   ],
+   [
+    247644,
+    0.3386
+   ],
+   [
+    260998,
+    0.3789
+   ],
+   [
+    null,
+    0.4
+   ]
+  ],
+  "objective": 21966,
+  "belowAvg1to10": 14392,
+  "bottomHalfAvg1to30": 21295,
+  "byGroupAvg1to30": {
+   "B10": 13609,
+   "P10": 18610,
+   "P20": 24896,
+   "P30": 24408,
+   "P40": 24950,
+   "P50": 24127,
+   "P60": 23703,
+   "P70": 21422
+  },
+  "p80MinIncome": -2448,
+  "p80MinNetWorth": -13986,
+  "p80NeverBehind": true,
+  "bottomHalfVsPreSupplementMin": 4648,
+  "cases": {
+   "base": {
+    "d35": 91.7,
+    "maxDebt": 105.8,
+    "intToRev35": 8.5,
+    "intGdp35": 2.5,
+    "realIntGdpMax20": 0.6
+   },
+   "rec5": {
+    "d35": 122.4,
+    "maxDebt": 125.3,
+    "intToRev35": 13.5,
+    "intGdp35": 4,
+    "realIntGdpMax20": 1.3
+   },
+   "rec12": {
+    "d35": 114.7,
+    "maxDebt": 118.2,
+    "intToRev35": 12.1,
+    "intGdp35": 3.6,
+    "realIntGdpMax20": 1.1
+   },
+   "low": {
+    "d35": 99.2,
+    "maxDebt": 109.1,
+    "intToRev35": 9.6,
+    "intGdp35": 2.9,
+    "realIntGdpMax20": 0.7
+   }
+  },
+  "incomeGiniY30": 0.5303,
+  "nwGiniY30": 0.7083,
+  "laborLevelY10": 0.993
+ },
+ {
+  "start": "designB",
+  "startObjective": 21468,
+  "fam": "zero",
+  "low": 0,
+  "baseRate": 0.153,
+  "top": 0.4154,
+  "zeroEnd": 78000,
+  "zeroEndRatio": 3.764,
+  "zeroShape": 1.757,
+  "exemptJoint": 0,
+  "vatRate": 0.171,
+  "lvtRate": 0.1,
+  "carbonRate": 0,
+  "prebate": 6650,
+  "fttPct": 0.245,
+  "prebateIndex": 0.75,
+  "floorIndex": 0,
+  "healthRate": 0,
+  "healthExempt": 8000,
+  "from": "designB",
+  "phaseYears": 14.637385531055127,
+  "brackets": [
+   [
+    78000,
+    0.153
+   ],
+   [
+    82429,
+    0.153
+   ],
+   [
+    87109,
+    0.153
+   ],
+   [
+    92056,
+    0.153
+   ],
+   [
+    97283,
+    0.153
+   ],
+   [
+    102807,
+    0.153
+   ],
+   [
+    108644,
+    0.153
+   ],
+   [
+    114813,
+    0.153
+   ],
+   [
+    121333,
+    0.153
+   ],
+   [
+    128222,
+    0.153
+   ],
+   [
+    135503,
+    0.153
+   ],
+   [
+    143197,
+    0.153
+   ],
+   [
+    151328,
+    0.153
+   ],
+   [
+    159921,
+    0.153
+   ],
+   [
+    169001,
+    0.153
+   ],
+   [
+    178598,
+    0.1714
+   ],
+   [
+    188739,
+    0.1927
+   ],
+   [
+    199456,
+    0.2151
+   ],
+   [
+    210781,
+    0.2385
+   ],
+   [
+    222750,
+    0.2629
+   ],
+   [
+    235398,
+    0.2884
+   ],
+   [
+    248764,
+    0.3149
+   ],
+   [
+    262890,
+    0.3424
+   ],
+   [
+    277817,
+    0.3709
+   ],
+   [
+    293592,
+    0.4003
+   ],
+   [
+    null,
+    0.4154
+   ]
+  ],
+  "objective": 21627,
+  "belowAvg1to10": 14131,
+  "bottomHalfAvg1to30": 21063,
+  "byGroupAvg1to30": {
+   "B10": 13486,
+   "P10": 18451,
+   "P20": 24665,
+   "P30": 24118,
+   "P40": 24594,
+   "P50": 23686,
+   "P60": 23229,
+   "P70": 20788
+  },
+  "p80MinIncome": -3356,
+  "p80MinNetWorth": -22087,
+  "p80NeverBehind": true,
+  "bottomHalfVsPreSupplementMin": 4421,
+  "cases": {
+   "base": {
+    "d35": 90.1,
+    "maxDebt": 105.4,
+    "intToRev35": 8.3,
+    "intGdp35": 2.5,
+    "realIntGdpMax20": 0.6
+   },
+   "rec5": {
+    "d35": 120,
+    "maxDebt": 124.6,
+    "intToRev35": 13.1,
+    "intGdp35": 3.9,
+    "realIntGdpMax20": 1.3
+   },
+   "rec12": {
+    "d35": 112.4,
+    "maxDebt": 117.2,
+    "intToRev35": 11.7,
+    "intGdp35": 3.5,
+    "realIntGdpMax20": 1.1
+   },
+   "low": {
+    "d35": 97.9,
+    "maxDebt": 108.6,
+    "intToRev35": 9.4,
+    "intGdp35": 2.8,
+    "realIntGdpMax20": 0.7
+   }
+  },
+  "incomeGiniY30": 0.5291,
+  "nwGiniY30": 0.7066,
+  "laborLevelY10": 0.993
+ },
+ {
+  "start": "near-later-61-at-500K",
+  "startObjective": 21068,
+  "fam": "zero",
+  "from": "near-later-61-at-500K",
+  "low": 0,
+  "baseRate": 0.162,
+  "top": 0.4145,
+  "zeroEnd": 88000,
+  "zeroEndRatio": 3.874,
+  "zeroShape": 1.125,
+  "exemptJoint": 0,
+  "vatRate": 0.1597,
+  "lvtRate": 0.1196,
+  "carbonRate": 0,
+  "prebate": 6600,
+  "fttPct": 0.25,
+  "prebateIndex": 0.75,
+  "floorIndex": 0.5,
+  "healthRate": 0,
+  "healthExempt": 8000,
+  "phaseYears": 14.513311838695529,
+  "brackets": [
+   [
+    88000,
+    0.162
+   ],
+   [
+    93108,
+    0.162
+   ],
+   [
+    98514,
+    0.162
+   ],
+   [
+    104232,
+    0.162
+   ],
+   [
+    110283,
+    0.162
+   ],
+   [
+    116685,
+    0.162
+   ],
+   [
+    123459,
+    0.162
+   ],
+   [
+    130626,
+    0.162
+   ],
+   [
+    138209,
+    0.162
+   ],
+   [
+    146232,
+    0.162
+   ],
+   [
+    154721,
+    0.162
+   ],
+   [
+    163703,
+    0.1635
+   ],
+   [
+    173206,
+    0.1812
+   ],
+   [
+    183261,
+    0.199
+   ],
+   [
+    193899,
+    0.217
+   ],
+   [
+    205155,
+    0.2351
+   ],
+   [
+    217065,
+    0.2535
+   ],
+   [
+    229665,
+    0.2719
+   ],
+   [
+    242998,
+    0.2905
+   ],
+   [
+    257104,
+    0.3093
+   ],
+   [
+    272029,
+    0.3282
+   ],
+   [
+    287821,
+    0.3471
+   ],
+   [
+    304529,
+    0.3663
+   ],
+   [
+    322207,
+    0.3855
+   ],
+   [
+    340912,
+    0.4048
+   ],
+   [
+    null,
+    0.4145
+   ]
+  ],
+  "objective": 21140,
+  "belowAvg1to10": 13740,
+  "bottomHalfAvg1to30": 20787,
+  "byGroupAvg1to30": {
+   "B10": 13433,
+   "P10": 18307,
+   "P20": 24385,
+   "P30": 23722,
+   "P40": 24089,
+   "P50": 23023,
+   "P60": 22459,
+   "P70": 19701
+  },
+  "p80MinIncome": -4735,
+  "p80MinNetWorth": -50654,
+  "p80NeverBehind": true,
+  "bottomHalfVsPreSupplementMin": 4079,
+  "cases": {
+   "base": {
+    "d35": 91.1,
+    "maxDebt": 105.1,
+    "intToRev35": 8.5,
+    "intGdp35": 2.5,
+    "realIntGdpMax20": 0.6
+   },
+   "rec5": {
+    "d35": 121.1,
+    "maxDebt": 124.5,
+    "intToRev35": 13.3,
+    "intGdp35": 4,
+    "realIntGdpMax20": 1.3
+   },
+   "rec12": {
+    "d35": 113.5,
+    "maxDebt": 117.3,
+    "intToRev35": 12,
+    "intGdp35": 3.6,
+    "realIntGdpMax20": 1.1
+   },
+   "low": {
+    "d35": 98.4,
+    "maxDebt": 108.4,
+    "intToRev35": 9.5,
+    "intGdp35": 2.8,
+    "realIntGdpMax20": 0.7
+   }
+  },
+  "incomeGiniY30": 0.5308,
+  "nwGiniY30": 0.708,
+  "laborLevelY10": 0.9927
+ }
+]

@@ -101,6 +101,13 @@ export const PROG_LOST = {
   ELON:   0,
 };
 
+// The EITC and the child tax credit inside PROG_LOST (per HH, 2024 dollars, from the breakdown
+// above). clIncomeTax runs before any child credit, so current-law effective tax rates subtract
+// the whole of both credits; under the Accord they are lost with the rest of PROG_LOST.
+export const CL_TAX_CREDITS = {
+  B10: 1800, P10: 4700, P20: 3000, P30: 2200, P40: 1800, P50: 1800, P60: 1400, P70: 1300,
+  P80: 900, T10: 400, T1: 0, BILL: 0, ELON: 0,
+};
 
 // AMCF unit liquidation rates: fraction of annual grant liquidated for cash in a given year.
 // Citizens receive AMCF units (equity, not cash) — liquidation is optional. Default = accumulate.
@@ -110,8 +117,6 @@ export const AMCF_LIQ_BASE = {
   B10:0.95, P10:0.90, P20:0.80, P30:0.70, P40:0.55, P50:0.40,
   P60:0.25, P70:0.15, P80:0.08, T10:0.03, T1:0.01, BILL:0.00, ELON:0.00,
 };
-// Current-law all-in effective tax rate (income + payroll − credits)
-export const CL_ETR   = { B10:0.05,P10:0.12,P20:0.14,P30:0.17,P40:0.18,P50:0.21,P60:0.22,P70:0.24,P80:0.26,T10:0.30,T1:0.37,BILL:0.22,ELON:0.15 };
 
 export const WGTS = [0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.09, 0.0094, 6e-6, 7.5e-9];
 

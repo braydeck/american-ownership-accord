@@ -28,6 +28,17 @@ import { useFiscalParams } from '@/lib/use-fiscal-params';
 import {
   BASE_ONLY, FISCAL_DEFAULTS, getInc, getNW, getETR, cashFlowPt, computeGini, amcfG, dilutionLoss,
 } from '@/lib/household-model';
+
+// Page-wide unit for dollar figures (sidebar): per household, per person, or size-adjusted
+// (household income / √size, the OECD and Census equivalence convention, which counts children
+// without a separate child count). Shares, rates, Ginis and percent views use household totals.
+const unitDiv = (k, fx) => fx?.incomeUnit === 'person' ? DEMOS[k].hhSz
+  : fx?.incomeUnit === 'adjusted' ? Math.sqrt(DEMOS[k].hhSz) : 1;
+const scaleBy = (o, d) => d === 1 ? o : Object.fromEntries(Object.entries(o).map(([n, v]) => [n, typeof v === 'number' ? v / d : v]));
+const getIncU = (k, y, P, fx) => scaleBy(getInc(k, y, P, fx), unitDiv(k, fx));
+const getNWU = (k, y, P, fx) => scaleBy(getNW(k, y, P, fx), unitDiv(k, fx));
+const cashFlowPtU = (k, y, P, norm, fx) => norm ? cashFlowPt(k, y, P, norm, fx) : scaleBy(cashFlowPt(k, y, P, norm, fx), unitDiv(k, fx));
+const dilutionLossU = (k, y, P, fx) => dilutionLoss(k, y, P, fx) / unitDiv(k, fx);
 import { FiscalControls } from '@/components/controls/FiscalControls';
 
 const YEARS      = Array.from({ length:31 }, (_, i) => i);
@@ -291,55 +302,79 @@ const noData = (
 // ╔══════════════════════════════════════════════════════╗
 // ║  CHART 1: AVERAGE ANNUAL INCOME                      ║
 // ╚══════════════════════════════════════════════════════╝
+const INC_LAYERS = [
+  { key:'base',    name:'Income before the reform',              fill:'#94a3b8', prov:null    },
+  { key:'taxGain', name:'Tax and health changes, gain',          fill:'#a9cde0', prov:'TAX'   },
+  { key:'pre',     name:'Prebate + carbon dividend, less programs replaced', fill:'#307ca6', prov:'PRE' },
+  { key:'amcf',    name:'AMCF grant',                            fill:'#3b82f6', prov:'AMCF'  },
+  { key:'psuD',    name:'Worker dividends',                      fill:'#a855f7', prov:'PSU_D' },
+  { key:'taxCost', name:'Tax and health changes, cost',          fill:'#e3bda6', prov:'TAX'   },
+];
+
+const INCOME_UNITS = [
+  { key:'household', label:'Household' },
+  { key:'person',    label:'Per person' },
+  { key:'adjusted',  label:'Adjusted' },
+];
+
 function Chart1({ demos, P, mode, snYear, logScale, normalizedBar, fx }) {
+  // Line view: income in dollars, or (% toggle) the change against current law in each year.
   const lData = useMemo(() => YEARS.map(y => {
     const Q = y === 0 ? BASE_ONLY : P;
     const r = { year: y };
-    demos.forEach(k => { r[k] = getInc(k, y, Q, fx).total; });
+    demos.forEach(k => {
+      const acc = getIncU(k, y, Q, fx).total;
+      const cl = getIncU(k, y, BASE_ONLY, fx).total;
+      r[k] = normalizedBar ? (acc / Math.max(cl, 1) - 1) * 100 : acc;
+    });
     return r;
-  }), [demos.join(','), [...P].sort().join(','), fx]);
+  }), [demos.join(','), [...P].sort().join(','), normalizedBar, fx]);
 
+  // Bar view: gains stack up from zero, costs stack down from zero, and a dot marks the
+  // household's income under the Accord. The % toggle scales everything to current-law income.
   const bData = useMemo(() => demos.map(k => {
-    const l = getInc(k, snYear, P, fx);
-    return { demo:DEMOS[k].short, key:k, base:l.base, tax:l.tax, pre:l.pre, amcf:l.amcf, psuD:l.psuD, psuC:l.psuC };
-  }), [demos.join(','), [...P].sort().join(','), snYear, fx]);
+    const l = getIncU(k, snYear, P, fx);
+    const cl = getIncU(k, snYear, BASE_ONLY, fx).total;
+    const g = normalizedBar ? Math.max(Math.abs(cl), 1) / 100 : 1;
+    return { demo:DEMOS[k].short, key:k, base:l.base/g, taxGain:Math.max(l.tax, 0)/g, taxCost:Math.min(l.tax, 0)/g,
+      pre:l.pre/g, amcf:l.amcf/g, psuD:l.psuD/g, net:l.total/g };
+  }), [demos.join(','), [...P].sort().join(','), snYear, normalizedBar, fx]);
 
   if (!demos.length) return noData;
   const yAx = logScale ? { scale:'log', domain:[1,'auto'] } : {};
 
   if (mode === 'bar') {
-    const normData = normalizedBar
-      ? bData.map(d => { const g = Math.max(Math.abs(d.base), 1) / 100; return { ...d, base:d.base/g, tax:d.tax/g, pre:d.pre/g, amcf:d.amcf/g, psuD:d.psuD/g, psuC:d.psuC/g }; })
-      : bData;
     const bFmt = normalizedBar ? (v => `${v.toFixed(1)}%`) : fD;
+    const layers = INC_LAYERS.filter(b => !b.prov || P.has(b.prov));
     return (
       <ResponsiveContainer width="100%" height={380}>
-        <BarChart data={normData} margin={{ top:20, right:20, bottom:10, left:90 }}>
+        <ComposedChart data={bData} stackOffset="sign" margin={{ top:20, right:20, bottom:10, left:90 }}>
           <CartesianGrid {...CHART_GRID}/>
           <XAxis dataKey="demo" tick={{ fill:'#475569', fontSize:12 }}/>
           <YAxis tickFormatter={bFmt} tick={CHART_AXIS.tick} width={85}/>
+          <ReferenceLine y={0} stroke="#64748b"/>
+          {normalizedBar && <ReferenceLine y={100} stroke="#0f172a" strokeDasharray="5 3" ifOverflow="extendDomain"
+            label={{ value:'Current law = 100%', position:'insideTopRight', fill:'#0f172a', fontSize:12 }}/>}
           <Tooltip content={<TTip fmt={bFmt} isBar/>}/>
           <Legend wrapperStyle={{ fontSize:12 }}/>
-          <Bar dataKey="base" stackId="s" name="Current Law" fill="#94a3b8"/>
-          {P.has('TAX') && <Bar dataKey="tax" stackId="s" name="Tax Reform">
-            {normData.map((d, i) => <Cell key={i} fill={d.tax >= 0 ? '#a9cde0' : '#e3bda6'}/>)}
-          </Bar>}
-          {P.has('PRE')   && <Bar dataKey="pre"  stackId="s" name="Prebate+Carbon" fill="#307ca6"/>}
-          {P.has('AMCF')  && <Bar dataKey="amcf" stackId="s" name="AMCF Grant"     fill="#3b82f6"/>}
-          {P.has('PSU_D') && <Bar dataKey="psuD" stackId="s" name="Worker Dividends"   fill="#a855f7"/>}
-          {P.has('PSU_C') && <Bar dataKey="psuC" stackId="s" name="Worker & Sectoral Funds"    fill="#f59e0b"/>}
-        </BarChart>
+          {layers.map(b => <Bar key={b.key} dataKey={b.key} stackId="s" name={b.name} fill={b.fill}/>)}
+          <Line dataKey="net" name={normalizedBar ? 'Income under the Accord, % of current law' : 'Income under the Accord'}
+            stroke="#0f172a" strokeWidth={0} dot={{ r:5, fill:'#0f172a', stroke:'#fff', strokeWidth:1.5 }} legendType="circle" isAnimationActive={false}/>
+        </ComposedChart>
       </ResponsiveContainer>
     );
   }
 
+  const lFmt = normalizedBar ? (v => `${v >= 0 ? '+' : ''}${v.toFixed(0)}%`) : fD;
   return (
     <ResponsiveContainer width="100%" height={380}>
       <LineChart data={lData} margin={{ top:20, right:20, bottom:20, left:90 }}>
         <CartesianGrid {...CHART_GRID}/>
         <XAxis dataKey="year" label={{ value:'Year', position:'insideBottom', offset:-8, fill:'#64748b', fontSize:12 }} tick={CHART_AXIS.tick}/>
-        <YAxis tickFormatter={fD} tick={CHART_AXIS.tick} width={85} {...yAx}/>
-        <Tooltip content={<TTip fmt={fD}/>}/>
+        <YAxis tickFormatter={lFmt} tick={CHART_AXIS.tick} width={85} {...(normalizedBar ? {} : yAx)}/>
+        {normalizedBar && <ReferenceLine y={0} stroke="#0f172a" strokeDasharray="5 3"
+          label={{ value:'Current law', position:'insideTopRight', fill:'#0f172a', fontSize:12 }}/>}
+        <Tooltip content={<TTip fmt={lFmt}/>}/>
         <Legend wrapperStyle={{ fontSize:12 }}/>
         {demos.map(k => <Line key={k} dataKey={k} name={DEMOS[k].label} stroke={DEMOS[k].color}
           dot={false} strokeWidth={2.5}/>)}
@@ -355,12 +390,12 @@ function Chart2({ demos, P, mode, snYear, logScale, normalizedBar, fx }) {
   const lData = useMemo(() => YEARS.map(y => {
     const Q = y === 0 ? BASE_ONLY : P;
     const r = { year: y };
-    demos.forEach(k => { const t = getNW(k, y, Q, fx).total; r[k] = logScale ? Math.max(t, 1) : t; });
+    demos.forEach(k => { const t = getNWU(k, y, Q, fx).total; r[k] = logScale ? Math.max(t, 1) : t; });
     return r;
   }), [demos.join(','), [...P].sort().join(','), logScale, fx]);
 
   const bData = useMemo(() => demos.map(k => {
-    const l = getNW(k, snYear, P, fx);
+    const l = getNWU(k, snYear, P, fx);
     return {
       demo:DEMOS[k].short, key:k,
       base: Math.max(l.base, 0),
@@ -702,7 +737,7 @@ function Chart6({ P, fx }) {
 function Chart7({ demos, P, snYear, normalizedBar, fx }) {
   const data = useMemo(() => demos.map(k => {
     const d = DEMOS[k];
-    const l = getNW(k, snYear, P, fx);
+    const l = getNWU(k, snYear, P, fx);
     const b = Math.max(l.base, 0);
     const other = Math.max(0, b * (1 - d.homePct - d.k401Pct - d.finPct - d.bizPct));
     return {
@@ -783,11 +818,11 @@ const provActive = (b, P) => !b.prov || [].concat(b.prov).some(x => P.has(x));
 function Chart8({ demos, P, snYear, view, normalizedBar, fx }) {
   const timeData = useMemo(() => {
     const k = demos[0]; if (!k) return [];
-    return YEARS.map(y => ({ year:y, ...cashFlowPt(k, y, y === 0 ? BASE_ONLY : P, normalizedBar, fx) }));
+    return YEARS.map(y => ({ year:y, ...cashFlowPtU(k, y, y === 0 ? BASE_ONLY : P, normalizedBar, fx) }));
   }, [demos[0], [...P].sort().join(','), normalizedBar, fx]);
 
   const demosData = useMemo(() =>
-    demos.map(k => ({ demo:DEMOS[k].short, ...cashFlowPt(k, snYear, P, normalizedBar, fx) })),
+    demos.map(k => ({ demo:DEMOS[k].short, ...cashFlowPtU(k, snYear, P, normalizedBar, fx) })),
   [demos.join(','), [...P].sort().join(','), snYear, normalizedBar]);
 
   if (!demos.length) return noData;
@@ -831,8 +866,8 @@ function Chart8({ demos, P, snYear, view, normalizedBar, fx }) {
 // ╚══════════════════════════════════════════════════════╝
 
 function wealthFlowPt(k, y, P, norm, fx = FISCAL_DEFAULTS) {
-  const l = getNW(k, y, P, fx);
-  const clNW = getNW(k, y, BASE_ONLY, fx).total;
+  const l = getNWU(k, y, P, fx);
+  const clNW = getNWU(k, y, BASE_ONLY, fx).total;
   // Normalized: CL NW = 100% reference. base bar always anchors at 100%.
   // Tax impact absorbs both the explicit burden AND the Growth Tax compounding drag
   // (accordNWG < nwG), so high-wealth demos see a larger negative tax bar.
@@ -840,7 +875,7 @@ function wealthFlowPt(k, y, P, norm, fx = FISCAL_DEFAULTS) {
   // Dilution: what the public fund's and worker trusts' new shares take from pre-reform holdings,
   // shown on its own so it can be read against the fund and worker units.
   const div  = norm ? Math.max(clNW, DEMOS[k].income * 0.25, 1) / 100 : 1;
-  const dil  = dilutionLoss(k, y, P, fx);
+  const dil  = dilutionLossU(k, y, P, fx);
   const base = norm ? clNW : l.base - dil;
   const tax  = norm ? (l.base - dil - clNW + l.tax) : l.tax;  // compounding delta + explicit burden
   return { base:base/div, tax:tax/div, dil:dil/div, pre:l.pre/div, amcf:l.amcf/div,
@@ -863,7 +898,7 @@ const WF_BARS = [
 
 function wealthMixRows(k, y, P, fx = FISCAL_DEFAULTS) {
   const d = DEMOS[k];
-  const l = getNW(k, y, P, fx);
+  const l = getNWU(k, y, P, fx);
   const b = Math.max(l.base, 0);
   const rows = [
     { name:'Home Equity',  value: b * d.homePct, fill:'#f97316' },
@@ -880,7 +915,7 @@ function wealthMixRows(k, y, P, fx = FISCAL_DEFAULTS) {
 }
 
 function cfRows(k, y, P, fx = FISCAL_DEFAULTS) {
-  const pt = cashFlowPt(k, y, P, false, fx);
+  const pt = cashFlowPtU(k, y, P, false, fx);
   const rows = [
     { name:'Gross Income',       value: pt.grossInc,  fill:'#94a3b8' },
     { name:'Income/Payroll Tax', value: pt.clTax,     fill:'#c27040' },
@@ -908,8 +943,8 @@ function cfRows(k, y, P, fx = FISCAL_DEFAULTS) {
 }
 
 function wfRows(k, y, P, fx = FISCAL_DEFAULTS) {
-  const l   = getNW(k, y, P, fx);
-  const clNW = getNW(k, y, BASE_ONLY, fx).total;
+  const l   = getNWU(k, y, P, fx);
+  const clNW = getNWU(k, y, BASE_ONLY, fx).total;
   const rows = [
     { name:'Base NW (Current Law)', value: clNW,  fill:'#94a3b8' },
   ];
@@ -979,8 +1014,8 @@ function Chart9({ demos, P, logScale, fx }) {
     const Q = y === 0 ? clProvs : P;   // Year 0 = both lines share CL baseline
     const r = { year: y };
     demos.forEach(k => {
-      const cl  = getNW(k, y, clProvs, fx).total;
-      const acc = getNW(k, y, Q, fx).total;
+      const cl  = getNWU(k, y, clProvs, fx).total;
+      const acc = getNWU(k, y, Q, fx).total;
       r[`${k}_cl`]  = logScale ? Math.max(cl, 1)  : cl;
       r[`${k}_acc`] = logScale ? Math.max(acc, 1) : acc;
     });
@@ -992,8 +1027,8 @@ function Chart9({ demos, P, logScale, fx }) {
     const out = {};
     demos.forEach(k => {
       for (let y = 1; y <= 30; y++) {
-        const cl  = getNW(k, y, clProvs, fx).total;
-        const acc = getNW(k, y, P, fx).total;
+        const cl  = getNWU(k, y, clProvs, fx).total;
+        const acc = getNWU(k, y, P, fx).total;
         if (acc > cl) { out[k] = y; break; }
       }
     });
@@ -1039,7 +1074,7 @@ function Chart9({ demos, P, logScale, fx }) {
 // ╚══════════════════════════════════════════════════════╝
 
 const CHART_TITLES = {
-  1:  { title:'Average Annual Income', desc:'Household income under current law + each Accord provision. Tax layer is green (relief) or red (burden) per demographic.' },
+  1:  { title:'Average Annual Income', desc:'Line: income each year, or with % on, the change against current law. Bar: gains from each Accord provision stack above zero and costs below it; the dot is income under the Accord. With % on, bars are shares of current-law income.' },
   2:  { title:'Average Net Worth', desc:'Cumulative household wealth compounded over 30 years. Includes reinvested provision benefits. Log scale recommended for comparing across brackets.' },
   3:  { title:'Share of National Wealth', desc:'Each demographic\'s fraction of total US household wealth. AMCF and worker-equity provisions visibly expand lower-bracket shares over time.' },
   4:  { title:'Share of National Income', desc:'Each demographic\'s fraction of total US household income. Progressive provisions shift shares from top to bottom over 30 years.' },
@@ -1064,11 +1099,13 @@ export default function Dashboard() {
   const [activeProvs, setActiveProvs]   = useUrlValue('provs', DEFAULT_PROVS);
   const [stackedShare, setStackedShare] = useState(false);
   const [normalizedBar, setNormalizedBar] = useState(false);
+  const [incomeUnit, setIncomeUnit] = useState('household');
   const [chart8View, setChart8View]     = useState('time');   // 'time' | 'demos'
   const [chart10View, setChart10View]   = useState('time');
 
   // Fiscal assumptions, shared with the National Balance Sheet and Inequality.
-  const { fx, values: fxValues, set: fxSet, isDefault: fxIsDefault, reset: fxReset, grants } = useFiscalParams();
+  const { fx: fxParams, values: fxValues, set: fxSet, isDefault: fxIsDefault, reset: fxReset, grants } = useFiscalParams();
+  const fx = useMemo(() => ({ ...fxParams, incomeUnit }), [fxParams, incomeUnit]);
 
   const toggleDemo = k => setActiveDemos(prev => {
     const n = new Set(prev);
@@ -1092,7 +1129,7 @@ export default function Dashboard() {
   const showLogScale   = [1,2,3,4,9,10].includes(activeChart);
   const showStackShare = [3, 4].includes(activeChart);
   const showSnYear     = mode === 'bar' || CHART_SNAPSHOT_ONLY.has(activeChart);
-  const showNormBar    = (CHART_HAS_BAR.has(activeChart) && mode === 'bar') || [7,8,10].includes(activeChart);
+  const showNormBar    = (CHART_HAS_BAR.has(activeChart) && mode === 'bar') || [7,8,10].includes(activeChart) || activeChart === 1;
   const currentMode    = CHART_HAS_BAR.has(activeChart) ? mode : 'line';
 
   const renderChart = () => {
@@ -1154,6 +1191,16 @@ export default function Dashboard() {
           enabled={[...activeDemos]}
           onToggle={toggleDemo}
         />
+        <div className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-1 mt-4">Count dollars</div>
+        <div className="flex gap-1">
+          {INCOME_UNITS.map(u => (
+            <Button key={u.key} variant={incomeUnit === u.key ? 'default' : 'outline'} size="sm" className="h-7 px-2 text-xs"
+              onClick={() => setIncomeUnit(u.key)}>{u.label}</Button>
+          ))}
+        </div>
+        <p className="text-[10px] text-muted-foreground mt-1">
+          Applies to every dollar figure on the page. Adjusted divides household dollars by the square root of household size, so a child counts without counting as a whole extra household. Percent changes, shares, tax rates and Ginis are the same in all three.
+        </p>
       </div>
 
       {/* Provisions */}
@@ -1285,8 +1332,8 @@ export default function Dashboard() {
             <div className="text-sm font-bold text-foreground mb-2.5">Year {snYear} Income Snapshot</div>
             <div className="flex gap-3 flex-wrap">
               {demos.map(k => {
-                const l   = getInc(k, snYear, P, fx);
-                const cl  = getInc(k, snYear, BASE_ONLY, fx);
+                const l   = getIncU(k, snYear, P, fx);
+                const cl  = getIncU(k, snYear, BASE_ONLY, fx);
                 const delta = l.total - cl.total;
                 const pct = cl.total > 0 ? delta / cl.total * 100 : null;
                 const pos = delta >= 0;
@@ -1315,8 +1362,8 @@ export default function Dashboard() {
             <div className="text-sm font-bold text-foreground mb-2.5">Year {snYear} Net Worth Snapshot</div>
             <div className="flex gap-3 flex-wrap">
               {demos.map(k => {
-                const l   = getNW(k, snYear, P, fx);
-                const cl  = getNW(k, snYear, BASE_ONLY, fx);
+                const l   = getNWU(k, snYear, P, fx);
+                const cl  = getNWU(k, snYear, BASE_ONLY, fx);
                 const delta = l.total - cl.total;
                 const pct = cl.total > 0 ? delta / cl.total * 100 : null;
                 const pos = delta >= 0;
@@ -1352,17 +1399,17 @@ export default function Dashboard() {
                 const vals = {};
                 DEMO_KEYS.forEach(k => {
                   const v = Math.max(
-                    activeChart === 3 ? getNW(k, snYear, P, fx).total : getInc(k, snYear, P, fx).total, 0
+                    activeChart === 3 ? getNWU(k, snYear, P, fx).total : getIncU(k, snYear, P, fx).total, 0
                   ) * POP[k];
                   vals[k] = v; total += v;
                 });
                 return snapDemos.map(k => {
                   const share = total > 0 ? vals[k] / total * 100 : 0;
                   const clTotal = DEMO_KEYS.reduce((s, j) => s + Math.max(
-                    activeChart === 3 ? getNW(j, snYear, BASE_ONLY, fx).total : getInc(j, snYear, BASE_ONLY, fx).total, 0
+                    activeChart === 3 ? getNWU(j, snYear, BASE_ONLY, fx).total : getIncU(j, snYear, BASE_ONLY, fx).total, 0
                   ) * POP[j], 0);
                   const clShare = clTotal > 0 ? Math.max(
-                    activeChart === 3 ? getNW(k, snYear, BASE_ONLY, fx).total : getInc(k, snYear, BASE_ONLY, fx).total, 0
+                    activeChart === 3 ? getNWU(k, snYear, BASE_ONLY, fx).total : getIncU(k, snYear, BASE_ONLY, fx).total, 0
                   ) * POP[k] / clTotal * 100 : 0;
                   const delta = share - clShare;
                   return (
@@ -1393,7 +1440,7 @@ export default function Dashboard() {
                 let crossover = null;
                 const clP = new Set(['BASE']);
                 for (let y = 1; y <= 30; y++) {
-                  if (getNW(k, y, P, fx).total > getNW(k, y, clP, fx).total) { crossover = y; break; }
+                  if (getNWU(k, y, P, fx).total > getNWU(k, y, clP, fx).total) { crossover = y; break; }
                 }
                 return (
                   <div key={k} className="px-3.5 py-2 rounded-lg min-w-[130px] border-2"
@@ -1417,8 +1464,8 @@ export default function Dashboard() {
           <CardContent>
             <SnapshotTable title="Annual Income Trajectory"
               demos={demos}
-              getValue={(k, y) => getInc(k, y, P, fx).total}
-              getCL={(k, y) => getInc(k, y, BASE_ONLY, fx).total}
+              getValue={(k, y) => getIncU(k, y, P, fx).total}
+              getCL={(k, y) => getIncU(k, y, BASE_ONLY, fx).total}
               fmt={fD}/>
           </CardContent>
         </Card>
@@ -1429,8 +1476,8 @@ export default function Dashboard() {
           <CardContent>
             <SnapshotTable title="Net Worth Trajectory"
               demos={demos}
-              getValue={(k, y) => getNW(k, y, P, fx).total}
-              getCL={(k, y) => getNW(k, y, BASE_ONLY, fx).total}
+              getValue={(k, y) => getNWU(k, y, P, fx).total}
+              getCL={(k, y) => getNWU(k, y, BASE_ONLY, fx).total}
               fmt={fD}/>
           </CardContent>
         </Card>
@@ -1444,12 +1491,12 @@ export default function Dashboard() {
               demos={demos}
               getValue={(k, y) => {
                 let t = 0; const v = {};
-                DEMO_KEYS.forEach(j => { const x = Math.max(getNW(j, y, P, fx).total, 0)*POP[j]; v[j]=x; t+=x; });
+                DEMO_KEYS.forEach(j => { const x = Math.max(getNWU(j, y, P, fx).total, 0)*POP[j]; v[j]=x; t+=x; });
                 return t > 0 ? v[k]/t*100 : 0;
               }}
               getCL={(k, y) => {
                 let t = 0; const v = {};
-                DEMO_KEYS.forEach(j => { const x = Math.max(getNW(j, y, BASE_ONLY, fx).total, 0)*POP[j]; v[j]=x; t+=x; });
+                DEMO_KEYS.forEach(j => { const x = Math.max(getNWU(j, y, BASE_ONLY, fx).total, 0)*POP[j]; v[j]=x; t+=x; });
                 return t > 0 ? v[k]/t*100 : 0;
               }}
               fmt={v => v.toFixed(2)+'%'}
@@ -1466,12 +1513,12 @@ export default function Dashboard() {
               demos={demos}
               getValue={(k, y) => {
                 let t = 0; const v = {};
-                DEMO_KEYS.forEach(j => { const x = Math.max(getInc(j, y, P, fx).total, 0)*POP[j]; v[j]=x; t+=x; });
+                DEMO_KEYS.forEach(j => { const x = Math.max(getIncU(j, y, P, fx).total, 0)*POP[j]; v[j]=x; t+=x; });
                 return t > 0 ? v[k]/t*100 : 0;
               }}
               getCL={(k, y) => {
                 let t = 0; const v = {};
-                DEMO_KEYS.forEach(j => { const x = Math.max(getInc(j, y, BASE_ONLY, fx).total, 0)*POP[j]; v[j]=x; t+=x; });
+                DEMO_KEYS.forEach(j => { const x = Math.max(getIncU(j, y, BASE_ONLY, fx).total, 0)*POP[j]; v[j]=x; t+=x; });
                 return t > 0 ? v[k]/t*100 : 0;
               }}
               fmt={v => v.toFixed(2)+'%'}
@@ -1555,8 +1602,8 @@ export default function Dashboard() {
           <CardContent>
             <SnapshotTable title="Accord vs Current Law Net Worth Trajectory"
               demos={demos}
-              getValue={(k, y) => getNW(k, y, P, fx).total}
-              getCL={(k, y) => getNW(k, y, BASE_ONLY, fx).total}
+              getValue={(k, y) => getNWU(k, y, P, fx).total}
+              getCL={(k, y) => getNWU(k, y, BASE_ONLY, fx).total}
               fmt={fD}/>
           </CardContent>
         </Card>

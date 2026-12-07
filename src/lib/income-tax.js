@@ -10,13 +10,14 @@
 // rate inside a bracket taxes the filers above it. Bounded brackets use a truncated exponential
 // density fitted to the bracket mean; the open top bracket uses a Pareto tail fitted to its mean.
 //
-// Behavioral response: an elasticity-of-taxable-income (ETI) damping factor shrinks each
-// bracket's base as its combined marginal rate rises above current law, per
-//   bFactor = ((1 − m_new) / (1 − m_currentLaw)) ^ eti
-// where m_new is the Accord's marginal income tax rate plus the 12.4% Social Security
-// contribution above the cap (canonical gaps item 5). etiTop applies to filers above ETI_TOP_INCOME
-// ($200K, about the top 6% of filers) under any schedule shape: the larger avoidance response is a
-// feature of high incomes, not of where a schedule's brackets fall.
+// Behavioral response: reported income above ETI_TOP_INCOME ($200K, about the top 6% of filers)
+// shrinks to z = agi × f, f = ((1 − m_new − state) / (1 − m_currentLaw − state − Medicare)) ^ etiTop,
+// and the schedule, Social Security and health contribution are re-run on z (Saez, Slemrod and
+// Giertz 2012, eq. 3; decided 2026-12-02, red-team 3.9). m_new is the Accord's marginal income tax
+// rate plus Social Security and the health contribution; the average state top rate sits on both
+// sides (Diamond and Saez 2011, n. 3) and Medicare's 3.8% on the current-law side only, since the
+// health contribution replaces it. The income drop is returned as lostIncome; the engine treats part
+// of it as postponed and taxes it later. Below $200K the damping factor scales the tax (etiMid, 0).
 //
 // Sources: AGI, filer counts, and joint-filer share (jFrac) per bracket from brackets.js
 // (IRS SOI, updated June 2026).
@@ -29,6 +30,31 @@ import { BRACKETS } from '@/lib/brackets';
 export const INCOME_REF_GDP = 28e12;
 
 export const TOTAL_AGI = BRACKETS.reduce((s, b) => s + b.agi, 0); // ≈ $13.55T
+
+export const STATE_TOP_RATE = 0.0586;   // average state top rate (Diamond and Saez 2011, n. 3)
+export const MEDICARE_CL_TOP = 0.038;   // current-law Medicare on top incomes (2.9% + 0.9%, or the 3.8% NIIT)
+
+// Shares of AGI by BRACKETS row, IRS SOI 2022 Table 1.4 (all returns; SOI classes mapped to the
+// nearest rows). Wages include Schedule C and farm net income, which already pay self-employment
+// tax. Market capital income is taxable interest, ordinary dividends, capital gains (distributions,
+// net gains and property sales), rent and royalties, partnership, S-corporation and estate and trust
+// income, net of losses. The rest (pensions, IRA withdrawals, taxable Social Security, unemployment
+// and other) owes no Social Security contribution below the cap (decided 2026-12-02).
+export const WAGE_SHARE = [0.937, 0.848, 0.845, 0.861, 0.852, 0.806, 0.771, 0.757, 0.757, 0.727, 0.614, 0.468, 0.345, 0.278, 0.151];
+export const MARKET_CAPITAL_SHARE = [0.036, 0.031, 0.025, 0.023, 0.021, 0.031, 0.039, 0.064, 0.064, 0.159, 0.332, 0.498, 0.625, 0.697, 0.833];
+// Filing-status mix by BRACKETS row, IRS SOI 2022 Table 1.2 (returns by size of AGI and marital
+// status; same class mapping as WAGE_SHARE). Joint includes surviving spouses; the rest of each row
+// (single and married filing separately) uses the single schedule.
+export const JOINT_SHARE = [0.107, 0.1, 0.129, 0.168, 0.204, 0.299, 0.483, 0.7, 0.7, 0.82, 0.841, 0.842, 0.821, 0.814, 0.792];
+// Social Security benefits left out of AGI (total minus taxable benefits) per filer, by BRACKETS
+// row, IRS SOI 2022 Table 1.4 ($871.3B total, $458.5B taxable on returns; 2022 dollars), scaled to the
+// model's AGI. The health contribution reaches all benefits at every age (decided 2026-12-03); the
+// AGI base the engine uses holds only the taxable part. Benefits of people who file no return
+// (about $370B) are not added.
+const SOI_AGI_2022 = 14.834e12;
+const UNTAXED_SS_2022 = [5270, 4372, 3896, 2790, 2064, 1664, 1271, 1196, 1196, 1114, 1122, 1196, 1300, 1335, 1426];
+export const UNTAXED_SS_PER_FILER = UNTAXED_SS_2022.map(v => v * BRACKETS.reduce((a, b) => a + b.agi, 0) / SOI_AGI_2022);
+export const HOH_SHARE   = [0.069, 0.175, 0.218, 0.214, 0.185, 0.146, 0.104, 0.058, 0.058, 0.028, 0.027, 0.025, 0.024, 0.024, 0.025];
 
 // Defaults for the two-bracket structure.
 export const INCOME_TAX_DEFAULTS = {
@@ -90,8 +116,36 @@ export const CL_SCHED = {
   single: { sd: 14600, br: [[11600,.10],[47150,.12],[100525,.22],[191950,.24],[243725,.32],[609350,.35],[Infinity,.37]],
             cg: [47025, 518900], niit: 200000 },
   joint:  { sd: 29200, br: [[23200,.10],[94300,.12],[201050,.22],[383900,.24],[487450,.32],[731200,.35],[Infinity,.37]],
-            cg: [94050, 583750], niit: 250000 },
+            cg: [94050, 583750], niit: 250000 },  // Head of household, 2024 (Rev. Proc. 2023-34). Used only where a family's makeup is given.
+  hoh:    { sd: 21900, br: [[16550,.10],[63100,.12],[100500,.22],[191950,.24],[243700,.32],[609350,.35],[Infinity,.37]],
+            cg: [63000, 551350], niit: 200000 },
 };
+// Filing status from a family's makeup: two adults file jointly, one adult with children as head
+// of household, one adult alone as single.
+export const filingStatus = ({ adults, children = 0 }) => adults >= 2 ? 'joint' : children > 0 ? 'hoh' : 'single';
+// Current-law income tax on the schedule above, before any child credits. hhSz ≥ 2 blends toward
+// the joint schedule (hhSz − 1, capped at 1); `pref` is the preferential-income share.
+function clTaxOne(income, pref, s) {
+  const ded = income > 500000 ? Math.max(s.sd, 0.08 * income) : s.sd;
+  const ti = Math.max(0, income - ded);
+  const prefInc = Math.min(ti, income * pref), ord = ti - prefInc;
+  let t = 0, lo = 0;
+  for (const [hi, r] of s.br) { if (ord > lo) t += (Math.min(ord, hi) - lo) * r; lo = hi; }
+  const seg = (x0, x1, r) => Math.max(0, Math.min(ord + prefInc, x1) - Math.max(ord, x0)) * r;
+  t += seg(s.cg[0], s.cg[1], 0.15) + seg(s.cg[1], Infinity, 0.20);
+  if (income > s.niit) t += 0.038 * Math.min(income * pref, income - s.niit);
+  return t;
+}
+// Current-law income tax for a bracket's filers, weighted by its filing-status mix (persona model).
+export function clIncomeTaxMix(income, bi, pref = 0) {
+  const j = JOINT_SHARE[bi], h = HOH_SHARE[bi];
+  return j * clTaxOne(income, pref, CL_SCHED.joint) + h * clTaxOne(income, pref, CL_SCHED.hoh) + (1 - j - h) * clTaxOne(income, pref, CL_SCHED.single);
+}
+export function clIncomeTax(income, hhSz, pref = 0, status) {
+  if (status) return clTaxOne(income, pref, CL_SCHED[status]);
+  const j = Math.min(1, Math.max(0, hhSz - 1));
+  return j * clTaxOne(income, pref, CL_SCHED.joint) + (1 - j) * clTaxOne(income, pref, CL_SCHED.single);
+}
 function clOrdinaryMarginalOne(income, s) {
   const ti = income - s.sd;
   if (ti <= 0) return 0;
@@ -156,6 +210,16 @@ export function ssAboveCapBase(income, jFrac) {
   const e = earnersPerFiler(jFrac);
   return Math.max(0, income / e - SS_CAP_SNAPSHOT) * e;
 }
+// Social Security on market capital income below the cap (decided 2026-12-02: "capital income is
+// income"), with no benefit credit: the capital income that fits under the cap left after wages,
+// less a per-filer exemption ($8,000, matching the health contribution). Wages below the cap pay
+// the existing payroll tax; pensions, IRA withdrawals and benefits owe nothing. `cap` scales the
+// per-worker cap (the household model passes its wage index).
+export function ssCapitalBelowCapBase(income, bi, jFrac, exempt, cap = SS_CAP_SNAPSHOT) {
+  if (!(bi >= 0)) return 0;
+  const room = Math.max(0, cap * earnersPerFiler(jFrac) - WAGE_SHARE[bi] * income);
+  return Math.max(0, Math.min(MARKET_CAPITAL_SHARE[bi] * income, room) - exempt);
+}
 
 // Per-filer income tax and Social Security contribution for a single bracket, with the ETI
 // damping. The single source of the tax math, used by incomeTaxRevenue and by the Income Tax
@@ -175,35 +239,63 @@ export function bracketIncomeTax(b, {
   floorRate,
   healthRate   = 0,  // Healthcare Supplement contribution on all income (health.js)
   healthExempt = 0,
+  ssCapitalOn  = false, // Social Security on market capital income below the cap
+  ssCapitalExempt = 0,
+  medicareFolded = false, // Medicare folded into the health contribution: 3.8% leaves the Accord side
+  ssEmployeeDeduct = false, // Germany model (decided 2026-12-03): relief for the worker's 6.2% Social Security contribution below the cap
+  ssEmployeeRelief = 'credit', // 'credit': a credit of the schedule's bottom rate x the contribution (decided 2026-12-03); 'deduction': it comes off the income-tax base
+  ssBenefitTaxShare = 0,    // Germany model: share of today's untaxed Social Security benefits brought into the income-tax base as retirees with deductible careers replace current retirees
 } = {}) {
   const meanAgi = b.agi / b.filers;
   const sd = bracketDeduction(b, exemptSingle, exemptJoint);
   const sched = accordSchedule({ brackets, lowRate, highRate, threshold, riseEnd, riseShape, floorRate });
   const floor = etiTopFloor(sched);
   const pts = POINTS[BRACKETS.indexOf(b)] ?? [meanAgi];
-  let raw = 0, perFiler = 0, ssPerFiler = 0, healthPerFiler = 0, mNew = 0, mCL = 0;
+  const bi = BRACKETS.indexOf(b);
+  const hx = typeof healthExempt === 'function' ? healthExempt(b) : healthExempt;
+  const ssAt = x => (ssUncapOn ? ssAboveCapBase(x, b.jFrac) : 0) + (ssCapitalOn ? ssCapitalBelowCapBase(x, bi, b.jFrac, ssCapitalExempt) : 0);
+  const ssContrib = x => ssEmployeeDeduct ? 0.062 * Math.min(WAGE_SHARE[bi] * x, SS_CAP_SNAPSHOT * earnersPerFiler(b.jFrac)) : 0;
+  const ssDed = x => ssEmployeeRelief === 'deduction' ? ssContrib(x) : 0;
+  const ssCredit = x => ssEmployeeRelief === 'credit' ? sched[0][1] * ssContrib(x) : 0;
+  const ssBen = (UNTAXED_SS_PER_FILER[bi] ?? 0) * ssBenefitTaxShare;
+  const itBase = x => x + ssBen - ssDed(x);
+  let raw = 0, perFiler = 0, ssPerFiler = 0, healthPerFiler = 0, lostPerFiler = 0, mNew = 0, mCL = 0;
   for (const agi of pts) {
-    const r = accordScheduleTax(agi, sd, sched);
-    const ssBase = ssUncapOn ? ssAboveCapBase(agi, b.jFrac) : 0;
-    const healthBase = Math.max(0, agi - healthExempt);
+    const r = Math.max(0, accordScheduleTax(itBase(agi), sd, sched) - ssCredit(agi));
+    const ssBase = ssAt(agi);
+    const ssU = healthRate > 0 ? UNTAXED_SS_PER_FILER[bi] ?? 0 : 0;
+    const healthBase = Math.max(0, agi + ssU - hx);
     const m = accordMarginalRate(agi, sd, sched) + (ssBase > 0 ? SS_RATE : 0) + (healthBase > 0 ? healthRate : 0);
     const mc = clMarginalRate(agi, b.jFrac);
-    const f = Math.pow(Math.max(0.05, 1 - m) / Math.max(0.05, 1 - mc), agi > floor ? etiTop : etiMid);
-    raw += r; perFiler += r * f; ssPerFiler += SS_RATE * ssBase * f; healthPerFiler += healthRate * healthBase * f; mNew += m; mCL += mc;
+    const top = agi > floor;
+    const cwC = top ? STATE_TOP_RATE + MEDICARE_CL_TOP : 0;
+    const cwA = top ? STATE_TOP_RATE + (medicareFolded ? 0 : MEDICARE_CL_TOP) : 0;
+    const f = Math.pow(Math.max(0.01, 1 - m - cwA) / Math.max(0.05, 1 - mc - cwC), top ? etiTop : etiMid);
+    raw += r; mNew += m; mCL += mc;
+    if (top) {
+      const z = agi * f;
+      perFiler += Math.max(0, accordScheduleTax(itBase(z), sd, sched) - ssCredit(z));
+      ssPerFiler += SS_RATE * ssAt(z);
+      healthPerFiler += healthRate * Math.max(0, z + ssU - hx);
+      lostPerFiler += agi - z;
+    } else {
+      perFiler += r * f; ssPerFiler += SS_RATE * ssBase * f; healthPerFiler += healthRate * healthBase * f;
+    }
   }
   const n = pts.length;
-  raw /= n; perFiler /= n; ssPerFiler /= n; healthPerFiler /= n; mNew /= n; mCL /= n;
+  raw /= n; perFiler /= n; ssPerFiler /= n; healthPerFiler /= n; lostPerFiler /= n; mNew /= n; mCL /= n;
   return { meanAgi, sd, rawPerFiler: raw, eff: raw / Math.max(meanAgi, 1), mNew, mCL,
-    bFactor: raw > 0 ? perFiler / raw : 1, perFiler, ssPerFiler, healthPerFiler };
+    bFactor: raw > 0 ? perFiler / raw : 1, perFiler, ssPerFiler, healthPerFiler, lostPerFiler };
 }
 
 // Total individual income tax and Social Security contribution revenue, with a per-bracket
 // breakdown, for a given structure.
 export function incomeTaxRevenue(structure = {}) {
   const byBracket = BRACKETS.map(b => {
-    const { sd, eff, bFactor, perFiler, ssPerFiler, healthPerFiler, mNew, mCL } = bracketIncomeTax(b, structure);
+    const { sd, eff, bFactor, perFiler, ssPerFiler, healthPerFiler, lostPerFiler, mNew, mCL } = bracketIncomeTax(b, structure);
     return { label: b.label, sd, eff, bFactor, perFiler, mNew, mCL, revenue: perFiler * b.filers,
-             ssRevenue: ssPerFiler * b.filers, healthRevenue: healthPerFiler * b.filers, capGainsRevenue: perFiler * b.filers * b.cgShare };
+             ssRevenue: ssPerFiler * b.filers, healthRevenue: healthPerFiler * b.filers, capGainsRevenue: perFiler * b.filers * b.cgShare,
+             lostIncome: lostPerFiler * b.filers };
   });
   const total = byBracket.reduce((s, x) => s + x.revenue, 0);
   // Capital gains are ordinary income under the Accord schedule, so they are already inside
@@ -212,7 +304,8 @@ export function incomeTaxRevenue(structure = {}) {
   const capGains = byBracket.reduce((s, x) => s + x.capGainsRevenue, 0);
   const ss = byBracket.reduce((s, x) => s + x.ssRevenue, 0);
   const health = byBracket.reduce((s, x) => s + x.healthRevenue, 0);
-  return { total, capGains, ss, health, byBracket, fracOfGdp: total / INCOME_REF_GDP };
+  const lostIncome = byBracket.reduce((s, x) => s + x.lostIncome, 0);
+  return { total, capGains, ss, health, lostIncome, byBracket, fracOfGdp: total / INCOME_REF_GDP };
 }
 
 // ─── FISCAL-ENGINE DROP-IN ───────────────────────────────────────────────────
@@ -224,7 +317,7 @@ export function incomeTaxRevForFiscal({ nominalGdp, ...structure }) {
 
 // Same revenue split into the tax on capital gains and the tax on all other income.
 export function incomeTaxSplitForFiscal({ nominalGdp, ...structure }) {
-  const { total, capGains, ss, health } = incomeTaxRevenue(structure);
+  const { total, capGains, ss, health, lostIncome } = incomeTaxRevenue(structure);
   const scale = nominalGdp / INCOME_REF_GDP;
-  return { ordinary: (total - capGains) * scale, capGains: capGains * scale, ss: ss * scale, health: health * scale };
+  return { ordinary: (total - capGains) * scale, capGains: capGains * scale, ss: ss * scale, health: health * scale, lostIncome: lostIncome * scale };
 }

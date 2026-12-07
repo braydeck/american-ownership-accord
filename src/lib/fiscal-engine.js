@@ -4,14 +4,27 @@
 // UNITS: everything this module returns is NOMINAL. Year 0 is FY2025 and rows carry
 // `priceLevel`, so pages that present real dollars deflate at the boundary:
 // realValue = nominalValue / row.priceLevel. See realGrantSeries and householdFiscalSeries.
-import { lvtRevForFiscal, LAND_GROWTH_ELASTICITY, LAND_SECTORS } from '@/lib/land';
+import { lvtFiscalBreakdown, LAND_GROWTH_ELASTICITY } from '@/lib/land';
+import { buildingCreditGdpAt, underwaterDeferShareAt, underwaterCoverPerLandAt, DEFERRAL_TAKEUP, OWNER65_LAND_SHARE, LIEN_EXIT_RATE } from '@/lib/land-credit';
 import { incomeTaxSplitForFiscal, INCOME_TAX_DEFAULTS, accordSchedule, accordScheduleTax, accordMarginalRate,
   clMarginalRate, ssAboveCapBase, earnersPerFiler, SS_CAP_SNAPSHOT, SS_RATE, etiTopFloor, bracketPoints } from '@/lib/income-tax';
 import { BRACKETS } from '@/lib/brackets';
+import { AGE_SHARE, AGE_QX, AGE_EX, RMD_DIVISOR } from '@/lib/age-profile';
+import { inheritanceTax, ESTATE_GIFT_TAX_GDP } from '@/lib/inheritance';
+import { keptWeighted, BUDGET_MIX } from '@/lib/program-phase';
+import { retirementYear, EMPLOYER_CREDITED_PAYROLL_SHARE, NONCOVERED_SLG_PAYROLL_GDP, slgCoveredShare } from '@/lib/retirement';
+// Germany-model phase-in (decided 2026-12-03): a beneficiary's share of today's untaxed Social
+// Security that becomes taxable is the share of a 35-year career worked under the Accord with
+// deductible contributions. Beneficiaries 65+ by age (2024 age mix), retiring at 65.
+export function ssBenefitPhase(yr) {
+  let w = 0, t = 0;
+  for (let a = 65; a < AGE_SHARE.length; a++) { w += AGE_SHARE[a]; t += AGE_SHARE[a] * Math.min(1, Math.max(0, yr - (a - 65)) / 35); }
+  return w > 0 ? t / w : 0;
+}
 import { STABLE_RENT_FRAC, pollutionFeeReal } from '@/lib/rent-taxes';
-import { HOUSING_DEFAULTS, stepHousing, initialHousingState } from '@/lib/housing';
+import { HOUSING_DEFAULTS, stepHousing, initialHousingState, CL_COMPLETIONS_0 } from '@/lib/housing';
 import { cboFiscalShares, CBO_REV_MIX_2026 } from '@/lib/cbo-baseline';
-import { HEALTH_DEFAULTS, healthFiscalYear, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler } from '@/lib/health';
+import { HEALTH_DEFAULTS, healthExemptFor, healthFiscalYear, medicareGdp, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler } from '@/lib/health';
 
 const BASE_PARAMS = {
   // ── Corporate base and the Growth Tax ──
@@ -74,6 +87,15 @@ const BASE_PARAMS = {
   scripReserveDrain:      0,      // stabilizing reserve: at least this share of the reserve is released each year
   deathReturnsOn:         true,   // direct grants: units returned at death are added to the next grants, equal per person
   deathReturnsToTreasuryUntilGoal: true, // while net interest exceeds 10% of revenue, returned units go to the Treasury tranche instead
+  amcfAgeDrawdownOn:      true,   // (on per Brayden 2026-12-03) citizen units tracked by age: deaths from the CDC 2023 life table, and holders from amcfDrawStartAge draw down their balance by amcfDrawRule (age-profile.js)
+  amcfDrawStartAge:       65,     // age the drawdown starts; younger holders keep the share-of-grant withdrawal pattern
+  amcfDrawRule:           'rmd',  // 'rmd': balance / IRS required-minimum divisor (central, decided 2026-12-03); 'lifeExpectancy': balance / remaining life expectancy (high case)
+  retirementReformOn:     true,   // employer retirement contributions pay the 12.4% with credit; new contributions lose the income-tax preference (decided 2026-12-03; retirement.js)
+  slgCoverageOn:          true,   // newly hired state and local workers are covered by Social Security (decided 2026-12-03)
+  inheritanceTaxOn:       true,   // inheritances and gifts are the recipient's income, all taxes apply, no exclusion; replaces the estate and gift tax (decided 2026-12-03; inheritance.js)
+  ssEmployeeRelief:       'credit', // Germany model relief: 'credit' at the schedule's bottom rate (decided 2026-12-03) or 'deduction'
+  ssEmployeeDeductOn:     true,   // Germany model (decided 2026-12-03): the worker's 6.2% below the cap is deductible from income tax, and benefits phase into the income-tax base by retirement year (ssBenefitPhase)
+  treasuryBuysRetireeUnits: 'off', // variant: the Treasury tranche buys retirees' drawdown units before other buyers ('grants': the units go to the citizen reserve for new grants; 'hold': the tranche keeps them). A budget cost either way.
   deathReturnRate:        0.012,  // share of personal citizen units returned to the endowment each year (assumption: ~0.9% death rate, decedents hold ~1.3x the average)
   unitSalesOn:            true,   // statutory sale of Treasury-tranche units to private investors
   unitSaleRate:           0.02,   // share of the Treasury tranche sold per year
@@ -89,13 +111,13 @@ const BASE_PARAMS = {
   saleProceedsToDebt:     true,   // true: unit-sale proceeds (net of Treasury buybacks) always retire debt
   assetRateCreditBp:      1,      // bp off the Treasury's rate per point of GDP held in the Treasury tranche
   // ── Revenue ──
-  // Default tax and transfer settings (decided 2026-11-30): the bottom half's gain maximized under the
+  // Default tax and transfer settings (decided 2026-12-07): the bottom half's gain maximized under the
   // Year-35 literature tests (debt at Year 35 below Year 10, or below the post-shock peak in a
   // recession; Year 30 below Year 25; real interest under 2% of GDP in Years 20-35; no ceiling),
-  // with P80 within $5,000 of current law, the Healthcare Supplement at rate150-narrow-sch and the
-  // FTT capped at 0.25% (scripts/optimize-below-p80.mjs, GOAL=literature DEBT_CEILING=0
-  // OBJECTIVE=bottomHalf HEALTH_PAYMENT=rate150-narrow-sch, start default-2026-11-06).
-  vatRate:                0.1492,
+  // with P80 within $7,500 of current law, every family type in the bottom half ahead, the VAT at
+  // most 20%, the LVT fixed at 5%, the health contribution folded into the income tax and the FTT
+  // capped at 0.25% (scripts/optimize-below-p80.mjs, retune 2026-12-04c, start 21877).
+  vatRate:                0.20,
   // VAT base (decided 2026-10-16): personal consumption (~68% of GDP) less housing services
   // (owner-occupied imputed rent $2.50T and tenant rent $0.77T, 15.9% of PCE in 2025) and less
   // financial services and insurance ($1.69T), which the FAT taxes instead (BEA via FRED).
@@ -103,42 +125,61 @@ const BASE_PARAMS = {
   vatBaseFrac:            0.514,
   vatNewHomesOn:          true,   // VAT on new residential construction at the full price, land included (decided 2026-10-16)
   fatOn:                  true,   // Financial Activities Tax on financial firms' profits plus pay (decided 2026-10-16)
-  lvtRate:                0.10,
+  lvtRate:                0.05,
   lvtModel:               'capitalized', // 'capitalized' | 'legacy'
+  lvtFollowsRents:        true,          // residential LVT base moves with the housing module's rents
   lvtExemption:           0,             // 0 = no homeowner exemption; 500000 to restore it
-  lvtGroundRentYield:     0.04,
+  lvtGroundRentYield:     null,          // null = each land sector's own yield (land.js, decided 2026-12-04); a number sets one yield for all
+  lvtEquityLossOn:        true,          // the capitalized loss on corporate land lowers corporate equity value at enactment (decided 2026-12-04)
+  lvtLocalBackfillOn:     true,          // the federal side makes up localities' lost property-tax base on land (decided 2026-12-04)
+  lvtBuildingShiftShare:  0.5,           // share of local housing building tax moved onto land under the land-tax credit at full phase-in (decided 2026-12-04)
+  lvtBuildingShiftYears:  10,            // phase-in of the building-tax shift, years
+  lvtBuildingShiftScope:  'housing',     // 'housing' (owner-occupied and rental structures; decided 2026-12-04) or 'all'
+  lvtUnderwaterReliefOn:  true,          // owners put under water by the land-price drop defer the LVT while under water; the federal side covers the shortfall at sale or default up to the LVT-caused loss (decided 2026-12-04)
+  lvtDeferralOn:          true,          // owner-occupiers 65+ may defer the LVT as a lien, collected at sale or death (decided 2026-12-04)
   lvtLandElasticity:      LAND_GROWTH_ELASTICITY,
   lvtAssessmentBasis:     'capitalized',
-  // Income tax: 2.2% on all income up to $81K, no exemption, then a smooth rise (slow at first,
-  // steep near the top) to 61.12% at $288K (thresholds rise with average wages). riseEnd at or below
-  // the threshold gives two rates.
+  // Income tax: 6.1% on all income, no exemption; above $47K a smooth rise that passes 6.1% near
+  // $76K and reaches 41.78% at $244K (thresholds rise with average wages). The health contribution
+  // is folded into this schedule. riseEnd at or below the threshold gives two rates.
   incomeTaxLow:           0,
-  incomeTaxHigh:          0.6112,
-  incomeTaxThreshold:     81_000,
-  incomeTaxRiseEnd:       288_279,
-  incomeTaxRiseShape:     2.841,
-  incomeTaxFloorRate:     0.022,   // minimum rate on all income
+  incomeTaxHigh:          0.4178,
+  incomeTaxThreshold:     47_000,
+  incomeTaxRiseEnd:       243_930,
+  incomeTaxRiseShape:     1.457,
+  incomeTaxFloorRate:     0.061,   // minimum rate on all income
   incomeTaxExemptSingle:  0,
   incomeTaxExemptJoint:   0,
   incomeTaxEtiTop:        INCOME_TAX_DEFAULTS.etiTop,
   incomeTaxBrackets:      null,   // [[upper income bound, rate], ...]; null = the two-rate low/high/threshold form
   realizationOn:          true,   // gains realized at death and on gifts (incl. charitable), pledged-asset backstop (gaps item 3)
   ssUncapOn:              true,
+  ssCapitalIncomeOn:      true,   // 12.4% on market capital income below the cap too, no benefit credit (decided 2026-12-02)
+  ssCapitalExempt:        8000,   // $ of market capital income per filer exempt from it (decided 2026-12-02)
+  medicareFolded:         true,   // Medicare's 2.9% payroll tax, the 0.9% surtax and the 3.8% NIIT repealed; the health contribution replaces them (decided 2026-12-02)
+  // Top earners' postponed income (3.9, decided 2026-12-02): half the income drop is held in companies
+  // or unsold shares and taxed at sale, on large loans or at death (Canonical 4.1-4.4).
+  deferredIncomeShare:    0.50,
+  deferredRealizeRate:    0.05,   // share of the postponed balance realized a year (assumption)
+  deferredReturn:         0.07,   // nominal growth of the postponed balance (assumption)
   ssBackstopOn:           true,   // general revenue tops the OASDI trust funds up to 100% of a year's cost (decided 2026-10-16)   // 12.4% Social Security contribution on all income above the cap, no benefit credit (gaps item 1)
-  carbonRate:             160,
+  carbonRate:             0,      // no carbon tax or dividend (decided 2026-11-30); the air pollution fee stays
   stableTaxFrac:          STABLE_RENT_FRAC,
   pollutionFeeOn:         true,   // air pollution fee on industrial SO2, NOx and PM2.5 at 25% of EPA damages, falling 9%/yr real (decided 2026-11-06)
   publicOptionRevenue:    0.0016, // % of GDP: higher taxable wages as premiums fall (Urban/CBO), phased Yrs 2–6; only with the Healthcare Supplement off
   // ── Healthcare Supplement (health.js): replaces the public-option, rate-setting and drug-pricing placeholders ──
   ...HEALTH_DEFAULTS,
   // ── Spending ──
-  prebatePerCapita:       5800,
+  prebatePerCapita:       5700,
+  programPhase:           { ctc: 0, eitc: 18, snap: 20 }, // { ctc, eitc, snap } phase-out years per program (decided 2026-12-03, program-phase.js); null = replacedProgramsPhaseYears for all
+  replacedProgramsPhaseYears: 0,  // phase-out of SNAP, EITC, CTC, TANF and WIC: the share kept falls by 1/N a year (5: 80%, 60%, 40%, 20%, then 0); 0 = all end in Year 1 (tried 2026-12-03)
+  keepReplacedPrograms:   false,  // scenario lever: SNAP, refundable EITC and CTC, TANF and WIC continue (for a no-prebate comparison)
   prebateIndex:           0.75,     // share of real GDP-per-person growth the prebate follows on top of CPI (decided 2026-10-25)
   prebateIndexHigh:       1,        // indexing rises from prebateIndex toward this as debt falls toward the floor (null = fixed)
   prebateIndexRampFrom:   0.60,     // debt held by the public / GDP at which the rise begins
   prebateIndexFloor:      0.25,     // debt / GDP at which indexing reaches prebateIndexHigh (the debt floor)
   debtFloorOn:            true,     // surpluses that would take debt below the floor are spent (use left to Congress)
-  citizenFloorIndex:      0.5,    // same, for the $500 citizen grant floor
+  citizenFloorIndex:      0,      // same, for the $500 citizen grant floor
   spendingAdjustment:     0,      // points of GDP added to CBO-based baseline spending (scenarios)
   rateSettingSavings:     0.0005, // % of GDP, phased Yrs 2–6 (Maryland all-payer result scaled); only with the Healthcare Supplement off
   drugSavings:            0.001,  // % of GDP by Yr 5 (doc §12: $25–40B); only with the Healthcare Supplement off
@@ -208,7 +249,10 @@ const RECESSION_SCENARIOS = {
   },
 };
 
-const REV_ELASTICITY = { incomeTax: 1.8, capGains: 5.0, payroll: 1.0, vat: 0.7, lvt: 2.0 };
+// LVT 1.0 (2026-12-04): the base already moves with nominal GDP, and assessment lags and a high rate
+// damp land-price swings (property-tax revenue elasticity to house prices 0.4 with a 3-year lag,
+// Lutz 2008) [S, docs/lvt-research/2026-12-04-lvt-literature.md parameter table].
+const REV_ELASTICITY = { incomeTax: 1.8, capGains: 5.0, payroll: 1.0, vat: 0.7, lvt: 1.0 };
 
 const CL_REV_TOTAL_2026 = Object.values(CBO_REV_MIX_2026).reduce((a, b) => a + b, 0);
 const CL_REV_MIX = [
@@ -238,10 +282,15 @@ const BRAKE_THRESHOLD_PCT = 10;   // net interest as % of revenue
 const FISCAL_GOAL_WINDOW = 75;    // years over which the fiscal goal must hold
 const ASSET_CREDIT_PHASE_YEARS = 6; // the rate credit reaches maturing debt over ~6 years
 // Gains realized at death and on gifts: Penn Wharton (2021) scores repealing step-up at
-// +$146B over FY2022-31 at a 39.6% rate (~0.052% of GDP). Scaled to the Accord's 62.4% top
-// rate (50% plus the 12.4% contribution), about 0.08% of GDP. Assumption: the $5M exclusion
-// and the added gift and charitable realizations roughly offset.
-const REALIZATION_GDP = 0.0008;
+// +$146B over FY2022-31 at a 39.6% rate (~0.052% of GDP), scaled to the Accord's top rate on
+// gains (top income tax rate plus the 12.4% and health contributions). Ending the exclusion at
+// death and adding gift and charitable realizations would raise it further (not sized).
+const REALIZATION_GDP_AT_396 = 0.00052;
+// Medicare HI payroll taxes, calendar 2024: $396.4B (2025 Medicare Trustees Report, Tables II.B1 and
+// III.B1), about 1.36% of GDP. Repealed when Medicare is folded into the health contribution.
+const HI_PAYROLL_GDP = 0.0136;
+const realizationGdp = p => REALIZATION_GDP_AT_396
+  * (p.incomeTaxHigh + 0.124 + (p.healthSupplementOn ? p.healthContributionRate : 0)) / 0.396;
 // OASDI trust funds (2026 Trustees Report, intermediate). Cost rate, % of taxable payroll:
 // 15.37 in 2026, 16.2 in 2040 (CRR summary), 20.45 in 2085, 20.02 in 2100. Income rate: 12.91
 // in 2026 to 13.45 in 2100. Reserves start at 151% of 2026 cost. Taxable payroll is 35% of GDP
@@ -271,6 +320,8 @@ const IMMIGRANT_REVENUE_FACTOR = 0.8;
 const FEDERAL_CARBON_SHARE = 0.017;
 
 // Dissolved programs (SNAP, refundable EITC and CTC, TANF, WIC), % of GDP, CBO Feb 2026.
+// Share of the replaced programs still paid in year yr under the phase-out.
+export const programsKeptShare = (p, yr) => keptWeighted(p, yr, BUDGET_MIX);
 function dissolvedProgramsFrac(yr) {
   const fy = 2025 + yr;
   const t = Math.min(1, Math.max(0, (fy - 2026) / 10));
@@ -306,6 +357,7 @@ export const PCE_GDP_SHARE = 0.68; // personal consumption expenditures as a sha
 // New residential construction: private residential fixed investment, $1.18T in 2025 (BEA),
 // 3.9% of GDP. The VAT reaches housing by taxing new homes once, as New Zealand's GST does.
 export const NEW_HOMES_GDP = 0.039;
+const NEW_HOMES_NEW_CONSTRUCTION_SHARE = 0.457; // new single-family $423.4B + multifamily $116.2B of BEA's $1.18T (Census C30, 2025)
 // Financial Activities Tax: financial firms' profits plus pay (their value added), 7.6% of GDP
 // (finance and insurance GDP $2.23T in 2024), taxed at the VAT rate times the share households
 // buy (household financial services and insurance $1.69T of $2.23T, 76%). This stands in for
@@ -383,26 +435,29 @@ function laborSupplyEffect(p, realIdx, gdpPcIdx, yr, wageSupplement = 0) {
   BRACKETS.forEach((b, bi) => {
     const pts = bracketPoints(bi), mean = b.agi / b.filers;
     const ded = b.jFrac * p.incomeTaxExemptJoint + (1 - b.jFrac) * p.incomeTaxExemptSingle;
-    const raise = conversion * convertedWagePerFiler(bi) / (mean * (1 - b.cgShare));
+    const raise = conversion * convertedWagePerFiler(bi, p.medicareFolded) / (mean * (1 - b.cgShare));
     for (const agi of pts) {
       if (agi > topFloor) continue;
       const w = b.agi * (1 - b.cgShare) * agi / mean / pts.length;
       const aboveCap = agi / earnersPerFiler(b.jFrac) > SS_CAP_SNAPSHOT;
       const pay = aboveCap ? CL_PAYROLL_ABOVE_CAP : CL_EMPLOYEE_PAYROLL;
+      // With Medicare folded into the health contribution, the Accord's payroll tax is Social Security only.
+      const payA = !(p.medicareFolded && p.healthSupplementOn) ? pay : aboveCap ? 0 : SS_RATE / 2;
       const ssExtra = p.ssUncapOn && aboveCap ? SS_RATE / 2 : 0;
       const nCL = (1 - clMarginalRate(agi, b.jFrac) - CL_PROGRAM_MARGINAL[bi] - pay) / (1 + pay);
       // Healthcare Supplement: the contribution is a marginal rate on all income; the premiums and
       // out-of-pocket costs it replaces were not, so they enter only the income effect.
-      const hc = p.healthSupplementOn && agi > p.healthContribExempt ? p.healthContributionRate : 0;
-      const healthNet = p.healthSupplementOn ? hc * (agi - p.healthContribExempt)
+      const hx = healthExemptFor(p, b.hhSz);
+      const hc = p.healthSupplementOn && agi > hx ? p.healthContributionRate : 0;
+      const healthNet = p.healthSupplementOn ? hc * (agi - hx)
         - workerPremiumPerFiler(bi) - nongroupPremiumPerFiler(bi) - oopPerFiler(bi) * costShareAbsorbed(p) : 0;
       const mA = accordMarginalRate(agi, ded, sched);
-      const nA = (1 - mA - pay - ssExtra - hc) / (1 + pay + ssExtra) / (1 + tc) * (1 + raise) * (1 + wageSupplement);
-      const raiseNet = raise * agi * (1 - b.cgShare) * (1 - mA - hc - pay) / (1 + tc);
+      const nA = (1 - mA - payA - ssExtra - hc) / (1 + payA + ssExtra) / (1 + tc) * (1 + raise) * (1 + wageSupplement);
+      const raiseNet = raise * agi * (1 - b.cgShare) * (1 - mA - hc - payA) / (1 + tc);
       const taxDelta = accordScheduleTax(agi, ded, sched) - b.effCL * agi + tc * b.cRat * agi
-        + (p.ssUncapOn ? SS_RATE * ssAboveCapBase(agi, b.jFrac) : 0) + healthNet;
+        + (p.ssUncapOn ? SS_RATE * ssAboveCapBase(agi, b.jFrac) : 0) + healthNet - (pay - payA) * agi * (1 - b.cgShare);
       // The income gain nets out the programs the prebate replaces (decided 2026-11-29).
-      const lost = replacedProgramsPerPerson(agi) * b.hhSz / gdpPcIdx;
+      const lost = p.keepReplacedPrograms ? 0 : replacedProgramsPerPerson(agi) * b.hhSz / gdpPcIdx * (1 - programsKeptShare(p, yr));
       const dY = ((prebate + cdiv) * b.hhSz - lost - taxDelta + raiseNet) / (agi * (1 - b.effCL - pay));
       wSum += w; sub += w * Math.log(Math.max(0.05, nA) / Math.max(0.05, nCL)); inc += w * dY;
     }
@@ -411,6 +466,15 @@ function laborSupplyEffect(p, realIdx, gdpPcIdx, yr, wageSupplement = 0) {
   return LABOR_OUTPUT_SHARE * dL * Math.min(1, yr / LABOR_PHASE_YEARS);
 }
 const GROWTH_CASE_INDEX = { low: 0, central: 1, high: 2 };
+
+// Output of an arrival cohort t years after arrival, relative to the average resident (decided
+// 2026-11-30, red-team 3.12). Half of arrivals hold a US job offer or license before arrival and
+// produce the average from Year 1 (IRCC Express Entry 2024, p. 67, on job-offer admissions); half are
+// trades and health workers selected abroad, who start at 65% and reach the average at Year 10
+// (Hou, Picot and Xu 2021, Table 3). Blended: 0.825 rising to 1.0 over 10 years.
+const ARRIVAL_JOB_OFFER_SHARE = 0.5, ARRIVAL_ABROAD_START = 0.65, ARRIVAL_CATCHUP_YEARS = 10;
+const arrivalOutputWeight = t => ARRIVAL_JOB_OFFER_SHARE
+  + (1 - ARRIVAL_JOB_OFFER_SHARE) * (t < ARRIVAL_CATCHUP_YEARS ? ARRIVAL_ABROAD_START + (1 - ARRIVAL_ABROAD_START) * t / ARRIVAL_CATCHUP_YEARS : 1);
 
 // Investment drag left under the invested-capital credit (FINDINGS 3.6, ruled 2026-11-30): until a
 // firm reaches the 21% caps, the public fund and worker trust take part of the return on equity
@@ -521,11 +585,18 @@ function runFiscalSimulation(p, horizon = 35) {
   let debt = p.startingDebt;
   let ssTrustFund = null, ssDepletionYear = null, ssBackstopStartYear = null;
   let creditBp = 0; // phased-in borrowing-cost credit, in rate units
+  let lienStock = 0, prevEffRate = p.baseInterestRate; // LVT deferral liens (nominal $) and last year's Treasury rate
 
   // Corporate value. Fundamental values grow with nominal GDP; market value = fundamental ×
   // valuation gap (recession shocks, recovering toward 1). Incumbents and entrants are pools.
-  const corpEv0 = (p.startingEvRatio + (p.financialGrowthTaxOn ? p.financialEquityGdp : 0)) * p.startingGdp
+  const corpEvPreLvt = (p.startingEvRatio + (p.financialGrowthTaxOn ? p.financialEquityGdp : 0)) * p.startingGdp
     * (p.revaluationOn ? 1 + p.revaluationPct : 1);
+  // The LVT's capitalized loss on corporate land comes off corporate value at enactment (decided
+  // 2026-12-04): Z.1 corporate land's share of business land, at Year-0 GDP.
+  const corpLandLoss0 = p.lvtEquityLossOn && p.lvtRate > 0 ? lvtFiscalBreakdown({ rate: p.lvtRate, year: 0, nominalGdp: p.startingGdp,
+    model: p.lvtModel, exemption: p.lvtExemption, assessmentBasis: p.lvtAssessmentBasis, groundRentYield: p.lvtGroundRentYield,
+    landGrowthElasticity: p.lvtLandElasticity }).corpLoss : 0;
+  const corpEv0 = Math.max(0, corpEvPreLvt - corpLandLoss0);
   const passEv0 = p.passThroughGrowthTaxOn ? p.passThroughEquityGdp * p.startingGdp : 0;
   const ev0 = corpEv0 + passEv0;
   // Share of value in firms under $10M, outside the worker trust, blended across the two bases.
@@ -542,6 +613,7 @@ function runFiscalSimulation(p, horizon = 35) {
     lowRate: p.incomeTaxLow, highRate: p.incomeTaxHigh, threshold: p.incomeTaxThreshold,
     riseEnd: p.incomeTaxRiseEnd, riseShape: p.incomeTaxRiseShape, floorRate: p.incomeTaxFloorRate }), p.incomeTaxExemptSingle, p.incomeTaxExemptJoint, p.ssUncapOn);
   let housing = initialHousingState(p);
+  let deferredBalance = 0; // top earners' postponed income not yet realized (3.9)
   let histInc = [ev0], histEnt = [0];
   // Incumbent groups: companies grow at different rates, so they reach the 21% cap in different
   // years. Each group's share of incumbent value drifts with its relative growth; the total is unchanged.
@@ -557,9 +629,15 @@ function runFiscalSimulation(p, horizon = 35) {
   // Claims on the AMCF: Treasury tranche, citizen units, private unit holders; plus a
   // diversified pool bought with reinvested citizen dividends.
   let tClaim = 0, cClaim = 0, pClaim = 0, diversified = 0;
+  const inheritanceGdpShare = p.inheritanceTaxOn ? inheritanceTax(p).gdpShare : 0;
+  const retState = { balance: 0 };
   let eClaim = 0, advanceBalance = 0, brakeLastYear = true;
   let prevRealGrant = 0, prevGdpPcIdx = 1, scripReserve = 0, lastRealGrant = 0; const endowmentHistory = []; // citizen endowment (citizenEndowmentOn)
   const privateCohorts = []; // private purchases by year, for term repurchase
+  // Citizen units per person by single year of age (amcfAgeDrawdownOn), scaled to cClaim each year.
+  const ageBal = new Array(AGE_SHARE.length).fill(0), ageDraw = new Array(AGE_SHARE.length).fill(0);
+  const ageAvg = () => AGE_SHARE.reduce((a, sh, i) => a + sh * ageBal[i], 0);
+  const scaleAges = (perPerson) => { const avg = ageAvg(); if (avg > 0) for (let i = 0; i < ageBal.length; i++) ageBal[i] *= perPerson / avg; };
   let selfFundingYear = null;
 
   // Current-law path
@@ -595,10 +673,13 @@ function runFiscalSimulation(p, horizon = 35) {
         : abundanceImmigrants(yr, p); // millions, cumulative
     const admitted = (immigrants - prevImmigrants) * 1e6, admitBase = prevPop;
     arrivals.push(Math.max(0, admitted));
-    housing = stepHousing(housing, yr, admitted, p);
+    const arrivalsEffective = arrivals.reduce((t, a, k) => t + a * arrivalOutputWeight(yr - (k + 1)), 0);
+    housing = stepHousing(housing, yr, admitted, p, prevPop, arrivalsEffective);
     const immPremium = p.immigrantPremiumOff ? 0 : IMMIGRANT_ENTREPRENEURSHIP_PREMIUM[GROWTH_CASE_INDEX[p.growthCase] ?? 1] * Math.min(1, yr / IMMIGRANT_PREMIUM_PHASE_YEARS);
     const nativePop = p.startingPopulation * Math.pow(1 + p.populationGrowthRate, yr);
-    const immLevel = 1 + IMMIGRANT_OUTPUT_RATIO * immigrants * 1e6 / nativePop * (1 + immPremium);
+    // Social Security costs use the unramped level (benefits follow years of covered work, already weighted).
+    const immLevelRaw = 1 + IMMIGRANT_OUTPUT_RATIO * immigrants * 1e6 / nativePop * (1 + immPremium);
+    const immLevel = 1 + IMMIGRANT_OUTPUT_RATIO * (1 + immPremium) * arrivalsEffective / nativePop;
     const trendRealIdx = trendBase / p.startingGdp;
     const trendPcIdx = trendRealIdx * p.startingPopulation
       / (nativePop + immigrants * 1e6);
@@ -727,8 +808,15 @@ function runFiscalSimulation(p, horizon = 35) {
       scripReserve -= released;
       citizenIssue += released - held;
     }
+    if (p.amcfAgeDrawdownOn) {
+      // A year older: each age takes the balance of the age below it; newborns start at zero.
+      for (let i = ageBal.length - 1; i > 0; i--) ageBal[i] = ageBal[i - 1];
+      ageBal[0] = 0;
+      scaleAges(cClaim / pop);
+    }
     if (!p.citizenEndowmentOn && p.deathReturnsOn) {
-      deathReturns = cClaim * p.deathReturnRate;
+      deathReturns = p.amcfAgeDrawdownOn ? pop * AGE_SHARE.reduce((a, sh, i) => a + sh * AGE_QX[i] * ageBal[i], 0)
+        : cClaim * p.deathReturnRate;
       cClaim -= deathReturns;
       if (p.deathReturnsToTreasuryUntilGoal && brakeLastYear) tClaim += deathReturns;
       else citizenIssue += deathReturns;
@@ -797,9 +885,30 @@ function runFiscalSimulation(p, horizon = 35) {
     // Withdrawals the cap leaves unsold are bought by the Treasury tranche; Treasury sales stop.
     // Dividend cash not spent on units buys diversified assets. No company shares are sold.
     const liqRate = 0.375 * (0.5 + 0.5 * Math.exp(-yr / 15));
-    const withdrawals = Math.min(cClaim + cashC, citizenDeposit * liqRate);
+    let wantWithdraw = citizenDeposit * liqRate, retireeWant = 0;
+    if (p.amcfAgeDrawdownOn) {
+      // Grants are equal per person at every age (children's are custodial). Holders under the
+      // drawdown age keep the share-of-grant pattern, taken from ages 18 and up (children's units
+      // are locked); holders at or above it draw 1/(remaining life expectancy) of their balance.
+      const startAge = Math.min(ageBal.length, Math.max(18, p.amcfDrawStartAge));
+      const perGrant = citizenDeposit / pop;
+      for (let i = 0; i < ageBal.length; i++) ageBal[i] += perGrant;
+      const shareUnder = AGE_SHARE.slice(0, startAge).reduce((a, v) => a + v, 0);
+      const shareAdultUnder = AGE_SHARE.slice(18, startAge).reduce((a, v) => a + v, 0);
+      const underPerPerson = shareAdultUnder > 0 ? perGrant * liqRate * shareUnder / shareAdultUnder : 0;
+      let total = 0;
+      for (let i = 0; i < ageBal.length; i++) {
+        const d = i < 18 ? 0 : i < startAge ? Math.min(ageBal[i], underPerPerson) : ageBal[i] / Math.max(1, p.amcfDrawRule === 'lifeExpectancy' ? AGE_EX[i] : (RMD_DIVISOR[i] || AGE_EX[i]));
+        ageDraw[i] = d; ageBal[i] -= d; total += AGE_SHARE[i] * d;
+        if (i >= startAge) retireeWant += AGE_SHARE[i] * d * pop;
+      }
+      wantWithdraw = total * pop;
+    }
+    const withdrawals = Math.min(cClaim + cashC, wantWithdraw);
+    const treasuryFirst = p.amcfAgeDrawdownOn && p.treasuryBuysRetireeUnits !== 'off' && wantWithdraw > 0
+      ? withdrawals * retireeWant / wantWithdraw : 0;
     let citizenCash = p.citizensBuyFirst ? cashC : 0;
-    const citizenBuysW = Math.min(withdrawals, citizenCash);
+    const citizenBuysW = Math.min(withdrawals - treasuryFirst, citizenCash);
     citizenCash -= citizenBuysW;
     // Units reaching the end of their term return to the Treasury tranche at NAV.
     let expiryBuyback = 0;
@@ -812,7 +921,7 @@ function runFiscalSimulation(p, horizon = 35) {
     }
     const navNow = tClaim + cClaim + pClaim + eClaim + scripReserve + cashC;
     let privateRoom = Math.max(0, p.privateUnitCap * navNow - pClaim);
-    const privateBuysW = Math.min(withdrawals - citizenBuysW, privateRoom);
+    const privateBuysW = Math.min(withdrawals - treasuryFirst - citizenBuysW, privateRoom);
     privateRoom -= privateBuysW;
     const treasuryBuysW = withdrawals - citizenBuysW - privateBuysW;
     const unitsOffered = p.unitSalesOn ? tClaim * p.unitSaleRate : 0;
@@ -822,9 +931,11 @@ function runFiscalSimulation(p, horizon = 35) {
     const unitsSold = citizenBuysT + privateBuysT;
     const reinvested = cashC - citizenBuysW - citizenBuysT;
     cClaim += reinvested + citizenBuysT - withdrawals + citizenBuysW;
+    if (p.amcfAgeDrawdownOn) scaleAges(cClaim / pop);
     diversified += reinvested;
     pClaim += privateBuysW + privateBuysT;
     tClaim += treasuryBuysW - unitsSold;
+    if (treasuryFirst > 0 && p.treasuryBuysRetireeUnits === 'grants') { tClaim -= treasuryFirst; scripReserve += treasuryFirst; }
     if (privateBuysW + privateBuysT > 0) privateCohorts.push({ year: yr, value: privateBuysW + privateBuysT });
     const unitSaleProceeds = citizenBuysT + privateBuysT * (1 - p.unitSaleDiscount)
       - treasuryBuysW - expiryBuyback;
@@ -835,18 +946,62 @@ function runFiscalSimulation(p, horizon = 35) {
     const el = line => Math.max(0, 1 - ((REV_ELASTICITY[line] ?? 1.0) - 1) * cycGap);
     const elLvt = Math.max(0, 1 - (REV_ELASTICITY.lvt - 1) * prevCycGap);
     const vatCompliance = Math.min(0.75 + 0.025 * (yr - 1), 0.90);
-    const vatGross = nominalGdp * vatBase(p) * p.vatRate * vatCompliance * el('vat');
+    // Current-law GDP this year (also used by the VAT on new homes below).
+    clTrend *= (1 + p.baseRealGdpGrowth);
+    clRealGdp *= (1 + p.baseRealGdpGrowth + (shock?.gdp ?? 0));
+    const clPotential = clTrend * (1 - scarLevel);
+    if (!inShockWindow) clRealGdp += (clPotential - clRealGdp) * rec.recovery;
+    clRealGdp = Math.min(clRealGdp, clPotential);
+    const clCycGap = Math.max(0, 1 - clRealGdp / clPotential);
+    clPriceLevel *= (1 + p.inflationRate);
+    const clNomGdp = clRealGdp * clPriceLevel;
+    // VAT on new homes (decided 2026-11-30, red-team 3.11): the new-construction part of the base
+    // (45.7% of NEW_HOMES_GDP, Census C30 2025) follows private completions at the current-law value
+    // per unit, in place of growing with Accord GDP. NHC homes are not added.
+    const clUnits = CL_COMPLETIONS_0 * Math.pow(1.004, yr);
+    const vatNewHomesExtra = p.vatNewHomesOn
+      ? NEW_HOMES_NEW_CONSTRUCTION_SHARE * NEW_HOMES_GDP * (clNomGdp * (clUnits + housing.lvtUnits + housing.responseUnits) / clUnits - nominalGdp) / nominalGdp : 0;
+    const vatGross = nominalGdp * (vatBase(p) + vatNewHomesExtra) * p.vatRate * vatCompliance * el('vat');
     const fatRev = p.fatOn ? nominalGdp * FINANCE_VA_GDP * p.vatRate * FAT_HOUSEHOLD_SHARE * el('vat') : 0;
-    const lvtRev = lvtRevForFiscal({
+    // Residential land values follow the engine's rent path (decided 2026-11-30, red-team 3.11): a
+    // rent change moves house values one for one with land absorbing it, so land value moves by the
+    // rent change over land's share of house value, 40.9% in 2019 (Davis, Larson, Oliner and Shui,
+    // FHFA WP 19-01, p. 25; JME 2021). Applies to owner-occupied and rental land (2026-12-04).
+    const lvt = lvtFiscalBreakdown({
       rate: p.lvtRate, year: yr, nominalGdp,
       model: p.lvtModel, exemption: p.lvtExemption,
       assessmentBasis: p.lvtAssessmentBasis,
       groundRentYield: p.lvtGroundRentYield,
       landGrowthElasticity: p.lvtLandElasticity,
-    }) * elLvt;
+    });
+    const resFactor = p.lvtFollowsRents ? 1 + Math.max(-0.9, housing.rentGap / RES_LAND_SHARE_OF_VALUE) : 1;
+    // Each piece scaled: residential pieces by the rent path, all by the cycle.
+    const rentalShare = lvt.residential - lvt.ownerOcc, rentalLossShare = lvt.residentialLoss - lvt.ownerLoss;
+    const lvtOwnerOcc = lvt.ownerOcc * resFactor * elLvt;
+    const lvtNonRes = (lvt.nonRes + rentalShare * (resFactor - 1)) * elLvt;
+    const lvtRev = lvtOwnerOcc + lvtNonRes;
+    const landLossOwner = lvt.ownerLoss * resFactor;
+    const landLossNonRes = lvt.nonResLoss + rentalLossShare * (resFactor - 1);
+    const lvtBackfill = p.lvtLocalBackfillOn ? lvt.backfill * (lvt.ownerLoss + lvt.nonResLoss > 0 ? (landLossOwner + landLossNonRes) / (lvt.ownerLoss + lvt.nonResLoss) : 1) : 0;
+    const lvtBackfillOwner = p.lvtLocalBackfillOn ? lvt.backfillOwner * resFactor : 0;
+    // Land-tax credit for local building tax moved onto land, an outlay like the backfill, split by
+    // the sector whose building tax falls (land-credit.js).
+    const bCredit = buildingCreditGdpAt(p, yr);
+    const lvtBuildingCredit = bCredit.total * nominalGdp;
+    const lvtCreditOwner = bCredit.owner * nominalGdp, lvtCreditRental = bCredit.rental * nominalGdp, lvtCreditBusiness = bCredit.business * nominalGdp;
+    // Deferral by owners 65+: the deferred tax becomes a lien at last year's Treasury rate; a share of
+    // the liens is collected each year as owners die or sell without replacing the home.
+    const lvtDeferred65 = p.lvtDeferralOn ? lvtOwnerOcc * OWNER65_LAND_SHARE * DEFERRAL_TAKEUP : 0;
+    const lvtDeferredUw = p.lvtUnderwaterReliefOn ? lvtOwnerOcc * underwaterDeferShareAt(p.lvtRate, yr) : 0;
+    const lvtDeferred = lvtDeferred65 + lvtDeferredUw;
+    const lvtUnderwaterCover = p.lvtUnderwaterReliefOn ? underwaterCoverPerLandAt(p.lvtRate, yr) * lvt.ownerP0 * resFactor : 0;
+    const lienGrown = lienStock * (1 + prevEffRate);
+    const lvtLienCollected = lienGrown * LIEN_EXIT_RATE;
+    lienStock = lienGrown - lvtLienCollected + lvtDeferred;
+    const lvtCash = lvtRev - lvtDeferred + lvtLienCollected;
     // NHC ownership-track land payments: 75% of the LVT the parcel would owe. They are NHC revenue,
     // outside the federal budget; NHC land is assumed to come from land outside the LVT base.
-    const resLvtPerUnit = lvtRev * (1 - NONRES_LAND_SHARE) / housing.stock;
+    const resLvtPerUnit = (lvtOwnerOcc + rentalShare * resFactor * elLvt) / housing.stock;
     const nhcLandPayments = housing.nhcStock * p.nhcOwnershipShare * resLvtPerUnit * p.nhcLandPerUnitRatio * p.nhcLandPaymentShare;
     const carbonRev = carbonRevenueAtRate(p.carbonRate) * priceLevel
       * carbonDecayFactor(yr) * Math.max(0, 1 - cycGap);
@@ -858,16 +1013,27 @@ function runFiscalSimulation(p, horizon = 35) {
       lowRate: p.incomeTaxLow, highRate: p.incomeTaxHigh, threshold: p.incomeTaxThreshold,
       riseEnd: p.incomeTaxRiseEnd, riseShape: p.incomeTaxRiseShape, floorRate: p.incomeTaxFloorRate,
       exemptSingle: p.incomeTaxExemptSingle, exemptJoint: p.incomeTaxExemptJoint, etiTop: p.incomeTaxEtiTop,
-      ssUncapOn: p.ssUncapOn,
-      healthRate: p.healthSupplementOn ? p.healthContributionRate : 0, healthExempt: p.healthContribExempt,
+      ssUncapOn: p.ssUncapOn, ssCapitalOn: p.ssCapitalIncomeOn, ssCapitalExempt: p.ssCapitalExempt,
+      medicareFolded: p.medicareFolded && p.healthSupplementOn,
+      ssEmployeeDeduct: !!p.ssEmployeeDeductOn, ssEmployeeRelief: p.ssEmployeeRelief, ssBenefitTaxShare: p.ssEmployeeDeductOn ? ssBenefitPhase(yr) : 0,
+      healthRate: p.healthSupplementOn ? p.healthContributionRate : 0, healthExempt: p.healthExemptFpl > 0 ? b => healthExemptFor(p, b.hhSz) : p.healthContribExempt,
     });
+    // Postponed income (3.9): part of the top earners' income drop is held in companies or unsold
+    // shares and taxed at sale, on large loans or at death under carryover basis (Canonical 4.1-4.4).
+    deferredBalance *= 1 + p.deferredReturn;
+    const deferredRealized = deferredBalance * p.deferredRealizeRate;
+    deferredBalance += p.deferredIncomeShare * incomeTaxSplit.lostIncome - deferredRealized;
+    const deferredIncomeTax = deferredRealized * (p.incomeTaxHigh + SS_RATE + (p.healthSupplementOn ? p.healthContributionRate : 0)) * el('capGains');
     // Social Security contribution above the cap (the former "payroll fix"), computed bottom-up.
     const payrollFix = incomeTaxSplit.ss * el('incomeTax');
     const incomeTax = incomeTaxSplit.ordinary * el('incomeTax');
     const capGainsTax = incomeTaxSplit.capGains * el('capGains');
-    const payrollTax = nominalGdp * 0.054 * el('payroll');
-    const otherTax = nominalGdp * 0.010;
-    const realizationRev = p.realizationOn ? nominalGdp * REALIZATION_GDP : 0;
+    const payrollTax = nominalGdp * (0.054 - (p.medicareFolded && p.healthSupplementOn ? HI_PAYROLL_GDP : 0)) * el('payroll');
+    const otherTax = nominalGdp * (0.010 - (p.inheritanceTaxOn ? ESTATE_GIFT_TAX_GDP : 0));
+    const inheritanceRev = p.inheritanceTaxOn ? nominalGdp * inheritanceGdpShare * el('capGains') : 0;
+    const ret = retirementYear(p, yr, retState, nomGrowth);
+    const retirementRev = nominalGdp * (ret.employerSS + ret.contribTax + ret.earningsTax - ret.lostWithdrawalTax + ret.slgSS) * el('incomeTax');
+    const realizationRev = p.realizationOn ? nominalGdp * realizationGdp(p) : 0;
     const publicOptionRev = p.healthSupplementOn ? 0 : nominalGdp * p.publicOptionRevenue * ramp(yr, 2, 6);
     // Healthcare Supplement. Converted wages and the state clawback are sized on the no-Accord
     // economy, so they sit outside the immigrant revenue adjustment below.
@@ -877,11 +1043,11 @@ function runFiscalSimulation(p, horizon = 35) {
     const healthContribution = hlth ? incomeTaxSplit.health * el('payroll') : 0;
     const convWages = hlth ? hlth.convertedWages : 0;
     const healthWageRev = hlth ? convWages * ((convertedRates.incomeTax + convertedRates.ssAboveCap) * el('incomeTax')
-      + (FICA_RATE * convertedRates.belowCapShare + p.healthContributionRate) * el('payroll')) : 0;
+      + ((p.medicareFolded ? SS_RATE : FICA_RATE) * convertedRates.belowCapShare + p.healthContributionRate) * el('payroll')) : 0;
     const healthClawback = hlth ? hlth.clawback : 0;
     const healthEmployerTransition = hlth ? hlth.employerTransition : 0;
-    const grossRev = vatGross + fatRev + lvtRev + carbonRev + stableTaxRev + payrollFix + capGainsTax
-      + incomeTax + payrollTax + otherTax + publicOptionRev + realizationRev + healthContribution;
+    const grossRev = vatGross + fatRev + lvtCash + carbonRev + stableTaxRev + payrollFix + capGainsTax
+      + incomeTax + payrollTax + otherTax + publicOptionRev + realizationRev + healthContribution + deferredIncomeTax + inheritanceRev + retirementRev;
     // Output added by immigrants is taxed at a lower average rate (CBO 2024).
     const immGdpShare = 1 - 1 / immLevel;
     const totalRev = grossRev * (1 - (1 - IMMIGRANT_REVENUE_FACTOR) * immGdpShare)
@@ -889,11 +1055,14 @@ function runFiscalSimulation(p, horizon = 35) {
 
     // ── Spending ──
     const cbo = cboFiscalShares(yr);
-    const baselineShare = cbo.noninterest - dissolvedProgramsFrac(yr) + p.spendingAdjustment - p.patentBuyoutNet
+    const baselineShare = cbo.noninterest - (p.keepReplacedPrograms ? 0 : dissolvedProgramsFrac(yr) * (1 - programsKeptShare(p, yr))) + p.spendingAdjustment - p.patentBuyoutNet
       - (p.healthSupplementOn ? 0 : p.rateSettingSavings * ramp(yr, 2, 6) + p.drugSavings * Math.min(1, yr / 5));
     // Accord-created GDP raises baseline spending at the elasticity, except GDP from added residents,
     // whose costs are counted per person below.
     const baseSpend = baselineShare * trendNomGdpBase * (1 + p.spendingElasticity * ((p.spendingElasticityAllGdp ? accordLevel : growthLevel) - 1));
+    // Medicare's part of the baseline (CBO net outlays), reported with the Health Fund as one health
+    // budget line; the dollars stay in baseSpend, so nothing is counted twice.
+    const medicareBaseline = medicareGdp(2025 + yr) * trendNomGdpBase * (1 + p.spendingElasticity * ((p.spendingElasticityAllGdp ? accordLevel : growthLevel) - 1));
     let healthEligible = 0, medicareWeighted = 0;
     arrivals.forEach((a, k) => {
       const years = yr - (k + 1);
@@ -908,7 +1077,7 @@ function runFiscalSimulation(p, horizon = 35) {
     // Social Security for added residents (decided 2026-11-29): baseline spending covers only the
     // native population, so their benefits are an outlay of their own. Each cohort's cost rises to the
     // average resident's over SS_IMMIGRANT_COST_LAG years since arrival; the trust fund uses the same weight.
-    const ssImmigrantShare = immigrants > 0 ? (immLevel - 1) * medicareWeighted / (immigrants * 1e6) : 0;
+    const ssImmigrantShare = immigrants > 0 ? (immLevelRaw - 1) * medicareWeighted / (immigrants * 1e6) : 0;
     const ssImmigrantSpend = interp(SS_COST_RATE, 2025 + yr) * TAXABLE_PAYROLL_GDP * potentialBase * priceLevel * growthLevel * ssImmigrantShare;
     const rampShare = p.prebateIndexHigh == null ? 0
       : Math.min(1, Math.max(0, (p.prebateIndexRampFrom - prevDebtGdp) / (p.prebateIndexRampFrom - p.prebateIndexFloor)));
@@ -929,7 +1098,7 @@ function runFiscalSimulation(p, horizon = 35) {
     const federalCarbonSpend = FEDERAL_CARBON_SHARE * (carbonRev + pollutionFeeRev);
     const healthcareAMCF = cashT * HEALTHCARE_RESERVE_SHARE; // spent on new health commitments
     const totalSpend = baseSpend + prebateSpend + childcareSpend + familyLeaveSpend + carbonDividendSpend + ceocSpend + zoningSpend
-      + immigrantServiceSpend + immigrantCapitalSpend + ssImmigrantSpend + federalCarbonSpend + (hlth ? hlth.netOutlays : 0)
+      + immigrantServiceSpend + immigrantCapitalSpend + ssImmigrantSpend + federalCarbonSpend + (hlth ? hlth.netOutlays : 0) + lvtBackfill + lvtBuildingCredit + lvtUnderwaterCover
       - (hlth && p.healthReserveToFund ? healthcareAMCF : 0);
 
     // ── Interest ──
@@ -940,6 +1109,7 @@ function runFiscalSimulation(p, horizon = 35) {
     const effectiveRate = Math.min(MAX_INTEREST_RATE, Math.max(0.005,
       p.baseInterestRate + p.interestReflexivity * (debtToGdp - p.reflexivityThreshold) / 100 - creditBp));
     const interest = debt * effectiveRate;
+    prevEffRate = effectiveRate;
     const totalOutlays = totalSpend + interest;
     // The fiscal-goal test and the brake measure interest against all revenue, the dedicated health
     // contribution included, since the Health Fund's spending is in outlays (decided 2026-10-30).
@@ -979,10 +1149,11 @@ function runFiscalSimulation(p, horizon = 35) {
     // (benefits rise 0.7 for 1 with covered earnings under the progressive formula; assumption).
     const convPayrollShare = convWages * convertedRates.belowCapShare / (TAXABLE_PAYROLL_GDP * trendNomGdpBase);
     const ssCost = interp(SS_COST_RATE, fy) * TAXABLE_PAYROLL_GDP * ssCostGdp
-      * (1 + 0.7 * convPayrollShare * Math.min(1, yr / SS_IMMIGRANT_COST_LAG));
+      * (1 + 0.7 * (convPayrollShare + (p.retirementReformOn ? EMPLOYER_CREDITED_PAYROLL_SHARE : 0)
+        + (p.slgCoverageOn ? NONCOVERED_SLG_PAYROLL_GDP * trendNomGdpBase / (TAXABLE_PAYROLL_GDP * trendNomGdpBase) * slgCoveredShare(yr) : 0)) * Math.min(1, yr / SS_IMMIGRANT_COST_LAG));
     if (ssTrustFund == null) ssTrustFund = SS_START_RATIO * ssCost;
     const ssIncome = interp(SS_INCOME_RATE, fy) * TAXABLE_PAYROLL_GDP * nominalGdp + payrollFix
-      + SS_RATE * convWages * convertedRates.belowCapShare;
+      + SS_RATE * convWages * convertedRates.belowCapShare + nominalGdp * (ret.employerSS + ret.slgSS);
     ssTrustFund = ssTrustFund * (1 + effectiveRate) + ssIncome - ssCost;
     if (ssDepletionYear == null && ssTrustFund < 0) ssDepletionYear = yr;
     const ssGeneralTransfer = p.ssBackstopOn ? Math.max(0, ssCost - ssTrustFund) : 0;
@@ -990,15 +1161,7 @@ function runFiscalSimulation(p, horizon = 35) {
     ssTrustFund += ssGeneralTransfer;
     const netSovPos = debt - tClaim;
 
-    // ── Current-law path ──
-    clTrend *= (1 + p.baseRealGdpGrowth);
-    clRealGdp *= (1 + p.baseRealGdpGrowth + (shock?.gdp ?? 0));
-    const clPotential = clTrend * (1 - scarLevel);
-    if (!inShockWindow) clRealGdp += (clPotential - clRealGdp) * rec.recovery;
-    clRealGdp = Math.min(clRealGdp, clPotential);
-    const clCycGap = Math.max(0, 1 - clRealGdp / clPotential);
-    clPriceLevel *= (1 + p.inflationRate);
-    const clNomGdp = clRealGdp * clPriceLevel;
+    // ── Current-law path (GDP computed above, before the VAT) ──
     const clRevDamping = CL_REV_MIX.reduce((a, m) => a + m.share * Math.max(0, 1 - (m.elasticity - 1) * clCycGap), 0);
     const clRev = clNomGdp * cbo.revenue * clRevDamping;
     const clDtG = clDebt / clNomGdp;
@@ -1020,7 +1183,7 @@ function runFiscalSimulation(p, horizon = 35) {
       year: yr,
       nominalGdp: T(nominalGdp), priceLevel: +priceLevel.toFixed(4), population: Math.round(pop),
       extraImmigrantsM: +immigrants.toFixed(2), admitRatePct: +(admitted / admitBase * 100).toFixed(2),
-      housingShortageM: +(housing.shortage / 1e6).toFixed(2), rentVsCurrentLawPct: +(housing.rentGap * 100).toFixed(1),
+      housingShortageM: +(housing.shortage / 1e6).toFixed(2), housingSurplusPctStock: +(-housing.shortage / housing.stock * 100).toFixed(2), buildingCostGapPct: +((housing.costGap ?? 0) * 100).toFixed(1), rentVsCurrentLawPct: +(housing.rentGap * 100).toFixed(1),
       nhcUnitsK: Math.round(housing.nhc / 1e3), nhcStockM: +(housing.nhcStock / 1e6).toFixed(1), nhcLandPayments: T(nhcLandPayments), privateExtraUnitsK: Math.round((housing.lvtUnits + housing.responseUnits) / 1e3), growthLevel: +growthLevel.toFixed(4), accordLevel: +accordLevel.toFixed(4),
       totalEV: T(totalEV), evGrowth: T(evGrowth), growthTax: T(growthTax),
       equityExcise: T(equityExcise), creditGenerated: T(creditGenerated), creditUsed: T(creditUsed), creditBalance: T(creditBalance),
@@ -1036,18 +1199,19 @@ function runFiscalSimulation(p, horizon = 35) {
       amcfCashFlow: T(amcfCashFlow), amcfDividends: T(amcfCashFlow), treasuryCash: T(cashT),
       healthcareAMCF: T(healthcareAMCF), ssGeneralTransfer: T(ssGeneralTransfer), ssTrustFund: T(ssTrustFund), ssIncome: T(ssIncome), ssCost: T(ssCost), ssTrustFundRatio: +(ssTrustFund / ssCost * 100).toFixed(0), debtReductionAMCF: T(debtReductionAMCF), discretionaryAMCF: T(discretionaryAMCF),
       unitSaleProceeds: T(unitSaleProceeds), citizenWithdrawals: T(withdrawals),
-      citizenUnitPurchases: T(citizenBuysW + citizenBuysT), treasuryUnitPurchases: T(treasuryBuysW), expiryBuyback: T(expiryBuyback),
+      ...(p.amcfAgeDrawdownOn ? { amcfDrawByAge: ageDraw.map(d => d / priceLevel), amcfBalByAge: ageBal.map(b => b / priceLevel) } : {}),
+      citizenUnitPurchases: T(citizenBuysW + citizenBuysT), citizenWithdrawalBuys: T(citizenBuysW), privateWithdrawalBuys: T(privateBuysW), treasuryRetireeBuys: T(treasuryFirst), treasuryUnitPurchases: T(treasuryBuysW), expiryBuyback: T(expiryBuyback),
       privateUnitPct: +((tClaim + cClaim + pClaim + eClaim) > 0 ? pClaim / (tClaim + cClaim + pClaim + eClaim) * 100 : 0).toFixed(1),
       solventBrakeActive,
       grantsTotal: T(citizenDeposit), grantsPerCapita: +grantPerCap.toFixed(0), budgetGrantCost: 0,
       floorSpend: T(floorSpend), prebateRealPerCapita: Math.round(p.prebatePerCapita * prebateRealMult), prebateIndexNow: +prebateIndexNow.toFixed(3),
       ceocSpend: T(ceocSpend), zoningSpend: T(zoningSpend), immigrantServiceSpend: T(immigrantServiceSpend), ssImmigrantSpend: T(ssImmigrantSpend), federalCarbonSpend: T(federalCarbonSpend), immigrantCapitalSpend: T(immigrantCapitalSpend), ceocUnits: T(ceocUnits), pseuUnits: T(pseuUnits),
-      vatGross: T(vatGross), fatRev: T(fatRev), lvtRev: T(lvtRev), carbonRev: T(carbonRev), stableTaxRev: T(stableTaxRev), pollutionFeeRev: T(pollutionFeeRev),
-      payrollFix: T(payrollFix), realizationRev: T(realizationRev), gdpPerCapIdx: +gdpPcIdx.toFixed(4), laborLevel: +laborLevel.toFixed(4), capGainsTax: T(capGainsTax), incomeTax: T(incomeTax), payrollTax: T(payrollTax),
-      otherTax: T(otherTax), publicOptionRev: T(publicOptionRev), totalRev: T(totalRev),
+      vatGross: T(vatGross), fatRev: T(fatRev), lvtRev: T(lvtRev), lvtOwnerOcc: T(lvtOwnerOcc), lvtNonRes: T(lvtNonRes), lvtBackfill: T(lvtBackfill), lvtBackfillOwner: T(lvtBackfillOwner), landLossOwner: T(landLossOwner), landLossNonRes: T(landLossNonRes), corpLandLoss0: T(corpLandLoss0), lvtBuildingCredit: T(lvtBuildingCredit), lvtCreditOwner: T(lvtCreditOwner), lvtCreditRental: T(lvtCreditRental), lvtCreditBusiness: T(lvtCreditBusiness), lvtDeferred: T(lvtDeferred), lvtDeferredUw: T(lvtDeferredUw), lvtUnderwaterCover: T(lvtUnderwaterCover), lvtLienCollected: T(lvtLienCollected), lvtLienStock: T(lienStock), lvtCash: T(lvtCash), carbonRev: T(carbonRev), stableTaxRev: T(stableTaxRev), pollutionFeeRev: T(pollutionFeeRev),
+      payrollFix: T(payrollFix), realizationRev: T(realizationRev), deferredIncomeTax: T(deferredIncomeTax), deferredBalance: T(deferredBalance), gdpPerCapIdx: +gdpPcIdx.toFixed(4), laborLevel: +laborLevel.toFixed(4), capGainsTax: T(capGainsTax), incomeTax: T(incomeTax), payrollTax: T(payrollTax),
+      otherTax: T(otherTax), inheritanceRev: T(inheritanceRev), retirementRev: T(retirementRev), retirementSS: T(nominalGdp * (ret.employerSS + ret.slgSS)), publicOptionRev: T(publicOptionRev), totalRev: T(totalRev),
       healthContribution: T(healthContribution), healthWageRev: T(healthWageRev), healthClawback: T(healthClawback),
       healthEmployerTransition: T(healthEmployerTransition), healthConvertedWages: T(convWages),
-      healthFundSpend: T(hlth?.fundSpend ?? 0), healthNetOutlays: T(hlth?.netOutlays ?? 0),
+      healthFundSpend: T(hlth?.fundSpend ?? 0), healthNetOutlays: T(hlth?.netOutlays ?? 0), healthMaSavings: T(hlth?.maSavings ?? 0), medicareBaseline: T(medicareBaseline), healthAllAges: T(medicareBaseline + (hlth?.netOutlays ?? 0)), baseSpendExMedicare: T(baseSpend - medicareBaseline),
       healthMedicareSavings: T(hlth?.medicareSavings ?? 0), healthPaymentSavings: T(hlth?.paymentSavings ?? 0),
       healthAdminSavings: T(hlth?.adminSavings ?? 0), healthDiscretionary: T(healthDiscretionary), healthImmigrantSpend: T(hlth?.immigrantSpend ?? 0),
       healthCapFactor: +(hlth?.capFactor ?? 1).toFixed(4),
@@ -1125,11 +1289,8 @@ export function realGrantSeries(params = BASE_PARAMS, horizon = 35) {
   return [[0, 0], ...rows.map(r => [r.year, Math.round(r.grantsPerCapita / r.priceLevel)])];
 }
 
-// Share of LVT revenue from non-residential land (rental, commercial, agricultural, vacant).
-const NONRES_LAND_SHARE = (() => {
-  const total = LAND_SECTORS.reduce((s, x) => s + x.p0, 0);
-  return LAND_SECTORS.filter(s => !s.exempt).reduce((s, x) => s + x.p0, 0) / total;
-})();
+// Land's share of house value (Davis, Larson, Oliner and Shui 2021).
+const RES_LAND_SHARE_OF_VALUE = 0.409;
 
 // Per-year series the household pages need, in Year-0 dollars: citizen deposits per person,
 // ownership paths for dilution, the revaluation factor, and the revenue lines that are
@@ -1137,7 +1298,7 @@ const NONRES_LAND_SHARE = (() => {
 export function householdFiscalSeries(params = BASE_PARAMS, horizon = 35) {
   const { rows } = runFiscalSimulation(params, horizon);
   const reval = params.revaluationOn ? 1 + params.revaluationPct : 1;
-  return [{ year: 0, grant: 0, fundOwn: 0, workerOwn: 0, reval: 1, nonResLvt: 0, stableTax: 0, payrollFix: 0, realization: 0, gdpPerCapIdx: 1, popScale: 1,
+  return [{ year: 0, grant: 0, fundOwn: 0, workerOwn: 0, reval: 1, nonResLvt: 0, ownerLvtNet: 0, ownerLandLoss: 0, nonResLandLoss: 0, ownerBuildingRelief: 0, rentalBuildingRelief: 0, businessBuildingRelief: 0, deferredShare: 0, lienPerDeferred: 0, stableTax: 0, payrollFix: 0, realization: 0, gdpPerCapIdx: 1, popScale: 1,
     wefAccrual: 0, profitShare: 0, wefPrice: 1, wefYield: 0, ceocOn: params.ceocOn, pseuMultiple: 0, rentGap: 0 },
     ...rows.map(r => ({
       year: r.year,
@@ -1145,7 +1306,21 @@ export function householdFiscalSeries(params = BASE_PARAMS, horizon = 35) {
       fundOwn: r.amcfOwnershipPct / 100,
       workerOwn: r.workerOwnershipPct / 100,
       reval,
-      nonResLvt: r.lvtRev * 1e12 * NONRES_LAND_SHARE / r.priceLevel,
+      // Non-owner-occupied LVT net of the local property tax its owners no longer pay on the lost land
+      // value (the federal backfill keeps localities whole), assigned by holdings.
+      nonResLvt: (r.lvtNonRes - (r.lvtBackfill - r.lvtBackfillOwner)) * 1e12 / r.priceLevel,
+      // Owner-occupied LVT net of the local tax saving, and the capitalized land losses, real, per
+      // Year-0 population (household layer distributes them by land per home and holdings).
+      ownerLvtNet: (r.lvtOwnerOcc - r.lvtBackfillOwner) * 1e12 / r.priceLevel / (r.population / params.startingPopulation),
+      ownerLandLoss: r.landLossOwner * 1e12 / r.priceLevel / (r.population / params.startingPopulation),
+      nonResLandLoss: r.landLossNonRes * 1e12 / r.priceLevel,
+      // Land-tax credit relief by sector (real; owner and renter per Year-0 population), and the
+      // deferral flows on owner-occupied LVT.
+      ownerBuildingRelief: r.lvtCreditOwner * 1e12 / r.priceLevel / (r.population / params.startingPopulation),
+      rentalBuildingRelief: r.lvtCreditRental * 1e12 / r.priceLevel / (r.population / params.startingPopulation),
+      businessBuildingRelief: r.lvtCreditBusiness * 1e12 / r.priceLevel,
+      deferredShare: r.lvtOwnerOcc > 0 ? (r.lvtDeferred - r.lvtDeferredUw) / r.lvtOwnerOcc : 0,
+      lienPerDeferred: r.lvtDeferred > 0 ? r.lvtLienStock / r.lvtDeferred : 0,
       stableTax: r.stableTaxRev * 1e12 / r.priceLevel,
       payrollFix: r.payrollFix * 1e12 / r.priceLevel,
       realization: r.realizationRev * 1e12 / r.priceLevel,
@@ -1159,5 +1334,6 @@ export function householdFiscalSeries(params = BASE_PARAMS, horizon = 35) {
       pseuMultiple: params.pseuOn ? params.pseuMultiple : 0,
       rentGap: r.rentVsCurrentLawPct / 100,
       prebateReal: r.prebateRealPerCapita,
+      retirement: (r.retirementRev ?? 0) * 1e12 / r.priceLevel,
     }))];
 }
