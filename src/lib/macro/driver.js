@@ -3,7 +3,7 @@
 // each pass takes its expectations (payouts, rates, ownership shares, current-law capital) from the
 // previous pass's path, the first from static rules. The final run uses the last pass's
 // expectations, so results for overlapping years do not depend on the requested horizon.
-// Deterministic; no randomness.
+// Deterministic; no randomness (shock draws, when selected, are fixed paths from shocks.js).
 import { expectationsFrom, MACRO_EXPECTATION_HORIZON } from '@/lib/macro/growth-core';
 
 export const MACRO_PASSES = 10;
@@ -16,14 +16,23 @@ const blend = (a, b) => {
   return typeof a === 'number' && typeof b === 'number' ? RELAX * a + (1 - RELAX) * b : a;
 };
 
-export function runWithMacroCore(p, horizon, run) {
+// Expectations from the deterministic passes. A shock draw (p.macroShockDraw) is left out of the
+// passes, so expectations and the TFP calibration are the central path's and the draw is not
+// foreseen; it enters only the final run.
+export function macroExpectations(p, horizon, run) {
+  const pd = { ...p, macroShockDraw: null };
   let exp = null, prev = null, change = null;
   for (let pass = 0; pass < (p.macroPasses ?? MACRO_PASSES); pass++) {
-    const res = run({ ...p, __macroExp: exp }, Math.max(MACRO_EXPECTATION_HORIZON, horizon));
+    const res = run({ ...pd, __macroExp: exp }, Math.max(MACRO_EXPECTATION_HORIZON, horizon));
     if (prev) change = Math.max(...res.rows.slice(0, 35).flatMap((r, i) => [Math.abs(r.debtToGdp - prev[i].debtToGdp), Math.abs(r.clDebtToGdp - prev[i].clDebtToGdp)]));
     prev = res.rows;
     exp = exp ? blend(expectationsFrom(res.macroState), exp) : expectationsFrom(res.macroState);
   }
+  return { exp, change };
+}
+
+export function runWithMacroCore(p, horizon, run) {
+  const { exp, change } = macroExpectations(p, horizon, run);
   const out = run({ ...p, __macroExp: exp }, horizon);
   // Convergence: largest change in debt/GDP (either path, Years 1-35) between the last two passes.
   out.macro = { passes: p.macroPasses ?? MACRO_PASSES, lastPassMaxDebtChangePts: change, equityPremium: exp.erp };

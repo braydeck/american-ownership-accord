@@ -1,0 +1,390 @@
+{
+  "generated": "2026-12-07",
+  "params": "BASE_PARAMS with macroCoreOn: true (site defaults, CBO-consistent world rate, 2 bp debt effect)",
+  "draws": {
+    "count": 1000,
+    "years": 75,
+    "seed": 42,
+    "prng": "src/lib/prng.js makeRng (LCG)",
+    "method": "stationary bootstrap (Politis and Romano 1994), joint years for all four series, series demeaned to 1950-2025 means",
+    "blockLengthMethod": "Politis and White (2004) automatic selection with the Patton, Politis and White (2009) correction, per series (matches the Python arch package optimal_block_length to 6 decimals); joint mean block length = the largest of the four [U: combining rule]",
+    "jointMeanBlockLength": 9.94,
+    "indicesSha256": "c846e867c5bd1c80b65f933be7f1a99114e06cb1c95efee2ca59bcc3865f0b8b",
+    "reproducibleFromSeed": true,
+    "sameDrawRunTwiceIdentical": true
+  },
+  "deterministicUnchanged": {
+    "shockFreeFinalRunMatchesDefault": true,
+    "nullDrawMatchesDefault": true,
+    "note": "scripts/measures/check-core-on.mjs compares every row field to the 78c17ad snapshot; scripts/measures/check-switch-off.mjs covers the core off"
+  },
+  "drawCheck": {
+    "series": {
+      "realGdpGrowth": {
+        "historyMean1950_2025": 0.0318,
+        "historyDemeanedMean": 0,
+        "drawMean": 0,
+        "historySd": 0.023,
+        "drawSd": 0.0228,
+        "historyLag1": 0.1577,
+        "drawLag1": 0.1274,
+        "blockLength": {
+          "b": 1.6,
+          "bUncapped": 1.6,
+          "bandwidthM": 2,
+          "mHat": 1,
+          "cap": 26
+        }
+      },
+      "realRateFederal": {
+        "historyMean1950_2025": 0.0163,
+        "historyDemeanedMean": 0,
+        "drawMean": -0.0004,
+        "historySd": 0.0244,
+        "drawSd": 0.0241,
+        "historyLag1": 0.8234,
+        "drawLag1": 0.7264,
+        "blockLength": {
+          "b": 9.94,
+          "bUncapped": 9.94,
+          "bandwidthM": 14,
+          "mHat": 7,
+          "cap": 26
+        }
+      },
+      "realEquityReturn": {
+        "historyMean1950_2025": 0.0959,
+        "historyDemeanedMean": 0,
+        "drawMean": -0.0003,
+        "historySd": 0.1692,
+        "drawSd": 0.1679,
+        "historyLag1": -0.0551,
+        "drawLag1": -0.0447,
+        "blockLength": {
+          "b": 1.04,
+          "bUncapped": 1.04,
+          "bandwidthM": 2,
+          "mHat": 1,
+          "cap": 26
+        }
+      },
+      "inflation": {
+        "historyMean1950_2025": 0.0319,
+        "historyDemeanedMean": 0,
+        "drawMean": -0.0002,
+        "historySd": 0.0221,
+        "drawSd": 0.0219,
+        "historyLag1": 0.7758,
+        "drawLag1": 0.6926,
+        "blockLength": {
+          "b": 9.66,
+          "bUncapped": 9.66,
+          "bandwidthM": 14,
+          "mHat": 7,
+          "cap": 26
+        }
+      }
+    },
+    "correlations": [
+      {
+        "pair": "realGdpGrowth x realRateFederal",
+        "history": 0.09,
+        "draws": 0.087
+      },
+      {
+        "pair": "realGdpGrowth x realEquityReturn",
+        "history": -0.0018,
+        "draws": 0
+      },
+      {
+        "pair": "realGdpGrowth x inflation",
+        "history": -0.0849,
+        "draws": -0.0842
+      },
+      {
+        "pair": "realRateFederal x realEquityReturn",
+        "history": 0.1323,
+        "draws": 0.1318
+      },
+      {
+        "pair": "realRateFederal x inflation",
+        "history": -0.4445,
+        "draws": -0.4457
+      },
+      {
+        "pair": "realEquityReturn x inflation",
+        "history": -0.274,
+        "draws": -0.2748
+      }
+    ]
+  },
+  "runs": {
+    "completed": 999,
+    "failures": [
+      {
+        "draw": 599,
+        "firstNonFiniteYear": 4,
+        "historicalYearsDrawn1to5": [
+          1973,
+          1974,
+          2008,
+          2005,
+          1979
+        ]
+      }
+    ],
+    "note": "statistics below are over completed draws; a failed draw is one whose run turns non-finite"
+  },
+  "mapping": {
+    "realGdpGrowth": {
+      "historySd1950_2025": 0.023,
+      "historyMean1950_2025": 0.0318,
+      "years": "1-75",
+      "accord": {
+        "pooledSd": 0.0383,
+        "meanWithinDrawSd": 0.0363,
+        "sdOfDeviationFromDeterministic": 0.0319,
+        "deterministicPathSd": 0.0183,
+        "pooledMean": 0.0384
+      },
+      "currentLaw": {
+        "pooledSd": 0.0322,
+        "meanWithinDrawSd": 0.0306,
+        "sdOfDeviationFromDeterministic": 0.0323,
+        "deterministicPathSd": 0.0018,
+        "pooledMean": 0.0207
+      }
+    },
+    "realEquityReturn": {
+      "historySd1950_2025": 0.1692,
+      "historyMean1950_2025": 0.0959,
+      "definition": "nonfinancial corporate equity, (V_t + payouts_t) / V_{t-1} deflated by the year's inflation, Years 2-75",
+      "accord": {
+        "pooledSd": 0.8622,
+        "meanWithinDrawSd": 0.5908,
+        "sdOfDeviationFromDeterministic": 0.8609,
+        "deterministicPathSd": 0.018,
+        "pooledMean": 0.2152
+      },
+      "currentLaw": {
+        "pooledSd": 0.5614,
+        "meanWithinDrawSd": 0.4579,
+        "sdOfDeviationFromDeterministic": 0.5586,
+        "deterministicPathSd": 0.0256,
+        "pooledMean": 0.1928
+      },
+      "drawsWithEquityAtFloor": {
+        "note": "nonfinancial equity at its floor of 1% of replacement cost (q x replacement cost below NFC debt) in some year",
+        "years1_35": {
+          "accord": 0.006,
+          "currentLaw": 0.006
+        },
+        "years1_75": {
+          "accord": 0.039,
+          "currentLaw": 0.01
+        }
+      }
+    },
+    "rateClamp": {
+      "floorNominal": 0.005,
+      "ceilingNominal": 0.1,
+      "shareOfDrawYearsBinding": {
+        "accord": {
+          "floor": 0.109,
+          "ceiling": 0.1307
+        },
+        "currentLaw": {
+          "floor": 0.0372,
+          "ceiling": 0.2727
+        }
+      },
+      "shareOfDrawsBindingAnyYear": {
+        "years1_35": {
+          "accord": 0.6446,
+          "currentLaw": 0.6767,
+          "eitherPath": 0.6947,
+          "floorEitherPath": 0.4444,
+          "ceilingEitherPath": 0.2723
+        },
+        "years1_75": {
+          "accord": 0.959,
+          "currentLaw": 0.969,
+          "eitherPath": 0.994,
+          "floorEitherPath": 0.8308,
+          "ceilingEitherPath": 0.6026
+        }
+      },
+      "deterministicYearsBinding": {
+        "accord": 0,
+        "currentLaw": 13,
+        "currentLawYears": [
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75
+        ]
+      }
+    }
+  },
+  "debtHeldByPublicPctGdp": {
+    "note": "engine debtToGdp: federal debt held by the public over GDP, end of year (unrounded levels.debtGdpEnd x 100); gross debt including intragovernmental holdings is not in the engine",
+    "accord": {
+      "year10": {
+        "p10": 91.95,
+        "p50": 120.6,
+        "p90": 174.8,
+        "meanOfDraws": 128.62,
+        "deterministic": 126.32
+      },
+      "year35": {
+        "p10": 77.23,
+        "p50": 156.48,
+        "p90": 698.53,
+        "meanOfDraws": 282.58,
+        "deterministic": 155.27
+      }
+    },
+    "currentLaw": {
+      "year10": {
+        "p10": 87.15,
+        "p50": 111.56,
+        "p90": 166.45,
+        "meanOfDraws": 120.23,
+        "deterministic": 116.76
+      },
+      "year35": {
+        "p10": 88.41,
+        "p50": 188.11,
+        "p90": 858.13,
+        "meanOfDraws": 350.38,
+        "deterministic": 184.97
+      }
+    },
+    "accordBelowCurrentLawYear35Share": 0.8959
+  },
+  "channelDiagnostics": {
+    "note": "each channel alone (macroShockChannels), same draws",
+    "g": {
+      "failures": 0,
+      "realGdpGrowthSd": {
+        "accord": 0.0338,
+        "currentLaw": 0.03
+      },
+      "realEquityReturnSd": {
+        "accord": 0.1132,
+        "currentLaw": 0.0858
+      },
+      "debtYear35": {
+        "accord": {
+          "p10": 97.47,
+          "p50": 161.58,
+          "p90": 334.15
+        },
+        "currentLaw": {
+          "p10": 129.49,
+          "p50": 190.64,
+          "p90": 324.22
+        }
+      },
+      "drawsWithRateClampYears1_35": 0.051,
+      "drawsWithEquityAtFloorYears1_35": {
+        "accord": 0,
+        "currentLaw": 0
+      }
+    },
+    "r": {
+      "failures": 0,
+      "realGdpGrowthSd": {
+        "accord": 0.0277,
+        "currentLaw": 0.0217
+      },
+      "realEquityReturnSd": {
+        "accord": 0.2137,
+        "currentLaw": 0.1944
+      },
+      "debtYear35": {
+        "accord": {
+          "p10": 94.82,
+          "p50": 145.87,
+          "p90": 540.98
+        },
+        "currentLaw": {
+          "p10": 105.37,
+          "p50": 175.45,
+          "p90": 713.26
+        }
+      },
+      "drawsWithRateClampYears1_35": 0.888,
+      "drawsWithEquityAtFloorYears1_35": {
+        "accord": 0,
+        "currentLaw": 0
+      }
+    },
+    "e": {
+      "failures": 0,
+      "realGdpGrowthSd": {
+        "accord": 0.0177,
+        "currentLaw": 0.0018
+      },
+      "realEquityReturnSd": {
+        "accord": 0.317,
+        "currentLaw": 0.3076
+      },
+      "debtYear35": {
+        "accord": {
+          "p10": 129.69,
+          "p50": 144.08,
+          "p90": 167.73
+        },
+        "currentLaw": {
+          "p10": 184.97,
+          "p50": 184.97,
+          "p90": 184.97
+        }
+      },
+      "drawsWithRateClampYears1_35": 0,
+      "drawsWithEquityAtFloorYears1_35": {
+        "accord": 0,
+        "currentLaw": 0
+      }
+    },
+    "pi": {
+      "failures": 0,
+      "realGdpGrowthSd": {
+        "accord": 0.0179,
+        "currentLaw": 0.0118
+      },
+      "realEquityReturnSd": {
+        "accord": 0.0293,
+        "currentLaw": 0.0732
+      },
+      "debtYear35": {
+        "accord": {
+          "p10": 138.4,
+          "p50": 156.64,
+          "p90": 166.03
+        },
+        "currentLaw": {
+          "p10": 180.32,
+          "p50": 182.59,
+          "p90": 184.23
+        }
+      },
+      "drawsWithRateClampYears1_35": 0.561,
+      "drawsWithEquityAtFloorYears1_35": {
+        "accord": 0,
+        "currentLaw": 0
+      }
+    }
+  },
+  "runSeconds": 333.601
+}

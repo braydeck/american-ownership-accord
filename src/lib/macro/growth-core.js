@@ -38,10 +38,25 @@
 // FOREIGN_EQUITY_SHARE of after-tax corporate profits, diluted by the public fund and worker
 // trusts) plus this year's Treasury rate on net foreign liabilities above their Year-0 ratio to GDP
 // [U: marginal liabilities earn the US rate].
+// Shocks (piece 4, params.macroShockDraw; shocks.js): with a draw index, the draw's deviations from
+// the 1950-2025 means enter both paths (Claude's calls, DECISIONS 2026-12-07, piece 4):
+//   growth: a productivity shock. TFP's level is multiplied by (1 + g) each year and the change
+//     persists, so in-year GDP moves by the draw with capital predetermined; the capital target
+//     moves with TFP, and capital closes the gap through the user-cost mechanism above. Expected
+//     TFP growth (capital's forward term) stays on the deterministic path.
+//   rate: added to the world real rate in the closure (interest-rate.js); the debt effect is on top.
+//   equity: a shock to ln q beyond its fundamental driver, ln(1 + e), reverting at q's speed
+//     (valuation.js), so it moves the market value of every pool, the Treasury tranche, citizen
+//     units and worker trusts included.
+//   inflation: added to the engine's inflation path (yearInflation), which sets the price level and
+//     the nominal Treasury rate.
+// Expectations (payouts, rates, ownership shares, the TFP calibration) come from the deterministic
+// passes (driver.js): the draws are not foreseen.
 import * as I from '@/lib/macro/inputs';
 import { closureRate, userCost, worldRealRate } from '@/lib/macro/interest-rate';
 import { qDriver, repealIncrease, privateShareOfValue } from '@/lib/macro/valuation';
 import { cboEcon } from '@/lib/cbo-baseline';
+import { shockPath } from '@/lib/macro/shocks';
 
 const ALPHA = I.CAPITAL_ELASTICITY, DELTA = I.DEPRECIATION_RATE;
 const PSI_N = I.NFC_CAPITAL_SHARE;
@@ -92,15 +107,35 @@ export function initMacro(p, exp) {
   const x0 = qDriver(ALPHA * Y0 / K0, r0 + erp), b0 = Math.log(1 + repealIncrease(p));
   const path = b => ({ K: K1, Lprev: L0, debtPrev: debt0, rRealPrev: r0, sPrev: 0, nfl: n0 * Y0, yPrevNom: Y0,
     beta: 0, xPrev: x0, b, excessDebt: 0,
-    out: { K: [K0], D: [0], Dnr: [0], rReal: [r0], s: [0], V: [], EV: [], q: [], nfp: [], ni: [], nfl: [n0] } });
+    eqShock: 0,
+    out: { K: [K0], D: [0], Dnr: [0], rReal: [r0], s: [0], V: [], EV: [], q: [], nfp: [], ni: [], nfl: [n0], Vn: [], Pl: [], VnFloor: [] } });
+  // Shock draw: TFP multiplier z[t] (z[0] = 1), held at its Year-SHOCK_YEARS level after the draw ends.
+  // p.macroShockChannels (diagnostics only; null = all): subset of 'g', 'r', 'e', 'pi' to apply.
+  let shock = null;
+  if (p.macroShockDraw != null) {
+    const d = shockPath(p.macroShockDraw), z = [1];
+    for (const k of ['g', 'r', 'e', 'pi']) if (p.macroShockChannels && !p.macroShockChannels.includes(k)) d[k] = d[k].map(() => 0);
+    for (let t = 1; t <= d.g.length; t++) z[t] = z[t - 1] * (1 + d.g[t - 1]);
+    shock = { ...d, z, index: p.macroShockDraw };
+  }
   // o: other domestic investment net of other saving, share of GDP (set in savingYear).
   return { p, exp, Y0, L0, K0, K1, A0, tfp, yTarget, nfcEq0, finEq0, passEq0, erp, r0, n0, d0: p.startingDebt / Y0,
     debt0, rc0, q0, x0, b0, deficitRef: I.FEDERAL_DEFICIT_FY2025 / Y0,
-    crowding: p.macroDeficitCrowding ?? I.DEFICIT_CROWDING,
+    crowding: p.macroDeficitCrowding ?? I.DEFICIT_CROWDING, shock,
     lnc: null, X: fz?.X ?? null, nfpOther: null, o: fz?.o ?? null, A: path(b0), C: path(0) };
 }
 
-const tfpAt = (M, yr) => M.tfp[Math.min(M.tfp.length - 1, yr)];
+const tfpDet = (M, yr) => M.tfp[Math.min(M.tfp.length - 1, yr)];
+const tfpAt = (M, yr) => M.shock ? tfpDet(M, yr) * M.shock.z[Math.min(M.shock.z.length - 1, yr)] : tfpDet(M, yr);
+// Year yr's shock deviations (zero after the draw ends), or null without a draw.
+export function shockAt(M, yr) {
+  const s = M.shock;
+  if (!s) return null;
+  const i = yr - 1, ok = i >= 0 && i < s.g.length;
+  return { g: ok ? s.g[i] : 0, real: ok ? s.r[i] : 0, equity: ok ? s.e[i] : 0, inflation: ok ? s.pi[i] : 0 };
+}
+// Inflation in year yr: the engine's path plus the draw's deviation.
+export const yearInflation = (M, yr) => M.shock ? M.p.inflationRate + shockAt(M, yr).inflation : M.p.inflationRate;
 
 // Current-law potential output in year yr (real, Year-0 dollars).
 export function outputCL(M, yr, nativePop) {
@@ -122,7 +157,7 @@ export function corporateYear(M, key, yr, q) {
   }
   // This year's Treasury rate, from federal debt at the start of the year.
   const debtGdp = q.federalDebt / S.yPrevNom;
-  const rate = closureRate(p, yr, debtGdp, M.d0);
+  const rate = closureRate(p, yr, debtGdp, M.d0, shockAt(M, yr));
   S.rateNow = { ...rate, debtGdp };
   const rE = rate.real + M.erp;
   const omega = key === 'A' ? dilutionWedge(S.sPrev, q.sExpPath, yr, rE) : 0;
@@ -132,7 +167,7 @@ export function corporateYear(M, key, yr, q) {
   const kUc = Math.exp(M.lnc + (Math.log(tfpAt(M, yr)) - Math.log(uc)) / (1 - ALPHA) + Math.log(q.labor));
   const lnTarget = Math.log(Math.max(0.1 * kUc, kUc - M.crowding * S.excessDebt));
   const gap = lnTarget - Math.log(S.K);
-  const expGrowth = Math.log(tfpAt(M, yr + 1) / tfpAt(M, yr)) / (1 - ALPHA) + Math.log(q.labor / S.Lprev);
+  const expGrowth = Math.log(tfpDet(M, yr + 1) / tfpDet(M, yr)) / (1 - ALPHA) + Math.log(q.labor / S.Lprev);
   const Pl = q.priceLevel, Ynom = q.realGdp * Pl;
   // Gross investment cannot be negative.
   const Knext = Math.max((1 - DELTA) * S.K, S.K * Math.exp(expGrowth + (p.macroAdjustmentSpeed ?? I.CAPITAL_ADJUSTMENT_SPEED) * gap));
@@ -179,12 +214,15 @@ export function valuesYear(M, key, yr, c, lvtFactor = 1) {
   S.beta = (1 - theta) * S.beta + Math.log(x / S.xPrev); S.xPrev = x;
   if ((p.macroQRepealPath ?? 'decay') === 'decay') S.b *= 1 - theta;
   const rc = M.rc0 * c.Knext / M.K1 * c.priceLevel;
-  const q = M.q0 * Math.exp(S.beta + S.b), qNr = M.q0 * Math.exp(S.beta);
+  if (M.shock) S.eqShock = (1 - theta) * S.eqShock + Math.log(1 + shockAt(M, yr).equity);
+  const q = M.shock ? M.q0 * Math.exp(S.beta + S.b + S.eqShock) : M.q0 * Math.exp(S.beta + S.b);
+  const qNr = M.shock ? M.q0 * Math.exp(S.beta + S.eqShock) : M.q0 * Math.exp(S.beta);
   const vN = Math.max(0.01 * rc, q * rc - c.nfcDebt), vNr = Math.max(0.01 * rc, qNr * rc - c.nfcDebt);
   const nfc = vN * lvtFactor, fin = vN * lvtFactor * M.finEq0 / M.nfcEq0, pass = vNr * M.passEq0 / M.nfcEq0;
   const equity = nfc + fin + pass;
   const ev = equity + c.nfcDebt;
-  S.out.V[yr] = equity; S.out.EV[yr] = ev; S.out.q[yr] = q;
+  S.out.V[yr] = equity; S.out.EV[yr] = ev; S.out.q[yr] = q; S.out.Vn[yr] = nfc; S.out.Pl[yr] = c.priceLevel;
+  S.out.VnFloor[yr] = q * rc - c.nfcDebt < 0.01 * rc;
   return { nfc, fin, pass, equity, ev, q, x, replacementCost: rc, yield: c.payouts / vN, lam: equity / ev };
 }
 

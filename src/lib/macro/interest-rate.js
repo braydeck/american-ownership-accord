@@ -50,8 +50,17 @@ export function worldRealRate(p, yr) {
 }
 
 // debtGdp, debtGdp0: federal debt held by the public over GDP at the start of the year and at Year 0.
-export function closureRate(p, yr, debtGdp, debtGdp0) {
+// shock (growth-core.js shockAt; null without a draw): the draw's real-rate deviation is added to the
+// world real rate and its inflation deviation to the engine's inflation.
+export function closureRate(p, yr, debtGdp, debtGdp0, shock = null) {
   const world = worldRealRate(p, yr), debtTerm = debtRateSlope(p) * (debtGdp - debtGdp0);
+  if (shock) {
+    const infl = p.inflationRate + shock.inflation;
+    const unclampedS = world + shock.real + debtTerm + infl;
+    const nominalS = Math.min(RATE_CEILING, Math.max(RATE_FLOOR, unclampedS));
+    return { nominal: nominalS, real: nominalS - infl,
+      terms: { worldReal: world, worldRealShock: shock.real, debtTerm, inflation: infl, clamp: nominalS - unclampedS } };
+  }
   const unclamped = world + debtTerm + p.inflationRate;
   const nominal = Math.min(RATE_CEILING, Math.max(RATE_FLOOR, unclamped));
   return { nominal, real: nominal - p.inflationRate,

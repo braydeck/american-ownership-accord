@@ -24,7 +24,7 @@ export function ssBenefitPhase(yr) {
 import { STABLE_RENT_FRAC, pollutionFeeReal } from '@/lib/rent-taxes';
 import { HOUSING_DEFAULTS, stepHousing, initialHousingState, CL_COMPLETIONS_0 } from '@/lib/housing';
 import { cboFiscalShares, CBO_REV_MIX_2026 } from '@/lib/cbo-baseline';
-import { initMacro, outputCL, outputAccord, corporateYear, valuesYear, valuesYear0, rateYear, savingYear, nationalIncomeYear, recordShare } from '@/lib/macro/growth-core';
+import { initMacro, outputCL, outputAccord, corporateYear, valuesYear, valuesYear0, rateYear, savingYear, nationalIncomeYear, recordShare, yearInflation } from '@/lib/macro/growth-core';
 import { runWithMacroCore } from '@/lib/macro/driver';
 import { FEDERAL_CORP_TAX_RATE, GROWTH_TAX_CAPITAL_SHARE } from '@/lib/macro/inputs';
 import { HEALTH_DEFAULTS, healthExemptFor, healthFiscalYear, medicareGdp, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler } from '@/lib/health';
@@ -232,6 +232,8 @@ const BASE_PARAMS = {
   macroDeficitCrowding:   null,      // direct crowding of the capital target per dollar of cumulated added borrowing; null: DEFICIT_CROWDING
   macroDebtRateBp:        null,      // bp of Treasury rate per point of debt/GDP above Year 0; null: DEBT_RATE_BP.central (2)
   macroEquityTarget:      'avg2015_2025', // Year-0 Z.1 nonfinancial equity: 2015-2025 average or 'q3_2025'
+  macroShockDraw:         null,      // shock draw index 0-999 (src/lib/macro/shocks.js, BUILD-BRIEF piece 4), applied to both paths; null: the deterministic run. Needs macroCoreOn
+  macroShockChannels:     null,      // diagnostics: subset of the draw's channels to apply ('g' growth, 'r' rate, 'e' equity, 'pi' inflation); null: all four
 };
 
 // Economic-assumption scenarios (canonical §11.0). Policy parameters are unchanged; only the
@@ -592,6 +594,7 @@ function citizenFloorPerCap(p, priceLevel) {
 
 // horizon: years to project. 35 is the default for the fiscal pages; lifetime pages run 60–100.
 function runFiscalSimulation(p, horizon = 35) {
+  if (p.macroShockDraw != null && !p.macroCoreOn) throw new Error('macroShockDraw needs macroCoreOn');
   if (p.macroCoreOn && p.__macroExp === undefined) return runWithMacroCore(p, horizon, runFiscalSimulation);
   const M = p.macroCoreOn ? initMacro(p, p.__macroExp) : null;
   const rows = [];
@@ -725,7 +728,9 @@ function runFiscalSimulation(p, horizon = 35) {
     const accordLevel = M ? macroYa / macroYcl : engineGrowthLevel * immLevel;
     const growthLevel = M ? accordLevel / immLevel : engineGrowthLevel;
     const realGdp = realGdpBase * accordLevel;
-    priceLevel *= (1 + p.inflationRate);
+    // Macro core with a shock draw: the engine's inflation plus the draw's deviation (both paths).
+    const inflNow = M ? yearInflation(M, yr) : p.inflationRate;
+    priceLevel *= (1 + inflNow);
     const nominalGdp = realGdp * priceLevel;
     const trendNomGdpBase = trendBase * priceLevel; // rigid commitments are sized off the trend
     const pop = nativePop + immigrants * 1e6;
@@ -742,7 +747,7 @@ function runFiscalSimulation(p, horizon = 35) {
     if (!inShockWindow) clRealGdp += (clPotential - clRealGdp) * rec.recovery;
     clRealGdp = Math.min(clRealGdp, clPotential);
     const clCycGap = Math.max(0, 1 - clRealGdp / clPotential);
-    clPriceLevel *= (1 + p.inflationRate);
+    clPriceLevel *= (1 + inflNow);
     const clNomGdp = clRealGdp * clPriceLevel;
 
     // Macro core: investment, payouts and values for both paths; the Accord's pools grow with
@@ -1286,7 +1291,7 @@ function runFiscalSimulation(p, horizon = 35) {
       macroRow.macro.saving = { accord: flows(sa, nominalGdp), currentLaw: flows(sv, clNomGdp) };
       Object.assign(macroRow.macro.levels, { savingFlows: sa, clSavingFlows: sv, debtGdpEnd: debt / nominalGdp, clDebtGdpEnd: clDebt / clNomGdp,
         rate: effectiveRate, clRate, rateTerms: macroRate.terms, clRateTerms: macroClRate.terms,
-        clRevGdp: clRev / clNomGdp, clNoninterestGdp: (clDeficit - clInterest + clRev) / clNomGdp, clRealGrowth: clNomGdp / clNomGdpPrev / (1 + p.inflationRate) - 1,
+        clRevGdp: clRev / clNomGdp, clNoninterestGdp: (clDeficit - clInterest + clRev) / clNomGdp, clRealGrowth: clNomGdp / clNomGdpPrev / (1 + inflNow) - 1,
         debtGdpStart: macroRate.debtGdp, clDebtGdpStart: macroClRate.debtGdp });
       // Debt dynamics: primary balance = interest less the change in debt (Treasury-tranche cash and
       // unit sales that retire debt included); nominal GDP growth.

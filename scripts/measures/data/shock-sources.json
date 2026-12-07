@@ -1,0 +1,35 @@
+{
+  "fetched": "2026-12-07",
+  "files": {
+    "GDPCA.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPCA",
+      "label": "BEA NIPA 1.1.6: real GDP, annual (chained $B)"
+    },
+    "A191RD3A086NBEA.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A191RD3A086NBEA",
+      "label": "BEA NIPA 1.1.9: GDP implicit price deflator, annual (2017=100)"
+    },
+    "GDPDEF.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPDEF",
+      "label": "BEA NIPA 1.1.9: GDP implicit price deflator, quarterly, seasonally adjusted (2017=100)"
+    },
+    "hist03z1_fy2027.xlsx": {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/04/hist03z1_fy2027.xlsx",
+      "label": "OMB, Budget of the U.S. Government FY2027, Historical Tables, Table 3.1: outlays by superfunction and function (net interest), $M, fiscal years 1940-2031",
+      "bytes": 40892,
+      "sha256": "47864b5078698919c3237038ad7296fb7aeb62f6942c3d8acccf98ad0a7122f7"
+    },
+    "hist07z1_fy2027.xlsx": {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/04/hist07z1_fy2027.xlsx",
+      "label": "OMB, Budget of the U.S. Government FY2027, Historical Tables, Table 7.1: federal debt at the end of year (held by the public), $M, fiscal years 1940-2031",
+      "bytes": 17295,
+      "sha256": "c3cfce645fe7e4eb9beeb46a970e2b0b30301f02f03f3e5461e9950538641ff9"
+    },
+    "histretSP.xls": {
+      "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/histretSP.xls",
+      "label": "Aswath Damodaran (NYU Stern), Historical Returns on Stocks, Bonds and Bills: 1928-2025, sheet \"Returns by year\", S&P 500 (includes dividends)",
+      "bytes": 527872,
+      "sha256": "28b8110916a15a4dcc11c87c6422510704608ddedcdfa67a1298abdc22e49c69"
+    }
+  }
+}
