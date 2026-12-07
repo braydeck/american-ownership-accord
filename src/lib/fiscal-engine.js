@@ -233,7 +233,6 @@ const BASE_PARAMS = {
   macroDebtRateBp:        null,      // bp of Treasury rate per point of debt/GDP above Year 0; null: DEBT_RATE_BP.central (2)
   macroEquityTarget:      'avg2015_2025', // Year-0 Z.1 nonfinancial equity: 2015-2025 average or 'q3_2025'
   macroShockDraw:         null,      // shock draw index 0-999 (src/lib/macro/shocks.js, BUILD-BRIEF piece 4), applied to both paths; null: the deterministic run. Needs macroCoreOn
-  macroShockChannels:     null,      // diagnostics: subset of the draw's channels to apply ('g' growth, 'r' rate, 'e' equity, 'pi' inflation); null: all four
 };
 
 // Economic-assumption scenarios (canonical §11.0). Policy parameters are unchanged; only the
@@ -733,6 +732,11 @@ function runFiscalSimulation(p, horizon = 35) {
     priceLevel *= (1 + inflNow);
     const nominalGdp = realGdp * priceLevel;
     const trendNomGdpBase = trendBase * priceLevel; // rigid commitments are sized off the trend
+    // With a shock draw, rigid spending follows the central (unshocked) real path, moved only by the
+    // drawn price level; revenue follows the shocked economy (theory-session call, 2026-12-07).
+    const rigidTrend = M?.shock ? M.shock.central.trend[yr] : trendBase;
+    const rigidNomGdp = M?.shock ? rigidTrend * priceLevel : trendNomGdpBase;
+    const rigidPotential = M?.shock ? rigidTrend * (1 - scarLevel) : potentialBase;
     const pop = nativePop + immigrants * 1e6;
     const popScale = pop / p.startingPopulation;
     const gdpPcIdx = (realGdp / pop) / (p.startingGdp / p.startingPopulation);
@@ -1103,6 +1107,10 @@ function runFiscalSimulation(p, horizon = 35) {
     const hlth = p.healthSupplementOn
       ? healthFiscalYear({ yr, p, trendNomGdp: trendNomGdpBase,
         immigrantsUnder65: arrivals.reduce((t, a, k) => t + a * IMMIGRANT_HEALTH_WEIGHT[Math.min(100, yr - (k + 1))], 0) }) : null;
+    // Health spending on the rigid path; converted wages, the employer transition and the state
+    // payment (revenue) stay on the trend above.
+    const hlthSpend = hlth && M?.shock ? healthFiscalYear({ yr, p, trendNomGdp: rigidNomGdp,
+      immigrantsUnder65: arrivals.reduce((t, a, k) => t + a * IMMIGRANT_HEALTH_WEIGHT[Math.min(100, yr - (k + 1))], 0) }) : hlth;
     const healthContribution = hlth ? incomeTaxSplit.health * el('payroll') : 0;
     const convWages = hlth ? hlth.convertedWages : 0;
     const healthWageRev = hlth ? convWages * ((convertedRates.incomeTax + convertedRates.ssAboveCap) * el('incomeTax')
@@ -1122,10 +1130,10 @@ function runFiscalSimulation(p, horizon = 35) {
       - (p.healthSupplementOn ? 0 : p.rateSettingSavings * ramp(yr, 2, 6) + p.drugSavings * Math.min(1, yr / 5));
     // Accord-created GDP raises baseline spending at the elasticity, except GDP from added residents,
     // whose costs are counted per person below.
-    const baseSpend = baselineShare * trendNomGdpBase * (1 + p.spendingElasticity * ((p.spendingElasticityAllGdp ? accordLevel : growthLevel) - 1));
+    const baseSpend = baselineShare * rigidNomGdp * (1 + p.spendingElasticity * ((p.spendingElasticityAllGdp ? accordLevel : growthLevel) - 1));
     // Medicare's part of the baseline (CBO net outlays), reported with the Health Fund as one health
     // budget line; the dollars stay in baseSpend, so nothing is counted twice.
-    const medicareBaseline = medicareGdp(2025 + yr) * trendNomGdpBase * (1 + p.spendingElasticity * ((p.spendingElasticityAllGdp ? accordLevel : growthLevel) - 1));
+    const medicareBaseline = medicareGdp(2025 + yr) * rigidNomGdp * (1 + p.spendingElasticity * ((p.spendingElasticityAllGdp ? accordLevel : growthLevel) - 1));
     let healthEligible = 0, medicareWeighted = 0;
     arrivals.forEach((a, k) => {
       const years = yr - (k + 1);
@@ -1141,7 +1149,7 @@ function runFiscalSimulation(p, horizon = 35) {
     // native population, so their benefits are an outlay of their own. Each cohort's cost rises to the
     // average resident's over SS_IMMIGRANT_COST_LAG years since arrival; the trust fund uses the same weight.
     const ssImmigrantShare = immigrants > 0 ? (immLevelRaw - 1) * medicareWeighted / (immigrants * 1e6) : 0;
-    const ssImmigrantSpend = interp(SS_COST_RATE, 2025 + yr) * TAXABLE_PAYROLL_GDP * potentialBase * priceLevel * growthLevel * ssImmigrantShare;
+    const ssImmigrantSpend = interp(SS_COST_RATE, 2025 + yr) * TAXABLE_PAYROLL_GDP * rigidPotential * priceLevel * growthLevel * ssImmigrantShare;
     const rampShare = p.prebateIndexHigh == null ? 0
       : Math.min(1, Math.max(0, (p.prebateIndexRampFrom - prevDebtGdp) / (p.prebateIndexRampFrom - p.prebateIndexFloor)));
     const prebateIndexNow = (p.prebateIndex ?? 0) + ((p.prebateIndexHigh ?? 0) - (p.prebateIndex ?? 0)) * rampShare;
@@ -1161,7 +1169,7 @@ function runFiscalSimulation(p, horizon = 35) {
     const federalCarbonSpend = FEDERAL_CARBON_SHARE * (carbonRev + pollutionFeeRev);
     const healthcareAMCF = cashT * HEALTHCARE_RESERVE_SHARE; // spent on new health commitments
     const totalSpend = baseSpend + prebateSpend + childcareSpend + familyLeaveSpend + carbonDividendSpend + ceocSpend + zoningSpend
-      + immigrantServiceSpend + immigrantCapitalSpend + ssImmigrantSpend + federalCarbonSpend + (hlth ? hlth.netOutlays : 0) + lvtBackfill + lvtBuildingCredit + lvtUnderwaterCover
+      + immigrantServiceSpend + immigrantCapitalSpend + ssImmigrantSpend + federalCarbonSpend + (hlthSpend ? hlthSpend.netOutlays : 0) + lvtBackfill + lvtBuildingCredit + lvtUnderwaterCover
       - (hlth && p.healthReserveToFund ? healthcareAMCF : 0);
 
     // ── Interest ──
@@ -1210,7 +1218,7 @@ function runFiscalSimulation(p, horizon = 35) {
     const fy = 2025 + yr;
     // Benefits follow wages, so the Accord's productivity effects raise cost along with payroll.
     // Extra immigrants pay in now and claim later: each cohort's cost phases in over 45 years.
-    const ssCostGdp = potentialBase * priceLevel * growthLevel * (1 + ssImmigrantShare);
+    const ssCostGdp = rigidPotential * priceLevel * growthLevel * (1 + ssImmigrantShare);
     // Converted wages are covered earnings: they pay in now and raise benefits as cohorts retire
     // (benefits rise 0.7 for 1 with covered earnings under the progressive formula; assumption).
     const convPayrollShare = convWages * convertedRates.belowCapShare / (TAXABLE_PAYROLL_GDP * trendNomGdpBase);
@@ -1278,7 +1286,8 @@ function runFiscalSimulation(p, horizon = 35) {
     const clStabilizer = clTrendNom * CL_STABILIZER_ELASTICITY * clCycGap;
     // macroClDeficitShockGdp: added current-law noninterest spending, share of trend GDP, for the
     // deficit-offset calibration (scripts/measures/calibrate-crowding.mjs); macro core only.
-    const clDeficit = clTrendNom * cbo.noninterest + clStabilizer + clInterest - clRev + (M && p.macroClDeficitShockGdp ? clTrendNom * p.macroClDeficitShockGdp : 0);
+    const clRigidNom = M?.shock ? M.shock.central.trend[yr] * clPriceLevel : clTrendNom;
+    const clDeficit = clRigidNom * cbo.noninterest + clStabilizer + clInterest - clRev + (M && p.macroClDeficitShockGdp ? clTrendNom * p.macroClDeficitShockGdp : 0);
     clDebt += clDeficit;
     // Macro core: this year's domestic saving finances next year's investment. Federal saving is
     // minus the change in debt; net unit-sale proceeds are an asset sale, not saving.
@@ -1340,10 +1349,10 @@ function runFiscalSimulation(p, horizon = 35) {
       otherTax: T(otherTax), inheritanceRev: T(inheritanceRev), retirementRev: T(retirementRev), retirementSS: T(nominalGdp * (ret.employerSS + ret.slgSS)), publicOptionRev: T(publicOptionRev), totalRev: T(totalRev),
       healthContribution: T(healthContribution), healthWageRev: T(healthWageRev), healthClawback: T(healthClawback),
       healthEmployerTransition: T(healthEmployerTransition), healthConvertedWages: T(convWages),
-      healthFundSpend: T(hlth?.fundSpend ?? 0), healthNetOutlays: T(hlth?.netOutlays ?? 0), healthMaSavings: T(hlth?.maSavings ?? 0), medicareBaseline: T(medicareBaseline), healthAllAges: T(medicareBaseline + (hlth?.netOutlays ?? 0)), baseSpendExMedicare: T(baseSpend - medicareBaseline),
-      healthMedicareSavings: T(hlth?.medicareSavings ?? 0), healthPaymentSavings: T(hlth?.paymentSavings ?? 0),
-      healthAdminSavings: T(hlth?.adminSavings ?? 0), healthDiscretionary: T(healthDiscretionary), healthImmigrantSpend: T(hlth?.immigrantSpend ?? 0),
-      healthCapFactor: +(hlth?.capFactor ?? 1).toFixed(4),
+      healthFundSpend: T(hlthSpend?.fundSpend ?? 0), healthNetOutlays: T(hlthSpend?.netOutlays ?? 0), healthMaSavings: T(hlthSpend?.maSavings ?? 0), medicareBaseline: T(medicareBaseline), healthAllAges: T(medicareBaseline + (hlthSpend?.netOutlays ?? 0)), baseSpendExMedicare: T(baseSpend - medicareBaseline),
+      healthMedicareSavings: T(hlthSpend?.medicareSavings ?? 0), healthPaymentSavings: T(hlthSpend?.paymentSavings ?? 0),
+      healthAdminSavings: T(hlthSpend?.adminSavings ?? 0), healthDiscretionary: T(healthDiscretionary), healthImmigrantSpend: T(hlthSpend?.immigrantSpend ?? 0),
+      healthCapFactor: +(hlthSpend?.capFactor ?? 1).toFixed(4),
       cycGap: +(cycGap * 100).toFixed(2), clCycGap: +(clCycGap * 100).toFixed(2),
       prebateSpend: T(prebateSpend), carbonDividendSpend: T(carbonDividendSpend), childcareSpend: T(childcareSpend),
       familyLeaveSpend: T(familyLeaveSpend), baseSpend: T(baseSpend), interest: T(interest), effectiveRate: +(effectiveRate * 100).toFixed(2),

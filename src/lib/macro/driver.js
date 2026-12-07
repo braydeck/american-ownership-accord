@@ -18,7 +18,7 @@ const blend = (a, b) => {
 
 // Expectations from the deterministic passes. A shock draw (p.macroShockDraw) is left out of the
 // passes, so expectations and the TFP calibration are the central path's and the draw is not
-// foreseen; it enters only the final run.
+// foreseen; it enters only the final run, measured against macroCentral.
 export function macroExpectations(p, horizon, run) {
   const pd = { ...p, macroShockDraw: null };
   let exp = null, prev = null, change = null;
@@ -31,9 +31,24 @@ export function macroExpectations(p, horizon, run) {
   return { exp, change };
 }
 
+// The deterministic central path a shock draw is measured against (growth-core.js, Shocks): current
+// law's real GDP (index 0 = Year 0), real Treasury rate before the engine's clamps, real nonfinancial
+// equity total return, and the real trend that sizes rigid spending (fiscal-engine.js), by year.
+export function macroCentral(p, horizon, run, exp) {
+  const res = run({ ...p, macroShockDraw: null, __macroExp: exp }, horizon), o = res.macroState.C.out;
+  const lv = res.rows.map(r => r.macro.levels);
+  return {
+    clRealGdp: [p.startingGdp, ...lv.map(l => l.clRealGdp)],
+    clRealRateRef: [null, ...lv.map(l => l.clRateTerms.worldReal + l.clRateTerms.debtTerm)],
+    clEquityReturn: [null, ...lv.map((_, i) => (o.Vn[i + 1] + o.D[i + 1]) / o.Vn[i] / (o.Pl[i + 1] / o.Pl[i]) - 1)],
+    trend: [p.startingGdp, ...lv.map(l => l.clYPot)],
+  };
+}
+
 export function runWithMacroCore(p, horizon, run) {
   const { exp, change } = macroExpectations(p, horizon, run);
-  const out = run({ ...p, __macroExp: exp }, horizon);
+  const central = p.macroShockDraw != null ? macroCentral(p, horizon, run, exp) : undefined;
+  const out = run(central ? { ...p, __macroExp: exp, __macroCentral: central } : { ...p, __macroExp: exp }, horizon);
   // Convergence: largest change in debt/GDP (either path, Years 1-35) between the last two passes.
   out.macro = { passes: p.macroPasses ?? MACRO_PASSES, lastPassMaxDebtChangePts: change, equityPremium: exp.erp };
   return out;
