@@ -24,6 +24,9 @@ export function ssBenefitPhase(yr) {
 import { STABLE_RENT_FRAC, pollutionFeeReal } from '@/lib/rent-taxes';
 import { HOUSING_DEFAULTS, stepHousing, initialHousingState, CL_COMPLETIONS_0 } from '@/lib/housing';
 import { cboFiscalShares, CBO_REV_MIX_2026 } from '@/lib/cbo-baseline';
+import { initMacro, outputCL, outputAccord, corporateYear, valuesYear, valuesYear0, rateYear, nationalIncomeYear, recordShare } from '@/lib/macro/growth-core';
+import { runWithMacroCore } from '@/lib/macro/driver';
+import { FEDERAL_CORP_TAX_RATE, GROWTH_TAX_CAPITAL_SHARE } from '@/lib/macro/inputs';
 import { HEALTH_DEFAULTS, healthExemptFor, healthFiscalYear, medicareGdp, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler } from '@/lib/health';
 
 const BASE_PARAMS = {
@@ -215,6 +218,15 @@ const BASE_PARAMS = {
   populationGrowthRate:   0.004,
   recessionYear:          0,
   recessionSeverity:      'severe',
+  // ── Macro core (src/lib/macro/; framework.md section 3, BUILD-BRIEF pieces 1-3) ──
+  // On: GDP from a production function with capital that responds to after-tax returns, company
+  // values from payouts, and the interest rate from the closure, for the Accord and current law
+  // alike. The tax-mix level effect, the Growth Tax investment drag and the debt drag on trend growth
+  // are replaced. Off (default): the engine as before.
+  macroCoreOn:            false,
+  macroGrowthBaseline:    'cbo',  // current-law real growth the TFP path reproduces: 'cbo' (CBO_ECON) or 'engine' (baseRealGdpGrowth)
+  macroErpMode:           'implied', // 'implied': premium that makes Year-0 current-law equity equal Z.1; 'damodaran': 5.1%
+  macroEquityTarget:      'avg2015_2025', // Year-0 Z.1 nonfinancial equity: 2015-2025 average or 'q3_2025'
 };
 
 // Economic-assumption scenarios (canonical §11.0). Policy parameters are unchanged; only the
@@ -488,12 +500,13 @@ const GROWTH_TAX_DRAG = {
   central: [0, -0.00301, -0.00528, -0.00679, -0.00753, -0.00746, -0.00738, -0.00729, -0.00721, -0.00711, -0.00702, -0.00689, -0.00675, -0.0066, -0.00642, -0.00621, -0.00596, -0.00569, -0.00539, -0.00506, -0.00474, -0.00444, -0.00415, -0.00386, -0.00359, -0.00333, -0.00307, -0.00284, -0.00264, -0.00244, -0.00225, -0.00207, -0.00191, -0.00178, -0.00166, -0.00153, -0.00142, -0.00131, -0.00121, -0.00111, -0.00101, -0.00094, -0.00087, -0.00081, -0.00075, -0.00069, -0.00064, -0.0006, -0.00056, -0.00053, -0.00048, -0.00045, -0.00042, -0.00038, -0.00036, -0.00034, -0.00032, -0.00029, -0.00027, -0.00025, -0.00024, -0.00024, -0.00021, -0.00019, -0.00018, -0.00016, -0.00016, -0.00016, -0.00016, -0.00013, -0.00011, -0.0001, -0.00008, -0.00007, -0.00006, -0.00005, -0.00004, -0.00004, -0.00003, -0.00003, -0.00002],
 };
 
-function growthLevelFactor(yr, growthCase, growthTaxOn = true) {
+// coreOn: the macro core replaces the tax-mix channel and the Growth Tax drag, so both are left out.
+function growthLevelFactor(yr, growthCase, growthTaxOn = true, coreOn = false) {
   const i = GROWTH_CASE_INDEX[growthCase] ?? 1;
   let level = 1;
-  for (const ch of Object.values(GROWTH_CHANNELS)) level *= 1 + ch[i] * Math.min(1, yr / ch[3]);
+  for (const [name, ch] of Object.entries(GROWTH_CHANNELS)) if (!(coreOn && name === 'taxMix')) level *= 1 + ch[i] * Math.min(1, yr / ch[3]);
   if (growthCase === 'high' && yr >= 20) level *= Math.pow(1.001, yr - 19);
-  const drag = growthTaxOn ? GROWTH_TAX_DRAG[growthCase ?? 'central'] : null;
+  const drag = growthTaxOn && !coreOn ? GROWTH_TAX_DRAG[growthCase ?? 'central'] : null;
   if (drag) level *= 1 + drag[Math.min(yr, drag.length - 1)];
   return level;
 }
@@ -574,6 +587,8 @@ function citizenFloorPerCap(p, priceLevel) {
 
 // horizon: years to project. 35 is the default for the fiscal pages; lifetime pages run 60–100.
 function runFiscalSimulation(p, horizon = 35) {
+  if (p.macroCoreOn && p.__macroExp === undefined) return runWithMacroCore(p, horizon, runFiscalSimulation);
+  const M = p.macroCoreOn ? initMacro(p, p.__macroExp) : null;
   const rows = [];
   const rec = RECESSION_SCENARIOS[p.recessionSeverity] ?? RECESSION_SCENARIOS.severe;
 
@@ -596,9 +611,16 @@ function runFiscalSimulation(p, horizon = 35) {
   const corpLandLoss0 = p.lvtEquityLossOn && p.lvtRate > 0 ? lvtFiscalBreakdown({ rate: p.lvtRate, year: 0, nominalGdp: p.startingGdp,
     model: p.lvtModel, exemption: p.lvtExemption, assessmentBasis: p.lvtAssessmentBasis, groundRentYield: p.lvtGroundRentYield,
     landGrowthElasticity: p.lvtLandElasticity }).corpLoss : 0;
-  const corpEv0 = Math.max(0, corpEvPreLvt - corpLandLoss0);
-  const passEv0 = p.passThroughGrowthTaxOn ? p.passThroughEquityGdp * p.startingGdp : 0;
+  // Macro core: Year-0 values from payouts (enactment expectations), the LVT loss as a share of
+  // corporate equity, and ownership measured on equity (FINDINGS 4.1 ruling).
+  const macro0 = M ? valuesYear0(M, 'A') : null;
+  const macroCorpEq0 = macro0 ? macro0.nfc * (1 + M.finEq0 / M.nfcEq0) : 0;
+  const lvtFactor = M ? Math.max(0, 1 - corpLandLoss0 / macroCorpEq0) : 1;
+  const macroStart = M ? valuesYear0(M, 'A', lvtFactor) : null;
+  const corpEv0 = M ? macroCorpEq0 * lvtFactor + (macroStart.ev - macroStart.equity) : Math.max(0, corpEvPreLvt - corpLandLoss0);
+  const passEv0 = M ? macroStart.equity - macroCorpEq0 * lvtFactor : p.passThroughGrowthTaxOn ? p.passThroughEquityGdp * p.startingGdp : 0;
   const ev0 = corpEv0 + passEv0;
+  let prevCoreEv = ev0, macroLam = macroStart?.lam ?? 1;
   // Share of value in firms under $10M, outside the worker trust, blended across the two bases.
   const smallShare = (corpEv0 * p.smallFirmEvShare + passEv0 * p.passThroughSmallShare) / ev0;
   let fundInc = ev0, fundEnt = 0;
@@ -652,7 +674,10 @@ function runFiscalSimulation(p, horizon = 35) {
     // ── Output ──
     const prevDebtRatio = debt / prevNomGdp;
     const gdpDrag = 0.002 * Math.max(0, prevDebtRatio - 1.0);
-    const trendGrowth = p.baseRealGdpGrowth - gdpDrag;
+    // Macro core: trend output is current law's potential from the production function; the debt
+    // drag is replaced by the closure's rate acting on capital.
+    const macroYcl = M ? outputCL(M, yr, p.startingPopulation * Math.pow(1 + p.populationGrowthRate, yr)) : 0;
+    const trendGrowth = M ? macroYcl / trendBase - 1 : p.baseRealGdpGrowth - gdpDrag;
     trendBase *= (1 + trendGrowth);
     if (inShockWindow) scarLevel += rec.scar / shockWindow;
     const potentialBase = trendBase * (1 - scarLevel);
@@ -685,8 +710,15 @@ function runFiscalSimulation(p, horizon = 35) {
       / (nativePop + immigrants * 1e6);
     // Fund units and profit-sharing enter with a one-year lag: this year's are set after output.
     const laborLevel = 1 + laborSupplyEffect(p, trendRealIdx, trendPcIdx, yr, prevWageSupplement);
-    const growthLevel = growthLevelFactor(yr, p.growthCase, p.growthTaxRate > 0) * laborLevel * (1 + untyingGdpGain(yr, p));
-    const accordLevel = growthLevel * immLevel;
+    // Macro core: hours enter the production function as labor (laborLevel's output response over the
+    // labor share), added residents as effective persons; the remaining channels are output levels.
+    const macroLaborPeople = M ? nativePop + IMMIGRANT_OUTPUT_RATIO * (1 + immPremium) * arrivalsEffective : 0;
+    const macroHours = M ? 1 + (laborLevel - 1) / LABOR_OUTPUT_SHARE : 1;
+    const macroYa = M ? outputAccord(M, yr, macroLaborPeople, macroHours,
+      growthLevelFactor(yr, p.growthCase, p.growthTaxRate > 0, true) * (1 + untyingGdpGain(yr, p))) : 0;
+    const engineGrowthLevel = M ? 0 : growthLevelFactor(yr, p.growthCase, p.growthTaxRate > 0) * laborLevel * (1 + untyingGdpGain(yr, p));
+    const accordLevel = M ? macroYa / macroYcl : engineGrowthLevel * immLevel;
+    const growthLevel = M ? accordLevel / immLevel : engineGrowthLevel;
     const realGdp = realGdpBase * accordLevel;
     priceLevel *= (1 + p.inflationRate);
     const nominalGdp = realGdp * priceLevel;
@@ -696,18 +728,42 @@ function runFiscalSimulation(p, horizon = 35) {
     const gdpPcIdx = (realGdp / pop) / (p.startingGdp / p.startingPopulation);
     const nomGrowth = nominalGdp / prevNomGdp - 1;
 
+    // Current-law GDP this year (used by the macro core's corporate block and the VAT on new homes).
+    // Macro core: current law's trend is the production function's, the same as trendBase.
+    const clTrendGrowth = M ? trendGrowth : p.baseRealGdpGrowth;
+    clTrend *= (1 + clTrendGrowth);
+    clRealGdp *= (1 + clTrendGrowth + (shock?.gdp ?? 0));
+    const clPotential = clTrend * (1 - scarLevel);
+    if (!inShockWindow) clRealGdp += (clPotential - clRealGdp) * rec.recovery;
+    clRealGdp = Math.min(clRealGdp, clPotential);
+    const clCycGap = Math.max(0, 1 - clRealGdp / clPotential);
+    clPriceLevel *= (1 + p.inflationRate);
+    const clNomGdp = clRealGdp * clPriceLevel;
+
+    // Macro core: investment, payouts and values for both paths; the Accord's pools grow with
+    // company value from payouts instead of nominal GDP. Ownership is measured on equity.
+    let macroCl = null, macroCorp = null, macroValCl = null, macroVal = null, poolGrowth = nomGrowth;
+    if (M) {
+      macroCl = corporateYear(M, 'C', yr, { realGdp: clRealGdp, priceLevel: clPriceLevel, labor: nativePop, tauFed: FEDERAL_CORP_TAX_RATE });
+      macroCorp = corporateYear(M, 'A', yr, { realGdp, priceLevel, labor: macroLaborPeople * macroHours, tauFed: 0, sExpPath: M.exp?.A?.s });
+      macroValCl = valuesYear(M, 'C', yr, macroCl);
+      macroVal = valuesYear(M, 'A', yr, macroCorp, lvtFactor);
+      poolGrowth = macroVal.ev / prevCoreEv - 1;
+      prevCoreEv = macroVal.ev; macroLam = macroVal.lam;
+    }
+
     // ── Corporate value: incumbents and entrants ──
     const e = p.entrantShare;
     const fundTotalPrev = fundInc + fundEnt;
     const births = e * fundTotalPrev;
-    fundInc = fundInc * (1 + nomGrowth - e);
+    fundInc = fundInc * (1 + poolGrowth - e);
     if (NP > 1) {
       poolShare = poolShare.map((s, i) => s * (1 + poolDelta[i]));
       const sum = poolShare.reduce((a, s) => a + s, 0);
       poolShare = poolShare.map(s => s / sum);
       fInc = poolShare.reduce((a, s, i) => a + s * poolF[i], 0);
     }
-    const entSurvivors = fundEnt * (1 + nomGrowth - e);
+    const entSurvivors = fundEnt * (1 + poolGrowth - e);
     fundEnt = entSurvivors + births;
     if (shock?.ev) valGap *= (1 + shock.ev);
     else if (!inShockWindow) valGap += (1 - valGap) * rec.recovery;
@@ -719,7 +775,10 @@ function runFiscalSimulation(p, horizon = 35) {
     // holds 21% of the pool. Entrants keep arriving, so the entrant pool keeps paying.
     const hwmInc = Math.max(...histInc), hwmEnt = Math.max(...histEnt);
     const poolEv = poolShare.map(s => evInc * s);
-    const kCredit = p.growthTaxCapitalCredit;
+    // Invested-capital credit: with the macro core, the core's net investment by Growth Tax firms,
+    // as a share of value; otherwise the engine's fixed share.
+    const kCredit = M ? Math.max(0, GROWTH_TAX_CAPITAL_SHARE * macroCorp.netInv) / totalEV : p.growthTaxCapitalCredit;
+    const lam = M ? macroLam : 1; // equity share of value, for ownership on equity (FINDINGS 4.1)
     const poolTax = poolEv.map((v, i) => poolF[i] < AMCF_OWNERSHIP_CAP ? p.growthTaxRate * Math.max(0, v - Math.max(...poolHist[i]) - kCredit * v) : 0);
     poolEv.forEach((v, i) => { poolHist[i].push(v); if (poolHist[i].length > GROWTH_TAX_HWM_YEARS) poolHist[i].shift(); });
     const taxInc = NP > 1 ? poolTax.reduce((a, v) => a + v, 0)
@@ -738,7 +797,7 @@ function runFiscalSimulation(p, horizon = 35) {
     // Headcount test: firms under $10M with 50+ FTE fund a trust, phased in to 100 FTE. The share is
     // already weighted for the phase-in.
     const headcountIn = smallShare * (p.smallFirmHeadcountShare ?? 0);
-    const trustEV = totalEV * (1 - smallShare + headcountIn - 0.5 * (p.phaseInBandEvShare ?? 0));
+    const trustEV = lam * totalEV * (1 - smallShare + headcountIn - 0.5 * (p.phaseInBandEvShare ?? 0));
     const carriedWorker = workerEquity * (prevEvTotal > 0 ? totalEV / prevEvTotal : 1);
     // The excise stops at the cap within the year it is reached, so the trust never overshoots 21%.
     const equityExcise = workerAtCap ? 0 : Math.min(trustEV * p.equityExciseRate, Math.max(0, trustEV * WORKER_EQUITY_CAP - carriedWorker));
@@ -750,14 +809,14 @@ function runFiscalSimulation(p, horizon = 35) {
     creditBalance = available - creditUsed;
     const netShare = growthTax > 0 ? (growthTax - creditUsed) / growthTax : 0;
     // Scrip raises the fund's fraction of each pool, never past the cap.
-    const poolScrip = poolEv.map((v, i) => Math.min(poolTax[i] * netShare, Math.max(0, AMCF_OWNERSHIP_CAP - poolF[i]) * v));
+    const poolScrip = poolEv.map((v, i) => Math.min(poolTax[i] * netShare, Math.max(0, AMCF_OWNERSHIP_CAP - poolF[i]) * v * lam));
     const scripInc = NP > 1 ? poolScrip.reduce((a, v) => a + v, 0)
-      : Math.min(taxInc * netShare, Math.max(0, AMCF_OWNERSHIP_CAP - fInc) * evInc);
-    const scripEnt = Math.min(taxEnt * netShare, Math.max(0, AMCF_OWNERSHIP_CAP - fEnt) * evEnt);
+      : Math.min(taxInc * netShare, Math.max(0, AMCF_OWNERSHIP_CAP - fInc) * evInc * lam);
+    const scripEnt = Math.min(taxEnt * netShare, Math.max(0, AMCF_OWNERSHIP_CAP - fEnt) * evEnt * lam);
     const amcfNetScrip = scripInc + scripEnt;
 
     // ── AMCF claims ──
-    const domesticBefore = fInc * evInc + fEnt * evEnt;
+    const domesticBefore = (fInc * evInc + fEnt * evEnt) * lam;
     diversified *= (1 + nomGrowth - e); // existing holdings are diluted by new issuance like the domestic stake
     const navBefore = domesticBefore + diversified;
     const claimsPrev = tClaim + cClaim + pClaim + eClaim + scripReserve;
@@ -767,10 +826,10 @@ function runFiscalSimulation(p, horizon = 35) {
       for (const c of privateCohorts) c.value *= k;
     }
     if (NP > 1) {
-      poolEv.forEach((v, i) => { poolF[i] += v > 0 ? poolScrip[i] / v : 0; });
+      poolEv.forEach((v, i) => { poolF[i] += v > 0 ? poolScrip[i] / (v * lam) : 0; });
       fInc = poolShare.reduce((a, s, i) => a + s * poolF[i], 0);
-    } else fInc += evInc > 0 ? scripInc / evInc : 0;
-    fEnt += evEnt > 0 ? scripEnt / evEnt : 0;
+    } else fInc += evInc > 0 ? scripInc / (evInc * lam) : 0;
+    fEnt += evEnt > 0 ? scripEnt / (evEnt * lam) : 0;
     const citizenScrip = amcfNetScrip * p.citizenScripShare;
     tClaim += amcfNetScrip - citizenScrip;
     // Endowment: citizen scrip and units returned at death stay in a permanent trust, which pays
@@ -860,7 +919,7 @@ function runFiscalSimulation(p, horizon = 35) {
 
     // Cash: payouts are a share of GDP, paid as a yield on trend corporate value.
     const payoutGdp = p.payoutGdpStart + (p.payoutGdpMature - p.payoutGdpStart) * Math.min(yr / 20, 1);
-    const combinedYield = payoutGdp / (p.startingEvRatio * (p.revaluationOn ? 1 + p.revaluationPct : 1));
+    const combinedYield = M ? macroVal.yield : payoutGdp / (p.startingEvRatio * (p.revaluationOn ? 1 + p.revaluationPct : 1));
     const nav = tClaim + cClaim + pClaim + eClaim + scripReserve;
     const amcfCashFlow = nav * combinedYield;
     const cashT = nav > 0 ? amcfCashFlow * tClaim / nav : 0;
@@ -939,22 +998,14 @@ function runFiscalSimulation(p, horizon = 35) {
     if (privateBuysW + privateBuysT > 0) privateCohorts.push({ year: yr, value: privateBuysW + privateBuysT });
     const unitSaleProceeds = citizenBuysT + privateBuysT * (1 - p.unitSaleDiscount)
       - treasuryBuysW - expiryBuyback;
-    const fundDomestic = fInc * evInc + fEnt * evEnt;
-    const amcfOwnershipPct = totalEV > 0 ? fundDomestic / totalEV : 0;
+    const fundDomestic = (fInc * evInc + fEnt * evEnt) * lam;
+    const amcfOwnershipPct = totalEV > 0 ? fundDomestic / (totalEV * lam) : 0;
+    const workerOwnership = totalEV > 0 ? workerEquity / (totalEV * lam) : 0;
 
     // ── Revenue ──
     const el = line => Math.max(0, 1 - ((REV_ELASTICITY[line] ?? 1.0) - 1) * cycGap);
     const elLvt = Math.max(0, 1 - (REV_ELASTICITY.lvt - 1) * prevCycGap);
     const vatCompliance = Math.min(0.75 + 0.025 * (yr - 1), 0.90);
-    // Current-law GDP this year (also used by the VAT on new homes below).
-    clTrend *= (1 + p.baseRealGdpGrowth);
-    clRealGdp *= (1 + p.baseRealGdpGrowth + (shock?.gdp ?? 0));
-    const clPotential = clTrend * (1 - scarLevel);
-    if (!inShockWindow) clRealGdp += (clPotential - clRealGdp) * rec.recovery;
-    clRealGdp = Math.min(clRealGdp, clPotential);
-    const clCycGap = Math.max(0, 1 - clRealGdp / clPotential);
-    clPriceLevel *= (1 + p.inflationRate);
-    const clNomGdp = clRealGdp * clPriceLevel;
     // VAT on new homes (decided 2026-11-30, red-team 3.11): the new-construction part of the base
     // (45.7% of NEW_HOMES_GDP, Census C30 2025) follows private completions at the current-law value
     // per unit, in place of growing with Accord GDP. NHC homes are not added.
@@ -1106,7 +1157,9 @@ function runFiscalSimulation(p, horizon = 35) {
     prevDebtGdp = debtToGdp;
     const creditTarget = (p.assetRateCreditBp / 10000) * 100 * (tClaim / nominalGdp);
     creditBp += (creditTarget - creditBp) / ASSET_CREDIT_PHASE_YEARS;
-    const effectiveRate = Math.min(MAX_INTEREST_RATE, Math.max(0.005,
+    // Macro core: the closure adds the demographic (and, if modeled, private-saving) terms.
+    const macroRate = M ? rateYear(M, 'A', yr, { debtGdp: debtToGdp, laborPeople: macroLaborPeople, creditBp }) : null;
+    const effectiveRate = M ? macroRate.nominal : Math.min(MAX_INTEREST_RATE, Math.max(0.005,
       p.baseInterestRate + p.interestReflexivity * (debtToGdp - p.reflexivityThreshold) / 100 - creditBp));
     const interest = debt * effectiveRate;
     prevEffRate = effectiveRate;
@@ -1165,9 +1218,42 @@ function runFiscalSimulation(p, horizon = 35) {
     const clRevDamping = CL_REV_MIX.reduce((a, m) => a + m.share * Math.max(0, 1 - (m.elasticity - 1) * clCycGap), 0);
     const clRev = clNomGdp * cbo.revenue * clRevDamping;
     const clDtG = clDebt / clNomGdp;
-    const clRate = Math.min(MAX_INTEREST_RATE, Math.max(0.005,
+    const macroClRate = M ? rateYear(M, 'C', yr, { debtGdp: clDtG, laborPeople: nativePop }) : null;
+    const clRate = M ? macroClRate.nominal : Math.min(MAX_INTEREST_RATE, Math.max(0.005,
       p.baseInterestRate + p.interestReflexivity * (clDtG - p.reflexivityThreshold) / 100));
     const clInterest = clDebt * clRate;
+    // Macro core: national income for both paths, and this year's ownership share for next year's
+    // investment decision.
+    let macroNi = null, macroNiCl = null, macroRow = {};
+    if (M) {
+      const sNow = amcfOwnershipPct + workerOwnership;
+      macroNi = nationalIncomeYear(M, 'A', yr, { nominalGdp, interest, profits: macroCorp.profits, tauFed: 0, s: sNow });
+      macroNiCl = nationalIncomeYear(M, 'C', yr, { nominalGdp: clNomGdp, interest: clInterest, profits: macroCl.profits, tauFed: FEDERAL_CORP_TAX_RATE, s: 0 });
+      recordShare(M, yr, sNow);
+      const r4 = v => +v.toFixed(4), pct = v => +(v * 100).toFixed(3);
+      const terms = r => Object.fromEntries(Object.entries(r.terms).map(([k, v]) => [k, pct(v)]));
+      macroRow = {
+        macro: {
+          capital: +(macroCorp.K * priceLevel / 1e12).toFixed(3), clCapital: +(macroCl.K * clPriceLevel / 1e12).toFixed(3),
+          capitalOutput: r4(macroCorp.K / realGdp), clCapitalOutput: r4(macroCl.K / clRealGdp),
+          tfpIdx: r4(M.tfp[yr] / M.A0), userCost: r4(macroCorp.uc), clUserCost: r4(macroCl.uc), dilutionWedge: r4(macroCorp.omega),
+          capitalGapPct: pct(macroCorp.gap), clCapitalGapPct: pct(macroCl.gap),
+          netInvestmentPctGdp: pct(macroCorp.netInv / nominalGdp), clNetInvestmentPctGdp: pct(macroCl.netInv / clNomGdp),
+          payoutsPctGdp: pct(macroCorp.payouts / nominalGdp), clPayoutsPctGdp: pct(macroCl.payouts / clNomGdp),
+          equityValue: +(macroVal.equity / 1e12).toFixed(3), clEquityValue: +(macroValCl.equity / 1e12).toFixed(3), equityValuePctGdp: pct(macroVal.equity / nominalGdp), clEquityValuePctGdp: pct(macroValCl.equity / clNomGdp),
+          payoutYieldPct: pct(macroVal.yield), clPayoutYieldPct: pct(macroValCl.yield), equityShareOfEv: r4(macroVal.lam), equityPremiumPct: pct(M.erp),
+          rate: { nominal: pct(macroRate.nominal), real: pct(macroRate.real), laborGrowth: pct(macroRate.laborGrowth), ...terms(macroRate) },
+          clRate: { nominal: pct(macroClRate.nominal), real: pct(macroClRate.real), laborGrowth: pct(macroClRate.laborGrowth), ...terms(macroClRate) },
+          nationalIncome: +(macroNi.nationalIncome / 1e12).toFixed(3), clNationalIncome: +(macroNiCl.nationalIncome / 1e12).toFixed(3),
+          realNationalIncomePerCap: Math.round(macroNi.nationalIncome / priceLevel / pop), clRealNationalIncomePerCap: Math.round(macroNiCl.nationalIncome / clPriceLevel / nativePop),
+          realGdpPerCap: Math.round(realGdp / pop), clRealGdpPerCap: Math.round(clRealGdp / nativePop),
+          netIncomeAbroadPctGdp: { other: pct(macroNi.parts.other / nominalGdp), interest: pct(macroNi.parts.interest / nominalGdp), equity: pct(macroNi.parts.equity / nominalGdp) },
+          clNetIncomeAbroadPctGdp: { other: pct(macroNiCl.parts.other / clNomGdp), interest: pct(macroNiCl.parts.interest / clNomGdp), equity: pct(macroNiCl.parts.equity / clNomGdp) },
+          foreignEquityShare: r4(macroCorp.f), clForeignEquityShare: r4(macroCl.f),
+          clRealGdpGrowthPct: pct(trendGrowth),
+        },
+      };
+    }
     const clTrendNom = clTrend * clPriceLevel;
     const clStabilizer = clTrendNom * CL_STABILIZER_ELASTICITY * clCycGap;
     const clDeficit = clTrendNom * cbo.noninterest + clStabilizer + clInterest - clRev;
@@ -1194,7 +1280,7 @@ function runFiscalSimulation(p, horizon = 35) {
       fundNav: T(tClaim + cClaim + pClaim + eClaim + scripReserve), fundDomestic: T(fundDomestic),
       amcfOwnershipPct: +(amcfOwnershipPct * 100).toFixed(1),
       workerEquity: T(workerEquity), workerDividends: T(workerDividends), workerProfitShare: T(workerProfitShare),
-      workerUnitAccrual: T(workerUnitAccrual), wefUnits: T(wefUnits), wefPriceReal: +(wefPrice / priceLevel).toFixed(4), workerOwnershipPct: +((totalEV > 0 ? workerEquity / totalEV : 0) * 100).toFixed(1),
+      workerUnitAccrual: T(workerUnitAccrual), wefUnits: T(wefUnits), wefPriceReal: +(wefPrice / priceLevel).toFixed(4), workerOwnershipPct: +(workerOwnership * 100).toFixed(1),
       combinedYield: +(combinedYield * 100).toFixed(2),
       amcfCashFlow: T(amcfCashFlow), amcfDividends: T(amcfCashFlow), treasuryCash: T(cashT),
       healthcareAMCF: T(healthcareAMCF), ssGeneralTransfer: T(ssGeneralTransfer), ssTrustFund: T(ssTrustFund), ssIncome: T(ssIncome), ssCost: T(ssCost), ssTrustFundRatio: +(ssTrustFund / ssCost * 100).toFixed(0), debtReductionAMCF: T(debtReductionAMCF), discretionaryAMCF: T(discretionaryAMCF),
@@ -1222,7 +1308,8 @@ function runFiscalSimulation(p, horizon = 35) {
       grossDebt: +(debt / 1e12).toFixed(2), debtToGdp: +(debt / nominalGdp * 100).toFixed(1),
       netSovPos: +(netSovPos / 1e12).toFixed(2), intToRev: +intToRev.toFixed(1),
       clDeficit: T(clDeficit), clNominalGdp: T(clNomGdp), clGrossDebt: +(clDebt / 1e12).toFixed(1), clDebtToGdp: +(clDebt / clNomGdp * 100).toFixed(1), // end-of-year, like debtToGdp
-      clRev: T(clRev), clInterest: T(clInterest),
+      clRev: T(clRev), clInterest: T(clInterest), clEffectiveRate: +(clRate * 100).toFixed(2),
+      ...macroRow,
     });
   }
 
@@ -1254,7 +1341,7 @@ function runFiscalSimulation(p, horizon = 35) {
     debtFreeYear:          rows.find(r => r.grossDebt < 0)?.year ?? null,
     debtFloorYear:         rows.find(r => r.floorSpend > 0)?.year ?? null,
   };
-  return { rows, milestones: m };
+  return M ? { rows, milestones: m, macroState: M } : { rows, milestones: m };
 }
 
 export {

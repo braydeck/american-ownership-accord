@@ -8,7 +8,8 @@
 //   - The Long-Term Budget Outlook Data: 2026 to 2056 (pub 62044, Feb 25, 2026), Table 1 and
 //     Supplemental Table 1, cbo.gov/system/files/2026-02/62044-2026-LTBO.xlsx
 //   - Economic projections: cbo.gov/system/files/2026-02/51135-2026-02-Economic-Projections.xlsx
-//     and LTBO Tables 12 and 15. Used only by the validation script.
+//     and LTBO Tables 12 and 15. Used by the validation script and, for real GDP growth, by the
+//     macro core's TFP calibration (src/lib/macro/growth-core.js).
 //
 // No imports, so scripts/validate-cl-path.mjs can load it with plain Node.
 
