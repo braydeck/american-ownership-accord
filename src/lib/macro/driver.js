@@ -1,0 +1,31 @@
+// Runs the engine with the macro core on (params.macroCoreOn). Company values, the dilution wedge
+// and the TFP calibration look forward, so the engine is run in passes over a 120-year horizon:
+// each pass takes its expectations (payouts, rates, ownership shares, current-law capital) from the
+// previous pass's path, the first from static rules. The final run uses the last pass's
+// expectations, so results for overlapping years do not depend on the requested horizon.
+// Deterministic; no randomness.
+import { expectationsFrom, MACRO_EXPECTATION_HORIZON } from '@/lib/macro/growth-core';
+
+export const MACRO_PASSES = 10;
+// Each pass's expectations are the average of the new path and the previous expectations, which
+// damps the oscillation between the equity premium, capital and the TFP calibration.
+const RELAX = 0.5;
+const blend = (a, b) => {
+  if (Array.isArray(a)) return a.map((v, i) => b?.[i] == null ? v : RELAX * v + (1 - RELAX) * b[i]);
+  if (a && typeof a === 'object') return Object.fromEntries(Object.entries(a).map(([k, v]) => [k, blend(v, b?.[k])]));
+  return typeof a === 'number' && typeof b === 'number' ? RELAX * a + (1 - RELAX) * b : a;
+};
+
+export function runWithMacroCore(p, horizon, run) {
+  let exp = null, prev = null, change = null;
+  for (let pass = 0; pass < (p.macroPasses ?? MACRO_PASSES); pass++) {
+    const res = run({ ...p, __macroExp: exp }, Math.max(MACRO_EXPECTATION_HORIZON, horizon));
+    if (prev) change = Math.max(...res.rows.slice(0, 35).flatMap((r, i) => [Math.abs(r.debtToGdp - prev[i].debtToGdp), Math.abs(r.clDebtToGdp - prev[i].clDebtToGdp)]));
+    prev = res.rows;
+    exp = exp ? blend(expectationsFrom(res.macroState), exp) : expectationsFrom(res.macroState);
+  }
+  const out = run({ ...p, __macroExp: exp }, horizon);
+  // Convergence: largest change in debt/GDP (either path, Years 1-35) between the last two passes.
+  out.macro = { passes: p.macroPasses ?? MACRO_PASSES, lastPassMaxDebtChangePts: change, equityPremium: exp.erp };
+  return out;
+}
