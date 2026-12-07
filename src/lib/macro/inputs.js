@@ -1,4 +1,4 @@
-// Inputs to the macro core (growth core, company values from payouts, interest-rate closure).
+// Inputs to the macro core (growth core, company values from Tobin's q, interest-rate closure).
 // Spec: docs/framework.md sections 2-3 and docs/handoffs/theory/BUILD-BRIEF.md pieces 1-3.
 //
 // Provenance: FRED series fetched 2026-12-07 by scripts/measures/fetch-sources.mjs into
@@ -61,11 +61,38 @@ export const NFC_PAYOUT_GDP = 0.0575;
 // average) or 2.319 at 2025Q3 ($70.40T over FY2025 GDP $30.36T) [S]. Financial-firm and pass-through
 // equity keep the engine's Z.1-based Year-0 values (financialEquityGdp, passThroughEquityGdp).
 export const NFC_EQUITY_GDP = { avg2015_2025: 1.689, q3_2025: 70.397 / 30.36 };
-// Equity premium over the rate on federal debt. Damodaran's implied US premium over the 10-year
-// Treasury, January 2005-2025: mean 5.1%, range 4.1%-6.4% (histimpl.xls, quoted in red-team FINDINGS
-// 4.10) [S]. Check only; the core's default (macroErpMode 'implied') solves for the premium that
-// makes Year-0 current-law equity equal Z.1.
+// Equity premium in the user cost (ruled 2026-12-07, sixth ruling): Damodaran's implied US premium
+// over the 10-year Treasury, trailing 12-month cash flows, 1 October 2025 (start of FY2026, engine
+// Year 1): 4.01% (ERPbymonth.xlsx, fetched 2026-12-07 by scripts/measures/damodaran-erp.py into
+// scripts/measures/data/damodaran_erp.csv; latest, 1 December 2026: 3.97%) [S]. Cases 1 point either
+// side (EQUITY_PREMIUM_CASE_SPREAD). The core applies it over the average rate on federal debt, not
+// the 10-year rate [U].
+export const EQUITY_PREMIUM_DAMODARAN_2025_10 = 0.0401;
+// Check only: January 2005-2025 mean 5.1%, range 4.1%-6.4% (histimpl.xls, red-team FINDINGS 4.10) [S].
 export const EQUITY_PREMIUM_DAMODARAN = { mean: 0.051, low: 0.041, high: 0.064 };
+
+// ── Company values: Tobin's q (ruled 2026-12-07, sixth ruling) ──
+// Nonfinancial corporate value (equity plus debt) = q x replacement cost of nonfinancial assets.
+// Replacement cost: Z.1 B.103 nonresidential structures, equipment and intellectual property at
+// current cost (BOGZ1FL105013865A), residential structures (BOGZ1FL105012665A) and equipment
+// (BOGZ1FL105012265A) at current cost, and inventories (NCBICBA027N); land excluded. Mean over GDP
+// (GDPA), 2015-2025 = 0.992 [S/D]. It moves with the core's capital times the price level.
+// No Z.1 q ratio series was found on FRED, so q is built from these series.
+export const NFC_REPLACEMENT_COST_GDP = 0.9917;
+// Year-0 q = (NFC equity + debt) / replacement cost, 2015-2025 means of each over GDP:
+// (1.689 + 0.506) / 0.992 = 2.214 [S/D] (summary.json nfcTobinQ.ratioOfMeans2015_2025). The core sets
+// q0 = (Year-0 equity + debt) / replacement cost, which is this value at the default equity target.
+// Checks: mean of year-end ratios 2015-2025 2.305; year-end 2025 2.915 [S/D].
+export const NFC_TOBIN_Q_2015_2025 = 2.214;
+// q moves with Hayashi's (1982, Econometrica 50(1)) steady-state marginal q excluding the federal tax,
+// x = (1 - state tax) x marginal product of capital / (required return + depreciation), relative to
+// its Year-0 value, and its deviation decays toward the path's Year-0 level at this speed each year.
+// Set equal to the capital adjustment speed, since q's deviation reflects the capital gap that
+// investment closes at that speed [U].
+export const Q_REVERSION_SPEED = CAPITAL_ADJUSTMENT_SPEED;
+// Corporate tax repeal raises q at enactment: 10%, cases 6.5% and 15% (ruled 4.9) [S, as ruled].
+// Pass-throughs pay no corporate tax and get no increase.
+export const Q_REPEAL = { central: 0.10, low: 0.065, high: 0.15 };
 
 // ── Open economy ──
 // Rest of the world's share of US corporate equities at market value, 2025Q3: Z.1 L.133
@@ -113,10 +140,33 @@ export const DEBT_RATE_BP = { central: 2, low: 1, high: 3 };
 // adds the term premium and maturity mix in the average rate on federal debt, which a short-term
 // neutral rate leaves out.
 export const WORLD_REAL_RATE = 0.0107;
-// Equity premium (ruled 2026-12-07, second ruling): central = the premium that makes Year-0
-// current-law equity equal Z.1, re-solved on this closure (macroErpMode 'implied'); low and high
-// cases are 1 point either side (macroErp).
+// Equity premium cases: 1 point either side of the central value (macroErp).
 export const EQUITY_PREMIUM_CASE_SPREAD = 0.01;
+// ── Deficit offsets (ruled 2026-12-07, sixth ruling) ──
+// CBO's long-term (Solow-type) model: "When the deficit increases by 1 dollar, private saving is
+// estimated to rise by 43 cents (national saving falls by 57 cents), and net capital inflows rise by
+// 24 cents, ultimately leaving a decline of 33 cents in investment. Range of estimates: The decline
+// in investment ranges from 15 cents to 50 cents." CBO (Wendy Edelberg), "CBO's Assessment of the
+// Long-Term Budget Outlook and Its Approach to Dynamic Analysis," February 23, 2017, publication
+// 52430, slide 30; same text in "Dynamic Analysis at CBO," March 7, 2016, publication 51286.
+// Excerpt and URLs: scripts/measures/data/cbo-deficit-offsets.txt [S].
+// Targets per dollar of federal borrowing above the Year-0 ratio to GDP: private saving +43 cents,
+// domestic investment -33 cents (calibrated through DEFICIT_SAVING_COEF and DEFICIT_CROWDING);
+// borrowing from abroad is the remainder.
+export const DEFICIT_OFFSETS = { privateSaving: 0.43, foreign: 0.24, investment: 0.33, investmentLow: 0.15, investmentHigh: 0.50 };
+// Year-0 federal deficit: FY2025 $1,775.4B (FRED FYFSD, Treasury/OMB) [S]; over FY2025 GDP
+// (startingGdp) = 5.85% of GDP [D]. The reference for added borrowing on both paths.
+export const FEDERAL_DEFICIT_FY2025 = 1775.357e9;
+// Both coefficients are calibrated by scripts/measures/calibrate-crowding.mjs on current law with a
+// permanent added deficit of 1% of trend GDP, cumulated over Years 1-35, at the central case [D]:
+// Private saving offset per dollar of added borrowing, set so the total private saving response,
+// including lower saving out of lower national income, is 43 cents.
+export const DEFICIT_SAVING_COEF = 0.5064;
+// Direct crowding of business capital: the capital target falls by this many real dollars per real
+// dollar of cumulated added borrowing, set so domestic investment (business net investment plus the
+// residual other investment, which scales with GDP) falls 33 cents per dollar, counting the fall
+// that comes through the debt effect on the Treasury rate (15 cents with this term at zero).
+export const DEFICIT_CROWDING = 0.1952;
 // Validation targets only (not used in the model).
 // Saving-investment: OLS slope of the yearly change in net domestic investment / GDP (FRED
 // W171RC1A027NBEA) on the change in net national saving / GDP (W201RC1A027NBEA), US 1990-2024 = 0.69

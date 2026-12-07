@@ -1,0 +1,18 @@
+# CBO's split of a dollar of added federal borrowing (used by src/lib/macro/inputs.js DEFICIT_OFFSETS).
+# Retrieved 2026-12-07 through web.archive.org (cbo.gov refuses scripted downloads).
+#
+# Source 1: Wendy Edelberg (CBO Associate Director for Economic Analysis), "CBO's Assessment of the
+# Long-Term Budget Outlook and Its Approach to Dynamic Analysis," presentation at the Australian
+# Treasury, Sydney, February 23, 2017. CBO publication 52430, slide 30.
+# https://www.cbo.gov/sites/default/files/115th-congress-2017-2018/presentation/52430-presentation.pdf
+#
+# Source 2: the same text in "Dynamic Analysis at CBO," presentation at the University of Chicago
+# Booth School of Business, March 7, 2016. CBO publication 51286.
+# https://www.cbo.gov/sites/default/files/114th-congress-2015-2016/presentation/51286-presentation.pdf
+#
+# Verbatim (Source 1, slide "Other Key Aspects of the Solow-Type Growth Model"):
+
+When the deficit increases by 1 dollar, private saving is estimated to rise by 43 cents (national
+saving falls by 57 cents), and net capital inflows rise by 24 cents, ultimately leaving a decline of
+33 cents in investment.
+  - Range of estimates: The decline in investment ranges from 15 cents to 50 cents.

@@ -1,7 +1,9 @@
-// Macro core report (BUILD-BRIEF pieces 1-3; closure ruled 2026-12-07, fourth ruling): checks against
-// sources, the core-on vs core-off comparison at the site defaults (BASE_PARAMS), both world-rate
-// cases, the per-person and gap diagnostics, debt dynamics, the current-law check against CBO and the
-// validation targets. Writes scripts/output/measures/core-report.json.
+// Macro core report (BUILD-BRIEF pieces 1-3; closure ruled 2026-12-07, fourth ruling; deficit offsets,
+// Tobin's q and the equity premium, sixth ruling): checks against sources, the core-on vs core-off
+// comparison at the site defaults (BASE_PARAMS), the cases, the per-person and gap diagnostics, debt
+// dynamics, the current-law check against CBO and the validation targets. Cases that change current
+// law (debt effect, equity premium, world rate) re-calibrate the deficit-offset coefficients
+// (calibrate-crowding.mjs). Writes scripts/output/measures/core-report.json.
 // Provenance: engine inputs in src/lib/fiscal-engine.js; core inputs in src/lib/macro/inputs.js
 // (FRED series fetched 2026-12-07 by scripts/measures/fetch-sources.mjs); CBO baseline in
 // src/lib/cbo-baseline.js (CBO February 2026). Deterministic; no randomness.
@@ -14,6 +16,7 @@ const F = await server.ssrLoadModule('/src/lib/fiscal-engine.js');
 const C = await server.ssrLoadModule('/src/lib/cbo-baseline.js');
 const I = await server.ssrLoadModule('/src/lib/macro/inputs.js');
 const G = await server.ssrLoadModule('/src/lib/macro/growth-core.js');
+const { calibrateOffsets, measureSplit } = await import('./calibrate-crowding.mjs');
 
 const P = F.BASE_PARAMS;
 const off = F.runFiscalSimulation(P, 75);
@@ -56,53 +59,47 @@ const cboDebt = Object.entries(C.CBO_DEBT_PUBLIC).filter(([fy]) => +fy >= 2026).
 const clGrowth = [1, 5, 10, 20, 30, 35].map(y => ({ year: y, coreOnPct: row(on, y).macro.clRealGdpGrowthPct, cboPct: r3(C.cboEcon(2025 + y).realGrowth * 100), coreOffPct: P.baseRealGdpGrowth * 100 }));
 const capitalOutput = [1, 5, 10, 20, 30, 35, 50].map(y => ({ year: y, currentLaw: row(on, y).macro.clCapitalOutput, accord: row(on, y).macro.capitalOutput }));
 
-// Year-0 company values vs Fed Z.1 under each premium; the implied premium pins current law's Year-0
-// value to Z.1.
-// Year-0 values: rerun the final pass to get the state (values at enactment and current law's).
-const stateOf = (params) => {
-  let exp = null;
-  const blend = (a, b) => Array.isArray(a) ? a.map((v, i) => b?.[i] == null ? v : 0.5 * v + 0.5 * b[i])
-    : a && typeof a === 'object' ? Object.fromEntries(Object.entries(a).map(([k, v]) => [k, blend(v, b?.[k])]))
-      : typeof a === 'number' && typeof b === 'number' ? 0.5 * a + 0.5 * b : a;
-  let res;
-  for (let i = 0; i < 10; i++) { res = F.runFiscalSimulation({ ...params, __macroExp: exp }, G.MACRO_EXPECTATION_HORIZON); const ne = G.expectationsFrom(res.macroState); exp = exp ? blend(ne, exp) : ne; }
-  res = F.runFiscalSimulation({ ...params, __macroExp: exp }, G.MACRO_EXPECTATION_HORIZON);
-  return res.macroState;
+// Company values at enactment (Tobin's q): current law's Year-0 value equals Z.1 by construction;
+// the Accord's adds the repeal increase in q. Private holders keep privateShare of the present value
+// of expected payouts after the public fund's and worker trusts' stakes (discounted at the Treasury
+// real rate plus the premium plus inflation, the last pass's paths).
+const atEnactment = (res, label) => {
+  const M = res.macroState, cl = G.valuesYear0(M, 'C'), ac = G.valuesYear0(M, 'A'), Y0 = P.startingGdp;
+  return { label, q: { currentLaw: r3(cl.q), accord: r3(ac.q) },
+    currentLaw: { nfcEquityPctGdp: r1(cl.nfc / Y0 * 100), totalEquityPctGdp: r1(cl.equity / Y0 * 100), evPctGdp: r1(cl.ev / Y0 * 100) },
+    accord: { nfcEquityPctGdp: r1(ac.nfc / Y0 * 100), totalEquityPctGdp: r1(ac.equity / Y0 * 100), totalEquityVsCurrentLawPct: r1((ac.equity / cl.equity - 1) * 100),
+      privateShareOfValuePct: r1(ac.privateShare * 100), privateHoldersVsCurrentLawPct: r1((ac.equity * ac.privateShare / cl.equity - 1) * 100) },
+    z1: { nfcEquityPctGdp: r1(M.nfcEq0 / Y0 * 100), financialEquityPctGdp: r1(M.finEq0 / Y0 * 100), passThroughEquityPctGdp: r1(M.passEq0 / Y0 * 100), nfcDebtPctGdp: r1(I.NFC_DEBT_GDP * 100),
+      replacementCostPctGdp: r1(M.rc0 / Y0 * 100), q0: r3(M.q0) } };
 };
-const z1 = (params, label) => {
-  const M = stateOf({ ...P, macroCoreOn: true, ...params });
-  const cl = G.valuesYear0(M, 'C'), ac = G.valuesYear0(M, 'A');
-  const Y0 = P.startingGdp;
-  return { label, equityPremiumPct: r3(M.erp * 100),
-    currentLaw: { nfcEquityT: r2(cl.nfc / 1e12), nfcEquityPctGdp: r1(cl.nfc / Y0 * 100), totalEquityPctGdp: r1(cl.equity / Y0 * 100), evPctGdp: r1(cl.ev / Y0 * 100) },
-    accordAtEnactment: { nfcEquityPctGdp: r1(ac.nfc / Y0 * 100), totalEquityPctGdp: r1(ac.equity / Y0 * 100), revaluationVsCurrentLawPct: r1((ac.equity / cl.equity - 1) * 100) },
-    z1Target: { nfcEquityPctGdp: r1(M.nfcEq0 / Y0 * 100), financialEquityPctGdp: r1(M.finEq0 / Y0 * 100), passThroughEquityPctGdp: r1(M.passEq0 / Y0 * 100), nfcDebtPctGdp: r1(I.NFC_DEBT_GDP * 100) },
-    engineCoreOff: { startingEvRatio: P.startingEvRatio, revaluationPct: P.revaluationPct } };
-};
-const ERP = on.macro.equityPremium, SPREAD = I.EQUITY_PREMIUM_CASE_SPREAD;
-const valuesVsZ1 = [z1({}, 'implied premium, Z.1 2015-2025 average (default)'), z1({ macroErp: ERP - SPREAD }, 'implied less 1 point'), z1({ macroErp: ERP + SPREAD }, 'implied plus 1 point'),
-  z1({ macroErpMode: 'damodaran' }, 'Damodaran mean premium 5.1%'), z1({ macroEquityTarget: 'q3_2025' }, 'implied premium, Z.1 2025Q3')];
 
 // Holdings at market, nominal $T and % of GDP.
 const holdings = YEARS.map(y => { const r = row(on, y); return { year: y, treasuryTranche: r.treasuryEquity, citizenUnits: r.citizenEquity, workerTrust: r.workerEquity,
   privateUnits: r.privateUnitEquity, totalEquityValue: r.macro.equityValue, pctGdp: { tranche: r1(r.treasuryEquity / r.nominalGdp * 100), citizen: r1(r.citizenEquity / r.nominalGdp * 100), worker: r1(r.workerEquity / r.nominalGdp * 100) },
   coreOff: { treasuryTranche: row(off, y).treasuryEquity, citizenUnits: row(off, y).citizenEquity, workerTrust: row(off, y).workerEquity } }; });
 
-// Cases (ruled 2026-12-07, fourth ruling): world real rate B ('cbo', default) and A ('flat'), each
-// at s = 2 bp with the equity premium re-solved and 1 point either side; s = 1 and 3 bp.
+// Cases (sixth ruling): central = world rate B ('cbo'), s = 2 bp, Damodaran premium 4.01%, q +10%
+// at enactment (permanent). Debt effect 1 and 3 bp, premium 1 point either side and world rate A
+// re-calibrate the deficit offsets on their own current law; the q cases leave current law as it is.
 const run = extra => F.runFiscalSimulation({ ...P, macroCoreOn: true, ...extra }, 75);
-const WORLD = { B: 'cbo', A: 'flat' };
-const cases = {};
-for (const [w, mode] of Object.entries(WORLD)) {
-  const base = w === 'B' ? on : run({ macroWorldRate: mode });
-  const erp = base.macro.equityPremium;
-  Object.assign(cases, { [w]: base, [`${w}_erpLow`]: run({ macroWorldRate: mode, macroErp: erp - SPREAD }), [`${w}_erpHigh`]: run({ macroWorldRate: mode, macroErp: erp + SPREAD }),
-    [`${w}_s1`]: run({ macroWorldRate: mode, macroDebtRateBp: I.DEBT_RATE_BP.low }), [`${w}_s3`]: run({ macroWorldRate: mode, macroDebtRateBp: I.DEBT_RATE_BP.high }) });
+const ERP = I.EQUITY_PREMIUM_DAMODARAN_2025_10, SPREAD = I.EQUITY_PREMIUM_CASE_SPREAD;
+const CASE_DEFS = {
+  B: {}, B_s1: { macroDebtRateBp: I.DEBT_RATE_BP.low }, B_s3: { macroDebtRateBp: I.DEBT_RATE_BP.high },
+  B_erpLow: { macroErp: ERP - SPREAD }, B_erpHigh: { macroErp: ERP + SPREAD }, A: { macroWorldRate: 'flat' },
+};
+const offsets = { B: { crowding: I.DEFICIT_CROWDING, savingCoef: I.DEFICIT_SAVING_COEF } };
+for (const [k, extra] of Object.entries(CASE_DEFS)) if (k !== 'B') {
+  const c = calibrateOffsets(F, { ...P, ...extra }, I.DEFICIT_OFFSETS);
+  offsets[k] = { crowding: c.crowding, savingCoef: c.savingCoef };
 }
+const caseParams = Object.fromEntries(Object.entries(CASE_DEFS).map(([k, extra]) => [k, { ...extra, macroDeficitCrowding: offsets[k].crowding, macroPrivateSavingOffset: offsets[k].savingCoef }]));
+Object.assign(caseParams, { B_q065: { macroQRepeal: I.Q_REPEAL.low }, B_q15: { macroQRepeal: I.Q_REPEAL.high }, B_qDecay: { macroQRepealPath: 'decay' } });
+const cases = Object.fromEntries(Object.entries(caseParams).map(([k, extra]) => [k, k === 'B' ? on : run(extra)]));
+const WORLD = { B: 'cbo', A: 'flat' };
 const caseTable = res => YEARS.map(y => { const r = row(res, y); return { year: y,
   accord: { debtToGdp: r.debtToGdp, realNationalIncomePerCap: r.macro.realNationalIncomePerCap, ratePct: r.effectiveRate },
   currentLaw: { debtToGdp: r.clDebtToGdp, realNationalIncomePerCap: r.macro.clRealNationalIncomePerCap, ratePct: r.clEffectiveRate } }; });
-const caseTables = Object.fromEntries(Object.entries(cases).map(([k, res]) => [k, { equityPremiumPct: r3(res.macro.equityPremium * 100), convergence: res.macro, rows: caseTable(res) }]));
+const caseTables = Object.fromEntries(Object.entries(cases).map(([k, res]) => [k, { params: caseParams[k], equityPremiumPct: r3(res.macro.equityPremium * 100), convergence: res.macro, rows: caseTable(res) }]));
 const year35Debt = Object.fromEntries(Object.entries(cases).map(([k, res]) => [k, { accord: row(res, 35).debtToGdp, currentLaw: row(res, 35).clDebtToGdp }]));
 
 // Whether the engine's 10% ceiling (and the 0.5% floor) binds, years 1-75.
@@ -168,13 +165,20 @@ const ols = (xs, ys) => { const n = xs.length, mx = xs.reduce((a, b) => a + b) /
   return { slope: r3(sxy / sxx), correlation: r3(sxy / Math.sqrt(sxx * syy)), n }; };
 const diff = a => a.slice(1).map((v, i) => v - a[i]);
 const both = (x, y) => ({ levels: ols(x, y), yearlyChanges: ols(diff(x), diff(y)) });
-const validationOf = res => {
+const validationOf = (res, k) => {
   const sv = res.rows.map(r => r.macro.saving.currentLaw);
   const saving = sv.map(v => v.privateSavingPctGdp + v.federalSavingPctGdp), inv = sv.map(v => v.domesticInvestmentPctGdp);
-  return { savingInvestment: { target: I.SAVING_INVESTMENT_SLOPE_US, ...both(saving, inv) },
-    foreignBorrowingPerPointOfDeficit: { target: I.TWIN_DEFICIT_RANGE, ...both(sv.map(v => -v.federalSavingPctGdp), sv.map(v => v.borrowingFromAbroadPctGdp)) } };
+  const split = measureSplit(F, { ...P, ...caseParams[k] }, offsets[k].crowding, offsets[k].savingCoef);
+  return { savingInvestment: { target: I.SAVING_INVESTMENT_SLOPE_US, ...both(saving, inv),
+      addedDeficitExperiment: r3(split.cumulativeYears1to35.investment / (split.cumulativeYears1to35.privateSaving - 1)) },
+    foreignBorrowingPerPointOfDeficit: { target: I.TWIN_DEFICIT_RANGE, ...both(sv.map(v => -v.federalSavingPctGdp), sv.map(v => v.borrowingFromAbroadPctGdp)),
+      addedDeficitExperiment: { cumulativeYears1to35: r3(split.cumulativeYears1to35.borrowingFromAbroad), year35Flow: r3(split.year35Flow.borrowingFromAbroad) } },
+    deficitSplit: { target: I.DEFICIT_OFFSETS, ...split },
+    debtRateBpPerPoint: { byConstruction: I.DEBT_RATE_BP.central, addedDeficitExperimentYear35: r3(split.rateBpPerPointOfDebtYear35) } };
 };
-const validation = perCase(validationOf);
+const validation = Object.fromEntries(Object.keys(WORLD).map(w => [w, validationOf(cases[w], w)]));
+// Split with the rate channel alone and CBO's 43 cents as the coefficient (central case).
+const rateChannelOnly = measureSplit(F, P, 0, I.DEFICIT_OFFSETS.privateSaving);
 
 // Current-law check against CBO (FY2030, 2036, 2046, 2056): debt/GDP and the average rate, and the
 // debt gap split into the average nominal rate, inflation, real growth and the primary balance.
@@ -222,11 +226,16 @@ const M0 = on.macroState;
 const calibration = { worldRealRateYear1Pct: { B: r3(cases.B.rows[0].macro.rate.worldReal), A: r3(cases.A.rows[0].macro.rate.worldReal) },
   debtRateBp: I.DEBT_RATE_BP, debtGdpYear0Pct: r2(M0.d0 * 100), nflYear0PctGdp: r2(M0.n0 * 100),
   otherInvestmentNetOfOtherSavingPctGdp: r3(M0.o * 100), foreignBorrowingYear1PctGdp: I.FOREIGN_BORROWING_GDP * 100, netPrivateSavingRate: I.NET_PRIVATE_SAVING_RATE,
-  impliedEquityPremiumPct: { B: r3(cases.B.macro.equityPremium * 100), A: r3(cases.A.macro.equityPremium * 100) } };
+  equityPremiumPct: r3(M0.erp * 100), deficitReferencePctGdp: r3(M0.deficitRef * 100), deficitOffsetCoefficients: offsets,
+  tobinQ: { q0: r3(M0.q0), replacementCostPctGdp: r1(M0.rc0 / P.startingGdp * 100), repealIncrease: I.Q_REPEAL, reversionSpeed: I.Q_REVERSION_SPEED } };
+// Tobin's q, equity value and payout yield by year.
+const qPath = [1, 2, 5, 10, 20, 30, 35, 50].map(y => { const m = row(on, y).macro; return { year: y, accord: { q: m.tobinQ, equityPctGdp: m.equityValuePctGdp, payoutYieldPct: m.payoutYieldPct },
+  currentLaw: { q: m.clTobinQ, equityPctGdp: m.clEquityValuePctGdp, payoutYieldPct: m.clPayoutYieldPct } }; });
+const valuesAtEnactment = ['B', 'B_q065', 'B_q15', 'B_qDecay'].map(k => atEnactment(cases[k], k));
 
 const out = { generated: new Date().toISOString().slice(0, 10), convergence: on.macro, horizonInvariant, headline, rateTerms: rateTermsByCase, currentLaw: { debtVsCbo: cboDebt, growth: clGrowth },
-  capitalOutput: capitalOutputByCase, capitalOutputSource: { bea2024: r3(I.CAPITAL_OUTPUT_2024), ...I.CAPITAL_OUTPUT_HISTORY }, valuesVsZ1, holdings,
-  caseTables, year35Debt, rateClamps, foreignPosition, debtDynamics, perPersonDiag, gapDecomposition, validation, currentLawVsCbo, shareGaps, saving, calibration,
+  capitalOutput: capitalOutputByCase, capitalOutputSource: { bea2024: r3(I.CAPITAL_OUTPUT_2024), ...I.CAPITAL_OUTPUT_HISTORY }, valuesAtEnactment, qPath, holdings,
+  caseTables, year35Debt, rateClamps, foreignPosition, debtDynamics, perPersonDiag, gapDecomposition, validation, rateChannelOnly, currentLawVsCbo, shareGaps, saving, calibration,
   diagnostics: [1, 5, 10, 30, 35].map(y => ({ year: y, ...row(on, y).macro, amcfOwnershipPct: row(on, y).amcfOwnershipPct, workerOwnershipPct: row(on, y).workerOwnershipPct, growthTax: row(on, y).growthTax, growthTaxCoreOff: row(off, y).growthTax })) };
 mkdirSync('scripts/output/measures', { recursive: true });
 writeFileSync('scripts/output/measures/core-report.json', JSON.stringify(out, null, 2));

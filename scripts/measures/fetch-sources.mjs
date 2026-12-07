@@ -38,6 +38,10 @@ const SERIES = {
   W202RC1A027NBEA: 'BEA NIPA 5.1: net private saving ($B)',
   W201RC1A027NBEA: 'BEA NIPA 5.1: net saving, national ($B)',
   W171RC1A027NBEA: 'BEA NIPA 5.1: net domestic investment ($B)',
+  BOGZ1FL105012665A: 'Z.1 B.103: nonfinancial corporate residential structures, current cost ($M, year-end)',
+  BOGZ1FL105012265A: 'Z.1 B.103: nonfinancial corporate residential equipment, current cost ($M, year-end)',
+  NCBICBA027N: 'Z.1 B.103: nonfinancial corporate inventories excluding IVA, current cost ($M, year-end)',
+  FYFSD: 'Treasury/OMB: federal surplus or deficit, fiscal year ($M)',
 };
 
 mkdirSync('scripts/measures/data', { recursive: true });
@@ -114,6 +118,24 @@ const out = {
   nfcEquity_over_gdp_2015_2025_mean: mean(range(2015, 2025).map(y => annualAvg('NCBEILQ027S', y) / 1e3 / yr('GDPA', y))),
   nfcDebt_over_equityPlusDebt_2015_2025_mean: mean(range(2015, 2025).map(y => annualAvg('BCNSDODNS', y) / (annualAvg('NCBEILQ027S', y) + annualAvg('BCNSDODNS', y)))),
   capitalOutput_2025: yr('K1NTOTL1ES000', 2025) ? yr('K1NTOTL1ES000', 2025) / 1e3 / yr('GDPA', 2025) : null,
+  // Tobin's q for nonfinancial corporations (ruled 2026-12-07, sixth ruling): market value of
+  // equities plus debt securities and loans at year-end (Q4) over the replacement cost of
+  // nonfinancial assets (Z.1 B.103 structures, equipment and intellectual property at current
+  // cost, residential structures and equipment, inventories; land excluded), 2015-2025. No Z.1 q
+  // ratio series was found on FRED.
+  nfcTobinQ: (() => {
+    const rc = y => yr('BOGZ1FL105013865A', y) + yr('BOGZ1FL105012665A', y) + yr('BOGZ1FL105012265A', y) + yr('NCBICBA027N', y);
+    const years = range(2015, 2025);
+    const q = years.map(y => (q4('NCBEILQ027S', y) + q4('BCNSDODNS', y)) / rc(y));
+    const rcGdp = mean(years.map(y => rc(y) / 1e3 / yr('GDPA', y)));
+    const eqDebtGdp = mean(years.map(y => (annualAvg('NCBEILQ027S', y) + annualAvg('BCNSDODNS', y)) / 1e3 / yr('GDPA', y)));
+    return { yearEnd: Object.fromEntries(years.map((y, i) => [y, q[i]])), mean2015_2025: mean(q), yearEnd2025: q.at(-1),
+      replacementCost_over_gdp_2015_2025_mean: rcGdp, replacementCost_2025_T: rc(2025) / 1e6,
+      // Year-0 q in the core: mean (equity + debt) / GDP (annual averages of quarters) over mean
+      // replacement cost / GDP, so equity, debt and replacement cost each keep their 2015-2025 share.
+      ratioOfMeans2015_2025: eqDebtGdp / rcGdp };
+  })(),
+  federalDeficit_fy2025_B: -data.FYFSD['2025-09-30'] / 1e3,
 };
 writeFileSync('scripts/measures/data/summary.json', JSON.stringify(out, null, 2));
 console.log(JSON.stringify(out, null, 2));

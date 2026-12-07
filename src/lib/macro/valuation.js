@@ -1,36 +1,33 @@
-// Company values from payouts (BUILD-BRIEF piece 2; framework.md section 3, "company values from the
-// payouts private and public holders receive, not a fixed multiple of GDP").
+// Company values (BUILD-BRIEF piece 2; ruled 2026-12-07, sixth ruling: Tobin's q).
 //
-// Payouts follow the sources-and-uses identity for nonfinancial corporations (red-team FINDINGS 4.10:
-// payouts are after-tax profit less net investment plus new borrowing):
-//   payouts = profits x (1 - federal - state tax) - net investment + new debt - other uses
-// where "other uses" (net acquisition of financial assets and the gap between NIPA and Z.1) is a
-// constant share of GDP set so current law's Year-1 payouts equal the 2015-2024 average share [D].
-// Value = present value of expected payouts to all holders, discounted at the closure's real rate
-// plus an equity premium plus inflation. Expectations are the previous pass's path (perfect
-// foresight once the passes converge; driver.js). Values are end-of-year, after that year's payout.
+// Nonfinancial corporate value, equity plus debt, = q x replacement cost of nonfinancial assets
+// (inputs.js NFC_REPLACEMENT_COST_GDP at Year 0, moving with the core's capital times the price
+// level); equity = value less NFC debt. Financial-firm equity moves in proportion to nonfinancial
+// equity and pass-through equity in proportion to nonfinancial equity without the repeal increase.
+//   ln q_t = ln q0 + beta_t + b_t
+//   beta_t = (1 - theta) beta_{t-1} + ln(x_t / x_{t-1}),  beta_0 = 0
+//   x_t = (1 - state tax) x MPK_t / (required return_t + depreciation)   (Hayashi 1982 steady state,
+//         federal tax excluded; the repeal enters through b)
+//   b: ln(1 + repeal increase) on the Accord path from enactment, 0 on current law. It is permanent
+//      (q reverts toward the Accord's own Year-0 level, after the increase; macroQRepealPath
+//      'permanent', default) or decays with beta ('decay', q reverts toward the pre-enactment level).
+// Payouts (sources-and-uses identity, growth-core.js corporateYear) are the cash the public fund and
+// trusts receive; the payout yield is payouts over nonfinancial equity. Values are end-of-year.
+import * as I from '@/lib/macro/inputs';
 
-// Backward recursion V_t = (D_{t+1} + V_{t+1}) / (1 + R_{t+1}); Gordon terminal at the last year
-// with payout growth equal to its average over the last ten years, held at least one point below R.
-export function valuePath(D, R) {
-  const H = D.length - 1;
-  const g = Math.pow(D[H] / D[Math.max(1, H - 10)], 1 / Math.max(1, Math.min(10, H - 1))) - 1;
-  const gT = Math.min(g, R[H] - 0.01);
-  const V = new Array(H + 1);
-  V.terminalFloorBinds = g > R[H] - 0.01;
-  V[H] = D[H] * (1 + gT) / (R[H] - gT);
-  for (let t = H - 1; t >= 0; t--) V[t] = (D[t + 1] + V[t + 1]) / (1 + R[t + 1]);
-  return V;
-}
+const DELTA = I.DEPRECIATION_RATE;
 
-// Equity premium that makes the Year-0 value of a payout path equal a target (bisection).
-// rReal[t]: real closure rate in year t; infl: inflation; D[t]: nominal payouts (D[0] unused).
-export function impliedPremium(D, rReal, infl, target) {
-  let lo = -0.02, hi = 0.20;
-  const v0 = erp => valuePath(D, rReal.map(r => r + erp + infl))[0];
-  for (let i = 0; i < 80; i++) {
-    const mid = (lo + hi) / 2;
-    if (v0(mid) > target) lo = mid; else hi = mid;
+export const qDriver = (mpk, rE) => (1 - I.STATE_CORP_TAX_RATE) * mpk / (rE + DELTA);
+
+export const repealIncrease = p => typeof p.macroQRepeal === 'number' ? p.macroQRepeal : I.Q_REPEAL.central;
+
+// Share of the present value of a payout path that private holders keep: payouts D[t] (nominal),
+// public ownership share s[t], discount rates R[t] (nominal). Years 1..H.
+export function privateShareOfValue(D, s, R) {
+  let pv = 0, kept = 0, disc = 1;
+  for (let t = 1; t < D.length; t++) {
+    disc /= 1 + R[t];
+    pv += D[t] * disc; kept += D[t] * (1 - (s[t] ?? s[s.length - 1] ?? 0)) * disc;
   }
-  return (lo + hi) / 2;
+  return pv > 0 ? kept / pv : null;
 }

@@ -220,13 +220,16 @@ const BASE_PARAMS = {
   recessionSeverity:      'severe',
   // ── Macro core (src/lib/macro/; framework.md section 3, BUILD-BRIEF pieces 1-3) ──
   // On: GDP from a production function with capital that responds to after-tax returns, company
-  // values from payouts, and the interest rate from the closure, for the Accord and current law
+  // values from Tobin's q, and the interest rate from the closure, for the Accord and current law
   // alike. The tax-mix level effect, the Growth Tax investment drag and the debt drag on trend growth
   // are replaced. Off (default): the engine as before.
   macroCoreOn:            false,
   macroGrowthBaseline:    'cbo',  // current-law real growth the TFP path reproduces: 'cbo' (CBO_ECON) or 'engine' (baseRealGdpGrowth)
-  macroErpMode:           'implied', // 'implied': premium that makes Year-0 current-law equity equal Z.1; 'damodaran': 5.1%. macroErp (number) overrides
-  macroWorldRate:         'cbo',     // world real rate: 'cbo' (case B, CBO's average real rate net of the debt effect; default pending ruling) or 'flat' (case A, 1.07%, HLW r* Canada and euro area) or a number
+  macroErp:               null,      // equity premium in the user cost; null: Damodaran's implied US premium, 1 October 2025 (4.01%)
+  macroWorldRate:         'cbo',     // world real rate: 'cbo' (case B, central: CBO's average real rate net of the debt effect) or 'flat' (case A, low-rate case: 1.07%, HLW r* Canada and euro area) or a number
+  macroQRepeal:           null,      // increase in Tobin's q at enactment from corporate tax repeal; null: Q_REPEAL.central (10%)
+  macroQRepealPath:       'permanent', // 'permanent': q reverts toward the Accord's Year-0 level after the increase; 'decay': the increase decays with q's other deviations
+  macroDeficitCrowding:   null,      // direct crowding of the capital target per dollar of cumulated added borrowing; null: DEFICIT_CROWDING
   macroDebtRateBp:        null,      // bp of Treasury rate per point of debt/GDP above Year 0; null: DEBT_RATE_BP.central (2)
   macroEquityTarget:      'avg2015_2025', // Year-0 Z.1 nonfinancial equity: 2015-2025 average or 'q3_2025'
 };
@@ -1245,6 +1248,8 @@ function runFiscalSimulation(p, horizon = 35) {
           payoutsPctGdp: pct(macroCorp.payouts / nominalGdp), clPayoutsPctGdp: pct(macroCl.payouts / clNomGdp),
           equityValue: +(macroVal.equity / 1e12).toFixed(3), clEquityValue: +(macroValCl.equity / 1e12).toFixed(3), equityValuePctGdp: pct(macroVal.equity / nominalGdp), clEquityValuePctGdp: pct(macroValCl.equity / clNomGdp),
           payoutYieldPct: pct(macroVal.yield), clPayoutYieldPct: pct(macroValCl.yield), equityShareOfEv: r4(macroVal.lam), equityPremiumPct: pct(M.erp),
+          tobinQ: r4(macroVal.q), clTobinQ: r4(macroValCl.q), replacementCostPctGdp: pct(macroVal.replacementCost / nominalGdp), clReplacementCostPctGdp: pct(macroValCl.replacementCost / clNomGdp),
+          crowdedCapitalPctK: pct(macroCorp.crowdingK / macroCorp.K), clCrowdedCapitalPctK: pct(macroCl.crowdingK / macroCl.K),
           rate: { nominal: pct(macroRate.nominal), real: pct(macroRate.real), ...terms(macroRate) },
           clRate: { nominal: pct(macroClRate.nominal), real: pct(macroClRate.real), ...terms(macroClRate) },
           netForeignLiabilitiesPctGdpStart: pct(macroCorp.nfl / prevNomGdp), clNetForeignLiabilitiesPctGdpStart: pct(macroCl.nfl / M.C.yPrevNom),
@@ -1256,6 +1261,7 @@ function runFiscalSimulation(p, horizon = 35) {
           clRealGdpGrowthPct: pct(trendGrowth),
           // Unrounded levels for the per-person and gap diagnostics (real, Year-0 dollars; persons).
           levels: { yPot: macroYa, clYPot: macroYcl, realGdp, clRealGdp, capital: macroCorp.K, clCapital: macroCl.K,
+            netInv: macroCorp.netInv, clNetInv: macroCl.netInv, nominalGdp, clNomGdp,
             laborPeople: macroLaborPeople, hours: macroHours, channels: macroChannels, pop, nativePop,
             realNationalIncome: macroNi.nationalIncome / priceLevel, clRealNationalIncome: macroNiCl.nationalIncome / clPriceLevel },
         },
@@ -1263,19 +1269,22 @@ function runFiscalSimulation(p, horizon = 35) {
     }
     const clTrendNom = clTrend * clPriceLevel;
     const clStabilizer = clTrendNom * CL_STABILIZER_ELASTICITY * clCycGap;
-    const clDeficit = clTrendNom * cbo.noninterest + clStabilizer + clInterest - clRev;
+    // macroClDeficitShockGdp: added current-law noninterest spending, share of trend GDP, for the
+    // deficit-offset calibration (scripts/measures/calibrate-crowding.mjs); macro core only.
+    const clDeficit = clTrendNom * cbo.noninterest + clStabilizer + clInterest - clRev + (M && p.macroClDeficitShockGdp ? clTrendNom * p.macroClDeficitShockGdp : 0);
     clDebt += clDeficit;
     // Macro core: this year's domestic saving finances next year's investment. Federal saving is
     // minus the change in debt; net unit-sale proceeds are an asset sale, not saving.
     if (M) {
       const clNomGdpPrev = M.C.yPrevNom;
-      const sv = savingYear(M, 'C', yr, { nominalGdp: clNomGdp, nationalIncome: macroNiCl.nationalIncome, publicSaving: -clDeficit });
-      const sa = savingYear(M, 'A', yr, { nominalGdp, nationalIncome: macroNi.nationalIncome, publicSaving: -(debt - debtStart) - unitSaleProceeds });
+      const sv = savingYear(M, 'C', yr, { nominalGdp: clNomGdp, nationalIncome: macroNiCl.nationalIncome, publicSaving: -clDeficit, priceLevel: clPriceLevel });
+      const sa = savingYear(M, 'A', yr, { nominalGdp, nationalIncome: macroNi.nationalIncome, publicSaving: -(debt - debtStart) - unitSaleProceeds, priceLevel });
       const pct = v => +(v * 100).toFixed(3);
-      const flows = (x, y) => ({ privateSavingPctGdp: pct(x.privateSaving / y), federalSavingPctGdp: pct(x.publicSaving / y), businessNetInvestmentPctGdp: pct(x.businessInvestment / y),
+      const flows = (x, y) => ({ privateSavingPctGdp: pct(x.privateSaving / y), privateSavingOffsetPctGdp: pct(x.privateSavingOffset / y), addedBorrowingPctGdp: pct(x.addedBorrowing / y),
+        federalSavingPctGdp: pct(x.publicSaving / y), businessNetInvestmentPctGdp: pct(x.businessInvestment / y),
         domesticInvestmentPctGdp: pct(x.investment / y), borrowingFromAbroadPctGdp: pct(x.borrowing / y), netForeignLiabilitiesPctGdpEnd: pct(x.nflEnd / y) });
       macroRow.macro.saving = { accord: flows(sa, nominalGdp), currentLaw: flows(sv, clNomGdp) };
-      Object.assign(macroRow.macro.levels, { debtGdpEnd: debt / nominalGdp, clDebtGdpEnd: clDebt / clNomGdp,
+      Object.assign(macroRow.macro.levels, { savingFlows: sa, clSavingFlows: sv, debtGdpEnd: debt / nominalGdp, clDebtGdpEnd: clDebt / clNomGdp,
         rate: effectiveRate, clRate, rateTerms: macroRate.terms, clRateTerms: macroClRate.terms,
         clRevGdp: clRev / clNomGdp, clNoninterestGdp: (clDeficit - clInterest + clRev) / clNomGdp, clRealGrowth: clNomGdp / clNomGdpPrev / (1 + p.inflationRate) - 1,
         debtGdpStart: macroRate.debtGdp, clDebtGdpStart: macroClRate.debtGdp });
