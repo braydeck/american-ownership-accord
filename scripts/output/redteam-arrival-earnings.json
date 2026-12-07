@@ -174,5 +174,279 @@
       "y10": 96.4,
       "dY35": 0.1
     }
+  ],
+  "breakEven": [
+    {
+      "growthCase": "central",
+      "ruled": {
+        "y10": 92.1,
+        "y35": 40.4
+      },
+      "noAddedAdmissions": {
+        "y10": 102.7,
+        "y35": 62.3
+      },
+      "breakEvenOutputShare": 0.763,
+      "flat": {
+        "1": {
+          "y10": 89.6,
+          "y35": 35.3
+        },
+        "1.1": {
+          "y10": 87.4,
+          "y35": 25.9
+        },
+        "0.9": {
+          "y10": 91.8,
+          "y35": 45.8
+        },
+        "0.8": {
+          "y10": 94.1,
+          "y35": 57.6
+        }
+      },
+      "ruledSsFollowsEarnings": {
+        "y10": 92.1,
+        "y35": 40.1
+      }
+    },
+    {
+      "growthCase": "low",
+      "ruled": {
+        "y10": 96.8,
+        "y35": 49.4
+      },
+      "noAddedAdmissions": {
+        "y10": 107.9,
+        "y35": 73.9
+      },
+      "breakEvenOutputShare": 0.755,
+      "flat": {
+        "1": {
+          "y10": 94.4,
+          "y35": 43.9
+        },
+        "1.1": {
+          "y10": 92.3,
+          "y35": 33.9
+        },
+        "0.9": {
+          "y10": 96.5,
+          "y35": 55.2
+        },
+        "0.8": {
+          "y10": 98.9,
+          "y35": 67.9
+        }
+      },
+      "ruledSsFollowsEarnings": {
+        "y10": 96.8,
+        "y35": 49.1
+      }
+    }
+  ],
+  "canada": {
+    "source": "Statistics Canada, The Daily 2021-12-06 (LIMDB), median wages, 2019 dollars",
+    "canadianMedian2019": 38800,
+    "principalYear1": 43600,
+    "dependantsYear1": 27600,
+    "principal2009MenIn2019": 62300,
+    "principal2009WomenIn2019": 44900,
+    "principalYear1Ratio": 1.124,
+    "dependantsYear1Ratio": 0.711,
+    "principal2009MenIn2019Ratio": 1.606,
+    "principal2009WomenIn2019Ratio": 1.157
+  },
+  "canadaRuns": [
+    {
+      "label": "economic, principal applicants and spouses",
+      "growthCase": "central",
+      "y10": 84.8,
+      "y35": 25,
+      "dY35": -15.4,
+      "weights": [
+        1.051,
+        1.161,
+        1.222,
+        1.258,
+        1.285,
+        1.296,
+        1.298,
+        1.302,
+        1.298,
+        1.296
+      ]
+    },
+    {
+      "label": "economic, no pre-admission experience in Canada",
+      "growthCase": "central",
+      "y10": 89.7,
+      "y35": 27.9,
+      "dY35": -12.5,
+      "weights": [
+        0.752,
+        0.89,
+        0.983,
+        1.039,
+        1.067,
+        1.075,
+        1.098,
+        1.117,
+        1.119,
+        1.137
+      ]
+    },
+    {
+      "label": "all immigrants, every admission category",
+      "growthCase": "central",
+      "y10": 91.3,
+      "y35": 38.7,
+      "dY35": -1.7,
+      "weights": [
+        0.79,
+        0.872,
+        0.907,
+        0.934,
+        0.957,
+        0.973,
+        0.986,
+        1.005,
+        1.003,
+        0.996
+      ]
+    },
+    {
+      "label": "strict: economic intake against Canadians 25-54",
+      "growthCase": "central",
+      "y10": 94.8,
+      "y35": 58.6,
+      "dY35": 18.2,
+      "weights": [
+        0.658,
+        0.727,
+        0.766,
+        0.789,
+        0.806,
+        0.811,
+        0.812,
+        0.813,
+        0.81,
+        0.807
+      ]
+    },
+    {
+      "label": "strict: no pre-admission experience, against Canadians 25-54",
+      "growthCase": "central",
+      "y10": 98.1,
+      "y35": 74.6,
+      "dY35": 34.2,
+      "weights": [
+        0.471,
+        0.557,
+        0.617,
+        0.652,
+        0.669,
+        0.673,
+        0.687,
+        0.698,
+        0.698,
+        0.709
+      ]
+    },
+    {
+      "label": "economic, principal applicants and spouses",
+      "growthCase": "low",
+      "y10": 89.6,
+      "y35": 25,
+      "dY35": -24.4,
+      "weights": [
+        1.051,
+        1.161,
+        1.222,
+        1.258,
+        1.285,
+        1.296,
+        1.298,
+        1.302,
+        1.298,
+        1.296
+      ]
+    },
+    {
+      "label": "economic, no pre-admission experience in Canada",
+      "growthCase": "low",
+      "y10": 94.5,
+      "y35": 36,
+      "dY35": -13.4,
+      "weights": [
+        0.752,
+        0.89,
+        0.983,
+        1.039,
+        1.067,
+        1.075,
+        1.098,
+        1.117,
+        1.119,
+        1.137
+      ]
+    },
+    {
+      "label": "all immigrants, every admission category",
+      "growthCase": "low",
+      "y10": 96,
+      "y35": 47.5,
+      "dY35": -1.9,
+      "weights": [
+        0.79,
+        0.872,
+        0.907,
+        0.934,
+        0.957,
+        0.973,
+        0.986,
+        1.005,
+        1.003,
+        0.996
+      ]
+    },
+    {
+      "label": "strict: economic intake against Canadians 25-54",
+      "growthCase": "low",
+      "y10": 99.5,
+      "y35": 68.9,
+      "dY35": 19.5,
+      "weights": [
+        0.658,
+        0.727,
+        0.766,
+        0.789,
+        0.806,
+        0.811,
+        0.812,
+        0.813,
+        0.81,
+        0.807
+      ]
+    },
+    {
+      "label": "strict: no pre-admission experience, against Canadians 25-54",
+      "growthCase": "low",
+      "y10": 102.5,
+      "y35": 85.7,
+      "dY35": 36.3,
+      "weights": [
+        0.471,
+        0.557,
+        0.617,
+        0.652,
+        0.669,
+        0.673,
+        0.687,
+        0.698,
+        0.698,
+        0.709
+      ]
+    }
   ]
 }

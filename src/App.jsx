@@ -14,6 +14,7 @@ import RentTaxOptimizer from '@/pages/lab/RentTaxOptimizer.jsx';
 import MarketStabilization from '@/pages/lab/MarketStabilization.jsx';
 import LifetimeGrants from '@/pages/lab/LifetimeGrants.jsx';
 import DesignSearch from '@/pages/lab/DesignSearch.jsx';
+import CostOfLiving from '@/pages/lab/CostOfLiving.jsx';
 
 const PAGES = {
   fiscal: NationalBalanceSheet,
@@ -28,6 +29,7 @@ const PAGES = {
   market: MarketStabilization,
   lifetimegrants: LifetimeGrants,
   designsearch: DesignSearch,
+  costofliving: CostOfLiving,
 };
 
 function SiteFooter() {

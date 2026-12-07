@@ -1,0 +1,6811 @@
+{
+  "generated": "2026-12-04",
+  "conventions": {
+    "dollars": "model 2024 dollars; income held fixed in real terms; 2025-law programs deflated by CPI-U 2024/2025 = 0.97436",
+    "medicaidRule": "Medicaid run where income <= 138% of the 2025 poverty line (ACA adult expansion limit)",
+    "net": "Accord minus current law, cash; excludes in-kind coverage value (coverageValue)",
+    "takeUp": {
+      "eitc": 0.78,
+      "eitcDollars": 0.81,
+      "snap": 0.88
+    }
+  },
+  "redTeamCheck": [
+    {
+      "size": 3,
+      "adults": 1,
+      "income": 13325,
+      "target": 13706,
+      "reproduced2025Dollars": 13706,
+      "full2024Dollars": 16548,
+      "byProgram": {
+        "eitc": 5330,
+        "ctc": 1633,
+        "snap": 8825,
+        "tanf": 0,
+        "wic": 759,
+        "total": 16548
+      },
+      "gap": {
+        "deflator": -245,
+        "shelterDeduction": 2328,
+        "tanf": 0,
+        "wic": 759,
+        "total": 2842
+      }
+    },
+    {
+      "size": 3,
+      "adults": 1,
+      "income": 26650,
+      "target": 13411,
+      "reproduced2025Dollars": 13411,
+      "full2024Dollars": 14248,
+      "byProgram": {
+        "eitc": 6148,
+        "ctc": 3313,
+        "snap": 4028,
+        "tanf": 0,
+        "wic": 759,
+        "total": 14248
+      },
+      "gap": {
+        "deflator": -652,
+        "shelterDeduction": 729,
+        "tanf": 0,
+        "wic": 759,
+        "total": 837
+      }
+    },
+    {
+      "size": 3,
+      "adults": 1,
+      "income": 39975,
+      "target": 8407,
+      "reproduced2025Dollars": 8407,
+      "full2024Dollars": 8489,
+      "byProgram": {
+        "eitc": 3341,
+        "ctc": 4287,
+        "snap": 101,
+        "tanf": 0,
+        "wic": 759,
+        "total": 8489
+      },
+      "gap": {
+        "deflator": -677,
+        "shelterDeduction": 0,
+        "tanf": 0,
+        "wic": 759,
+        "total": 82
+      }
+    },
+    {
+      "size": 3,
+      "adults": 1,
+      "income": 53300,
+      "target": 5245,
+      "reproduced2025Dollars": 5245,
+      "full2024Dollars": 4822,
+      "byProgram": {
+        "eitc": 535,
+        "ctc": 4287,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 4822
+      },
+      "gap": {
+        "deflator": -422,
+        "shelterDeduction": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": -423
+      }
+    },
+    {
+      "size": 4,
+      "adults": 2,
+      "income": 16075,
+      "target": 17089,
+      "reproduced2025Dollars": 17089,
+      "full2024Dollars": 19559,
+      "byProgram": {
+        "eitc": 6430,
+        "ctc": 2046,
+        "snap": 10324,
+        "tanf": 0,
+        "wic": 759,
+        "total": 19559
+      },
+      "gap": {
+        "deflator": -310,
+        "shelterDeduction": 2021,
+        "tanf": 0,
+        "wic": 759,
+        "total": 2470
+      }
+    },
+    {
+      "size": 4,
+      "adults": 2,
+      "income": 32150,
+      "target": 15258,
+      "reproduced2025Dollars": 15258,
+      "full2024Dollars": 15354,
+      "byProgram": {
+        "eitc": 6450,
+        "ctc": 3608,
+        "snap": 4537,
+        "tanf": 0,
+        "wic": 759,
+        "total": 15354
+      },
+      "gap": {
+        "deflator": -755,
+        "shelterDeduction": 92,
+        "tanf": 0,
+        "wic": 759,
+        "total": 96
+      }
+    },
+    {
+      "size": 4,
+      "adults": 2,
+      "income": 48225,
+      "target": 8720,
+      "reproduced2025Dollars": 8720,
+      "full2024Dollars": 8698,
+      "byProgram": {
+        "eitc": 3065,
+        "ctc": 4287,
+        "snap": 587,
+        "tanf": 0,
+        "wic": 759,
+        "total": 8698
+      },
+      "gap": {
+        "deflator": -781,
+        "shelterDeduction": 0,
+        "tanf": 0,
+        "wic": 759,
+        "total": -22
+      }
+    },
+    {
+      "size": 4,
+      "adults": 2,
+      "income": 64300,
+      "target": 4427,
+      "reproduced2025Dollars": 4427,
+      "full2024Dollars": 4287,
+      "byProgram": {
+        "eitc": 0,
+        "ctc": 4287,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 4287
+      },
+      "gap": {
+        "deflator": -140,
+        "shelterDeduction": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": -140
+      }
+    }
+  ],
+  "behindCurrentLaw": [
+    {
+      "family": "single-0",
+      "incomeLabel": "100% FPL",
+      "income": 15249,
+      "coverage": "employer",
+      "net": {
+        "1": -936,
+        "5": 482,
+        "10": 1981,
+        "30": 6725
+      },
+      "oldNet": {
+        "1": -1152,
+        "5": 266,
+        "10": 1764,
+        "30": 6508
+      }
+    },
+    {
+      "family": "single-0",
+      "incomeLabel": "100% FPL",
+      "income": 15249,
+      "coverage": "medicaid",
+      "net": {
+        "1": -2062,
+        "5": -1210,
+        "10": -19,
+        "30": 3103
+      },
+      "oldNet": {
+        "1": -1152,
+        "5": 266,
+        "10": 1764,
+        "30": 6508
+      }
+    },
+    {
+      "family": "single-0",
+      "incomeLabel": "$60K",
+      "income": 60000,
+      "coverage": "employer",
+      "net": {
+        "1": -1216,
+        "5": 1201,
+        "10": 3488,
+        "30": 10051
+      },
+      "oldNet": {
+        "1": -2786,
+        "5": -370,
+        "10": 1918,
+        "30": 8481
+      }
+    },
+    {
+      "family": "single-0",
+      "incomeLabel": "$80K",
+      "income": 80000,
+      "coverage": "employer",
+      "net": {
+        "1": -721,
+        "5": 1878,
+        "10": 4342,
+        "30": 11027
+      },
+      "oldNet": {
+        "1": -3682,
+        "5": -1083,
+        "10": 1381,
+        "30": 8066
+      }
+    },
+    {
+      "family": "single-0",
+      "incomeLabel": "$200K",
+      "income": 200000,
+      "coverage": "employer",
+      "net": {
+        "1": -9982,
+        "5": -5319,
+        "10": 1227,
+        "30": 12063
+      },
+      "oldNet": {
+        "1": -18182,
+        "5": -13519,
+        "10": -6974,
+        "30": 3863
+      }
+    },
+    {
+      "family": "single-1",
+      "incomeLabel": "100% FPL",
+      "income": 20608,
+      "coverage": "employer",
+      "net": {
+        "1": -2579,
+        "5": 93,
+        "10": 2583,
+        "30": 12191
+      },
+      "oldNet": {
+        "1": 2175,
+        "5": 4848,
+        "10": 7337,
+        "30": 16946
+      }
+    },
+    {
+      "family": "single-1",
+      "incomeLabel": "100% FPL",
+      "income": 20608,
+      "coverage": "medicaid",
+      "net": {
+        "1": -5165,
+        "5": -3937,
+        "10": -2180,
+        "30": 3570
+      },
+      "oldNet": {
+        "1": 2175,
+        "5": 4848,
+        "10": 7337,
+        "30": 16946
+      }
+    },
+    {
+      "family": "single-1",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "coverage": "employer",
+      "net": {
+        "1": -719,
+        "5": 2585,
+        "10": 5507,
+        "30": 16672
+      },
+      "oldNet": {
+        "1": 2674,
+        "5": 5978,
+        "10": 8900,
+        "30": 20064
+      }
+    },
+    {
+      "family": "single-1",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "coverage": "medicaid",
+      "net": {
+        "1": -4424,
+        "5": -3097,
+        "10": -1214,
+        "30": 4459
+      },
+      "oldNet": {
+        "1": 2674,
+        "5": 5978,
+        "10": 8900,
+        "30": 20064
+      }
+    },
+    {
+      "family": "single-1",
+      "incomeLabel": "$200K",
+      "income": 200000,
+      "coverage": "employer",
+      "net": {
+        "1": -5035,
+        "5": 3224,
+        "10": 11780,
+        "30": 32849
+      },
+      "oldNet": {
+        "1": -8279,
+        "5": -20,
+        "10": 8536,
+        "30": 29605
+      }
+    },
+    {
+      "family": "single-2",
+      "incomeLabel": "100% FPL",
+      "income": 25967,
+      "coverage": "medicaid",
+      "net": {
+        "1": -5278,
+        "5": -3582,
+        "10": -1143,
+        "30": 7151
+      },
+      "oldNet": {
+        "1": 7812,
+        "5": 12710,
+        "10": 16793,
+        "30": 33771
+      }
+    },
+    {
+      "family": "single-2",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "coverage": "medicaid",
+      "net": {
+        "1": -5644,
+        "5": -3950,
+        "10": -1513,
+        "30": 6779
+      },
+      "oldNet": {
+        "1": 7826,
+        "5": 12723,
+        "10": 16804,
+        "30": 33779
+      }
+    },
+    {
+      "family": "single-3",
+      "incomeLabel": "100% FPL",
+      "income": 31326,
+      "coverage": "medicaid",
+      "net": {
+        "1": -1769,
+        "5": 303,
+        "10": 3308,
+        "30": 14232
+      },
+      "oldNet": {
+        "1": 14098,
+        "5": 20598,
+        "10": 25852,
+        "30": 48652
+      }
+    },
+    {
+      "family": "single-3",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "coverage": "medicaid",
+      "net": {
+        "1": -3289,
+        "5": -1227,
+        "10": 1763,
+        "30": 12673
+      },
+      "oldNet": {
+        "1": 12979,
+        "5": 19468,
+        "10": 24707,
+        "30": 47494
+      }
+    },
+    {
+      "family": "married-0",
+      "incomeLabel": "$200K",
+      "income": 200000,
+      "coverage": "employer",
+      "net": {
+        "1": -9115,
+        "5": -855,
+        "10": 7700,
+        "30": 28770
+      },
+      "oldNet": {
+        "1": -8279,
+        "5": -20,
+        "10": 8536,
+        "30": 29605
+      }
+    },
+    {
+      "family": "married-2",
+      "incomeLabel": "100% FPL",
+      "income": 31326,
+      "coverage": "medicaid",
+      "net": {
+        "1": -1245,
+        "5": 837,
+        "10": 3858,
+        "30": 14861
+      },
+      "oldNet": {
+        "1": 14098,
+        "5": 20598,
+        "10": 25852,
+        "30": 48652
+      }
+    },
+    {
+      "family": "married-2",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "coverage": "medicaid",
+      "net": {
+        "1": -2727,
+        "5": -655,
+        "10": 2352,
+        "30": 13341
+      },
+      "oldNet": {
+        "1": 12979,
+        "5": 19468,
+        "10": 24707,
+        "30": 47494
+      }
+    },
+    {
+      "family": "married-3",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "coverage": "medicaid",
+      "net": {
+        "1": -217,
+        "5": 2222,
+        "10": 5783,
+        "30": 19390
+      },
+      "oldNet": {
+        "1": 18132,
+        "5": 26213,
+        "10": 32611,
+        "30": 61209
+      }
+    },
+    {
+      "family": "married-65",
+      "incomeLabel": "$120K",
+      "income": 120000,
+      "coverage": "medicare",
+      "net": {
+        "1": -4536,
+        "5": -2032,
+        "10": 1585,
+        "30": 12947
+      },
+      "oldNet": {
+        "1": -2556,
+        "5": -53,
+        "10": 3564,
+        "30": 14927
+      }
+    },
+    {
+      "family": "married-65",
+      "incomeLabel": "$200K",
+      "income": 200000,
+      "coverage": "medicare",
+      "net": {
+        "1": -23582,
+        "5": -18545,
+        "10": -12154,
+        "30": -24
+      },
+      "oldNet": {
+        "1": -22020,
+        "5": -16983,
+        "10": -10593,
+        "30": 1538
+      }
+    }
+  ],
+  "rows": [
+    {
+      "family": "single-0",
+      "label": "Single adult, no children",
+      "incomeLabel": "100% FPL",
+      "income": 15249,
+      "fplMultiple": 1,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 257,
+        "ctc": 0,
+        "snap": 2567,
+        "tanf": 0,
+        "wic": 0,
+        "total": 2824
+      },
+      "oldPerPersonPrograms": 3031,
+      "byYear": {
+        "1": {
+          "net": -936,
+          "coverageValue": 704,
+          "prebate": 5859,
+          "dividend": 0,
+          "programs": 2824,
+          "healthGain": 1520,
+          "healthTax": 736,
+          "taxesAndCosts": 4754,
+          "oldNet": -1152,
+          "oldPrograms": 3031,
+          "oldHealthGain": 1520
+        },
+        "5": {
+          "net": 482,
+          "coverageValue": 781,
+          "prebate": 6178,
+          "dividend": 0,
+          "programs": 2824,
+          "healthGain": 2405,
+          "healthTax": 967,
+          "taxesAndCosts": 4310,
+          "oldNet": 266,
+          "oldPrograms": 3031,
+          "oldHealthGain": 2405
+        },
+        "10": {
+          "net": 1981,
+          "coverageValue": 903,
+          "prebate": 6687,
+          "dividend": 0,
+          "programs": 2824,
+          "healthGain": 2841,
+          "healthTax": 949,
+          "taxesAndCosts": 3773,
+          "oldNet": 1764,
+          "oldPrograms": 3031,
+          "oldHealthGain": 2841
+        },
+        "30": {
+          "net": 6725,
+          "coverageValue": 1504,
+          "prebate": 9205,
+          "dividend": 0,
+          "programs": 2824,
+          "healthGain": 5129,
+          "healthTax": 867,
+          "taxesAndCosts": 3918,
+          "oldNet": 6508,
+          "oldPrograms": 3031,
+          "oldHealthGain": 5129
+        }
+      }
+    },
+    {
+      "family": "single-0",
+      "label": "Single adult, no children",
+      "incomeLabel": "100% FPL",
+      "income": 15249,
+      "fplMultiple": 1,
+      "coverage": "medicaid",
+      "programs2025Law": {
+        "eitc": 257,
+        "ctc": 0,
+        "snap": 2567,
+        "tanf": 0,
+        "wic": 0,
+        "total": 2824
+      },
+      "oldPerPersonPrograms": 3031,
+      "byYear": {
+        "1": {
+          "net": -2062,
+          "coverageValue": 0,
+          "prebate": 5859,
+          "dividend": 0,
+          "programs": 2824,
+          "healthGain": 154,
+          "healthTax": 496,
+          "taxesAndCosts": 4754,
+          "oldNet": -1152,
+          "oldPrograms": 3031,
+          "oldHealthGain": 1520
+        },
+        "5": {
+          "net": -1210,
+          "coverageValue": 0,
+          "prebate": 6178,
+          "dividend": 0,
+          "programs": 2824,
+          "healthGain": 170,
+          "healthTax": 424,
+          "taxesAndCosts": 4310,
+          "oldNet": 266,
+          "oldPrograms": 3031,
+          "oldHealthGain": 2405
+        },
+        "10": {
+          "net": -19,
+          "coverageValue": 0,
+          "prebate": 6687,
+          "dividend": 0,
+          "programs": 2824,
+          "healthGain": 197,
+          "healthTax": 306,
+          "taxesAndCosts": 3773,
+          "oldNet": 1764,
+          "oldPrograms": 3031,
+          "oldHealthGain": 2841
+        },
+        "30": {
+          "net": 3103,
+          "coverageValue": 0,
+          "prebate": 9205,
+          "dividend": 0,
+          "programs": 2824,
+          "healthGain": 328,
+          "healthTax": -312,
+          "taxesAndCosts": 3918,
+          "oldNet": 6508,
+          "oldPrograms": 3031,
+          "oldHealthGain": 5129
+        }
+      }
+    },
+    {
+      "family": "single-0",
+      "label": "Single adult, no children",
+      "incomeLabel": "150% FPL",
+      "income": 22873,
+      "fplMultiple": 1.5,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 269,
+        "tanf": 0,
+        "wic": 0,
+        "total": 269
+      },
+      "oldPerPersonPrograms": 2785,
+      "byYear": {
+        "1": {
+          "net": 301,
+          "coverageValue": 704,
+          "prebate": 5859,
+          "dividend": 0,
+          "programs": 269,
+          "healthGain": 1520,
+          "healthTax": 1478,
+          "taxesAndCosts": 5331,
+          "oldNet": -2476,
+          "oldPrograms": 2785,
+          "oldHealthGain": 1520
+        },
+        "5": {
+          "net": 1734,
+          "coverageValue": 781,
+          "prebate": 6178,
+          "dividend": 0,
+          "programs": 269,
+          "healthGain": 2405,
+          "healthTax": 1708,
+          "taxesAndCosts": 4872,
+          "oldNet": -1044,
+          "oldPrograms": 2785,
+          "oldHealthGain": 2405
+        },
+        "10": {
+          "net": 3253,
+          "coverageValue": 903,
+          "prebate": 6687,
+          "dividend": 0,
+          "programs": 269,
+          "healthGain": 2841,
+          "healthTax": 1691,
+          "taxesAndCosts": 4315,
+          "oldNet": 475,
+          "oldPrograms": 2785,
+          "oldHealthGain": 2841
+        },
+        "30": {
+          "net": 8015,
+          "coverageValue": 1504,
+          "prebate": 9205,
+          "dividend": 0,
+          "programs": 269,
+          "healthGain": 5129,
+          "healthTax": 1608,
+          "taxesAndCosts": 4442,
+          "oldNet": 5237,
+          "oldPrograms": 2785,
+          "oldHealthGain": 5129
+        }
+      }
+    },
+    {
+      "family": "single-0",
+      "label": "Single adult, no children",
+      "incomeLabel": "200% FPL",
+      "income": 30498,
+      "fplMultiple": 2,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 2377,
+      "byYear": {
+        "1": {
+          "net": 160,
+          "coverageValue": 704,
+          "prebate": 5859,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 2143,
+          "healthTax": 2332,
+          "taxesAndCosts": 5509,
+          "oldNet": -2649,
+          "oldPrograms": 2377,
+          "oldHealthGain": 2143
+        },
+        "5": {
+          "net": 1881,
+          "coverageValue": 781,
+          "prebate": 6178,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 3375,
+          "healthTax": 2722,
+          "taxesAndCosts": 4949,
+          "oldNet": -929,
+          "oldPrograms": 2377,
+          "oldHealthGain": 3375
+        },
+        "10": {
+          "net": 3657,
+          "coverageValue": 903,
+          "prebate": 6687,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 3990,
+          "healthTax": 2758,
+          "taxesAndCosts": 4262,
+          "oldNet": 847,
+          "oldPrograms": 2377,
+          "oldHealthGain": 3990
+        },
+        "30": {
+          "net": 9022,
+          "coverageValue": 1504,
+          "prebate": 9205,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 7235,
+          "healthTax": 2957,
+          "taxesAndCosts": 4461,
+          "oldNet": 6212,
+          "oldPrograms": 2377,
+          "oldHealthGain": 7235
+        }
+      }
+    },
+    {
+      "family": "single-0",
+      "label": "Single adult, no children",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "fplMultiple": 1.64,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 269,
+        "tanf": 0,
+        "wic": 0,
+        "total": 269
+      },
+      "oldPerPersonPrograms": 2716,
+      "byYear": {
+        "1": {
+          "net": 291,
+          "coverageValue": 704,
+          "prebate": 5859,
+          "dividend": 0,
+          "programs": 269,
+          "healthGain": 2143,
+          "healthTax": 1800,
+          "taxesAndCosts": 5642,
+          "oldNet": -2479,
+          "oldPrograms": 2716,
+          "oldHealthGain": 2143
+        },
+        "5": {
+          "net": 2003,
+          "coverageValue": 781,
+          "prebate": 6178,
+          "dividend": 0,
+          "programs": 269,
+          "healthGain": 3375,
+          "healthTax": 2190,
+          "taxesAndCosts": 5091,
+          "oldNet": -767,
+          "oldPrograms": 2716,
+          "oldHealthGain": 3375
+        },
+        "10": {
+          "net": 3767,
+          "coverageValue": 903,
+          "prebate": 6687,
+          "dividend": 0,
+          "programs": 269,
+          "healthGain": 3990,
+          "healthTax": 2225,
+          "taxesAndCosts": 4416,
+          "oldNet": 996,
+          "oldPrograms": 2716,
+          "oldHealthGain": 3990
+        },
+        "30": {
+          "net": 9119,
+          "coverageValue": 1504,
+          "prebate": 9205,
+          "dividend": 0,
+          "programs": 269,
+          "healthGain": 7235,
+          "healthTax": 2424,
+          "taxesAndCosts": 4627,
+          "oldNet": 6349,
+          "oldPrograms": 2716,
+          "oldHealthGain": 7235
+        }
+      }
+    },
+    {
+      "family": "single-0",
+      "label": "Single adult, no children",
+      "incomeLabel": "$40K",
+      "income": 40000,
+      "fplMultiple": 2.62,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 1455,
+      "byYear": {
+        "1": {
+          "net": 114,
+          "coverageValue": 544,
+          "prebate": 5859,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 3157,
+          "healthTax": 3577,
+          "taxesAndCosts": 5325,
+          "oldNet": -1878,
+          "oldPrograms": 1455,
+          "oldHealthGain": 3157
+        },
+        "5": {
+          "net": 2334,
+          "coverageValue": 603,
+          "prebate": 6178,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 5190,
+          "healthTax": 4364,
+          "taxesAndCosts": 4670,
+          "oldNet": 342,
+          "oldPrograms": 1455,
+          "oldHealthGain": 5190
+        },
+        "10": {
+          "net": 4438,
+          "coverageValue": 698,
+          "prebate": 6687,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 6142,
+          "healthTax": 4532,
+          "taxesAndCosts": 3859,
+          "oldNet": 2446,
+          "oldPrograms": 1455,
+          "oldHealthGain": 6142
+        },
+        "30": {
+          "net": 10781,
+          "coverageValue": 1162,
+          "prebate": 9205,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 11177,
+          "healthTax": 5431,
+          "taxesAndCosts": 4170,
+          "oldNet": 8788,
+          "oldPrograms": 1455,
+          "oldHealthGain": 11177
+        }
+      }
+    },
+    {
+      "family": "single-0",
+      "label": "Single adult, no children",
+      "incomeLabel": "$60K",
+      "income": 60000,
+      "fplMultiple": 3.93,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 819,
+      "byYear": {
+        "1": {
+          "net": -1216,
+          "coverageValue": 491,
+          "prebate": 5859,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 3483,
+          "healthTax": 5720,
+          "taxesAndCosts": 4838,
+          "oldNet": -2786,
+          "oldPrograms": 819,
+          "oldHealthGain": 3483
+        },
+        "5": {
+          "net": 1201,
+          "coverageValue": 544,
+          "prebate": 6178,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 5765,
+          "healthTax": 6658,
+          "taxesAndCosts": 4084,
+          "oldNet": -370,
+          "oldPrograms": 819,
+          "oldHealthGain": 5765
+        },
+        "10": {
+          "net": 3488,
+          "coverageValue": 630,
+          "prebate": 6687,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 6824,
+          "healthTax": 6876,
+          "taxesAndCosts": 3146,
+          "oldNet": 1918,
+          "oldPrograms": 819,
+          "oldHealthGain": 6824
+        },
+        "30": {
+          "net": 10051,
+          "coverageValue": 1048,
+          "prebate": 9205,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 12426,
+          "healthTax": 8045,
+          "taxesAndCosts": 3536,
+          "oldNet": 8481,
+          "oldPrograms": 819,
+          "oldHealthGain": 12426
+        }
+      }
+    },
+    {
+      "family": "single-0",
+      "label": "Single adult, no children",
+      "incomeLabel": "$80K",
+      "income": 80000,
+      "fplMultiple": 5.25,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 711,
+      "byYear": {
+        "1": {
+          "net": -721,
+          "coverageValue": 391,
+          "prebate": 5859,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 3755,
+          "healthTax": 7897,
+          "taxesAndCosts": 2437,
+          "oldNet": -3682,
+          "oldPrograms": 711,
+          "oldHealthGain": 3755
+        },
+        "5": {
+          "net": 1878,
+          "coverageValue": 434,
+          "prebate": 6178,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 6281,
+          "healthTax": 8997,
+          "taxesAndCosts": 1583,
+          "oldNet": -1083,
+          "oldPrograms": 711,
+          "oldHealthGain": 6281
+        },
+        "10": {
+          "net": 4342,
+          "coverageValue": 502,
+          "prebate": 6687,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 7435,
+          "healthTax": 9269,
+          "taxesAndCosts": 511,
+          "oldNet": 1381,
+          "oldPrograms": 711,
+          "oldHealthGain": 7435
+        },
+        "30": {
+          "net": 11027,
+          "coverageValue": 836,
+          "prebate": 9205,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 13546,
+          "healthTax": 10723,
+          "taxesAndCosts": 1002,
+          "oldNet": 8066,
+          "oldPrograms": 711,
+          "oldHealthGain": 13546
+        }
+      }
+    },
+    {
+      "family": "single-0",
+      "label": "Single adult, no children",
+      "incomeLabel": "$120K",
+      "income": 120000,
+      "fplMultiple": 7.87,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 526,
+      "byYear": {
+        "1": {
+          "net": 796,
+          "coverageValue": 192,
+          "prebate": 5859,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 4491,
+          "healthTax": 12210,
+          "taxesAndCosts": -2656,
+          "oldNet": -5637,
+          "oldPrograms": 526,
+          "oldHealthGain": 4491
+        },
+        "5": {
+          "net": 3774,
+          "coverageValue": 213,
+          "prebate": 6178,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 7625,
+          "healthTax": 13658,
+          "taxesAndCosts": -3629,
+          "oldNet": -2659,
+          "oldPrograms": 526,
+          "oldHealthGain": 7625
+        },
+        "10": {
+          "net": 6526,
+          "coverageValue": 246,
+          "prebate": 6687,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 9029,
+          "healthTax": 14044,
+          "taxesAndCosts": -4854,
+          "oldNet": 92,
+          "oldPrograms": 526,
+          "oldHealthGain": 9029
+        },
+        "30": {
+          "net": 13780,
+          "coverageValue": 410,
+          "prebate": 9205,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 16463,
+          "healthTax": 16120,
+          "taxesAndCosts": -4232,
+          "oldNet": 7346,
+          "oldPrograms": 526,
+          "oldHealthGain": 16463
+        }
+      }
+    },
+    {
+      "family": "single-0",
+      "label": "Single adult, no children",
+      "incomeLabel": "$200K",
+      "income": 200000,
+      "fplMultiple": 13.12,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 341,
+      "byYear": {
+        "1": {
+          "net": -9982,
+          "coverageValue": 192,
+          "prebate": 5859,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 4621,
+          "healthTax": 21782,
+          "taxesAndCosts": -1320,
+          "oldNet": -18182,
+          "oldPrograms": 341,
+          "oldHealthGain": 4621
+        },
+        "5": {
+          "net": -5319,
+          "coverageValue": 213,
+          "prebate": 6178,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 7824,
+          "healthTax": 24451,
+          "taxesAndCosts": -5131,
+          "oldNet": -13519,
+          "oldPrograms": 341,
+          "oldHealthGain": 7824
+        },
+        "10": {
+          "net": 1227,
+          "coverageValue": 246,
+          "prebate": 6687,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 9264,
+          "healthTax": 24331,
+          "taxesAndCosts": -9606,
+          "oldNet": -6974,
+          "oldPrograms": 341,
+          "oldHealthGain": 9264
+        },
+        "30": {
+          "net": 12063,
+          "coverageValue": 410,
+          "prebate": 9205,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 16893,
+          "healthTax": 24666,
+          "taxesAndCosts": -10631,
+          "oldNet": 3863,
+          "oldPrograms": 341,
+          "oldHealthGain": 16893
+        }
+      }
+    },
+    {
+      "family": "single-1",
+      "label": "Single parent, 1 child (under 5)",
+      "incomeLabel": "100% FPL",
+      "income": 20608,
+      "fplMultiple": 1,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 4217,
+        "ctc": 1656,
+        "snap": 3491,
+        "tanf": 0,
+        "wic": 759,
+        "total": 10123
+      },
+      "oldPerPersonPrograms": 5716,
+      "byYear": {
+        "1": {
+          "net": -2579,
+          "coverageValue": 1408,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 10123,
+          "healthGain": 3040,
+          "healthTax": 1257,
+          "taxesAndCosts": 5957,
+          "oldNet": 2175,
+          "oldPrograms": 5716,
+          "oldHealthGain": 3040
+        },
+        "5": {
+          "net": 93,
+          "coverageValue": 1561,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 10123,
+          "healthGain": 4811,
+          "healthTax": 1488,
+          "taxesAndCosts": 5463,
+          "oldNet": 4848,
+          "oldPrograms": 5716,
+          "oldHealthGain": 4811
+        },
+        "10": {
+          "net": 2583,
+          "coverageValue": 1806,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 10123,
+          "healthGain": 5681,
+          "healthTax": 1471,
+          "taxesAndCosts": 4879,
+          "oldNet": 7337,
+          "oldPrograms": 5716,
+          "oldHealthGain": 5681
+        },
+        "30": {
+          "net": 12191,
+          "coverageValue": 3008,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 10123,
+          "healthGain": 10258,
+          "healthTax": 1388,
+          "taxesAndCosts": 4965,
+          "oldNet": 16946,
+          "oldPrograms": 5716,
+          "oldHealthGain": 10258
+        }
+      }
+    },
+    {
+      "family": "single-1",
+      "label": "Single parent, 1 child (under 5)",
+      "incomeLabel": "100% FPL",
+      "income": 20608,
+      "fplMultiple": 1,
+      "coverage": "medicaid",
+      "programs2025Law": {
+        "eitc": 4217,
+        "ctc": 1656,
+        "snap": 3491,
+        "tanf": 0,
+        "wic": 759,
+        "total": 10123
+      },
+      "oldPerPersonPrograms": 5716,
+      "byYear": {
+        "1": {
+          "net": -5165,
+          "coverageValue": 0,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 10123,
+          "healthGain": 214,
+          "healthTax": 1017,
+          "taxesAndCosts": 5957,
+          "oldNet": 2175,
+          "oldPrograms": 5716,
+          "oldHealthGain": 3040
+        },
+        "5": {
+          "net": -3937,
+          "coverageValue": 0,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 10123,
+          "healthGain": 238,
+          "healthTax": 945,
+          "taxesAndCosts": 5463,
+          "oldNet": 4848,
+          "oldPrograms": 5716,
+          "oldHealthGain": 4811
+        },
+        "10": {
+          "net": -2180,
+          "coverageValue": 0,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 10123,
+          "healthGain": 275,
+          "healthTax": 827,
+          "taxesAndCosts": 4879,
+          "oldNet": 7337,
+          "oldPrograms": 5716,
+          "oldHealthGain": 5681
+        },
+        "30": {
+          "net": 3570,
+          "coverageValue": 0,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 10123,
+          "healthGain": 458,
+          "healthTax": 210,
+          "taxesAndCosts": 4965,
+          "oldNet": 16946,
+          "oldPrograms": 5716,
+          "oldHealthGain": 10258
+        }
+      }
+    },
+    {
+      "family": "single-1",
+      "label": "Single parent, 1 child (under 5)",
+      "incomeLabel": "150% FPL",
+      "income": 30912,
+      "fplMultiple": 1.5,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 2913,
+        "ctc": 2144,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 759,
+        "total": 5816
+      },
+      "oldPerPersonPrograms": 4673,
+      "byYear": {
+        "1": {
+          "net": 1386,
+          "coverageValue": 1408,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 5816,
+          "healthGain": 4286,
+          "healthTax": 2372,
+          "taxesAndCosts": 6430,
+          "oldNet": 2898,
+          "oldPrograms": 4673,
+          "oldHealthGain": 4286
+        },
+        "5": {
+          "net": 4700,
+          "coverageValue": 1561,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 5816,
+          "healthGain": 6749,
+          "healthTax": 2762,
+          "taxesAndCosts": 5828,
+          "oldNet": 6212,
+          "oldPrograms": 4673,
+          "oldHealthGain": 6749
+        },
+        "10": {
+          "net": 7635,
+          "coverageValue": 1806,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 5816,
+          "healthGain": 7979,
+          "healthTax": 2798,
+          "taxesAndCosts": 5105,
+          "oldNet": 9147,
+          "oldPrograms": 4673,
+          "oldHealthGain": 7979
+        },
+        "30": {
+          "net": 18812,
+          "coverageValue": 3008,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 5816,
+          "healthGain": 14470,
+          "healthTax": 2997,
+          "taxesAndCosts": 5255,
+          "oldNet": 20324,
+          "oldPrograms": 4673,
+          "oldHealthGain": 14470
+        }
+      }
+    },
+    {
+      "family": "single-1",
+      "label": "Single parent, 1 child (under 5)",
+      "incomeLabel": "200% FPL",
+      "income": 41216,
+      "fplMultiple": 2,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 1266,
+        "ctc": 2144,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 3410
+      },
+      "oldPerPersonPrograms": 2808,
+      "byYear": {
+        "1": {
+          "net": 4574,
+          "coverageValue": 1088,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 3410,
+          "healthGain": 6315,
+          "healthTax": 3695,
+          "taxesAndCosts": 6354,
+          "oldNet": 5608,
+          "oldPrograms": 2808,
+          "oldHealthGain": 6315
+        },
+        "5": {
+          "net": 9193,
+          "coverageValue": 1206,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 3410,
+          "healthGain": 10380,
+          "healthTax": 4482,
+          "taxesAndCosts": 5650,
+          "oldNet": 10227,
+          "oldPrograms": 2808,
+          "oldHealthGain": 10380
+        },
+        "10": {
+          "net": 12798,
+          "coverageValue": 1396,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 3410,
+          "healthGain": 12283,
+          "healthTax": 4650,
+          "taxesAndCosts": 4799,
+          "oldNet": 13833,
+          "oldPrograms": 2808,
+          "oldHealthGain": 12283
+        },
+        "30": {
+          "net": 26750,
+          "coverageValue": 2324,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 3410,
+          "healthGain": 22353,
+          "healthTax": 5549,
+          "taxesAndCosts": 5054,
+          "oldNet": 27784,
+          "oldPrograms": 2808,
+          "oldHealthGain": 22353
+        }
+      }
+    },
+    {
+      "family": "single-1",
+      "label": "Single parent, 1 child (under 5)",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "fplMultiple": 1.21,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 3858,
+        "ctc": 1891,
+        "snap": 1910,
+        "tanf": 0,
+        "wic": 759,
+        "total": 8418
+      },
+      "oldPerPersonPrograms": 5432,
+      "byYear": {
+        "1": {
+          "net": -719,
+          "coverageValue": 1408,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 8418,
+          "healthGain": 4286,
+          "healthTax": 1800,
+          "taxesAndCosts": 6505,
+          "oldNet": 2674,
+          "oldPrograms": 5432,
+          "oldHealthGain": 4286
+        },
+        "5": {
+          "net": 2585,
+          "coverageValue": 1561,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 8418,
+          "healthGain": 6749,
+          "healthTax": 2190,
+          "taxesAndCosts": 5913,
+          "oldNet": 5978,
+          "oldPrograms": 5432,
+          "oldHealthGain": 6749
+        },
+        "10": {
+          "net": 5507,
+          "coverageValue": 1806,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 8418,
+          "healthGain": 7979,
+          "healthTax": 2225,
+          "taxesAndCosts": 5203,
+          "oldNet": 8900,
+          "oldPrograms": 5432,
+          "oldHealthGain": 7979
+        },
+        "30": {
+          "net": 16672,
+          "coverageValue": 3008,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 8418,
+          "healthGain": 14470,
+          "healthTax": 2424,
+          "taxesAndCosts": 5366,
+          "oldNet": 20064,
+          "oldPrograms": 5432,
+          "oldHealthGain": 14470
+        }
+      }
+    },
+    {
+      "family": "single-1",
+      "label": "Single parent, 1 child (under 5)",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "fplMultiple": 1.21,
+      "coverage": "medicaid",
+      "programs2025Law": {
+        "eitc": 3858,
+        "ctc": 1891,
+        "snap": 1910,
+        "tanf": 0,
+        "wic": 759,
+        "total": 8418
+      },
+      "oldPerPersonPrograms": 5432,
+      "byYear": {
+        "1": {
+          "net": -4424,
+          "coverageValue": 0,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 8418,
+          "healthGain": 214,
+          "healthTax": 1433,
+          "taxesAndCosts": 6505,
+          "oldNet": 2674,
+          "oldPrograms": 5432,
+          "oldHealthGain": 4286
+        },
+        "5": {
+          "net": -3097,
+          "coverageValue": 0,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 8418,
+          "healthGain": 238,
+          "healthTax": 1361,
+          "taxesAndCosts": 5913,
+          "oldNet": 5978,
+          "oldPrograms": 5432,
+          "oldHealthGain": 6749
+        },
+        "10": {
+          "net": -1214,
+          "coverageValue": 0,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 8418,
+          "healthGain": 275,
+          "healthTax": 1243,
+          "taxesAndCosts": 5203,
+          "oldNet": 8900,
+          "oldPrograms": 5432,
+          "oldHealthGain": 7979
+        },
+        "30": {
+          "net": 4459,
+          "coverageValue": 0,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 8418,
+          "healthGain": 458,
+          "healthTax": 625,
+          "taxesAndCosts": 5366,
+          "oldNet": 20064,
+          "oldPrograms": 5432,
+          "oldHealthGain": 14470
+        }
+      }
+    },
+    {
+      "family": "single-1",
+      "label": "Single parent, 1 child (under 5)",
+      "incomeLabel": "$40K",
+      "income": 40000,
+      "fplMultiple": 1.94,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 1461,
+        "ctc": 2144,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 3604
+      },
+      "oldPerPersonPrograms": 2909,
+      "byYear": {
+        "1": {
+          "net": 4404,
+          "coverageValue": 1088,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 3604,
+          "healthGain": 6315,
+          "healthTax": 3577,
+          "taxesAndCosts": 6448,
+          "oldNet": 5536,
+          "oldPrograms": 2909,
+          "oldHealthGain": 6315
+        },
+        "5": {
+          "net": 9021,
+          "coverageValue": 1206,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 3604,
+          "healthGain": 10380,
+          "healthTax": 4364,
+          "taxesAndCosts": 5746,
+          "oldNet": 10154,
+          "oldPrograms": 2909,
+          "oldHealthGain": 10380
+        },
+        "10": {
+          "net": 12624,
+          "coverageValue": 1396,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 3604,
+          "healthGain": 12283,
+          "healthTax": 4532,
+          "taxesAndCosts": 4897,
+          "oldNet": 13757,
+          "oldPrograms": 2909,
+          "oldHealthGain": 12283
+        },
+        "30": {
+          "net": 26573,
+          "coverageValue": 2324,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 3604,
+          "healthGain": 22353,
+          "healthTax": 5431,
+          "taxesAndCosts": 5154,
+          "oldNet": 27706,
+          "oldPrograms": 2909,
+          "oldHealthGain": 22353
+        }
+      }
+    },
+    {
+      "family": "single-1",
+      "label": "Single parent, 1 child (under 5)",
+      "incomeLabel": "$60K",
+      "income": 60000,
+      "fplMultiple": 2.91,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 2144,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 2144
+      },
+      "oldPerPersonPrograms": 1638,
+      "byYear": {
+        "1": {
+          "net": 4841,
+          "coverageValue": 981,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 2144,
+          "healthGain": 6965,
+          "healthTax": 5720,
+          "taxesAndCosts": 5979,
+          "oldNet": 5570,
+          "oldPrograms": 1638,
+          "oldHealthGain": 6965
+        },
+        "5": {
+          "net": 9911,
+          "coverageValue": 1088,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 2144,
+          "healthGain": 11531,
+          "healthTax": 6658,
+          "taxesAndCosts": 5174,
+          "oldNet": 10641,
+          "oldPrograms": 1638,
+          "oldHealthGain": 11531
+        },
+        "10": {
+          "net": 13809,
+          "coverageValue": 1259,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 2144,
+          "healthGain": 13648,
+          "healthTax": 6876,
+          "taxesAndCosts": 4193,
+          "oldNet": 14539,
+          "oldPrograms": 1638,
+          "oldHealthGain": 13648
+        },
+        "30": {
+          "net": 28553,
+          "coverageValue": 2096,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 2144,
+          "healthGain": 24853,
+          "healthTax": 8045,
+          "taxesAndCosts": 4521,
+          "oldNet": 29283,
+          "oldPrograms": 1638,
+          "oldHealthGain": 24853
+        }
+      }
+    },
+    {
+      "family": "single-1",
+      "label": "Single parent, 1 child (under 5)",
+      "incomeLabel": "$80K",
+      "income": 80000,
+      "fplMultiple": 3.88,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 2144,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 2144
+      },
+      "oldPerPersonPrograms": 1422,
+      "byYear": {
+        "1": {
+          "net": 3614,
+          "coverageValue": 782,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 2144,
+          "healthGain": 7510,
+          "healthTax": 7897,
+          "taxesAndCosts": 5573,
+          "oldNet": 5045,
+          "oldPrograms": 1422,
+          "oldHealthGain": 7510
+        },
+        "5": {
+          "net": 9113,
+          "coverageValue": 867,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 2144,
+          "healthGain": 12562,
+          "healthTax": 8997,
+          "taxesAndCosts": 4664,
+          "oldNet": 10545,
+          "oldPrograms": 1422,
+          "oldHealthGain": 12562
+        },
+        "10": {
+          "net": 13285,
+          "coverageValue": 1004,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 2144,
+          "healthGain": 14871,
+          "healthTax": 9269,
+          "taxesAndCosts": 3547,
+          "oldNet": 14717,
+          "oldPrograms": 1422,
+          "oldHealthGain": 14871
+        },
+        "30": {
+          "net": 28664,
+          "coverageValue": 1671,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 2144,
+          "healthGain": 27093,
+          "healthTax": 10723,
+          "taxesAndCosts": 3973,
+          "oldNet": 30095,
+          "oldPrograms": 1422,
+          "oldHealthGain": 27093
+        }
+      }
+    },
+    {
+      "family": "single-1",
+      "label": "Single parent, 1 child (under 5)",
+      "incomeLabel": "$120K",
+      "income": 120000,
+      "fplMultiple": 5.82,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 2144,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 2144
+      },
+      "oldPerPersonPrograms": 1052,
+      "byYear": {
+        "1": {
+          "net": 5518,
+          "coverageValue": 384,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 2144,
+          "healthGain": 8983,
+          "healthTax": 12210,
+          "taxesAndCosts": 828,
+          "oldNet": 4003,
+          "oldPrograms": 1052,
+          "oldHealthGain": 8983
+        },
+        "5": {
+          "net": 12008,
+          "coverageValue": 426,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 2144,
+          "healthGain": 15251,
+          "healthTax": 13658,
+          "taxesAndCosts": -202,
+          "oldNet": 10492,
+          "oldPrograms": 1052,
+          "oldHealthGain": 15251
+        },
+        "10": {
+          "net": 16719,
+          "coverageValue": 493,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 2144,
+          "healthGain": 18058,
+          "healthTax": 14044,
+          "taxesAndCosts": -1475,
+          "oldNet": 15203,
+          "oldPrograms": 1052,
+          "oldHealthGain": 18058
+        },
+        "30": {
+          "net": 33993,
+          "coverageValue": 820,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 2144,
+          "healthGain": 32927,
+          "healthTax": 16120,
+          "taxesAndCosts": -920,
+          "oldNet": 32477,
+          "oldPrograms": 1052,
+          "oldHealthGain": 32927
+        }
+      }
+    },
+    {
+      "family": "single-1",
+      "label": "Single parent, 1 child (under 5)",
+      "incomeLabel": "$200K",
+      "income": 200000,
+      "fplMultiple": 9.71,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 1851,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 1851
+      },
+      "oldPerPersonPrograms": 681,
+      "byYear": {
+        "1": {
+          "net": -5035,
+          "coverageValue": 384,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 1851,
+          "healthGain": 9243,
+          "healthTax": 21782,
+          "taxesAndCosts": 2362,
+          "oldNet": -8279,
+          "oldPrograms": 681,
+          "oldHealthGain": 9243
+        },
+        "5": {
+          "net": 3224,
+          "coverageValue": 426,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 1851,
+          "healthGain": 15648,
+          "healthTax": 24451,
+          "taxesAndCosts": -1523,
+          "oldNet": -20,
+          "oldPrograms": 681,
+          "oldHealthGain": 15648
+        },
+        "10": {
+          "net": 11780,
+          "coverageValue": 493,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 1851,
+          "healthGain": 18528,
+          "healthTax": 24331,
+          "taxesAndCosts": -6059,
+          "oldNet": 8536,
+          "oldPrograms": 681,
+          "oldHealthGain": 18528
+        },
+        "30": {
+          "net": 32849,
+          "coverageValue": 820,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 1851,
+          "healthGain": 33787,
+          "healthTax": 24666,
+          "taxesAndCosts": -7170,
+          "oldNet": 29605,
+          "oldPrograms": 681,
+          "oldHealthGain": 33787
+        }
+      }
+    },
+    {
+      "family": "single-2",
+      "label": "Single parent, 2 children (1 under 5)",
+      "incomeLabel": "100% FPL",
+      "income": 25967,
+      "fplMultiple": 1,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 6291,
+        "ctc": 3642,
+        "snap": 4274,
+        "tanf": 0,
+        "wic": 759,
+        "total": 14966
+      },
+      "oldPerPersonPrograms": 8054,
+      "byYear": {
+        "1": {
+          "net": 509,
+          "coverageValue": 2112,
+          "prebate": 17577,
+          "dividend": 0,
+          "programs": 14966,
+          "healthGain": 6429,
+          "healthTax": 1893,
+          "taxesAndCosts": 6637,
+          "oldNet": 7812,
+          "oldPrograms": 8054,
+          "oldHealthGain": 6429
+        },
+        "5": {
+          "net": 5408,
+          "coverageValue": 2342,
+          "prebate": 18534,
+          "dividend": 0,
+          "programs": 14966,
+          "healthGain": 10124,
+          "healthTax": 2283,
+          "taxesAndCosts": 6001,
+          "oldNet": 12710,
+          "oldPrograms": 8054,
+          "oldHealthGain": 10124
+        },
+        "10": {
+          "net": 9490,
+          "coverageValue": 2710,
+          "prebate": 20061,
+          "dividend": 0,
+          "programs": 14966,
+          "healthGain": 11969,
+          "healthTax": 2319,
+          "taxesAndCosts": 5254,
+          "oldNet": 16793,
+          "oldPrograms": 8054,
+          "oldHealthGain": 11969
+        },
+        "30": {
+          "net": 26468,
+          "coverageValue": 4512,
+          "prebate": 27615,
+          "dividend": 0,
+          "programs": 14966,
+          "healthGain": 21704,
+          "healthTax": 2518,
+          "taxesAndCosts": 5367,
+          "oldNet": 33771,
+          "oldPrograms": 8054,
+          "oldHealthGain": 21704
+        }
+      }
+    },
+    {
+      "family": "single-2",
+      "label": "Single parent, 2 children (1 under 5)",
+      "incomeLabel": "100% FPL",
+      "income": 25967,
+      "fplMultiple": 1,
+      "coverage": "medicaid",
+      "programs2025Law": {
+        "eitc": 6291,
+        "ctc": 3642,
+        "snap": 4274,
+        "tanf": 0,
+        "wic": 759,
+        "total": 14966
+      },
+      "oldPerPersonPrograms": 8054,
+      "byYear": {
+        "1": {
+          "net": -5278,
+          "coverageValue": 0,
+          "prebate": 17577,
+          "dividend": 0,
+          "programs": 14966,
+          "healthGain": 275,
+          "healthTax": 1527,
+          "taxesAndCosts": 6637,
+          "oldNet": 7812,
+          "oldPrograms": 8054,
+          "oldHealthGain": 6429
+        },
+        "5": {
+          "net": -3582,
+          "coverageValue": 0,
+          "prebate": 18534,
+          "dividend": 0,
+          "programs": 14966,
+          "healthGain": 305,
+          "healthTax": 1454,
+          "taxesAndCosts": 6001,
+          "oldNet": 12710,
+          "oldPrograms": 8054,
+          "oldHealthGain": 10124
+        },
+        "10": {
+          "net": -1143,
+          "coverageValue": 0,
+          "prebate": 20061,
+          "dividend": 0,
+          "programs": 14966,
+          "healthGain": 353,
+          "healthTax": 1337,
+          "taxesAndCosts": 5254,
+          "oldNet": 16793,
+          "oldPrograms": 8054,
+          "oldHealthGain": 11969
+        },
+        "30": {
+          "net": 7151,
+          "coverageValue": 0,
+          "prebate": 27615,
+          "dividend": 0,
+          "programs": 14966,
+          "healthGain": 588,
+          "healthTax": 719,
+          "taxesAndCosts": 5367,
+          "oldNet": 33771,
+          "oldPrograms": 8054,
+          "oldHealthGain": 21704
+        }
+      }
+    },
+    {
+      "family": "single-2",
+      "label": "Single parent, 2 children (1 under 5)",
+      "incomeLabel": "150% FPL",
+      "income": 38950,
+      "fplMultiple": 1.5,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 3557,
+        "ctc": 4287,
+        "snap": 347,
+        "tanf": 0,
+        "wic": 759,
+        "total": 8951
+      },
+      "oldPerPersonPrograms": 4669,
+      "byYear": {
+        "1": {
+          "net": 5658,
+          "coverageValue": 2112,
+          "prebate": 17577,
+          "dividend": 0,
+          "programs": 8951,
+          "healthGain": 6429,
+          "healthTax": 3151,
+          "taxesAndCosts": 6246,
+          "oldNet": 10404,
+          "oldPrograms": 4669,
+          "oldHealthGain": 6429
+        },
+        "5": {
+          "net": 10578,
+          "coverageValue": 2342,
+          "prebate": 18534,
+          "dividend": 0,
+          "programs": 8951,
+          "healthGain": 10124,
+          "healthTax": 3540,
+          "taxesAndCosts": 5588,
+          "oldNet": 15324,
+          "oldPrograms": 4669,
+          "oldHealthGain": 10124
+        },
+        "10": {
+          "net": 14690,
+          "coverageValue": 2710,
+          "prebate": 20061,
+          "dividend": 0,
+          "programs": 8951,
+          "healthGain": 11969,
+          "healthTax": 3576,
+          "taxesAndCosts": 4813,
+          "oldNet": 19436,
+          "oldPrograms": 4669,
+          "oldHealthGain": 11969
+        },
+        "30": {
+          "net": 31695,
+          "coverageValue": 4512,
+          "prebate": 27615,
+          "dividend": 0,
+          "programs": 8951,
+          "healthGain": 21704,
+          "healthTax": 3775,
+          "taxesAndCosts": 4898,
+          "oldNet": 36441,
+          "oldPrograms": 4669,
+          "oldHealthGain": 21704
+        }
+      }
+    },
+    {
+      "family": "single-2",
+      "label": "Single parent, 2 children (1 under 5)",
+      "incomeLabel": "200% FPL",
+      "income": 51933,
+      "fplMultiple": 2,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 823,
+        "ctc": 4287,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 5110
+      },
+      "oldPerPersonPrograms": 2878,
+      "byYear": {
+        "1": {
+          "net": 11264,
+          "coverageValue": 1632,
+          "prebate": 17577,
+          "dividend": 0,
+          "programs": 5110,
+          "healthGain": 9472,
+          "healthTax": 4736,
+          "taxesAndCosts": 5939,
+          "oldNet": 13884,
+          "oldPrograms": 2878,
+          "oldHealthGain": 9472
+        },
+        "5": {
+          "net": 18297,
+          "coverageValue": 1810,
+          "prebate": 18534,
+          "dividend": 0,
+          "programs": 5110,
+          "healthGain": 15569,
+          "healthTax": 5523,
+          "taxesAndCosts": 5174,
+          "oldNet": 20917,
+          "oldPrograms": 2878,
+          "oldHealthGain": 15569
+        },
+        "10": {
+          "net": 23422,
+          "coverageValue": 2094,
+          "prebate": 20061,
+          "dividend": 0,
+          "programs": 5110,
+          "healthGain": 18425,
+          "healthTax": 5690,
+          "taxesAndCosts": 4264,
+          "oldNet": 26042,
+          "oldPrograms": 2878,
+          "oldHealthGain": 18425
+        },
+        "30": {
+          "net": 44999,
+          "coverageValue": 3486,
+          "prebate": 27615,
+          "dividend": 0,
+          "programs": 5110,
+          "healthGain": 33530,
+          "healthTax": 6590,
+          "taxesAndCosts": 4445,
+          "oldNet": 47619,
+          "oldPrograms": 2878,
+          "oldHealthGain": 33530
+        }
+      }
+    },
+    {
+      "family": "single-2",
+      "label": "Single parent, 2 children (1 under 5)",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "fplMultiple": 0.96,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 6495,
+        "ctc": 3548,
+        "snap": 4622,
+        "tanf": 0,
+        "wic": 759,
+        "total": 15424
+      },
+      "oldPerPersonPrograms": 8148,
+      "byYear": {
+        "1": {
+          "net": 143,
+          "coverageValue": 2112,
+          "prebate": 17577,
+          "dividend": 0,
+          "programs": 15424,
+          "healthGain": 6429,
+          "healthTax": 1800,
+          "taxesAndCosts": 6639,
+          "oldNet": 7826,
+          "oldPrograms": 8148,
+          "oldHealthGain": 6429
+        },
+        "5": {
+          "net": 5040,
+          "coverageValue": 2342,
+          "prebate": 18534,
+          "dividend": 0,
+          "programs": 15424,
+          "healthGain": 10124,
+          "healthTax": 2190,
+          "taxesAndCosts": 6004,
+          "oldNet": 12723,
+          "oldPrograms": 8148,
+          "oldHealthGain": 10124
+        },
+        "10": {
+          "net": 9121,
+          "coverageValue": 2710,
+          "prebate": 20061,
+          "dividend": 0,
+          "programs": 15424,
+          "healthGain": 11969,
+          "healthTax": 2225,
+          "taxesAndCosts": 5260,
+          "oldNet": 16804,
+          "oldPrograms": 8148,
+          "oldHealthGain": 11969
+        },
+        "30": {
+          "net": 26096,
+          "coverageValue": 4512,
+          "prebate": 27615,
+          "dividend": 0,
+          "programs": 15424,
+          "healthGain": 21704,
+          "healthTax": 2424,
+          "taxesAndCosts": 5374,
+          "oldNet": 33779,
+          "oldPrograms": 8148,
+          "oldHealthGain": 21704
+        }
+      }
+    },
+    {
+      "family": "single-2",
+      "label": "Single parent, 2 children (1 under 5)",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "fplMultiple": 0.96,
+      "coverage": "medicaid",
+      "programs2025Law": {
+        "eitc": 6495,
+        "ctc": 3548,
+        "snap": 4622,
+        "tanf": 0,
+        "wic": 759,
+        "total": 15424
+      },
+      "oldPerPersonPrograms": 8148,
+      "byYear": {
+        "1": {
+          "net": -5644,
+          "coverageValue": 0,
+          "prebate": 17577,
+          "dividend": 0,
+          "programs": 15424,
+          "healthGain": 275,
+          "healthTax": 1433,
+          "taxesAndCosts": 6639,
+          "oldNet": 7826,
+          "oldPrograms": 8148,
+          "oldHealthGain": 6429
+        },
+        "5": {
+          "net": -3950,
+          "coverageValue": 0,
+          "prebate": 18534,
+          "dividend": 0,
+          "programs": 15424,
+          "healthGain": 305,
+          "healthTax": 1361,
+          "taxesAndCosts": 6004,
+          "oldNet": 12723,
+          "oldPrograms": 8148,
+          "oldHealthGain": 10124
+        },
+        "10": {
+          "net": -1513,
+          "coverageValue": 0,
+          "prebate": 20061,
+          "dividend": 0,
+          "programs": 15424,
+          "healthGain": 353,
+          "healthTax": 1243,
+          "taxesAndCosts": 5260,
+          "oldNet": 16804,
+          "oldPrograms": 8148,
+          "oldHealthGain": 11969
+        },
+        "30": {
+          "net": 6779,
+          "coverageValue": 0,
+          "prebate": 27615,
+          "dividend": 0,
+          "programs": 15424,
+          "healthGain": 588,
+          "healthTax": 625,
+          "taxesAndCosts": 5374,
+          "oldNet": 33779,
+          "oldPrograms": 8148,
+          "oldHealthGain": 21704
+        }
+      }
+    },
+    {
+      "family": "single-2",
+      "label": "Single parent, 2 children (1 under 5)",
+      "incomeLabel": "$40K",
+      "income": 40000,
+      "fplMultiple": 1.54,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 3336,
+        "ctc": 4287,
+        "snap": 95,
+        "tanf": 0,
+        "wic": 759,
+        "total": 8478
+      },
+      "oldPerPersonPrograms": 4364,
+      "byYear": {
+        "1": {
+          "net": 8399,
+          "coverageValue": 1632,
+          "prebate": 17577,
+          "dividend": 0,
+          "programs": 8478,
+          "healthGain": 9472,
+          "healthTax": 3577,
+          "taxesAndCosts": 6595,
+          "oldNet": 12950,
+          "oldPrograms": 4364,
+          "oldHealthGain": 9472
+        },
+        "5": {
+          "net": 15414,
+          "coverageValue": 1810,
+          "prebate": 18534,
+          "dividend": 0,
+          "programs": 8478,
+          "healthGain": 15569,
+          "healthTax": 4364,
+          "taxesAndCosts": 5847,
+          "oldNet": 19966,
+          "oldPrograms": 4364,
+          "oldHealthGain": 15569
+        },
+        "10": {
+          "net": 20516,
+          "coverageValue": 2094,
+          "prebate": 20061,
+          "dividend": 0,
+          "programs": 8478,
+          "healthGain": 18425,
+          "healthTax": 4532,
+          "taxesAndCosts": 4960,
+          "oldNet": 25068,
+          "oldPrograms": 4364,
+          "oldHealthGain": 18425
+        },
+        "30": {
+          "net": 42072,
+          "coverageValue": 3486,
+          "prebate": 27615,
+          "dividend": 0,
+          "programs": 8478,
+          "healthGain": 33530,
+          "healthTax": 5431,
+          "taxesAndCosts": 5164,
+          "oldNet": 46623,
+          "oldPrograms": 4364,
+          "oldHealthGain": 33530
+        }
+      }
+    },
+    {
+      "family": "single-2",
+      "label": "Single parent, 2 children (1 under 5)",
+      "incomeLabel": "$60K",
+      "income": 60000,
+      "fplMultiple": 2.31,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 4287,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 4287
+      },
+      "oldPerPersonPrograms": 2457,
+      "byYear": {
+        "1": {
+          "net": 11872,
+          "coverageValue": 1472,
+          "prebate": 17577,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 10448,
+          "healthTax": 5720,
+          "taxesAndCosts": 6146,
+          "oldNet": 13926,
+          "oldPrograms": 2457,
+          "oldHealthGain": 10448
+        },
+        "5": {
+          "net": 19597,
+          "coverageValue": 1632,
+          "prebate": 18534,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 17296,
+          "healthTax": 6658,
+          "taxesAndCosts": 5288,
+          "oldNet": 21651,
+          "oldPrograms": 2457,
+          "oldHealthGain": 17296
+        },
+        "10": {
+          "net": 25105,
+          "coverageValue": 1889,
+          "prebate": 20061,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 20472,
+          "healthTax": 6876,
+          "taxesAndCosts": 4264,
+          "oldNet": 27159,
+          "oldPrograms": 2457,
+          "oldHealthGain": 20472
+        },
+        "30": {
+          "net": 48030,
+          "coverageValue": 3145,
+          "prebate": 27615,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 37279,
+          "healthTax": 8045,
+          "taxesAndCosts": 4532,
+          "oldNet": 50084,
+          "oldPrograms": 2457,
+          "oldHealthGain": 37279
+        }
+      }
+    },
+    {
+      "family": "single-2",
+      "label": "Single parent, 2 children (1 under 5)",
+      "incomeLabel": "$80K",
+      "income": 80000,
+      "fplMultiple": 3.08,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 4287,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 4287
+      },
+      "oldPerPersonPrograms": 2133,
+      "byYear": {
+        "1": {
+          "net": 10908,
+          "coverageValue": 1173,
+          "prebate": 17577,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 11264,
+          "healthTax": 7897,
+          "taxesAndCosts": 5749,
+          "oldNet": 13772,
+          "oldPrograms": 2133,
+          "oldHealthGain": 11264
+        },
+        "5": {
+          "net": 19308,
+          "coverageValue": 1301,
+          "prebate": 18534,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 18844,
+          "healthTax": 8997,
+          "taxesAndCosts": 4785,
+          "oldNet": 22172,
+          "oldPrograms": 2133,
+          "oldHealthGain": 18844
+        },
+        "10": {
+          "net": 25189,
+          "coverageValue": 1505,
+          "prebate": 20061,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 22306,
+          "healthTax": 9269,
+          "taxesAndCosts": 3622,
+          "oldNet": 28053,
+          "oldPrograms": 2133,
+          "oldHealthGain": 22306
+        },
+        "30": {
+          "net": 49260,
+          "coverageValue": 2507,
+          "prebate": 27615,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 40639,
+          "healthTax": 10723,
+          "taxesAndCosts": 3985,
+          "oldNet": 52124,
+          "oldPrograms": 2133,
+          "oldHealthGain": 40639
+        }
+      }
+    },
+    {
+      "family": "single-2",
+      "label": "Single parent, 2 children (1 under 5)",
+      "incomeLabel": "$120K",
+      "income": 120000,
+      "fplMultiple": 4.62,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 4287,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 4287
+      },
+      "oldPerPersonPrograms": 1578,
+      "byYear": {
+        "1": {
+          "net": 13541,
+          "coverageValue": 576,
+          "prebate": 17577,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 13474,
+          "healthTax": 12210,
+          "taxesAndCosts": 1013,
+          "oldNet": 13642,
+          "oldPrograms": 1578,
+          "oldHealthGain": 13474
+        },
+        "5": {
+          "net": 23541,
+          "coverageValue": 639,
+          "prebate": 18534,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 22876,
+          "healthTax": 13658,
+          "taxesAndCosts": -76,
+          "oldNet": 23643,
+          "oldPrograms": 1578,
+          "oldHealthGain": 22876
+        },
+        "10": {
+          "net": 30212,
+          "coverageValue": 739,
+          "prebate": 20061,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 27086,
+          "healthTax": 14044,
+          "taxesAndCosts": -1396,
+          "oldNet": 30314,
+          "oldPrograms": 1578,
+          "oldHealthGain": 27086
+        },
+        "30": {
+          "net": 57505,
+          "coverageValue": 1230,
+          "prebate": 27615,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 49390,
+          "healthTax": 16120,
+          "taxesAndCosts": -908,
+          "oldNet": 57607,
+          "oldPrograms": 1578,
+          "oldHealthGain": 49390
+        }
+      }
+    },
+    {
+      "family": "single-2",
+      "label": "Single parent, 2 children (1 under 5)",
+      "incomeLabel": "$200K",
+      "income": 200000,
+      "fplMultiple": 7.7,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 3995,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 3995
+      },
+      "oldPerPersonPrograms": 1022,
+      "byYear": {
+        "1": {
+          "net": 3065,
+          "coverageValue": 576,
+          "prebate": 17577,
+          "dividend": 0,
+          "programs": 3995,
+          "healthGain": 13864,
+          "healthTax": 21782,
+          "taxesAndCosts": 2599,
+          "oldNet": 1624,
+          "oldPrograms": 1022,
+          "oldHealthGain": 13864
+        },
+        "5": {
+          "net": 14920,
+          "coverageValue": 639,
+          "prebate": 18534,
+          "dividend": 0,
+          "programs": 3995,
+          "healthGain": 23472,
+          "healthTax": 24451,
+          "taxesAndCosts": -1360,
+          "oldNet": 13479,
+          "oldPrograms": 1022,
+          "oldHealthGain": 23472
+        },
+        "10": {
+          "net": 25486,
+          "coverageValue": 739,
+          "prebate": 20061,
+          "dividend": 0,
+          "programs": 3995,
+          "healthGain": 27792,
+          "healthTax": 24331,
+          "taxesAndCosts": -5958,
+          "oldNet": 24045,
+          "oldPrograms": 1022,
+          "oldHealthGain": 27792
+        },
+        "30": {
+          "net": 56789,
+          "coverageValue": 1230,
+          "prebate": 27615,
+          "dividend": 0,
+          "programs": 3995,
+          "healthGain": 50680,
+          "healthTax": 24666,
+          "taxesAndCosts": -7154,
+          "oldNet": 55348,
+          "oldPrograms": 1022,
+          "oldHealthGain": 50680
+        }
+      }
+    },
+    {
+      "family": "single-3",
+      "label": "Single parent, 3 children (1 under 5)",
+      "incomeLabel": "100% FPL",
+      "income": 31326,
+      "fplMultiple": 1,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 6034,
+        "ctc": 5182,
+        "snap": 4834,
+        "tanf": 0,
+        "wic": 759,
+        "total": 16809
+      },
+      "oldPerPersonPrograms": 9185,
+      "byYear": {
+        "1": {
+          "net": 6101,
+          "coverageValue": 2816,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 16809,
+          "healthGain": 8572,
+          "healthTax": 2412,
+          "taxesAndCosts": 6686,
+          "oldNet": 14098,
+          "oldPrograms": 9185,
+          "oldHealthGain": 8572
+        },
+        "5": {
+          "net": 12600,
+          "coverageValue": 3122,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 16809,
+          "healthGain": 13498,
+          "healthTax": 2802,
+          "taxesAndCosts": 5999,
+          "oldNet": 20598,
+          "oldPrograms": 9185,
+          "oldHealthGain": 13498
+        },
+        "10": {
+          "net": 17854,
+          "coverageValue": 3613,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 16809,
+          "healthGain": 15959,
+          "healthTax": 2838,
+          "taxesAndCosts": 5206,
+          "oldNet": 25852,
+          "oldPrograms": 9185,
+          "oldHealthGain": 15959
+        },
+        "30": {
+          "net": 40654,
+          "coverageValue": 6016,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 16809,
+          "healthGain": 28939,
+          "healthTax": 3037,
+          "taxesAndCosts": 5259,
+          "oldNet": 48652,
+          "oldPrograms": 9185,
+          "oldHealthGain": 28939
+        }
+      }
+    },
+    {
+      "family": "single-3",
+      "label": "Single parent, 3 children (1 under 5)",
+      "incomeLabel": "100% FPL",
+      "income": 31326,
+      "fplMultiple": 1,
+      "coverage": "medicaid",
+      "programs2025Law": {
+        "eitc": 6034,
+        "ctc": 5182,
+        "snap": 4834,
+        "tanf": 0,
+        "wic": 759,
+        "total": 16809
+      },
+      "oldPerPersonPrograms": 9185,
+      "byYear": {
+        "1": {
+          "net": -1769,
+          "coverageValue": 0,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 16809,
+          "healthGain": 336,
+          "healthTax": 2046,
+          "taxesAndCosts": 6686,
+          "oldNet": 14098,
+          "oldPrograms": 9185,
+          "oldHealthGain": 8572
+        },
+        "5": {
+          "net": 303,
+          "coverageValue": 0,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 16809,
+          "healthGain": 372,
+          "healthTax": 1973,
+          "taxesAndCosts": 5999,
+          "oldNet": 20598,
+          "oldPrograms": 9185,
+          "oldHealthGain": 13498
+        },
+        "10": {
+          "net": 3308,
+          "coverageValue": 0,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 16809,
+          "healthGain": 431,
+          "healthTax": 1855,
+          "taxesAndCosts": 5206,
+          "oldNet": 25852,
+          "oldPrograms": 9185,
+          "oldHealthGain": 15959
+        },
+        "30": {
+          "net": 14232,
+          "coverageValue": 0,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 16809,
+          "healthGain": 717,
+          "healthTax": 1238,
+          "taxesAndCosts": 5259,
+          "oldNet": 48652,
+          "oldPrograms": 9185,
+          "oldHealthGain": 28939
+        }
+      }
+    },
+    {
+      "family": "single-3",
+      "label": "Single parent, 3 children (1 under 5)",
+      "incomeLabel": "150% FPL",
+      "income": 46989,
+      "fplMultiple": 1.5,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 2735,
+        "ctc": 6431,
+        "snap": 884,
+        "tanf": 0,
+        "wic": 759,
+        "total": 10809
+      },
+      "oldPerPersonPrograms": 4658,
+      "byYear": {
+        "1": {
+          "net": 14789,
+          "coverageValue": 2176,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 10809,
+          "healthGain": 12630,
+          "healthTax": 4256,
+          "taxesAndCosts": 6211,
+          "oldNet": 21349,
+          "oldPrograms": 4658,
+          "oldHealthGain": 12630
+        },
+        "5": {
+          "net": 24213,
+          "coverageValue": 2413,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 10809,
+          "healthGain": 20759,
+          "healthTax": 5042,
+          "taxesAndCosts": 5407,
+          "oldNet": 30772,
+          "oldPrograms": 4658,
+          "oldHealthGain": 20759
+        },
+        "10": {
+          "net": 30827,
+          "coverageValue": 2792,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 10809,
+          "healthGain": 24566,
+          "healthTax": 5210,
+          "taxesAndCosts": 4468,
+          "oldNet": 37387,
+          "oldPrograms": 4658,
+          "oldHealthGain": 24566
+        },
+        "30": {
+          "net": 60002,
+          "coverageValue": 4648,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 10809,
+          "healthGain": 44706,
+          "healthTax": 6110,
+          "taxesAndCosts": 4605,
+          "oldNet": 66562,
+          "oldPrograms": 4658,
+          "oldHealthGain": 44706
+        }
+      }
+    },
+    {
+      "family": "single-3",
+      "label": "Single parent, 3 children (1 under 5)",
+      "incomeLabel": "200% FPL",
+      "income": 62651,
+      "fplMultiple": 2,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 6431,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 6431
+      },
+      "oldPerPersonPrograms": 3093,
+      "byYear": {
+        "1": {
+          "net": 18734,
+          "coverageValue": 1962,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 13930,
+          "healthTax": 5981,
+          "taxesAndCosts": 6221,
+          "oldNet": 22380,
+          "oldPrograms": 3093,
+          "oldHealthGain": 13930
+        },
+        "5": {
+          "net": 29116,
+          "coverageValue": 2176,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 23061,
+          "healthTax": 6919,
+          "taxesAndCosts": 5307,
+          "oldNet": 32762,
+          "oldPrograms": 3093,
+          "oldHealthGain": 23061
+        },
+        "10": {
+          "net": 36240,
+          "coverageValue": 2518,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 27296,
+          "healthTax": 7137,
+          "taxesAndCosts": 4236,
+          "oldNet": 39886,
+          "oldPrograms": 3093,
+          "oldHealthGain": 27296
+        },
+        "30": {
+          "net": 67350,
+          "coverageValue": 4193,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 49706,
+          "healthTax": 8306,
+          "taxesAndCosts": 4440,
+          "oldNet": 70996,
+          "oldPrograms": 3093,
+          "oldHealthGain": 49706
+        }
+      }
+    },
+    {
+      "family": "single-3",
+      "label": "Single parent, 3 children (1 under 5)",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "fplMultiple": 0.8,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 7366,
+        "ctc": 3620,
+        "snap": 7111,
+        "tanf": 0,
+        "wic": 759,
+        "total": 18856
+      },
+      "oldPerPersonPrograms": 10864,
+      "byYear": {
+        "1": {
+          "net": 4581,
+          "coverageValue": 2816,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 18856,
+          "healthGain": 8572,
+          "healthTax": 1800,
+          "taxesAndCosts": 6772,
+          "oldNet": 12979,
+          "oldPrograms": 10864,
+          "oldHealthGain": 8572
+        },
+        "5": {
+          "net": 11070,
+          "coverageValue": 3122,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 18856,
+          "healthGain": 13498,
+          "healthTax": 2190,
+          "taxesAndCosts": 6095,
+          "oldNet": 19468,
+          "oldPrograms": 10864,
+          "oldHealthGain": 13498
+        },
+        "10": {
+          "net": 16309,
+          "coverageValue": 3613,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 18856,
+          "healthGain": 15959,
+          "healthTax": 2225,
+          "taxesAndCosts": 5317,
+          "oldNet": 24707,
+          "oldPrograms": 10864,
+          "oldHealthGain": 15959
+        },
+        "30": {
+          "net": 39096,
+          "coverageValue": 6016,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 18856,
+          "healthGain": 28939,
+          "healthTax": 2424,
+          "taxesAndCosts": 5383,
+          "oldNet": 47494,
+          "oldPrograms": 10864,
+          "oldHealthGain": 28939
+        }
+      }
+    },
+    {
+      "family": "single-3",
+      "label": "Single parent, 3 children (1 under 5)",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "fplMultiple": 0.8,
+      "coverage": "medicaid",
+      "programs2025Law": {
+        "eitc": 7366,
+        "ctc": 3620,
+        "snap": 7111,
+        "tanf": 0,
+        "wic": 759,
+        "total": 18856
+      },
+      "oldPerPersonPrograms": 10864,
+      "byYear": {
+        "1": {
+          "net": -3289,
+          "coverageValue": 0,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 18856,
+          "healthGain": 336,
+          "healthTax": 1433,
+          "taxesAndCosts": 6772,
+          "oldNet": 12979,
+          "oldPrograms": 10864,
+          "oldHealthGain": 8572
+        },
+        "5": {
+          "net": -1227,
+          "coverageValue": 0,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 18856,
+          "healthGain": 372,
+          "healthTax": 1361,
+          "taxesAndCosts": 6095,
+          "oldNet": 19468,
+          "oldPrograms": 10864,
+          "oldHealthGain": 13498
+        },
+        "10": {
+          "net": 1763,
+          "coverageValue": 0,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 18856,
+          "healthGain": 431,
+          "healthTax": 1243,
+          "taxesAndCosts": 5317,
+          "oldNet": 24707,
+          "oldPrograms": 10864,
+          "oldHealthGain": 15959
+        },
+        "30": {
+          "net": 12673,
+          "coverageValue": 0,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 18856,
+          "healthGain": 717,
+          "healthTax": 625,
+          "taxesAndCosts": 5383,
+          "oldNet": 47494,
+          "oldPrograms": 10864,
+          "oldHealthGain": 28939
+        }
+      }
+    },
+    {
+      "family": "single-3",
+      "label": "Single parent, 3 children (1 under 5)",
+      "incomeLabel": "$40K",
+      "income": 40000,
+      "fplMultiple": 1.28,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 4207,
+        "ctc": 6431,
+        "snap": 2561,
+        "tanf": 0,
+        "wic": 759,
+        "total": 13958
+      },
+      "oldPerPersonPrograms": 5818,
+      "byYear": {
+        "1": {
+          "net": 11787,
+          "coverageValue": 2176,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 13958,
+          "healthGain": 12630,
+          "healthTax": 3577,
+          "taxesAndCosts": 6743,
+          "oldNet": 20364,
+          "oldPrograms": 5818,
+          "oldHealthGain": 12630
+        },
+        "5": {
+          "net": 21200,
+          "coverageValue": 2413,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 13958,
+          "healthGain": 20759,
+          "healthTax": 4364,
+          "taxesAndCosts": 5949,
+          "oldNet": 29778,
+          "oldPrograms": 5818,
+          "oldHealthGain": 20759
+        },
+        "10": {
+          "net": 27801,
+          "coverageValue": 2792,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 13958,
+          "healthGain": 24566,
+          "healthTax": 4532,
+          "taxesAndCosts": 5023,
+          "oldNet": 36378,
+          "oldPrograms": 5818,
+          "oldHealthGain": 24566
+        },
+        "30": {
+          "net": 56963,
+          "coverageValue": 4648,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 13958,
+          "healthGain": 44706,
+          "healthTax": 5431,
+          "taxesAndCosts": 5173,
+          "oldNet": 65541,
+          "oldPrograms": 5818,
+          "oldHealthGain": 44706
+        }
+      }
+    },
+    {
+      "family": "single-3",
+      "label": "Single parent, 3 children (1 under 5)",
+      "incomeLabel": "$40K",
+      "income": 40000,
+      "fplMultiple": 1.28,
+      "coverage": "medicaid",
+      "programs2025Law": {
+        "eitc": 4207,
+        "ctc": 6431,
+        "snap": 2561,
+        "tanf": 0,
+        "wic": 759,
+        "total": 13958
+      },
+      "oldPerPersonPrograms": 5818,
+      "byYear": {
+        "1": {
+          "net": 175,
+          "coverageValue": 0,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 13958,
+          "healthGain": 336,
+          "healthTax": 2896,
+          "taxesAndCosts": 6743,
+          "oldNet": 20364,
+          "oldPrograms": 5818,
+          "oldHealthGain": 12630
+        },
+        "5": {
+          "net": 2354,
+          "coverageValue": 0,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 13958,
+          "healthGain": 372,
+          "healthTax": 2824,
+          "taxesAndCosts": 5949,
+          "oldNet": 29778,
+          "oldPrograms": 5818,
+          "oldHealthGain": 20759
+        },
+        "10": {
+          "net": 5491,
+          "coverageValue": 0,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 13958,
+          "healthGain": 431,
+          "healthTax": 2706,
+          "taxesAndCosts": 5023,
+          "oldNet": 36378,
+          "oldPrograms": 5818,
+          "oldHealthGain": 24566
+        },
+        "30": {
+          "net": 16318,
+          "coverageValue": 0,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 13958,
+          "healthGain": 717,
+          "healthTax": 2088,
+          "taxesAndCosts": 5173,
+          "oldNet": 65541,
+          "oldPrograms": 5818,
+          "oldHealthGain": 44706
+        }
+      }
+    },
+    {
+      "family": "single-3",
+      "label": "Single parent, 3 children (1 under 5)",
+      "incomeLabel": "$60K",
+      "income": 60000,
+      "fplMultiple": 1.92,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 6431,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 6431
+      },
+      "oldPerPersonPrograms": 3275,
+      "byYear": {
+        "1": {
+          "net": 18903,
+          "coverageValue": 1962,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 13930,
+          "healthTax": 5720,
+          "taxesAndCosts": 6312,
+          "oldNet": 22282,
+          "oldPrograms": 3275,
+          "oldHealthGain": 13930
+        },
+        "5": {
+          "net": 29282,
+          "coverageValue": 2176,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 23061,
+          "healthTax": 6658,
+          "taxesAndCosts": 5402,
+          "oldNet": 32661,
+          "oldPrograms": 3275,
+          "oldHealthGain": 23061
+        },
+        "10": {
+          "net": 36401,
+          "coverageValue": 2518,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 27296,
+          "healthTax": 6876,
+          "taxesAndCosts": 4335,
+          "oldNet": 39780,
+          "oldPrograms": 3275,
+          "oldHealthGain": 27296
+        },
+        "30": {
+          "net": 67507,
+          "coverageValue": 4193,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 49706,
+          "healthTax": 8045,
+          "taxesAndCosts": 4543,
+          "oldNet": 70886,
+          "oldPrograms": 3275,
+          "oldHealthGain": 49706
+        }
+      }
+    },
+    {
+      "family": "single-3",
+      "label": "Single parent, 3 children (1 under 5)",
+      "incomeLabel": "$80K",
+      "income": 80000,
+      "fplMultiple": 2.55,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 6431,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 6431
+      },
+      "oldPerPersonPrograms": 2844,
+      "byYear": {
+        "1": {
+          "net": 18202,
+          "coverageValue": 1564,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 15019,
+          "healthTax": 7897,
+          "taxesAndCosts": 5925,
+          "oldNet": 22499,
+          "oldPrograms": 2844,
+          "oldHealthGain": 15019
+        },
+        "5": {
+          "net": 29503,
+          "coverageValue": 1735,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 25125,
+          "healthTax": 8997,
+          "taxesAndCosts": 4905,
+          "oldNet": 33800,
+          "oldPrograms": 2844,
+          "oldHealthGain": 25125
+        },
+        "10": {
+          "net": 37092,
+          "coverageValue": 2007,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 29742,
+          "healthTax": 9269,
+          "taxesAndCosts": 3697,
+          "oldNet": 41389,
+          "oldPrograms": 2844,
+          "oldHealthGain": 29742
+        },
+        "30": {
+          "net": 69856,
+          "coverageValue": 3342,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 54186,
+          "healthTax": 10723,
+          "taxesAndCosts": 3996,
+          "oldNet": 74153,
+          "oldPrograms": 2844,
+          "oldHealthGain": 54186
+        }
+      }
+    },
+    {
+      "family": "single-3",
+      "label": "Single parent, 3 children (1 under 5)",
+      "incomeLabel": "$120K",
+      "income": 120000,
+      "fplMultiple": 3.83,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 6431,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 6431
+      },
+      "oldPerPersonPrograms": 2104,
+      "byYear": {
+        "1": {
+          "net": 21563,
+          "coverageValue": 768,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 17965,
+          "healthTax": 12210,
+          "taxesAndCosts": 1197,
+          "oldNet": 23282,
+          "oldPrograms": 2104,
+          "oldHealthGain": 17965
+        },
+        "5": {
+          "net": 35074,
+          "coverageValue": 852,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 30502,
+          "healthTax": 13658,
+          "taxesAndCosts": 51,
+          "oldNet": 36794,
+          "oldPrograms": 2104,
+          "oldHealthGain": 30502
+        },
+        "10": {
+          "net": 43705,
+          "coverageValue": 985,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 36115,
+          "healthTax": 14044,
+          "taxesAndCosts": -1318,
+          "oldNet": 45425,
+          "oldPrograms": 2104,
+          "oldHealthGain": 36115
+        },
+        "30": {
+          "net": 81018,
+          "coverageValue": 1641,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 65853,
+          "healthTax": 16120,
+          "taxesAndCosts": -896,
+          "oldNet": 82738,
+          "oldPrograms": 2104,
+          "oldHealthGain": 65853
+        }
+      }
+    },
+    {
+      "family": "single-3",
+      "label": "Single parent, 3 children (1 under 5)",
+      "incomeLabel": "$200K",
+      "income": 200000,
+      "fplMultiple": 6.38,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 6138,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 6138
+      },
+      "oldPerPersonPrograms": 1362,
+      "byYear": {
+        "1": {
+          "net": 11164,
+          "coverageValue": 768,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 6138,
+          "healthGain": 18486,
+          "healthTax": 21782,
+          "taxesAndCosts": 2836,
+          "oldNet": 11526,
+          "oldPrograms": 1362,
+          "oldHealthGain": 18486
+        },
+        "5": {
+          "net": 26616,
+          "coverageValue": 852,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 6138,
+          "healthGain": 31296,
+          "healthTax": 24451,
+          "taxesAndCosts": -1198,
+          "oldNet": 26978,
+          "oldPrograms": 1362,
+          "oldHealthGain": 31296
+        },
+        "10": {
+          "net": 39192,
+          "coverageValue": 985,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 6138,
+          "healthGain": 37056,
+          "healthTax": 24331,
+          "taxesAndCosts": -5857,
+          "oldNet": 39554,
+          "oldPrograms": 1362,
+          "oldHealthGain": 37056
+        },
+        "30": {
+          "net": 80728,
+          "coverageValue": 1641,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 6138,
+          "healthGain": 67573,
+          "healthTax": 24666,
+          "taxesAndCosts": -7139,
+          "oldNet": 81090,
+          "oldPrograms": 1362,
+          "oldHealthGain": 67573
+        }
+      }
+    },
+    {
+      "family": "married-0",
+      "label": "Married couple, no children",
+      "incomeLabel": "100% FPL",
+      "income": 20608,
+      "fplMultiple": 1,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 377,
+        "ctc": 0,
+        "snap": 3491,
+        "tanf": 0,
+        "wic": 0,
+        "total": 3868
+      },
+      "oldPerPersonPrograms": 5716,
+      "byYear": {
+        "1": {
+          "net": 3676,
+          "coverageValue": 1408,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 3868,
+          "healthGain": 3040,
+          "healthTax": 1257,
+          "taxesAndCosts": 5957,
+          "oldNet": 2175,
+          "oldPrograms": 5716,
+          "oldHealthGain": 3040
+        },
+        "5": {
+          "net": 6348,
+          "coverageValue": 1561,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 3868,
+          "healthGain": 4811,
+          "healthTax": 1488,
+          "taxesAndCosts": 5463,
+          "oldNet": 4848,
+          "oldPrograms": 5716,
+          "oldHealthGain": 4811
+        },
+        "10": {
+          "net": 8838,
+          "coverageValue": 1806,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 3868,
+          "healthGain": 5681,
+          "healthTax": 1471,
+          "taxesAndCosts": 4879,
+          "oldNet": 7337,
+          "oldPrograms": 5716,
+          "oldHealthGain": 5681
+        },
+        "30": {
+          "net": 18446,
+          "coverageValue": 3008,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 3868,
+          "healthGain": 10258,
+          "healthTax": 1388,
+          "taxesAndCosts": 4965,
+          "oldNet": 16946,
+          "oldPrograms": 5716,
+          "oldHealthGain": 10258
+        }
+      }
+    },
+    {
+      "family": "married-0",
+      "label": "Married couple, no children",
+      "incomeLabel": "100% FPL",
+      "income": 20608,
+      "fplMultiple": 1,
+      "coverage": "medicaid",
+      "programs2025Law": {
+        "eitc": 377,
+        "ctc": 0,
+        "snap": 3491,
+        "tanf": 0,
+        "wic": 0,
+        "total": 3868
+      },
+      "oldPerPersonPrograms": 5716,
+      "byYear": {
+        "1": {
+          "net": 1183,
+          "coverageValue": 0,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 3868,
+          "healthGain": 307,
+          "healthTax": 1017,
+          "taxesAndCosts": 5957,
+          "oldNet": 2175,
+          "oldPrograms": 5716,
+          "oldHealthGain": 3040
+        },
+        "5": {
+          "net": 2421,
+          "coverageValue": 0,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 3868,
+          "healthGain": 341,
+          "healthTax": 945,
+          "taxesAndCosts": 5463,
+          "oldNet": 4848,
+          "oldPrograms": 5716,
+          "oldHealthGain": 4811
+        },
+        "10": {
+          "net": 4195,
+          "coverageValue": 0,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 3868,
+          "healthGain": 395,
+          "healthTax": 827,
+          "taxesAndCosts": 4879,
+          "oldNet": 7337,
+          "oldPrograms": 5716,
+          "oldHealthGain": 5681
+        },
+        "30": {
+          "net": 10024,
+          "coverageValue": 0,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 3868,
+          "healthGain": 657,
+          "healthTax": 210,
+          "taxesAndCosts": 4965,
+          "oldNet": 16946,
+          "oldPrograms": 5716,
+          "oldHealthGain": 10258
+        }
+      }
+    },
+    {
+      "family": "married-0",
+      "label": "Married couple, no children",
+      "incomeLabel": "150% FPL",
+      "income": 30912,
+      "fplMultiple": 1.5,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 4673,
+      "byYear": {
+        "1": {
+          "net": 6471,
+          "coverageValue": 1408,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 4286,
+          "healthTax": 2372,
+          "taxesAndCosts": 7160,
+          "oldNet": 2898,
+          "oldPrograms": 4673,
+          "oldHealthGain": 4286
+        },
+        "5": {
+          "net": 9785,
+          "coverageValue": 1561,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 6749,
+          "healthTax": 2762,
+          "taxesAndCosts": 6558,
+          "oldNet": 6212,
+          "oldPrograms": 4673,
+          "oldHealthGain": 6749
+        },
+        "10": {
+          "net": 12721,
+          "coverageValue": 1806,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 7979,
+          "healthTax": 2798,
+          "taxesAndCosts": 5835,
+          "oldNet": 9147,
+          "oldPrograms": 4673,
+          "oldHealthGain": 7979
+        },
+        "30": {
+          "net": 23898,
+          "coverageValue": 3008,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 14470,
+          "healthTax": 2997,
+          "taxesAndCosts": 5985,
+          "oldNet": 20324,
+          "oldPrograms": 4673,
+          "oldHealthGain": 14470
+        }
+      }
+    },
+    {
+      "family": "married-0",
+      "label": "Married couple, no children",
+      "incomeLabel": "200% FPL",
+      "income": 41216,
+      "fplMultiple": 2,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 2808,
+      "byYear": {
+        "1": {
+          "net": 7223,
+          "coverageValue": 1088,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 6315,
+          "healthTax": 3695,
+          "taxesAndCosts": 7114,
+          "oldNet": 5608,
+          "oldPrograms": 2808,
+          "oldHealthGain": 6315
+        },
+        "5": {
+          "net": 11843,
+          "coverageValue": 1206,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 10380,
+          "healthTax": 4482,
+          "taxesAndCosts": 6411,
+          "oldNet": 10227,
+          "oldPrograms": 2808,
+          "oldHealthGain": 10380
+        },
+        "10": {
+          "net": 15448,
+          "coverageValue": 1396,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 12283,
+          "healthTax": 4650,
+          "taxesAndCosts": 5560,
+          "oldNet": 13833,
+          "oldPrograms": 2808,
+          "oldHealthGain": 12283
+        },
+        "30": {
+          "net": 29399,
+          "coverageValue": 2324,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 22353,
+          "healthTax": 5549,
+          "taxesAndCosts": 5814,
+          "oldNet": 27784,
+          "oldPrograms": 2808,
+          "oldHealthGain": 22353
+        }
+      }
+    },
+    {
+      "family": "married-0",
+      "label": "Married couple, no children",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "fplMultiple": 1.21,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 41,
+        "ctc": 0,
+        "snap": 1910,
+        "tanf": 0,
+        "wic": 0,
+        "total": 1951
+      },
+      "oldPerPersonPrograms": 5432,
+      "byYear": {
+        "1": {
+          "net": 5513,
+          "coverageValue": 1408,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 1951,
+          "healthGain": 4286,
+          "healthTax": 1800,
+          "taxesAndCosts": 6740,
+          "oldNet": 2674,
+          "oldPrograms": 5432,
+          "oldHealthGain": 4286
+        },
+        "5": {
+          "net": 8817,
+          "coverageValue": 1561,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 1951,
+          "healthGain": 6749,
+          "healthTax": 2190,
+          "taxesAndCosts": 6148,
+          "oldNet": 5978,
+          "oldPrograms": 5432,
+          "oldHealthGain": 6749
+        },
+        "10": {
+          "net": 11739,
+          "coverageValue": 1806,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 1951,
+          "healthGain": 7979,
+          "healthTax": 2225,
+          "taxesAndCosts": 5438,
+          "oldNet": 8900,
+          "oldPrograms": 5432,
+          "oldHealthGain": 7979
+        },
+        "30": {
+          "net": 22903,
+          "coverageValue": 3008,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 1951,
+          "healthGain": 14470,
+          "healthTax": 2424,
+          "taxesAndCosts": 5601,
+          "oldNet": 20064,
+          "oldPrograms": 5432,
+          "oldHealthGain": 14470
+        }
+      }
+    },
+    {
+      "family": "married-0",
+      "label": "Married couple, no children",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "fplMultiple": 1.21,
+      "coverage": "medicaid",
+      "programs2025Law": {
+        "eitc": 41,
+        "ctc": 0,
+        "snap": 1910,
+        "tanf": 0,
+        "wic": 0,
+        "total": 1951
+      },
+      "oldPerPersonPrograms": 5432,
+      "byYear": {
+        "1": {
+          "net": 1901,
+          "coverageValue": 0,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 1951,
+          "healthGain": 307,
+          "healthTax": 1433,
+          "taxesAndCosts": 6740,
+          "oldNet": 2674,
+          "oldPrograms": 5432,
+          "oldHealthGain": 4286
+        },
+        "5": {
+          "net": 3238,
+          "coverageValue": 0,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 1951,
+          "healthGain": 341,
+          "healthTax": 1361,
+          "taxesAndCosts": 6148,
+          "oldNet": 5978,
+          "oldPrograms": 5432,
+          "oldHealthGain": 6749
+        },
+        "10": {
+          "net": 5137,
+          "coverageValue": 0,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 1951,
+          "healthGain": 395,
+          "healthTax": 1243,
+          "taxesAndCosts": 5438,
+          "oldNet": 8900,
+          "oldPrograms": 5432,
+          "oldHealthGain": 7979
+        },
+        "30": {
+          "net": 10890,
+          "coverageValue": 0,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 1951,
+          "healthGain": 657,
+          "healthTax": 625,
+          "taxesAndCosts": 5601,
+          "oldNet": 20064,
+          "oldPrograms": 5432,
+          "oldHealthGain": 14470
+        }
+      }
+    },
+    {
+      "family": "married-0",
+      "label": "Married couple, no children",
+      "incomeLabel": "$40K",
+      "income": 40000,
+      "fplMultiple": 1.94,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 2909,
+      "byYear": {
+        "1": {
+          "net": 7271,
+          "coverageValue": 1088,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 6315,
+          "healthTax": 3577,
+          "taxesAndCosts": 7185,
+          "oldNet": 5536,
+          "oldPrograms": 2909,
+          "oldHealthGain": 6315
+        },
+        "5": {
+          "net": 11889,
+          "coverageValue": 1206,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 10380,
+          "healthTax": 4364,
+          "taxesAndCosts": 6483,
+          "oldNet": 10154,
+          "oldPrograms": 2909,
+          "oldHealthGain": 10380
+        },
+        "10": {
+          "net": 15492,
+          "coverageValue": 1396,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 12283,
+          "healthTax": 4532,
+          "taxesAndCosts": 5634,
+          "oldNet": 13757,
+          "oldPrograms": 2909,
+          "oldHealthGain": 12283
+        },
+        "30": {
+          "net": 29441,
+          "coverageValue": 2324,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 22353,
+          "healthTax": 5431,
+          "taxesAndCosts": 5891,
+          "oldNet": 27706,
+          "oldPrograms": 2909,
+          "oldHealthGain": 22353
+        }
+      }
+    },
+    {
+      "family": "married-0",
+      "label": "Married couple, no children",
+      "incomeLabel": "$60K",
+      "income": 60000,
+      "fplMultiple": 2.91,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 1638,
+      "byYear": {
+        "1": {
+          "net": 5975,
+          "coverageValue": 981,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 6965,
+          "healthTax": 5720,
+          "taxesAndCosts": 6988,
+          "oldNet": 5570,
+          "oldPrograms": 1638,
+          "oldHealthGain": 6965
+        },
+        "5": {
+          "net": 11046,
+          "coverageValue": 1088,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 11531,
+          "healthTax": 6658,
+          "taxesAndCosts": 6183,
+          "oldNet": 10641,
+          "oldPrograms": 1638,
+          "oldHealthGain": 11531
+        },
+        "10": {
+          "net": 14944,
+          "coverageValue": 1259,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 13648,
+          "healthTax": 6876,
+          "taxesAndCosts": 5202,
+          "oldNet": 14539,
+          "oldPrograms": 1638,
+          "oldHealthGain": 13648
+        },
+        "30": {
+          "net": 29688,
+          "coverageValue": 2096,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 24853,
+          "healthTax": 8045,
+          "taxesAndCosts": 5530,
+          "oldNet": 29283,
+          "oldPrograms": 1638,
+          "oldHealthGain": 24853
+        }
+      }
+    },
+    {
+      "family": "married-0",
+      "label": "Married couple, no children",
+      "incomeLabel": "$80K",
+      "income": 80000,
+      "fplMultiple": 3.88,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 1422,
+      "byYear": {
+        "1": {
+          "net": 4748,
+          "coverageValue": 782,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 7510,
+          "healthTax": 7897,
+          "taxesAndCosts": 6582,
+          "oldNet": 5045,
+          "oldPrograms": 1422,
+          "oldHealthGain": 7510
+        },
+        "5": {
+          "net": 10248,
+          "coverageValue": 867,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 12562,
+          "healthTax": 8997,
+          "taxesAndCosts": 5673,
+          "oldNet": 10545,
+          "oldPrograms": 1422,
+          "oldHealthGain": 12562
+        },
+        "10": {
+          "net": 14420,
+          "coverageValue": 1004,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 14871,
+          "healthTax": 9269,
+          "taxesAndCosts": 4556,
+          "oldNet": 14717,
+          "oldPrograms": 1422,
+          "oldHealthGain": 14871
+        },
+        "30": {
+          "net": 29798,
+          "coverageValue": 1671,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 27093,
+          "healthTax": 10723,
+          "taxesAndCosts": 4982,
+          "oldNet": 30095,
+          "oldPrograms": 1422,
+          "oldHealthGain": 27093
+        }
+      }
+    },
+    {
+      "family": "married-0",
+      "label": "Married couple, no children",
+      "incomeLabel": "$120K",
+      "income": 120000,
+      "fplMultiple": 5.82,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 1052,
+      "byYear": {
+        "1": {
+          "net": 2853,
+          "coverageValue": 384,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 8983,
+          "healthTax": 12210,
+          "taxesAndCosts": 5637,
+          "oldNet": 4003,
+          "oldPrograms": 1052,
+          "oldHealthGain": 8983
+        },
+        "5": {
+          "net": 9342,
+          "coverageValue": 426,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 15251,
+          "healthTax": 13658,
+          "taxesAndCosts": 4607,
+          "oldNet": 10492,
+          "oldPrograms": 1052,
+          "oldHealthGain": 15251
+        },
+        "10": {
+          "net": 14054,
+          "coverageValue": 493,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 18058,
+          "healthTax": 14044,
+          "taxesAndCosts": 3334,
+          "oldNet": 15203,
+          "oldPrograms": 1052,
+          "oldHealthGain": 18058
+        },
+        "30": {
+          "net": 31327,
+          "coverageValue": 820,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 32927,
+          "healthTax": 16120,
+          "taxesAndCosts": 3889,
+          "oldNet": 32477,
+          "oldPrograms": 1052,
+          "oldHealthGain": 32927
+        }
+      }
+    },
+    {
+      "family": "married-0",
+      "label": "Married couple, no children",
+      "incomeLabel": "$200K",
+      "income": 200000,
+      "fplMultiple": 9.71,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 681,
+      "byYear": {
+        "1": {
+          "net": -9115,
+          "coverageValue": 384,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 9243,
+          "healthTax": 21782,
+          "taxesAndCosts": 8293,
+          "oldNet": -8279,
+          "oldPrograms": 681,
+          "oldHealthGain": 9243
+        },
+        "5": {
+          "net": -855,
+          "coverageValue": 426,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 15648,
+          "healthTax": 24451,
+          "taxesAndCosts": 4408,
+          "oldNet": -20,
+          "oldPrograms": 681,
+          "oldHealthGain": 15648
+        },
+        "10": {
+          "net": 7700,
+          "coverageValue": 493,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 18528,
+          "healthTax": 24331,
+          "taxesAndCosts": -128,
+          "oldNet": 8536,
+          "oldPrograms": 681,
+          "oldHealthGain": 18528
+        },
+        "30": {
+          "net": 28770,
+          "coverageValue": 820,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 33787,
+          "healthTax": 24666,
+          "taxesAndCosts": -1239,
+          "oldNet": 29605,
+          "oldPrograms": 681,
+          "oldHealthGain": 33787
+        }
+      }
+    },
+    {
+      "family": "married-2",
+      "label": "Married couple, 2 children (1 under 5)",
+      "incomeLabel": "100% FPL",
+      "income": 31326,
+      "fplMultiple": 1,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 6624,
+        "ctc": 3431,
+        "snap": 4834,
+        "tanf": 0,
+        "wic": 759,
+        "total": 15648
+      },
+      "oldPerPersonPrograms": 9185,
+      "byYear": {
+        "1": {
+          "net": 6531,
+          "coverageValue": 2816,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 15648,
+          "healthGain": 8572,
+          "healthTax": 2412,
+          "taxesAndCosts": 7416,
+          "oldNet": 14098,
+          "oldPrograms": 9185,
+          "oldHealthGain": 8572
+        },
+        "5": {
+          "net": 13031,
+          "coverageValue": 3122,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 15648,
+          "healthGain": 13498,
+          "healthTax": 2802,
+          "taxesAndCosts": 6729,
+          "oldNet": 20598,
+          "oldPrograms": 9185,
+          "oldHealthGain": 13498
+        },
+        "10": {
+          "net": 18284,
+          "coverageValue": 3613,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 15648,
+          "healthGain": 15959,
+          "healthTax": 2838,
+          "taxesAndCosts": 5936,
+          "oldNet": 25852,
+          "oldPrograms": 9185,
+          "oldHealthGain": 15959
+        },
+        "30": {
+          "net": 41085,
+          "coverageValue": 6016,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 15648,
+          "healthGain": 28939,
+          "healthTax": 3037,
+          "taxesAndCosts": 5989,
+          "oldNet": 48652,
+          "oldPrograms": 9185,
+          "oldHealthGain": 28939
+        }
+      }
+    },
+    {
+      "family": "married-2",
+      "label": "Married couple, 2 children (1 under 5)",
+      "incomeLabel": "100% FPL",
+      "income": 31326,
+      "fplMultiple": 1,
+      "coverage": "medicaid",
+      "programs2025Law": {
+        "eitc": 6624,
+        "ctc": 3431,
+        "snap": 4834,
+        "tanf": 0,
+        "wic": 759,
+        "total": 15648
+      },
+      "oldPerPersonPrograms": 9185,
+      "byYear": {
+        "1": {
+          "net": -1245,
+          "coverageValue": 0,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 15648,
+          "healthGain": 429,
+          "healthTax": 2046,
+          "taxesAndCosts": 7416,
+          "oldNet": 14098,
+          "oldPrograms": 9185,
+          "oldHealthGain": 8572
+        },
+        "5": {
+          "net": 837,
+          "coverageValue": 0,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 15648,
+          "healthGain": 476,
+          "healthTax": 1973,
+          "taxesAndCosts": 6729,
+          "oldNet": 20598,
+          "oldPrograms": 9185,
+          "oldHealthGain": 13498
+        },
+        "10": {
+          "net": 3858,
+          "coverageValue": 0,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 15648,
+          "healthGain": 550,
+          "healthTax": 1855,
+          "taxesAndCosts": 5936,
+          "oldNet": 25852,
+          "oldPrograms": 9185,
+          "oldHealthGain": 15959
+        },
+        "30": {
+          "net": 14861,
+          "coverageValue": 0,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 15648,
+          "healthGain": 916,
+          "healthTax": 1238,
+          "taxesAndCosts": 5989,
+          "oldNet": 48652,
+          "oldPrograms": 9185,
+          "oldHealthGain": 28939
+        }
+      }
+    },
+    {
+      "family": "married-2",
+      "label": "Married couple, 2 children (1 under 5)",
+      "incomeLabel": "150% FPL",
+      "income": 46989,
+      "fplMultiple": 1.5,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 3325,
+        "ctc": 4287,
+        "snap": 884,
+        "tanf": 0,
+        "wic": 759,
+        "total": 9255
+      },
+      "oldPerPersonPrograms": 4658,
+      "byYear": {
+        "1": {
+          "net": 15471,
+          "coverageValue": 2176,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 9255,
+          "healthGain": 12630,
+          "healthTax": 4256,
+          "taxesAndCosts": 7084,
+          "oldNet": 21349,
+          "oldPrograms": 4658,
+          "oldHealthGain": 12630
+        },
+        "5": {
+          "net": 24894,
+          "coverageValue": 2413,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 9255,
+          "healthGain": 20759,
+          "healthTax": 5042,
+          "taxesAndCosts": 6279,
+          "oldNet": 30772,
+          "oldPrograms": 4658,
+          "oldHealthGain": 20759
+        },
+        "10": {
+          "net": 31508,
+          "coverageValue": 2792,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 9255,
+          "healthGain": 24566,
+          "healthTax": 5210,
+          "taxesAndCosts": 5340,
+          "oldNet": 37387,
+          "oldPrograms": 4658,
+          "oldHealthGain": 24566
+        },
+        "30": {
+          "net": 60683,
+          "coverageValue": 4648,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 9255,
+          "healthGain": 44706,
+          "healthTax": 6110,
+          "taxesAndCosts": 5477,
+          "oldNet": 66562,
+          "oldPrograms": 4658,
+          "oldHealthGain": 44706
+        }
+      }
+    },
+    {
+      "family": "married-2",
+      "label": "Married couple, 2 children (1 under 5)",
+      "incomeLabel": "200% FPL",
+      "income": 62651,
+      "fplMultiple": 2,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 27,
+        "ctc": 4287,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 4314
+      },
+      "oldPerPersonPrograms": 3093,
+      "byYear": {
+        "1": {
+          "net": 19842,
+          "coverageValue": 1962,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 4314,
+          "healthGain": 13930,
+          "healthTax": 5981,
+          "taxesAndCosts": 7230,
+          "oldNet": 22380,
+          "oldPrograms": 3093,
+          "oldHealthGain": 13930
+        },
+        "5": {
+          "net": 30224,
+          "coverageValue": 2176,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 4314,
+          "healthGain": 23061,
+          "healthTax": 6919,
+          "taxesAndCosts": 6316,
+          "oldNet": 32762,
+          "oldPrograms": 3093,
+          "oldHealthGain": 23061
+        },
+        "10": {
+          "net": 37347,
+          "coverageValue": 2518,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 4314,
+          "healthGain": 27296,
+          "healthTax": 7137,
+          "taxesAndCosts": 5245,
+          "oldNet": 39886,
+          "oldPrograms": 3093,
+          "oldHealthGain": 27296
+        },
+        "30": {
+          "net": 68457,
+          "coverageValue": 4193,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 4314,
+          "healthGain": 49706,
+          "healthTax": 8306,
+          "taxesAndCosts": 5449,
+          "oldNet": 70996,
+          "oldPrograms": 3093,
+          "oldHealthGain": 49706
+        }
+      }
+    },
+    {
+      "family": "married-2",
+      "label": "Married couple, 2 children (1 under 5)",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "fplMultiple": 0.8,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 6969,
+        "ctc": 3313,
+        "snap": 7111,
+        "tanf": 0,
+        "wic": 759,
+        "total": 18151
+      },
+      "oldPerPersonPrograms": 10864,
+      "byYear": {
+        "1": {
+          "net": 5050,
+          "coverageValue": 2816,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 18151,
+          "healthGain": 8572,
+          "healthTax": 1800,
+          "taxesAndCosts": 7007,
+          "oldNet": 12979,
+          "oldPrograms": 10864,
+          "oldHealthGain": 8572
+        },
+        "5": {
+          "net": 11539,
+          "coverageValue": 3122,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 18151,
+          "healthGain": 13498,
+          "healthTax": 2190,
+          "taxesAndCosts": 6330,
+          "oldNet": 19468,
+          "oldPrograms": 10864,
+          "oldHealthGain": 13498
+        },
+        "10": {
+          "net": 16778,
+          "coverageValue": 3613,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 18151,
+          "healthGain": 15959,
+          "healthTax": 2225,
+          "taxesAndCosts": 5552,
+          "oldNet": 24707,
+          "oldPrograms": 10864,
+          "oldHealthGain": 15959
+        },
+        "30": {
+          "net": 39565,
+          "coverageValue": 6016,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 18151,
+          "healthGain": 28939,
+          "healthTax": 2424,
+          "taxesAndCosts": 5618,
+          "oldNet": 47494,
+          "oldPrograms": 10864,
+          "oldHealthGain": 28939
+        }
+      }
+    },
+    {
+      "family": "married-2",
+      "label": "Married couple, 2 children (1 under 5)",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "fplMultiple": 0.8,
+      "coverage": "medicaid",
+      "programs2025Law": {
+        "eitc": 6969,
+        "ctc": 3313,
+        "snap": 7111,
+        "tanf": 0,
+        "wic": 759,
+        "total": 18151
+      },
+      "oldPerPersonPrograms": 10864,
+      "byYear": {
+        "1": {
+          "net": -2727,
+          "coverageValue": 0,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 18151,
+          "healthGain": 429,
+          "healthTax": 1433,
+          "taxesAndCosts": 7007,
+          "oldNet": 12979,
+          "oldPrograms": 10864,
+          "oldHealthGain": 8572
+        },
+        "5": {
+          "net": -655,
+          "coverageValue": 0,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 18151,
+          "healthGain": 476,
+          "healthTax": 1361,
+          "taxesAndCosts": 6330,
+          "oldNet": 19468,
+          "oldPrograms": 10864,
+          "oldHealthGain": 13498
+        },
+        "10": {
+          "net": 2352,
+          "coverageValue": 0,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 18151,
+          "healthGain": 550,
+          "healthTax": 1243,
+          "taxesAndCosts": 5552,
+          "oldNet": 24707,
+          "oldPrograms": 10864,
+          "oldHealthGain": 15959
+        },
+        "30": {
+          "net": 13341,
+          "coverageValue": 0,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 18151,
+          "healthGain": 916,
+          "healthTax": 625,
+          "taxesAndCosts": 5618,
+          "oldNet": 47494,
+          "oldPrograms": 10864,
+          "oldHealthGain": 28939
+        }
+      }
+    },
+    {
+      "family": "married-2",
+      "label": "Married couple, 2 children (1 under 5)",
+      "incomeLabel": "$40K",
+      "income": 40000,
+      "fplMultiple": 1.28,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 4797,
+        "ctc": 4273,
+        "snap": 2561,
+        "tanf": 0,
+        "wic": 759,
+        "total": 12390
+      },
+      "oldPerPersonPrograms": 5818,
+      "byYear": {
+        "1": {
+          "net": 12618,
+          "coverageValue": 2176,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 12390,
+          "healthGain": 12630,
+          "healthTax": 3577,
+          "taxesAndCosts": 7480,
+          "oldNet": 20364,
+          "oldPrograms": 5818,
+          "oldHealthGain": 12630
+        },
+        "5": {
+          "net": 22031,
+          "coverageValue": 2413,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 12390,
+          "healthGain": 20759,
+          "healthTax": 4364,
+          "taxesAndCosts": 6686,
+          "oldNet": 29778,
+          "oldPrograms": 5818,
+          "oldHealthGain": 20759
+        },
+        "10": {
+          "net": 28632,
+          "coverageValue": 2792,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 12390,
+          "healthGain": 24566,
+          "healthTax": 4532,
+          "taxesAndCosts": 5760,
+          "oldNet": 36378,
+          "oldPrograms": 5818,
+          "oldHealthGain": 24566
+        },
+        "30": {
+          "net": 57794,
+          "coverageValue": 4648,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 12390,
+          "healthGain": 44706,
+          "healthTax": 5431,
+          "taxesAndCosts": 5910,
+          "oldNet": 65541,
+          "oldPrograms": 5818,
+          "oldHealthGain": 44706
+        }
+      }
+    },
+    {
+      "family": "married-2",
+      "label": "Married couple, 2 children (1 under 5)",
+      "incomeLabel": "$40K",
+      "income": 40000,
+      "fplMultiple": 1.28,
+      "coverage": "medicaid",
+      "programs2025Law": {
+        "eitc": 4797,
+        "ctc": 4273,
+        "snap": 2561,
+        "tanf": 0,
+        "wic": 759,
+        "total": 12390
+      },
+      "oldPerPersonPrograms": 5818,
+      "byYear": {
+        "1": {
+          "net": 1099,
+          "coverageValue": 0,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 12390,
+          "healthGain": 429,
+          "healthTax": 2896,
+          "taxesAndCosts": 7480,
+          "oldNet": 20364,
+          "oldPrograms": 5818,
+          "oldHealthGain": 12630
+        },
+        "5": {
+          "net": 3288,
+          "coverageValue": 0,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 12390,
+          "healthGain": 476,
+          "healthTax": 2824,
+          "taxesAndCosts": 6686,
+          "oldNet": 29778,
+          "oldPrograms": 5818,
+          "oldHealthGain": 20759
+        },
+        "10": {
+          "net": 6442,
+          "coverageValue": 0,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 12390,
+          "healthGain": 550,
+          "healthTax": 2706,
+          "taxesAndCosts": 5760,
+          "oldNet": 36378,
+          "oldPrograms": 5818,
+          "oldHealthGain": 24566
+        },
+        "30": {
+          "net": 17347,
+          "coverageValue": 0,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 12390,
+          "healthGain": 916,
+          "healthTax": 2088,
+          "taxesAndCosts": 5910,
+          "oldNet": 65541,
+          "oldPrograms": 5818,
+          "oldHealthGain": 44706
+        }
+      }
+    },
+    {
+      "family": "married-2",
+      "label": "Married couple, 2 children (1 under 5)",
+      "incomeLabel": "$60K",
+      "income": 60000,
+      "fplMultiple": 1.92,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 585,
+        "ctc": 4287,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 4872
+      },
+      "oldPerPersonPrograms": 3275,
+      "byYear": {
+        "1": {
+          "net": 19453,
+          "coverageValue": 1962,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 4872,
+          "healthGain": 13930,
+          "healthTax": 5720,
+          "taxesAndCosts": 7321,
+          "oldNet": 22282,
+          "oldPrograms": 3275,
+          "oldHealthGain": 13930
+        },
+        "5": {
+          "net": 29832,
+          "coverageValue": 2176,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 4872,
+          "healthGain": 23061,
+          "healthTax": 6658,
+          "taxesAndCosts": 6411,
+          "oldNet": 32661,
+          "oldPrograms": 3275,
+          "oldHealthGain": 23061
+        },
+        "10": {
+          "net": 36951,
+          "coverageValue": 2518,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 4872,
+          "healthGain": 27296,
+          "healthTax": 6876,
+          "taxesAndCosts": 5344,
+          "oldNet": 39780,
+          "oldPrograms": 3275,
+          "oldHealthGain": 27296
+        },
+        "30": {
+          "net": 68057,
+          "coverageValue": 4193,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 4872,
+          "healthGain": 49706,
+          "healthTax": 8045,
+          "taxesAndCosts": 5552,
+          "oldNet": 70886,
+          "oldPrograms": 3275,
+          "oldHealthGain": 49706
+        }
+      }
+    },
+    {
+      "family": "married-2",
+      "label": "Married couple, 2 children (1 under 5)",
+      "incomeLabel": "$80K",
+      "income": 80000,
+      "fplMultiple": 2.55,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 4287,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 4287
+      },
+      "oldPerPersonPrograms": 2844,
+      "byYear": {
+        "1": {
+          "net": 19337,
+          "coverageValue": 1564,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 15019,
+          "healthTax": 7897,
+          "taxesAndCosts": 6934,
+          "oldNet": 22499,
+          "oldPrograms": 2844,
+          "oldHealthGain": 15019
+        },
+        "5": {
+          "net": 30638,
+          "coverageValue": 1735,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 25125,
+          "healthTax": 8997,
+          "taxesAndCosts": 5914,
+          "oldNet": 33800,
+          "oldPrograms": 2844,
+          "oldHealthGain": 25125
+        },
+        "10": {
+          "net": 38227,
+          "coverageValue": 2007,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 29742,
+          "healthTax": 9269,
+          "taxesAndCosts": 4706,
+          "oldNet": 41389,
+          "oldPrograms": 2844,
+          "oldHealthGain": 29742
+        },
+        "30": {
+          "net": 70991,
+          "coverageValue": 3342,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 54186,
+          "healthTax": 10723,
+          "taxesAndCosts": 5005,
+          "oldNet": 74153,
+          "oldPrograms": 2844,
+          "oldHealthGain": 54186
+        }
+      }
+    },
+    {
+      "family": "married-2",
+      "label": "Married couple, 2 children (1 under 5)",
+      "incomeLabel": "$120K",
+      "income": 120000,
+      "fplMultiple": 3.83,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 4287,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 4287
+      },
+      "oldPerPersonPrograms": 2104,
+      "byYear": {
+        "1": {
+          "net": 18897,
+          "coverageValue": 768,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 17965,
+          "healthTax": 12210,
+          "taxesAndCosts": 6006,
+          "oldNet": 23282,
+          "oldPrograms": 2104,
+          "oldHealthGain": 17965
+        },
+        "5": {
+          "net": 32409,
+          "coverageValue": 852,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 30502,
+          "healthTax": 13658,
+          "taxesAndCosts": 4860,
+          "oldNet": 36794,
+          "oldPrograms": 2104,
+          "oldHealthGain": 30502
+        },
+        "10": {
+          "net": 41040,
+          "coverageValue": 985,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 36115,
+          "healthTax": 14044,
+          "taxesAndCosts": 3491,
+          "oldNet": 45425,
+          "oldPrograms": 2104,
+          "oldHealthGain": 36115
+        },
+        "30": {
+          "net": 78353,
+          "coverageValue": 1641,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 65853,
+          "healthTax": 16120,
+          "taxesAndCosts": 3913,
+          "oldNet": 82738,
+          "oldPrograms": 2104,
+          "oldHealthGain": 65853
+        }
+      }
+    },
+    {
+      "family": "married-2",
+      "label": "Married couple, 2 children (1 under 5)",
+      "incomeLabel": "$200K",
+      "income": 200000,
+      "fplMultiple": 6.38,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 4287,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 4287
+      },
+      "oldPerPersonPrograms": 1362,
+      "byYear": {
+        "1": {
+          "net": 7085,
+          "coverageValue": 768,
+          "prebate": 23436,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 18486,
+          "healthTax": 21782,
+          "taxesAndCosts": 8767,
+          "oldNet": 11526,
+          "oldPrograms": 1362,
+          "oldHealthGain": 18486
+        },
+        "5": {
+          "net": 22536,
+          "coverageValue": 852,
+          "prebate": 24712,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 31296,
+          "healthTax": 24451,
+          "taxesAndCosts": 4733,
+          "oldNet": 26978,
+          "oldPrograms": 1362,
+          "oldHealthGain": 31296
+        },
+        "10": {
+          "net": 35112,
+          "coverageValue": 985,
+          "prebate": 26748,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 37056,
+          "healthTax": 24331,
+          "taxesAndCosts": 74,
+          "oldNet": 39554,
+          "oldPrograms": 1362,
+          "oldHealthGain": 37056
+        },
+        "30": {
+          "net": 76648,
+          "coverageValue": 1641,
+          "prebate": 36820,
+          "dividend": 0,
+          "programs": 4287,
+          "healthGain": 67573,
+          "healthTax": 24666,
+          "taxesAndCosts": -1208,
+          "oldNet": 81090,
+          "oldPrograms": 1362,
+          "oldHealthGain": 67573
+        }
+      }
+    },
+    {
+      "family": "married-3",
+      "label": "Married couple, 3 children (1 under 5)",
+      "incomeLabel": "100% FPL",
+      "income": 36685,
+      "fplMultiple": 1,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 6366,
+        "ctc": 5608,
+        "snap": 5626,
+        "tanf": 0,
+        "wic": 759,
+        "total": 18359
+      },
+      "oldPerPersonPrograms": 8881,
+      "byYear": {
+        "1": {
+          "net": 11365,
+          "coverageValue": 3520,
+          "prebate": 29295,
+          "dividend": 0,
+          "programs": 18359,
+          "healthGain": 10715,
+          "healthTax": 2931,
+          "taxesAndCosts": 7355,
+          "oldNet": 22010,
+          "oldPrograms": 8881,
+          "oldHealthGain": 10715
+        },
+        "5": {
+          "net": 19466,
+          "coverageValue": 3903,
+          "prebate": 30890,
+          "dividend": 0,
+          "programs": 18359,
+          "healthGain": 16873,
+          "healthTax": 3321,
+          "taxesAndCosts": 6616,
+          "oldNet": 30112,
+          "oldPrograms": 8881,
+          "oldHealthGain": 16873
+        },
+        "10": {
+          "net": 25890,
+          "coverageValue": 4516,
+          "prebate": 33435,
+          "dividend": 0,
+          "programs": 18359,
+          "healthGain": 19949,
+          "healthTax": 3357,
+          "taxesAndCosts": 5778,
+          "oldNet": 36535,
+          "oldPrograms": 8881,
+          "oldHealthGain": 19949
+        },
+        "30": {
+          "net": 54513,
+          "coverageValue": 7520,
+          "prebate": 46025,
+          "dividend": 0,
+          "programs": 18359,
+          "healthGain": 36174,
+          "healthTax": 3556,
+          "taxesAndCosts": 5771,
+          "oldNet": 65159,
+          "oldPrograms": 8881,
+          "oldHealthGain": 36174
+        }
+      }
+    },
+    {
+      "family": "married-3",
+      "label": "Married couple, 3 children (1 under 5)",
+      "incomeLabel": "100% FPL",
+      "income": 36685,
+      "fplMultiple": 1,
+      "coverage": "medicaid",
+      "programs2025Law": {
+        "eitc": 6366,
+        "ctc": 5608,
+        "snap": 5626,
+        "tanf": 0,
+        "wic": 759,
+        "total": 18359
+      },
+      "oldPerPersonPrograms": 8881,
+      "byYear": {
+        "1": {
+          "net": 1506,
+          "coverageValue": 0,
+          "prebate": 29295,
+          "dividend": 0,
+          "programs": 18359,
+          "healthGain": 490,
+          "healthTax": 2565,
+          "taxesAndCosts": 7355,
+          "oldNet": 22010,
+          "oldPrograms": 8881,
+          "oldHealthGain": 10715
+        },
+        "5": {
+          "net": 3965,
+          "coverageValue": 0,
+          "prebate": 30890,
+          "dividend": 0,
+          "programs": 18359,
+          "healthGain": 543,
+          "healthTax": 2492,
+          "taxesAndCosts": 6616,
+          "oldNet": 30112,
+          "oldPrograms": 8881,
+          "oldHealthGain": 16873
+        },
+        "10": {
+          "net": 7552,
+          "coverageValue": 0,
+          "prebate": 33435,
+          "dividend": 0,
+          "programs": 18359,
+          "healthGain": 628,
+          "healthTax": 2374,
+          "taxesAndCosts": 5778,
+          "oldNet": 36535,
+          "oldPrograms": 8881,
+          "oldHealthGain": 19949
+        },
+        "30": {
+          "net": 21184,
+          "coverageValue": 0,
+          "prebate": 46025,
+          "dividend": 0,
+          "programs": 18359,
+          "healthGain": 1046,
+          "healthTax": 1757,
+          "taxesAndCosts": 5771,
+          "oldNet": 65159,
+          "oldPrograms": 8881,
+          "oldHealthGain": 36174
+        }
+      }
+    },
+    {
+      "family": "married-3",
+      "label": "Married couple, 3 children (1 under 5)",
+      "incomeLabel": "150% FPL",
+      "income": 55027,
+      "fplMultiple": 1.5,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 2503,
+        "ctc": 6431,
+        "snap": 1224,
+        "tanf": 0,
+        "wic": 759,
+        "total": 10918
+      },
+      "oldPerPersonPrograms": 4522,
+      "byYear": {
+        "1": {
+          "net": 22916,
+          "coverageValue": 2453,
+          "prebate": 29295,
+          "dividend": 0,
+          "programs": 10918,
+          "healthGain": 17413,
+          "healthTax": 5230,
+          "taxesAndCosts": 7644,
+          "oldNet": 30545,
+          "oldPrograms": 4522,
+          "oldHealthGain": 17413
+        },
+        "5": {
+          "net": 35943,
+          "coverageValue": 2720,
+          "prebate": 30890,
+          "dividend": 0,
+          "programs": 10918,
+          "healthGain": 28827,
+          "healthTax": 6169,
+          "taxesAndCosts": 6688,
+          "oldNet": 43572,
+          "oldPrograms": 4522,
+          "oldHealthGain": 28827
+        },
+        "10": {
+          "net": 44664,
+          "coverageValue": 3148,
+          "prebate": 33435,
+          "dividend": 0,
+          "programs": 10918,
+          "healthGain": 34120,
+          "healthTax": 6387,
+          "taxesAndCosts": 5586,
+          "oldNet": 52294,
+          "oldPrograms": 4522,
+          "oldHealthGain": 34120
+        },
+        "30": {
+          "net": 83943,
+          "coverageValue": 5241,
+          "prebate": 46025,
+          "dividend": 0,
+          "programs": 10918,
+          "healthGain": 62132,
+          "healthTax": 7555,
+          "taxesAndCosts": 5741,
+          "oldNet": 91573,
+          "oldPrograms": 4522,
+          "oldHealthGain": 62132
+        }
+      }
+    },
+    {
+      "family": "married-3",
+      "label": "Married couple, 3 children (1 under 5)",
+      "incomeLabel": "200% FPL",
+      "income": 73369,
+      "fplMultiple": 2,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 6431,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 6431
+      },
+      "oldPerPersonPrograms": 3656,
+      "byYear": {
+        "1": {
+          "net": 26270,
+          "coverageValue": 2453,
+          "prebate": 29295,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 17413,
+          "healthTax": 7035,
+          "taxesAndCosts": 6972,
+          "oldNet": 30999,
+          "oldPrograms": 3656,
+          "oldHealthGain": 17413
+        },
+        "5": {
+          "net": 39319,
+          "coverageValue": 2720,
+          "prebate": 30890,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 28827,
+          "healthTax": 7974,
+          "taxesAndCosts": 5992,
+          "oldNet": 44049,
+          "oldPrograms": 3656,
+          "oldHealthGain": 28827
+        },
+        "10": {
+          "net": 48071,
+          "coverageValue": 3148,
+          "prebate": 33435,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 34120,
+          "healthTax": 8192,
+          "taxesAndCosts": 4861,
+          "oldNet": 52801,
+          "oldPrograms": 3656,
+          "oldHealthGain": 34120
+        },
+        "30": {
+          "net": 87379,
+          "coverageValue": 5241,
+          "prebate": 46025,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 62132,
+          "healthTax": 9360,
+          "taxesAndCosts": 4987,
+          "oldNet": 92108,
+          "oldPrograms": 3656,
+          "oldHealthGain": 62132
+        }
+      }
+    },
+    {
+      "family": "married-3",
+      "label": "Married couple, 3 children (1 under 5)",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "fplMultiple": 0.68,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 7840,
+        "ctc": 3385,
+        "snap": 9445,
+        "tanf": 0,
+        "wic": 759,
+        "total": 21429
+      },
+      "oldPerPersonPrograms": 13580,
+      "byYear": {
+        "1": {
+          "net": 9641,
+          "coverageValue": 3520,
+          "prebate": 29295,
+          "dividend": 0,
+          "programs": 21429,
+          "healthGain": 10715,
+          "healthTax": 1800,
+          "taxesAndCosts": 7140,
+          "oldNet": 18132,
+          "oldPrograms": 13580,
+          "oldHealthGain": 10715
+        },
+        "5": {
+          "net": 17723,
+          "coverageValue": 3903,
+          "prebate": 30890,
+          "dividend": 0,
+          "programs": 21429,
+          "healthGain": 16873,
+          "healthTax": 2190,
+          "taxesAndCosts": 6422,
+          "oldNet": 26213,
+          "oldPrograms": 13580,
+          "oldHealthGain": 16873
+        },
+        "10": {
+          "net": 24121,
+          "coverageValue": 4516,
+          "prebate": 33435,
+          "dividend": 0,
+          "programs": 21429,
+          "healthGain": 19949,
+          "healthTax": 2225,
+          "taxesAndCosts": 5609,
+          "oldNet": 32611,
+          "oldPrograms": 13580,
+          "oldHealthGain": 19949
+        },
+        "30": {
+          "net": 52719,
+          "coverageValue": 7520,
+          "prebate": 46025,
+          "dividend": 0,
+          "programs": 21429,
+          "healthGain": 36174,
+          "healthTax": 2424,
+          "taxesAndCosts": 5627,
+          "oldNet": 61209,
+          "oldPrograms": 13580,
+          "oldHealthGain": 36174
+        }
+      }
+    },
+    {
+      "family": "married-3",
+      "label": "Married couple, 3 children (1 under 5)",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "fplMultiple": 0.68,
+      "coverage": "medicaid",
+      "programs2025Law": {
+        "eitc": 7840,
+        "ctc": 3385,
+        "snap": 9445,
+        "tanf": 0,
+        "wic": 759,
+        "total": 21429
+      },
+      "oldPerPersonPrograms": 13580,
+      "byYear": {
+        "1": {
+          "net": -217,
+          "coverageValue": 0,
+          "prebate": 29295,
+          "dividend": 0,
+          "programs": 21429,
+          "healthGain": 490,
+          "healthTax": 1433,
+          "taxesAndCosts": 7140,
+          "oldNet": 18132,
+          "oldPrograms": 13580,
+          "oldHealthGain": 10715
+        },
+        "5": {
+          "net": 2222,
+          "coverageValue": 0,
+          "prebate": 30890,
+          "dividend": 0,
+          "programs": 21429,
+          "healthGain": 543,
+          "healthTax": 1361,
+          "taxesAndCosts": 6422,
+          "oldNet": 26213,
+          "oldPrograms": 13580,
+          "oldHealthGain": 16873
+        },
+        "10": {
+          "net": 5783,
+          "coverageValue": 0,
+          "prebate": 33435,
+          "dividend": 0,
+          "programs": 21429,
+          "healthGain": 628,
+          "healthTax": 1243,
+          "taxesAndCosts": 5609,
+          "oldNet": 32611,
+          "oldPrograms": 13580,
+          "oldHealthGain": 19949
+        },
+        "30": {
+          "net": 19390,
+          "coverageValue": 0,
+          "prebate": 46025,
+          "dividend": 0,
+          "programs": 21429,
+          "healthGain": 1046,
+          "healthTax": 625,
+          "taxesAndCosts": 5627,
+          "oldNet": 61209,
+          "oldPrograms": 13580,
+          "oldHealthGain": 36174
+        }
+      }
+    },
+    {
+      "family": "married-3",
+      "label": "Married couple, 3 children (1 under 5)",
+      "incomeLabel": "$40K",
+      "income": 40000,
+      "fplMultiple": 1.09,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 5668,
+        "ctc": 5929,
+        "snap": 4831,
+        "tanf": 0,
+        "wic": 759,
+        "total": 17187
+      },
+      "oldPerPersonPrograms": 7273,
+      "byYear": {
+        "1": {
+          "net": 16690,
+          "coverageValue": 2720,
+          "prebate": 29295,
+          "dividend": 0,
+          "programs": 17187,
+          "healthGain": 15787,
+          "healthTax": 3577,
+          "taxesAndCosts": 7628,
+          "oldNet": 27778,
+          "oldPrograms": 7273,
+          "oldHealthGain": 15787
+        },
+        "5": {
+          "net": 28501,
+          "coverageValue": 3016,
+          "prebate": 30890,
+          "dividend": 0,
+          "programs": 17187,
+          "healthGain": 25949,
+          "healthTax": 4364,
+          "taxesAndCosts": 6787,
+          "oldNet": 39589,
+          "oldPrograms": 7273,
+          "oldHealthGain": 25949
+        },
+        "10": {
+          "net": 36600,
+          "coverageValue": 3490,
+          "prebate": 33435,
+          "dividend": 0,
+          "programs": 17187,
+          "healthGain": 30708,
+          "healthTax": 4532,
+          "taxesAndCosts": 5824,
+          "oldNet": 47689,
+          "oldPrograms": 7273,
+          "oldHealthGain": 30708
+        },
+        "30": {
+          "net": 73369,
+          "coverageValue": 5811,
+          "prebate": 46025,
+          "dividend": 0,
+          "programs": 17187,
+          "healthGain": 55883,
+          "healthTax": 5431,
+          "taxesAndCosts": 5920,
+          "oldNet": 84458,
+          "oldPrograms": 7273,
+          "oldHealthGain": 55883
+        }
+      }
+    },
+    {
+      "family": "married-3",
+      "label": "Married couple, 3 children (1 under 5)",
+      "incomeLabel": "$40K",
+      "income": 40000,
+      "fplMultiple": 1.09,
+      "coverage": "medicaid",
+      "programs2025Law": {
+        "eitc": 5668,
+        "ctc": 5929,
+        "snap": 4831,
+        "tanf": 0,
+        "wic": 759,
+        "total": 17187
+      },
+      "oldPerPersonPrograms": 7273,
+      "byYear": {
+        "1": {
+          "net": 2074,
+          "coverageValue": 0,
+          "prebate": 29295,
+          "dividend": 0,
+          "programs": 17187,
+          "healthGain": 490,
+          "healthTax": 2896,
+          "taxesAndCosts": 7628,
+          "oldNet": 27778,
+          "oldPrograms": 7273,
+          "oldHealthGain": 15787
+        },
+        "5": {
+          "net": 4635,
+          "coverageValue": 0,
+          "prebate": 30890,
+          "dividend": 0,
+          "programs": 17187,
+          "healthGain": 543,
+          "healthTax": 2824,
+          "taxesAndCosts": 6787,
+          "oldNet": 39589,
+          "oldPrograms": 7273,
+          "oldHealthGain": 25949
+        },
+        "10": {
+          "net": 8346,
+          "coverageValue": 0,
+          "prebate": 33435,
+          "dividend": 0,
+          "programs": 17187,
+          "healthGain": 628,
+          "healthTax": 2706,
+          "taxesAndCosts": 5824,
+          "oldNet": 47689,
+          "oldPrograms": 7273,
+          "oldHealthGain": 30708
+        },
+        "30": {
+          "net": 21876,
+          "coverageValue": 0,
+          "prebate": 46025,
+          "dividend": 0,
+          "programs": 17187,
+          "healthGain": 1046,
+          "healthTax": 2088,
+          "taxesAndCosts": 5920,
+          "oldNet": 84458,
+          "oldPrograms": 7273,
+          "oldHealthGain": 55883
+        }
+      }
+    },
+    {
+      "family": "married-3",
+      "label": "Married couple, 3 children (1 under 5)",
+      "incomeLabel": "$60K",
+      "income": 60000,
+      "fplMultiple": 1.64,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 1456,
+        "ctc": 6431,
+        "snap": 31,
+        "tanf": 0,
+        "wic": 759,
+        "total": 8677
+      },
+      "oldPerPersonPrograms": 4094,
+      "byYear": {
+        "1": {
+          "net": 24823,
+          "coverageValue": 2453,
+          "prebate": 29295,
+          "dividend": 0,
+          "programs": 8677,
+          "healthGain": 17413,
+          "healthTax": 5720,
+          "taxesAndCosts": 7488,
+          "oldNet": 30638,
+          "oldPrograms": 4094,
+          "oldHealthGain": 17413
+        },
+        "5": {
+          "net": 37856,
+          "coverageValue": 2720,
+          "prebate": 30890,
+          "dividend": 0,
+          "programs": 8677,
+          "healthGain": 28827,
+          "healthTax": 6658,
+          "taxesAndCosts": 6525,
+          "oldNet": 43671,
+          "oldPrograms": 4094,
+          "oldHealthGain": 28827
+        },
+        "10": {
+          "net": 46586,
+          "coverageValue": 3148,
+          "prebate": 33435,
+          "dividend": 0,
+          "programs": 8677,
+          "healthGain": 34120,
+          "healthTax": 6876,
+          "taxesAndCosts": 5416,
+          "oldNet": 52401,
+          "oldPrograms": 4094,
+          "oldHealthGain": 34120
+        },
+        "30": {
+          "net": 85873,
+          "coverageValue": 5241,
+          "prebate": 46025,
+          "dividend": 0,
+          "programs": 8677,
+          "healthGain": 62132,
+          "healthTax": 8045,
+          "taxesAndCosts": 5563,
+          "oldNet": 91688,
+          "oldPrograms": 4094,
+          "oldHealthGain": 62132
+        }
+      }
+    },
+    {
+      "family": "married-3",
+      "label": "Married couple, 3 children (1 under 5)",
+      "incomeLabel": "$80K",
+      "income": 80000,
+      "fplMultiple": 2.18,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 6431,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 6431
+      },
+      "oldPerPersonPrograms": 3556,
+      "byYear": {
+        "1": {
+          "net": 26631,
+          "coverageValue": 1955,
+          "prebate": 29295,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 18774,
+          "healthTax": 7897,
+          "taxesAndCosts": 7110,
+          "oldNet": 31225,
+          "oldPrograms": 3556,
+          "oldHealthGain": 18774
+        },
+        "5": {
+          "net": 40833,
+          "coverageValue": 2168,
+          "prebate": 30890,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 31406,
+          "healthTax": 8997,
+          "taxesAndCosts": 6035,
+          "oldNet": 45427,
+          "oldPrograms": 3556,
+          "oldHealthGain": 31406
+        },
+        "10": {
+          "net": 50131,
+          "coverageValue": 2509,
+          "prebate": 33435,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 37177,
+          "healthTax": 9269,
+          "taxesAndCosts": 4782,
+          "oldNet": 54725,
+          "oldPrograms": 3556,
+          "oldHealthGain": 37177
+        },
+        "30": {
+          "net": 91587,
+          "coverageValue": 4178,
+          "prebate": 46025,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 67732,
+          "healthTax": 10723,
+          "taxesAndCosts": 5017,
+          "oldNet": 96182,
+          "oldPrograms": 3556,
+          "oldHealthGain": 67732
+        }
+      }
+    },
+    {
+      "family": "married-3",
+      "label": "Married couple, 3 children (1 under 5)",
+      "incomeLabel": "$120K",
+      "income": 120000,
+      "fplMultiple": 3.27,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 6431,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 6431
+      },
+      "oldPerPersonPrograms": 2630,
+      "byYear": {
+        "1": {
+          "net": 26919,
+          "coverageValue": 960,
+          "prebate": 29295,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 22456,
+          "healthTax": 12210,
+          "taxesAndCosts": 6191,
+          "oldNet": 32922,
+          "oldPrograms": 2630,
+          "oldHealthGain": 22456
+        },
+        "5": {
+          "net": 43942,
+          "coverageValue": 1064,
+          "prebate": 30890,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 38127,
+          "healthTax": 13658,
+          "taxesAndCosts": 4986,
+          "oldNet": 49945,
+          "oldPrograms": 2630,
+          "oldHealthGain": 38127
+        },
+        "10": {
+          "net": 54533,
+          "coverageValue": 1232,
+          "prebate": 33435,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 45144,
+          "healthTax": 14044,
+          "taxesAndCosts": 3570,
+          "oldNet": 60536,
+          "oldPrograms": 2630,
+          "oldHealthGain": 45144
+        },
+        "30": {
+          "net": 101865,
+          "coverageValue": 2051,
+          "prebate": 46025,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 82316,
+          "healthTax": 16120,
+          "taxesAndCosts": 3925,
+          "oldNet": 107868,
+          "oldPrograms": 2630,
+          "oldHealthGain": 82316
+        }
+      }
+    },
+    {
+      "family": "married-3",
+      "label": "Married couple, 3 children (1 under 5)",
+      "incomeLabel": "$200K",
+      "income": 200000,
+      "fplMultiple": 5.45,
+      "coverage": "employer",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 6431,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 6431
+      },
+      "oldPerPersonPrograms": 1703,
+      "byYear": {
+        "1": {
+          "net": 15185,
+          "coverageValue": 960,
+          "prebate": 29295,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 23107,
+          "healthTax": 21782,
+          "taxesAndCosts": 9004,
+          "oldNet": 21429,
+          "oldPrograms": 1703,
+          "oldHealthGain": 23107
+        },
+        "5": {
+          "net": 34232,
+          "coverageValue": 1064,
+          "prebate": 30890,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 39120,
+          "healthTax": 24451,
+          "taxesAndCosts": 4896,
+          "oldNet": 40477,
+          "oldPrograms": 1703,
+          "oldHealthGain": 39120
+        },
+        "10": {
+          "net": 48818,
+          "coverageValue": 1232,
+          "prebate": 33435,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 46320,
+          "healthTax": 24331,
+          "taxesAndCosts": 176,
+          "oldNet": 55063,
+          "oldPrograms": 1703,
+          "oldHealthGain": 46320
+        },
+        "30": {
+          "net": 100588,
+          "coverageValue": 2051,
+          "prebate": 46025,
+          "dividend": 0,
+          "programs": 6431,
+          "healthGain": 84466,
+          "healthTax": 24666,
+          "taxesAndCosts": -1193,
+          "oldNet": 106832,
+          "oldPrograms": 1703,
+          "oldHealthGain": 84466
+        }
+      }
+    },
+    {
+      "family": "married-65",
+      "label": "Married couple 65+",
+      "incomeLabel": "100% FPL",
+      "income": 20608,
+      "fplMultiple": 1,
+      "coverage": "medicare",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 1636,
+        "tanf": 0,
+        "wic": 0,
+        "total": 1636
+      },
+      "oldPerPersonPrograms": 0,
+      "byYear": {
+        "1": {
+          "net": 9483,
+          "coverageValue": 0,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 1636,
+          "healthGain": 6338,
+          "healthTax": 1522,
+          "taxesAndCosts": 5414,
+          "oldNet": 11119,
+          "oldPrograms": 0,
+          "oldHealthGain": 6338
+        },
+        "5": {
+          "net": 11378,
+          "coverageValue": 0,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 1636,
+          "healthGain": 7028,
+          "healthTax": 1450,
+          "taxesAndCosts": 4920,
+          "oldNet": 13014,
+          "oldPrograms": 0,
+          "oldHealthGain": 7028
+        },
+        "10": {
+          "net": 14197,
+          "coverageValue": 0,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 1636,
+          "healthGain": 8132,
+          "healthTax": 1332,
+          "taxesAndCosts": 4341,
+          "oldNet": 15833,
+          "oldPrograms": 0,
+          "oldHealthGain": 8132
+        },
+        "30": {
+          "net": 25235,
+          "coverageValue": 0,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 1636,
+          "healthGain": 13541,
+          "healthTax": 715,
+          "taxesAndCosts": 4365,
+          "oldNet": 26871,
+          "oldPrograms": 0,
+          "oldHealthGain": 13541
+        }
+      }
+    },
+    {
+      "family": "married-65",
+      "label": "Married couple 65+",
+      "incomeLabel": "150% FPL",
+      "income": 30912,
+      "fplMultiple": 1.5,
+      "coverage": "medicare",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 0,
+      "byYear": {
+        "1": {
+          "net": 8761,
+          "coverageValue": 0,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 6338,
+          "healthTax": 2777,
+          "taxesAndCosts": 6517,
+          "oldNet": 8761,
+          "oldPrograms": 0,
+          "oldHealthGain": 6338
+        },
+        "5": {
+          "net": 10764,
+          "coverageValue": 0,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 7028,
+          "healthTax": 2705,
+          "taxesAndCosts": 5915,
+          "oldNet": 10764,
+          "oldPrograms": 0,
+          "oldHealthGain": 7028
+        },
+        "10": {
+          "net": 13721,
+          "coverageValue": 0,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 8132,
+          "healthTax": 2587,
+          "taxesAndCosts": 5198,
+          "oldNet": 13721,
+          "oldPrograms": 0,
+          "oldHealthGain": 8132
+        },
+        "30": {
+          "net": 24721,
+          "coverageValue": 0,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 13541,
+          "healthTax": 1970,
+          "taxesAndCosts": 5260,
+          "oldNet": 24721,
+          "oldPrograms": 0,
+          "oldHealthGain": 13541
+        }
+      }
+    },
+    {
+      "family": "married-65",
+      "label": "Married couple 65+",
+      "incomeLabel": "200% FPL",
+      "income": 41216,
+      "fplMultiple": 2,
+      "coverage": "medicare",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 0,
+      "byYear": {
+        "1": {
+          "net": 6601,
+          "coverageValue": 0,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 6338,
+          "healthTax": 4032,
+          "taxesAndCosts": 7422,
+          "oldNet": 6601,
+          "oldPrograms": 0,
+          "oldHealthGain": 6338
+        },
+        "5": {
+          "net": 8704,
+          "coverageValue": 0,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 7028,
+          "healthTax": 3960,
+          "taxesAndCosts": 6720,
+          "oldNet": 8704,
+          "oldPrograms": 0,
+          "oldHealthGain": 7028
+        },
+        "10": {
+          "net": 11787,
+          "coverageValue": 0,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 8132,
+          "healthTax": 3842,
+          "taxesAndCosts": 5877,
+          "oldNet": 11787,
+          "oldPrograms": 0,
+          "oldHealthGain": 8132
+        },
+        "30": {
+          "net": 22717,
+          "coverageValue": 0,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 13541,
+          "healthTax": 3225,
+          "taxesAndCosts": 6009,
+          "oldNet": 22717,
+          "oldPrograms": 0,
+          "oldHealthGain": 13541
+        }
+      }
+    },
+    {
+      "family": "married-65",
+      "label": "Married couple 65+",
+      "incomeLabel": "$25K",
+      "income": 25000,
+      "fplMultiple": 1.21,
+      "coverage": "medicare",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 0,
+      "byYear": {
+        "1": {
+          "net": 9941,
+          "coverageValue": 0,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 6338,
+          "healthTax": 2057,
+          "taxesAndCosts": 6058,
+          "oldNet": 9941,
+          "oldPrograms": 0,
+          "oldHealthGain": 6338
+        },
+        "5": {
+          "net": 11934,
+          "coverageValue": 0,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 7028,
+          "healthTax": 1985,
+          "taxesAndCosts": 5466,
+          "oldNet": 11934,
+          "oldPrograms": 0,
+          "oldHealthGain": 7028
+        },
+        "10": {
+          "net": 14877,
+          "coverageValue": 0,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 8132,
+          "healthTax": 1867,
+          "taxesAndCosts": 4762,
+          "oldNet": 14877,
+          "oldPrograms": 0,
+          "oldHealthGain": 8132
+        },
+        "30": {
+          "net": 25865,
+          "coverageValue": 0,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 13541,
+          "healthTax": 1250,
+          "taxesAndCosts": 4836,
+          "oldNet": 25865,
+          "oldPrograms": 0,
+          "oldHealthGain": 13541
+        }
+      }
+    },
+    {
+      "family": "married-65",
+      "label": "Married couple 65+",
+      "incomeLabel": "$40K",
+      "income": 40000,
+      "fplMultiple": 1.94,
+      "coverage": "medicare",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 0,
+      "byYear": {
+        "1": {
+          "net": 6799,
+          "coverageValue": 0,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 6338,
+          "healthTax": 3884,
+          "taxesAndCosts": 7373,
+          "oldNet": 6799,
+          "oldPrograms": 0,
+          "oldHealthGain": 6338
+        },
+        "5": {
+          "net": 8900,
+          "coverageValue": 0,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 7028,
+          "healthTax": 3812,
+          "taxesAndCosts": 6672,
+          "oldNet": 8900,
+          "oldPrograms": 0,
+          "oldHealthGain": 7028
+        },
+        "10": {
+          "net": 11980,
+          "coverageValue": 0,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 8132,
+          "healthTax": 3694,
+          "taxesAndCosts": 5832,
+          "oldNet": 11980,
+          "oldPrograms": 0,
+          "oldHealthGain": 8132
+        },
+        "30": {
+          "net": 22908,
+          "coverageValue": 0,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 13541,
+          "healthTax": 3077,
+          "taxesAndCosts": 5966,
+          "oldNet": 22908,
+          "oldPrograms": 0,
+          "oldHealthGain": 13541
+        }
+      }
+    },
+    {
+      "family": "married-65",
+      "label": "Married couple 65+",
+      "incomeLabel": "$60K",
+      "income": 60000,
+      "fplMultiple": 2.91,
+      "coverage": "medicare",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 0,
+      "byYear": {
+        "1": {
+          "net": 3113,
+          "coverageValue": 0,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 6338,
+          "healthTax": 6320,
+          "taxesAndCosts": 8623,
+          "oldNet": 4138,
+          "oldPrograms": 0,
+          "oldHealthGain": 6338
+        },
+        "5": {
+          "net": 5318,
+          "coverageValue": 0,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 7028,
+          "healthTax": 6248,
+          "taxesAndCosts": 7818,
+          "oldNet": 6344,
+          "oldPrograms": 0,
+          "oldHealthGain": 7028
+        },
+        "10": {
+          "net": 8529,
+          "coverageValue": 0,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 8132,
+          "healthTax": 6130,
+          "taxesAndCosts": 6847,
+          "oldNet": 9554,
+          "oldPrograms": 0,
+          "oldHealthGain": 8132
+        },
+        "30": {
+          "net": 19415,
+          "coverageValue": 0,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 13541,
+          "healthTax": 5513,
+          "taxesAndCosts": 7024,
+          "oldNet": 20440,
+          "oldPrograms": 0,
+          "oldHealthGain": 13541
+        }
+      }
+    },
+    {
+      "family": "married-65",
+      "label": "Married couple 65+",
+      "incomeLabel": "$80K",
+      "income": 80000,
+      "fplMultiple": 3.88,
+      "coverage": "medicare",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 0,
+      "byYear": {
+        "1": {
+          "net": 1449,
+          "coverageValue": 0,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 6338,
+          "healthTax": 8756,
+          "taxesAndCosts": 7850,
+          "oldNet": 2790,
+          "oldPrograms": 0,
+          "oldHealthGain": 6338
+        },
+        "5": {
+          "net": 3832,
+          "coverageValue": 0,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 7028,
+          "healthTax": 8684,
+          "taxesAndCosts": 6868,
+          "oldNet": 5173,
+          "oldPrograms": 0,
+          "oldHealthGain": 7028
+        },
+        "10": {
+          "net": 7296,
+          "coverageValue": 0,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 8132,
+          "healthTax": 8566,
+          "taxesAndCosts": 5644,
+          "oldNet": 8637,
+          "oldPrograms": 0,
+          "oldHealthGain": 8132
+        },
+        "30": {
+          "net": 18472,
+          "coverageValue": 0,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 13541,
+          "healthTax": 7949,
+          "taxesAndCosts": 5530,
+          "oldNet": 19813,
+          "oldPrograms": 0,
+          "oldHealthGain": 13541
+        }
+      }
+    },
+    {
+      "family": "married-65",
+      "label": "Married couple 65+",
+      "incomeLabel": "$120K",
+      "income": 120000,
+      "fplMultiple": 5.82,
+      "coverage": "medicare",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 0,
+      "byYear": {
+        "1": {
+          "net": -4536,
+          "coverageValue": 0,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 6338,
+          "healthTax": 13628,
+          "taxesAndCosts": 8963,
+          "oldNet": -2556,
+          "oldPrograms": 0,
+          "oldHealthGain": 6338
+        },
+        "5": {
+          "net": -2032,
+          "coverageValue": 0,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 7028,
+          "healthTax": 13556,
+          "taxesAndCosts": 7860,
+          "oldNet": -53,
+          "oldPrograms": 0,
+          "oldHealthGain": 7028
+        },
+        "10": {
+          "net": 1585,
+          "coverageValue": 0,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 8132,
+          "healthTax": 13438,
+          "taxesAndCosts": 6483,
+          "oldNet": 3564,
+          "oldPrograms": 0,
+          "oldHealthGain": 8132
+        },
+        "30": {
+          "net": 12947,
+          "coverageValue": 0,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 13541,
+          "healthTax": 12821,
+          "taxesAndCosts": 6183,
+          "oldNet": 14927,
+          "oldPrograms": 0,
+          "oldHealthGain": 13541
+        }
+      }
+    },
+    {
+      "family": "married-65",
+      "label": "Married couple 65+",
+      "incomeLabel": "$200K",
+      "income": 200000,
+      "fplMultiple": 9.71,
+      "coverage": "medicare",
+      "programs2025Law": {
+        "eitc": 0,
+        "ctc": 0,
+        "snap": 0,
+        "tanf": 0,
+        "wic": 0,
+        "total": 0
+      },
+      "oldPerPersonPrograms": 0,
+      "byYear": {
+        "1": {
+          "net": -23582,
+          "coverageValue": 0,
+          "prebate": 11718,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 6338,
+          "healthTax": 23372,
+          "taxesAndCosts": 18265,
+          "oldNet": -22020,
+          "oldPrograms": 0,
+          "oldHealthGain": 6338
+        },
+        "5": {
+          "net": -18545,
+          "coverageValue": 0,
+          "prebate": 12356,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 7028,
+          "healthTax": 23300,
+          "taxesAndCosts": 14629,
+          "oldNet": -16983,
+          "oldPrograms": 0,
+          "oldHealthGain": 7028
+        },
+        "10": {
+          "net": -12154,
+          "coverageValue": 0,
+          "prebate": 13374,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 8132,
+          "healthTax": 23182,
+          "taxesAndCosts": 10479,
+          "oldNet": -10593,
+          "oldPrograms": 0,
+          "oldHealthGain": 8132
+        },
+        "30": {
+          "net": -24,
+          "coverageValue": 0,
+          "prebate": 18410,
+          "dividend": 0,
+          "programs": 0,
+          "healthGain": 13541,
+          "healthTax": 22565,
+          "taxesAndCosts": 9410,
+          "oldNet": 1538,
+          "oldPrograms": 0,
+          "oldHealthGain": 13541
+        }
+      }
+    }
+  ]
+}
