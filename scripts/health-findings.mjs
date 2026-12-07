@@ -18,7 +18,7 @@ const YEARS = [1, 2, 6, 10, 20, 30, 35];
 
 const fiscal = YEARS.map(y => {
   const r = rows[y - 1];
-  const nhe = HL.nheShareOfGdp(y, p);
+  const nhe = HL.nheShareOfGdp(y, p, r);
   return {
     year: y,
     fundSpend: pctGdp(r, 'healthFundSpend'), netOutlays: pctGdp(r, 'healthNetOutlays'),
@@ -29,7 +29,7 @@ const fiscal = YEARS.map(y => {
     healthcareReserve: pctGdp(r, 'healthcareAMCF'),
     healthcareReserveRealB: Math.round(r.healthcareAMCF * 1e3 / r.priceLevel),
     // National health spending against the current-law path, both on current-law GDP.
-    nhePctGdpCurrentLaw: r2(nhe.currentLaw * 100), nhePctGdpAccord: r2(nhe.accord * 100),
+    nhePctGdpCurrentLaw: r2(nhe.currentLaw * 100), nhePctGdpAccord: r2(nhe.accord * 100), nheChangeTodaysPopulationPct: r2(nhe.sameCohortChange * 100), nheSavedPerPersonReal: Math.round(nhe.savedPerPersonReal),
   };
 });
 

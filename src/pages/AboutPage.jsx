@@ -79,7 +79,7 @@ const clIntShare = r => r.clInterest / r.clRev * 100;
 // Housing and health
 const SHORTAGE_CLOSED = SIM.rows.find(r => r.year > 1 && r.housingShortageM <= 0)?.year;
 const HEALTH_RESERVE_Y10 = real(Y10, Y10.healthcareAMCF);
-const NHE_Y30 = nheShareOfGdp(30, P);
+const NHE_Y30 = nheShareOfGdp(30, P, Y30);
 const HEALTH_RATE = `${+(P.healthContributionRate * 100).toFixed(1)}%`;
 const HEALTH_RATE_ARTICLE = /^(8|11|18)(\D|$)/.test(HEALTH_RATE) ? 'an' : 'a';
 const HOSPITAL_RATE = /^rate(\d+)/.exec(P.healthPaymentLevel)?.[1];
@@ -139,7 +139,8 @@ const SECTIONS = [
     lead: `Every lawful resident under 65 is covered from birth or arrival, with no premium and no deductible. ${Math.round(HEALTH_2024.lawfulUninsured / 1e6)} million uninsured residents gain coverage in Year 1.`,
     stats: [
       { label: 'National health spending at Year 30', value: `${(NHE_Y30.accord * 100).toFixed(1)}% of GDP`, sub: `Current law: ${(NHE_Y30.currentLaw * 100).toFixed(1)}%` },
-      { label: 'Health gain for the median household, Year 10', value: exact(MEDIAN_HEALTH_Y10), sub: HEALTH_CONTRIB_ON ? 'New wages, premiums and copays saved, less the health contribution' : 'New wages and premiums and copays saved, less the taxes on the new wages' },
+      { label: 'Health spending saved per person, Year 30', value: exact(NHE_Y30.savedPerPersonReal), sub: `For today's population, ${Math.round(-NHE_Y30.sameCohortChange * 100)}% less than current law` },
+      { label: 'Health gain for the median household, Year 10', value: exact(MEDIAN_HEALTH_Y10), sub: HEALTH_CONTRIB_ON ? 'New wages, premiums and copays saved, less the health contribution' : 'New wages, plus premiums and copays saved, less the taxes on the new wages' },
       { label: 'Healthcare Reserve funding at Year 10', value: billions(HEALTH_RESERVE_Y10), sub: 'A year from fund dividends, paid into the Health Fund' },
     ],
     body: `Employers turn their premium payments into wages over two years. ${HEALTH_CONTRIB_ON ? `${HEALTH_RATE_ARTICLE === 'an' ? 'An' : 'A'} ${HEALTH_RATE} health contribution on income above $${P.healthContribExempt.toLocaleString()} per tax filer replaces premiums and deductibles.` : 'Federal revenue pays for the Health Fund in place of premiums and deductibles, with no separate health contribution.'} Hospitals are paid ${HOSPITAL_RATE}% of Medicare rates for patients under 65${HELD_HARMLESS ? `, with ${HELD_HARMLESS} held harmless` : ''}, and health spending grows more slowly than under current law. Medical residency slots double, from 35,000 to 70,000 a year.`,

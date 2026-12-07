@@ -441,12 +441,27 @@ export const MEDICAID_OOP_RATIO = 236 / 656;
 // Value of new coverage per previously uninsured person, the rate coverageValuePerFiler uses.
 export const COVERAGE_VALUE_PER_PERSON = COVERAGE_PER_PERSON;
 
-// National health spending as a share of current-law GDP in year yr: the current-law path, and the
-// Supplement's path after the growth cap and the phased payment-level and administrative savings.
-export function nheShareOfGdp(yr, p) {
-  const currentLaw = HEALTH_GDP_2024.nhe * clHealthIndex(yr);
-  if (!p.healthSupplementOn) return { currentLaw, accord: currentLaw };
+// National health spending in year yr, from a fiscal-engine row (decided 2026-12-07). Current law:
+// CMS NHE grown by the current-law health index, as a share of current-law GDP. Accord: the same
+// spending after the growth cap, with the Fund's added coverage and use, less the payment-level,
+// administrative and Medicare Advantage savings, plus care for added residents, as a share of the
+// Accord's own GDP. sameCohortChange and savedPerPersonReal compare the two paths for today's
+// population only (no added residents), in Year-0 dollars: what the plan saves on health care.
+export function nheShareOfGdp(yr, p, row) {
+  const trend = row.clNominalGdp * 1e12;
+  const clNhe = HEALTH_GDP_2024.nhe * clHealthIndex(yr) * trend;
+  const clPop = p.startingPopulation * (1 + p.populationGrowthRate) ** yr;
+  if (!p.healthSupplementOn) return { currentLaw: clNhe / trend, accord: clNhe / trend, sameCohortChange: 0, savedPerPersonReal: 0 };
+  const g = HEALTH_GDP_2024;
+  const h = healthFiscalYear({ yr, p, trendNomGdp: trend, immigrantsUnder65: 0 });
   const capped = 1 - p.healthCapScope * (1 - healthCapFactor(yr, p));
-  const cut = (paymentLevelCut(p) + (ADMIN_SAVING[p.healthAdminSaving] ?? 0)) * ramp(yr, 2, 6);
-  return { currentLaw, accord: currentLaw * capped * (1 - cut) };
+  const covered = (g.esiTotal + g.nongroup + g.medicaid + g.oopUnder65 * costShareAbsorbed(p)) * clHealthIndex(yr) * trend * capped;
+  const sameCohort = clNhe * capped + (h.fundSpend - covered) - h.paymentSavings - h.adminSavings - h.maSavings;
+  const withArrivals = sameCohort + (row.healthImmigrantSpend ?? 0) * 1e12;
+  return {
+    currentLaw: clNhe / trend,
+    accord: withArrivals / (row.nominalGdp * 1e12),
+    sameCohortChange: sameCohort / clNhe - 1,
+    savedPerPersonReal: (clNhe - sameCohort) / clPop / row.priceLevel,
+  };
 }
