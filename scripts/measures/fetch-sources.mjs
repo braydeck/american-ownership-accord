@@ -1,0 +1,96 @@
+// Downloads the FRED series behind the macro core's sourced inputs (src/lib/macro/*.js) into
+// scripts/measures/data/<id>.csv, and prints the summary statistics the code comments quote.
+// Provenance: FRED (Federal Reserve Bank of St. Louis), fredgraph.csv endpoint, fetched on the
+// date printed. Underlying publishers: BEA Fixed Assets and NIPA, Federal Reserve Z.1, BEA
+// international accounts, Penn World Table 10.01. No randomness.
+// Run: node scripts/measures/fetch-sources.mjs
+import { writeFileSync, mkdirSync } from 'node:fs';
+
+const SERIES = {
+  K1NTOTL1ES000: 'BEA FAT 4.1: current-cost net stock, private nonresidential fixed assets ($M, year-end)',
+  M1NTOTL1ES000: 'BEA FAT 4.4: current-cost depreciation, private nonresidential fixed assets ($M)',
+  BOGZ1FL105013865A: 'Z.1 B.103: nonfinancial corporate nonresidential fixed assets, current cost ($M)',
+  GDPA: 'BEA NIPA 1.1.5: GDP, annual ($B)',
+  GNPA: 'BEA NIPA 1.7.5: GNP, annual ($B)',
+  GDPCA: 'BEA NIPA 1.1.6: real GDP, annual (chained $B)',
+  W170RC1A027NBEA: 'BEA NIPA 5.1: gross domestic investment ($B)',
+  W994RC1A027NBEA: 'BEA NIPA 5.1: net lending or borrowing, private ($B)',
+  AD01RC1A027NBEA: 'BEA NIPA 5.1: net lending or borrowing, government ($B)',
+  A126RC1A027NBEA: 'BEA NIPA 5.1: gross private saving ($B)',
+  LABSHPUSA156NRUG: 'Penn World Table 10.01: labor share of GDP, United States',
+  IIPUSNETIQ: 'BEA IIP: US net international investment position ($M, quarterly)',
+  NCBEILQ027S: 'Z.1 B.103: nonfinancial corporate equities, market value ($M, quarterly)',
+  BCNSDODNS: 'Z.1 B.103: nonfinancial corporate debt securities and loans ($M, quarterly)',
+  FBCELLQ027S: 'Z.1 L.108: domestic financial sectors, corporate equities, liability ($M, quarterly)',
+  BOGZ1LM112090005Q: 'Z.1 B.104: nonfinancial noncorporate net worth, market value ($M, quarterly)',
+  BOGZ1FA106121075Q: 'Z.1 F.103: nonfinancial corporate net dividends paid ($M SAAR, quarterly)',
+  NCBCEBQ027S: 'Z.1 F.103: nonfinancial corporate equities, net issuance ($M SAAR, quarterly)',
+  BOGZ1LM263064105Q: 'Z.1 L.133: rest of the world, US corporate equities, asset, market value ($M, quarterly)',
+  BOGZ1LM883164105Q: 'Z.1 L.223: all domestic sectors, corporate equities, liability, market value ($M, quarterly)',
+  FDHBFIN: 'Treasury/Fed: federal debt held by foreign and international investors ($B, quarterly)',
+  FYGFDPUN: 'Treasury: federal debt held by the public ($M, quarterly)',
+  A463RC1Q027SBEA: 'BEA NIPA 1.14: domestic nonfinancial corporate profits with IVA and CCAdj ($B SAAR)',
+  B465RC1Q027SBEA: 'BEA NIPA 1.14: nonfinancial corporate taxes on corporate income, all levels ($B SAAR)',
+  B075RC1Q027SBEA: 'BEA NIPA 3.2: federal taxes on corporate income ($B SAAR)',
+  A054RC1Q027SBEA: 'BEA NIPA 1.12: taxes on corporate income, all levels ($B SAAR)',
+  PNFIA: 'BEA NIPA 1.1.5: private nonresidential fixed investment ($B)',
+};
+
+mkdirSync('scripts/measures/data', { recursive: true });
+const data = {};
+for (const [id, label] of Object.entries(SERIES)) {
+  const res = await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}`);
+  const text = await res.text();
+  if (!text.startsWith('observation_date')) throw new Error(`${id}: unexpected response`);
+  writeFileSync(`scripts/measures/data/${id}.csv`, `# ${label}\n# fetched ${new Date().toISOString().slice(0, 10)} from FRED\n${text}`);
+  data[id] = Object.fromEntries(text.trim().split('\n').slice(1).map(l => l.split(',')).filter(([, v]) => v !== '' && v !== '.').map(([d, v]) => [d, +v]));
+}
+const yr = (id, y) => data[id][`${y}-01-01`];
+const annualAvg = (id, y) => { const v = [1, 4, 7, 10].map(m => data[id][`${y}-${String(m).padStart(2, '0')}-01`]).filter(x => x != null); return v.length === 4 ? v.reduce((a, b) => a + b, 0) / 4 : null; };
+const q4 = (id, y) => data[id][`${y}-10-01`];
+const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+
+const kY = range(2015, 2024).map(y => yr('K1NTOTL1ES000', y) / 1e3 / yr('GDPA', y));
+const dep = range(2015, 2024).map(y => yr('M1NTOTL1ES000', y) / ((yr('K1NTOTL1ES000', y) + yr('K1NTOTL1ES000', y - 1)) / 2));
+const nfp = range(2015, 2024).map(y => (yr('GNPA', y) - yr('GDPA', y)) / yr('GDPA', y));
+const foreignShare = range(2015, 2024).map(y => -(yr('W994RC1A027NBEA', y) + yr('AD01RC1A027NBEA', y)) / yr('W170RC1A027NBEA', y));
+const privSave = range(2015, 2024).map(y => yr('A126RC1A027NBEA', y) / yr('GDPA', y));
+const corpShare = range(2015, 2024).map(y => yr('BOGZ1FL105013865A', y) / yr('K1NTOTL1ES000', y));
+const out = {
+  fetched: new Date().toISOString().slice(0, 10),
+  capitalOutput_2015_2024_mean: mean(kY), capitalOutput_2024: kY.at(-1),
+  capitalOutput_1990_2024_mean: mean(range(1990, 2024).map(y => yr('K1NTOTL1ES000', y) / 1e3 / yr('GDPA', y))),
+  depreciationRate_2015_2024_mean: mean(dep), depreciationRate_2024: dep.at(-1),
+  netFactorIncome_pctGdp_2015_2024_mean: mean(nfp), netFactorIncome_pctGdp_2024: nfp.at(-1),
+  foreignFinancedShareOfInvestment_2015_2024_mean: mean(foreignShare),
+  grossPrivateSaving_pctGdp_2015_2024_mean: mean(privSave),
+  nfcShareOfPrivateNonresCapital_2015_2024_mean: mean(corpShare),
+  pwtLaborShare_2015_2019_mean: mean(range(2015, 2019).map(y => yr('LABSHPUSA156NRUG', y)).filter(v => v != null)),
+  realGdpGrowth_2015_2024_mean: Math.pow(yr('GDPCA', 2024) / yr('GDPCA', 2014), 1 / 10) - 1,
+  z1_2025q4: {
+    nfcEquity_T: q4('NCBEILQ027S', 2025) / 1e6, nfcDebt_T: q4('BCNSDODNS', 2025) / 1e6,
+    finEquity_T: q4('FBCELLQ027S', 2025) / 1e6, noncorpNetWorth_T: q4('BOGZ1LM112090005Q', 2025) / 1e6,
+  },
+  z1_equityPlusDebt_over_gdp_2015_2025_mean: mean(range(2015, 2025).map(y => (annualAvg('NCBEILQ027S', y) + annualAvg('BCNSDODNS', y)) / 1e3 / yr('GDPA', y)).filter(v => !isNaN(v))),
+  nfcPayout_pctGdp_2015_2024_mean: mean(range(2015, 2024).map(y => (annualAvg('BOGZ1FA106121075Q', y) - annualAvg('NCBCEBQ027S', y)) / 1e3 / yr('GDPA', y))),
+  niip_2025q_last_T: Object.values(data.IIPUSNETIQ).at(-1) / 1e6, niip_last_date: Object.keys(data.IIPUSNETIQ).at(-1),
+  rowShareOfUsCorpEquity_2015_2025_mean: mean(range(2015, 2025).map(y => annualAvg('BOGZ1LM263064105Q', y) / annualAvg('BOGZ1LM883164105Q', y))),
+  rowShareOfUsCorpEquity_2025q3: data.BOGZ1LM263064105Q['2025-07-01'] / data.BOGZ1LM883164105Q['2025-07-01'],
+  foreignShareOfDebtHeldByPublic_2025q3: data.FDHBFIN['2025-07-01'] * 1e3 / data.FYGFDPUN['2025-07-01'],
+  nfcProfits_pctGdp_2015_2025_mean: mean(range(2015, 2025).map(y => annualAvg('A463RC1Q027SBEA', y) / yr('GDPA', y))),
+  nfcCorpTax_pctGdp_2015_2025_mean: mean(range(2015, 2025).map(y => annualAvg('B465RC1Q027SBEA', y) / yr('GDPA', y))),
+  federalShareOfCorpTax_2018_2025_mean: mean(range(2018, 2025).map(y => annualAvg('B075RC1Q027SBEA', y) / annualAvg('A054RC1Q027SBEA', y))),
+  nfcFederalTaxOverProfits_2018_2025_mean: mean(range(2018, 2025).map(y => annualAvg('B465RC1Q027SBEA', y) * annualAvg('B075RC1Q027SBEA', y) / annualAvg('A054RC1Q027SBEA', y) / annualAvg('A463RC1Q027SBEA', y))),
+  netPrivateNonresInvestment_pctGdp_2015_2024_mean: mean(range(2015, 2024).map(y => (yr('PNFIA', y) - yr('M1NTOTL1ES000', y) / 1e3) / yr('GDPA', y))),
+  nfcDebtGrowth_pctGdp_2015_2025_mean: mean(range(2015, 2025).map(y => (annualAvg('BCNSDODNS', y) - annualAvg('BCNSDODNS', y - 1)) / 1e3 / yr('GDPA', y))),
+  nfcDebt_over_gdp_2015_2025_mean: mean(range(2015, 2025).map(y => annualAvg('BCNSDODNS', y) / 1e3 / yr('GDPA', y))),
+  z1_2025q3: { nfcEquity_T: data.NCBEILQ027S['2025-07-01'] / 1e6, nfcDebt_T: data.BCNSDODNS['2025-07-01'] / 1e6 },
+  gdpa_last: Object.entries(data.GDPA).at(-1), gnpa_last: Object.entries(data.GNPA).at(-1),
+  netFactorIncome_pctGdp_2025: (yr('GNPA', 2025) - yr('GDPA', 2025)) / yr('GDPA', 2025),
+  nfcEquity_over_gdp_2015_2025_mean: mean(range(2015, 2025).map(y => annualAvg('NCBEILQ027S', y) / 1e3 / yr('GDPA', y))),
+  nfcDebt_over_equityPlusDebt_2015_2025_mean: mean(range(2015, 2025).map(y => annualAvg('BCNSDODNS', y) / (annualAvg('NCBEILQ027S', y) + annualAvg('BCNSDODNS', y)))),
+  capitalOutput_2025: yr('K1NTOTL1ES000', 2025) ? yr('K1NTOTL1ES000', 2025) / 1e3 / yr('GDPA', 2025) : null,
+};
+writeFileSync('scripts/measures/data/summary.json', JSON.stringify(out, null, 2));
+console.log(JSON.stringify(out, null, 2));
