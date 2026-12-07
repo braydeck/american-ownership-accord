@@ -1,9 +1,10 @@
-// Interest-rate closure (BUILD-BRIEF piece 3; ruled 2026-12-07, second ruling). The US real rate is
-// the world real rate plus a premium that rises with net foreign liabilities over GDP above their
-// Year-0 level (debt-elastic premium, Schmitt-Grohe and Uribe 2003). The average rate on debt held
-// by the public is that real rate plus inflation, clamped as in the engine; owners require it plus
-// the equity premium. No separate debt term: deficits reach the rate through borrowing from abroad
-// and so net foreign liabilities. The engine's Treasury-tranche credit is not applied. All debt
+// Interest-rate closure (BUILD-BRIEF piece 3; ruled 2026-12-07). The US real rate is the world real
+// rate plus a premium that rises with net foreign liabilities over GDP above their Year-0 level
+// (debt-elastic premium, Schmitt-Grohe and Uribe 2003); owners require it plus the equity premium.
+// The average rate on debt held by the public is the US real rate less the change in the Treasury
+// convenience yield from Year 0, plus inflation, clamped as in the engine. The convenience yield
+// falls as federal debt over GDP rises (Krishnamurthy and Vissing-Jorgensen; inputs.js), the debt
+// effect that is not crowding out. The engine's Treasury-tranche credit is not applied. All debt
 // reprices each year.
 import * as I from '@/lib/macro/inputs';
 import { cboEcon } from '@/lib/cbo-baseline';
@@ -28,12 +29,20 @@ export function worldRealRate(p, yr) {
   return typeof p.macroWorldRate === 'number' ? p.macroWorldRate : I.WORLD_REAL_RATE;
 }
 
-// nflGap: net foreign liabilities over GDP less the Year-0 ratio.
-export function closureRate(p, yr, nflGap) {
+// Convenience yield relative to Year 0: B ln(d / d0), with d federal debt held by the public over GDP.
+export function convenienceYield(debtGdp, debtGdp0) {
+  return I.CONVENIENCE_YIELD_SEMI_ELASTICITY * Math.log(Math.max(0.01, debtGdp) / debtGdp0);
+}
+
+// nflGap: net foreign liabilities over GDP less the Year-0 ratio. debtGdp, debtGdp0: federal debt
+// over GDP at the start of the year and at Year 0. Returns the Treasury rate (nominal, real) and the
+// US real rate owners discount at (usReal).
+export function closureRate(p, yr, nflGap, debtGdp, debtGdp0) {
   const slope = (p.macroNflPremiumBp ?? I.NFL_PREMIUM_BP.central) / 1e4 * 100; // per unit of GDP
   const world = worldRealRate(p, yr), premium = slope * nflGap;
-  const unclamped = world + premium + p.inflationRate;
+  const cy = convenienceYield(debtGdp, debtGdp0);
+  const unclamped = world + premium - cy + p.inflationRate;
   const nominal = Math.min(RATE_CEILING, Math.max(RATE_FLOOR, unclamped));
-  return { nominal, real: nominal - p.inflationRate,
-    terms: { worldReal: world, nflPremium: premium, inflation: p.inflationRate, clamp: nominal - unclamped } };
+  return { nominal, real: nominal - p.inflationRate, usReal: world + premium,
+    terms: { worldReal: world, nflPremium: premium, convenienceYield: -cy, inflation: p.inflationRate, clamp: nominal - unclamped } };
 }

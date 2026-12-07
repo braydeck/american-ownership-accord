@@ -87,17 +87,20 @@ const holdings = YEARS.map(y => { const r = row(on, y); return { year: y, treasu
   privateUnits: r.privateUnitEquity, totalEquityValue: r.macro.equityValue, pctGdp: { tranche: r1(r.treasuryEquity / r.nominalGdp * 100), citizen: r1(r.citizenEquity / r.nominalGdp * 100), worker: r1(r.workerEquity / r.nominalGdp * 100) },
   coreOff: { treasuryTranche: row(off, y).treasuryEquity, citizenUnits: row(off, y).citizenEquity, workerTrust: row(off, y).workerEquity } }; });
 
-// Cases: equity premium 1 point either side of the implied value (ruled 2026-12-07), the premium
-// slope on net foreign liabilities (NFL_PREMIUM_BP, [U]) and the CBO-based world rate.
+// Cases: equity premium 1 point either side of the implied value (ruled 2026-12-07); the premium
+// slope on net foreign liabilities at its calibrated low case (1 bp per point of debt, Years 1-75) and
+// at zero (the Years 1-35 maximum); the CBO-based world rate as a stress case only.
 const run = extra => F.runFiscalSimulation({ ...P, macroCoreOn: true, ...extra }, 75);
 const cases = {
   central: on,
   erpLow: run({ macroErp: ERP - SPREAD }), erpHigh: run({ macroErp: ERP + SPREAD }),
-  slopeLow: run({ macroNflPremiumBp: I.NFL_PREMIUM_BP.low }), slopeHigh: run({ macroNflPremiumBp: I.NFL_PREMIUM_BP.high }),
-  worldRateCbo: run({ macroWorldRate: 'cbo' }),
+  slope1bp: run({ macroNflPremiumBp: I.NFL_PREMIUM_BP.low }), slopeZero: run({ macroNflPremiumBp: I.NFL_PREMIUM_BP.convenienceOnly }),
+  stressWorldRateCbo: run({ macroWorldRate: 'cbo' }),
 };
-const caseLabel = { central: `implied premium ${r2(ERP * 100)}%, slope 1 bp, world rate 1%`, erpLow: `premium ${r2((ERP - SPREAD) * 100)}%`, erpHigh: `premium ${r2((ERP + SPREAD) * 100)}%`,
-  slopeLow: `slope ${I.NFL_PREMIUM_BP.low} bp`, slopeHigh: `slope ${I.NFL_PREMIUM_BP.high} bp`, worldRateCbo: 'world rate = CBO average rate less CBO inflation' };
+const caseLabel = { central: `implied premium ${r2(ERP * 100)}%, slope ${I.NFL_PREMIUM_BP.central} bp (max reachable, Years 1-75), world rate 1%`,
+  erpLow: `premium ${r2((ERP - SPREAD) * 100)}%`, erpHigh: `premium ${r2((ERP + SPREAD) * 100)}%`,
+  slope1bp: `slope ${I.NFL_PREMIUM_BP.low} bp (1 bp per point of debt, Years 1-75)`, slopeZero: 'slope 0 (convenience yield only; Years 1-35 maximum)',
+  stressWorldRateCbo: 'stress: world rate = CBO average rate less CBO inflation' };
 const caseTable = res => YEARS.map(y => { const r = row(res, y); return { year: y,
   accord: { debtToGdp: r.debtToGdp, realNationalIncomePerCap: r.macro.realNationalIncomePerCap, ratePct: r.effectiveRate },
   currentLaw: { debtToGdp: r.clDebtToGdp, realNationalIncomePerCap: r.macro.clRealNationalIncomePerCap, ratePct: r.clEffectiveRate } }; });
@@ -111,12 +114,16 @@ const clampYears = res => Object.fromEntries([['accord', 'rate', 'effectiveRate'
 const rateClamps = Object.fromEntries(Object.entries(cases).map(([k, res]) => [k, clampYears(res)]));
 
 // Net foreign liabilities / GDP (start of year, on last year's GDP) and the premium, both paths.
-const foreignPosition = [1, 5, 10, 20, 30, 35, 50, 75].map(y => { const m = row(on, y).macro; return { year: y,
-  accord: { nflPctGdp: m.netForeignLiabilitiesPctGdpStart, premiumBp: r1(m.rate.nflPremium * 100), borrowingPctGdp: m.saving.accord.borrowingFromAbroadPctGdp },
-  currentLaw: { nflPctGdp: m.clNetForeignLiabilitiesPctGdpStart, premiumBp: r1(m.clRate.nflPremium * 100), borrowingPctGdp: m.saving.currentLaw.borrowingFromAbroadPctGdp } }; });
+// Convenience yield (change from Year 0, bp; positive lowers the Treasury rate) with debt/GDP at the
+// start of the year.
+const foreignPositionOf = res => [1, 5, 10, 20, 30, 35, 50, 75].map(y => { const m = row(res, y).macro; return { year: y,
+  accord: { nflPctGdp: m.netForeignLiabilitiesPctGdpStart, premiumBp: r1(m.rate.nflPremium * 100), convenienceYieldBp: r1(m.convenienceYieldPct * 100), debtGdpStartPct: r1(m.levels.debtGdpStart * 100), borrowingPctGdp: m.saving.accord.borrowingFromAbroadPctGdp },
+  currentLaw: { nflPctGdp: m.clNetForeignLiabilitiesPctGdpStart, premiumBp: r1(m.clRate.nflPremium * 100), convenienceYieldBp: r1(m.clConvenienceYieldPct * 100), debtGdpStartPct: r1(m.levels.clDebtGdpStart * 100), borrowingPctGdp: m.saving.currentLaw.borrowingFromAbroadPctGdp } }; });
+const foreignPosition = Object.fromEntries(['central', 'slope1bp', 'slopeZero'].map(k => [k, foreignPositionOf(cases[k])]));
 
 // Debt dynamics by year: primary balance, average rate on debt, nominal GDP growth.
-const debtDynamics = [1, 2, 3, 5, 10, 15, 20, 25, 30, 35].map(y => { const r = row(on, y); return { year: y, accordDebt: r.debtToGdp, ...r.macro.debtDynamics, currentLawDebt: r.clDebtToGdp }; });
+const debtDynamicsOf = res => [1, 2, 3, 5, 10, 15, 20, 25, 30, 35].map(y => { const r = row(res, y); return { year: y, accordDebt: r.debtToGdp, ...r.macro.debtDynamics, currentLawDebt: r.clDebtToGdp }; });
+const debtDynamics = Object.fromEntries(['central', 'slope1bp', 'slopeZero'].map(k => [k, debtDynamicsOf(cases[k])]));
 
 // Diagnostic (i): real national income per person (Year-0 dollars), Year-0 population and their
 // descendants vs added residents. Labor income is (1 - alpha) of output, split by effective labor;
@@ -132,7 +139,7 @@ const perPerson = res => YEARS.map(y => {
       year0PopAndDescendants: { boundA: Math.round((laborNative + rest) / L.nativePop), boundB: Math.round(laborNative / L.nativePop + rest / L.pop) },
       addedResidentsPerPerson: { boundA: arrivals > 0 ? Math.round(laborArr / arrivals) : null, boundB: arrivals > 0 ? Math.round(laborArr / arrivals + rest / L.pop) : null } } };
 });
-const perPersonDiag = Object.fromEntries(['central', 'erpLow', 'erpHigh'].map(k => [k, perPerson(cases[k])]));
+const perPersonDiag = Object.fromEntries(['central', 'erpLow', 'erpHigh', 'slope1bp', 'slopeZero'].map(k => [k, perPerson(cases[k])]));
 
 // Diagnostic (ii): log-point decomposition (x100) of the Accord-vs-current-law gap in real national
 // income per person. ln(NI/pop) = ln A + alpha ln(K/(L h)) + ln(L/pop) + ln h + ln(channels)
@@ -152,7 +159,7 @@ const decompose = res => [1, 10, 35].map(y => {
   const total = lp(Math.log(L.realNationalIncome / L.pop) - Math.log(L.clRealNationalIncome / L.nativePop));
   return { year: y, totalLogPts: total, ...parts, residual: r2(total - Object.values(parts).reduce((t, v) => t + v, 0)) };
 });
-const gapDecomposition = Object.fromEntries(['central', 'erpLow', 'erpHigh'].map(k => [k, decompose(cases[k])]));
+const gapDecomposition = Object.fromEntries(['central', 'erpLow', 'erpHigh', 'slope1bp', 'slopeZero'].map(k => [k, decompose(cases[k])]));
 
 // Validation only. (a) Saving-investment slope on each path: OLS of domestic net investment / GDP on
 // domestic (private plus federal) net saving / GDP, in levels and in yearly changes, Years 1-75,
@@ -167,18 +174,25 @@ const siSlope = (res, path) => {
   const Iv = res.rows.map(r => r.macro.saving[path].domesticInvestmentPctGdp);
   return { levels: ols(S, Iv), yearlyChanges: ols(diff(S), diff(Iv)) };
 };
-const rateOnDebt = (res, n) => { const rs = res.rows.slice(0, n); const o = ols(rs.map(r => r.clDebtToGdp), rs.map(r => r.macro.clRate.nominal)); return { bpPerPointOfDebt: r2(o.slope * 100), correlation: o.correlation, years: n }; };
+// Rate per point of debt, split into its terms (each term's OLS slope on the same debt series).
+const slopeRaw = (xs, ys) => { const n = xs.length, mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n;
+  return xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0) / xs.reduce((a, x) => a + (x - mx) ** 2, 0); };
+const rateOnDebt = (res, n) => { const L = res.rows.slice(0, n).map(r => r.macro.levels), d = L.map(l => l.clDebtGdpEnd), b = v => r3(v * 100);
+  return { years: n, bpPerPointOfDebt: b(slopeRaw(d, L.map(l => l.clRate))), nflPremium: b(slopeRaw(d, L.map(l => l.clRateTerms.nflPremium))),
+    convenienceYield: b(slopeRaw(d, L.map(l => l.clRateTerms.convenienceYield))), clamp: b(slopeRaw(d, L.map(l => l.clRateTerms.clamp))) }; };
 const validation = {
-  savingInvestment: { usTarget_changes_1990_2024: I.SAVING_INVESTMENT_SLOPE_US, currentLaw: siSlope(on, 'currentLaw'), accord: siSlope(on, 'accord') },
-  treasuryRatePerPointOfDebt_currentLaw: { published: '2-3 bp (Laubach 2009; Neveu and Schafer 2024)', years1_35: rateOnDebt(on, 35), years1_75: rateOnDebt(on, 75),
-    slopeHigh_years1_75: rateOnDebt(cases.slopeHigh, 75), slopeLow_years1_75: rateOnDebt(cases.slopeLow, 75) },
+  savingInvestment: { usTarget_changes_1990_2024: I.SAVING_INVESTMENT_SLOPE_US,
+    ...Object.fromEntries(['central', 'slope1bp', 'slopeZero'].map(k => [k, { currentLaw: siSlope(cases[k], 'currentLaw'), accord: siSlope(cases[k], 'accord') }])) },
+  treasuryRatePerPointOfDebt_currentLaw: { published: '2 bp (Laubach 2009; Neveu and Schafer 2024)',
+    ...Object.fromEntries(['central', 'slope1bp', 'slopeZero'].map(k => [k, { y35: rateOnDebt(cases[k], 35), y75: rateOnDebt(cases[k], 75) }])) },
 };
 
 // Saving and investment flows (% of GDP).
 const saving = [1, 5, 10, 20, 30, 35].map(y => ({ year: y, ...row(on, y).macro.saving }));
 
 const M0 = on.macroState;
-const calibration = { worldRealRatePct: r2(M0.r0 * 100), nflYear0PctGdp: r2(M0.n0 * 100), nflPremiumBpPerPoint: P.macroNflPremiumBp,
+const calibration = { worldRealRatePct: r2(M0.r0 * 100), nflYear0PctGdp: r2(M0.n0 * 100), nflPremiumBpPerPoint: I.NFL_PREMIUM_BP,
+  convenienceYieldSemiElasticity: I.CONVENIENCE_YIELD_SEMI_ELASTICITY, debtGdpYear0Pct: r2(M0.d0 * 100),
   otherInvestmentNetOfOtherSavingPctGdp: r3(M0.o * 100), foreignBorrowingYear1PctGdp: I.FOREIGN_BORROWING_GDP * 100, netPrivateSavingRate: I.NET_PRIVATE_SAVING_RATE,
   impliedEquityPremiumPct: r3(ERP * 100) };
 

@@ -16,8 +16,9 @@
 //      investment (business net investment plus a residual share of GDP for other investment net of
 //      other saving, set so current law's Year-1 borrowing from abroad is FOREIGN_BORROWING_GDP) is
 //      borrowed from abroad and added to net foreign liabilities. The US real rate (interest-rate.js)
-//      is the world rate plus a premium on net foreign liabilities over GDP above the Year-0 level,
-//      measured at the start of the year on last year's GDP.
+//      is the world rate plus a premium on net foreign liabilities over GDP above the Year-0 level;
+//      the Treasury rate also carries the change in the convenience yield with federal debt over GDP.
+//      Both ratios are measured at the start of the year on last year's GDP.
 //   uc: user cost (interest-rate.js), depreciation plus the required real return over the share
 //      owners keep. The Accord removes the federal tax; the public fund and worker trust add a
 //      dilution wedge on equity-financed projects (red-team FINDINGS 3.6, credited design).
@@ -85,7 +86,7 @@ export function initMacro(p, exp) {
   const path = () => ({ K: K1, Lprev: L0, debtPrev: I.NFC_DEBT_GDP * Y0, rRealPrev: r0, sPrev: 0, nfl: n0 * Y0, yPrevNom: Y0,
     out: { K: [K0], D: [0], Dnr: [0], rReal: [r0], s: [0], V: [], EV: [], nfp: [], ni: [], nfl: [n0] } });
   // o: other domestic investment net of other saving, share of GDP (set in savingYear).
-  return { p, exp, Y0, L0, K0, K1, A0, tfp, yTarget, nfcEq0, finEq0, passEq0, erp, r0, n0,
+  return { p, exp, Y0, L0, K0, K1, A0, tfp, yTarget, nfcEq0, finEq0, passEq0, erp, r0, n0, d0: p.startingDebt / Y0,
     lnc: null, X: null, nfpOther: null, o: null, A: path(), C: path() };
 }
 
@@ -102,7 +103,7 @@ export function outputAccord(M, yr, laborPeople, hours, channels) {
 }
 
 // Investment, profits and payouts for one path in year yr. Sets capital for yr + 1.
-// q: { realGdp, priceLevel, labor (incl. hours), tauFed, sExpPath }
+// q: { realGdp, priceLevel, labor (incl. hours), tauFed, sExpPath, federalDebt (start of year) }
 export function corporateYear(M, key, yr, q) {
   const S = M[key], p = M.p;
   if (M.lnc == null) {
@@ -111,9 +112,10 @@ export function corporateYear(M, key, yr, q) {
   }
   // This year's US rate, from net foreign liabilities at the start of the year.
   const nflGap = S.nfl / S.yPrevNom - M.n0;
-  const rate = closureRate(p, yr, nflGap);
-  S.rateNow = { ...rate, nflGap };
-  const rE = rate.real + M.erp;
+  const debtGdp = q.federalDebt / S.yPrevNom;
+  const rate = closureRate(p, yr, nflGap, debtGdp, M.d0);
+  S.rateNow = { ...rate, nflGap, debtGdp };
+  const rE = rate.usReal + M.erp;
   const omega = key === 'A' ? dilutionWedge(S.sPrev, q.sExpPath, yr, rE) : 0;
   const uc = userCost(rE, q.tauFed, omega);
   const lnTarget = M.lnc + (Math.log(tfpAt(M, yr)) - Math.log(uc)) / (1 - ALPHA) + Math.log(q.labor);
@@ -180,11 +182,12 @@ export function valuesYear0(M, key, lvtFactor = 1) {
   return { equity, ev, lam: equity / ev, nfc: vN };
 }
 
-// Interest rate for a path in year yr (set in corporateYear). Records the real rate for valuation
-// and the next pass's expectations.
+// Interest rate for a path in year yr (set in corporateYear). Records the US real rate, which owners
+// discount at (plus the equity premium; capital earns no convenience yield), for valuation and the
+// next pass's expectations.
 export function rateYear(M, key, yr) {
   const S = M[key], r = S.rateNow;
-  S.rRealPrev = r.real; S.out.rReal[yr] = r.real;
+  S.rRealPrev = r.usReal; S.out.rReal[yr] = r.usReal;
   return r;
 }
 

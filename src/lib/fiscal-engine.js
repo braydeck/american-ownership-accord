@@ -226,8 +226,8 @@ const BASE_PARAMS = {
   macroCoreOn:            false,
   macroGrowthBaseline:    'cbo',  // current-law real growth the TFP path reproduces: 'cbo' (CBO_ECON) or 'engine' (baseRealGdpGrowth)
   macroErpMode:           'implied', // 'implied': premium that makes Year-0 current-law equity equal Z.1; 'damodaran': 5.1%. macroErp (number) overrides
-  macroWorldRate:         'flat',    // world real rate: 'flat' (WORLD_REAL_RATE, 1%), 'cbo' (CBO average rate less CBO inflation) or a number
-  macroNflPremiumBp:      1,         // bp of US real rate per point of net foreign liabilities / GDP above Year 0 (NFL_PREMIUM_BP, [U])
+  macroWorldRate:         'flat',    // world real rate: 'flat' (WORLD_REAL_RATE, 1%, HLW r* Canada and euro area), 'cbo' (stress case: CBO average rate less CBO inflation) or a number
+  macroNflPremiumBp:      null,      // bp of US real rate per point of net foreign liabilities / GDP above Year 0; null: NFL_PREMIUM_BP.central
   macroEquityTarget:      'avg2015_2025', // Year-0 Z.1 nonfinancial equity: 2015-2025 average or 'q3_2025'
 };
 
@@ -746,8 +746,8 @@ function runFiscalSimulation(p, horizon = 35) {
     // company value from payouts instead of nominal GDP. Ownership is measured on equity.
     let macroCl = null, macroCorp = null, macroValCl = null, macroVal = null, poolGrowth = nomGrowth;
     if (M) {
-      macroCl = corporateYear(M, 'C', yr, { realGdp: clRealGdp, priceLevel: clPriceLevel, labor: nativePop, tauFed: FEDERAL_CORP_TAX_RATE });
-      macroCorp = corporateYear(M, 'A', yr, { realGdp, priceLevel, labor: macroLaborPeople * macroHours, tauFed: 0, sExpPath: M.exp?.A?.s });
+      macroCl = corporateYear(M, 'C', yr, { realGdp: clRealGdp, priceLevel: clPriceLevel, labor: nativePop, tauFed: FEDERAL_CORP_TAX_RATE, federalDebt: clDebt });
+      macroCorp = corporateYear(M, 'A', yr, { realGdp, priceLevel, labor: macroLaborPeople * macroHours, tauFed: 0, sExpPath: M.exp?.A?.s, federalDebt: debt });
       macroValCl = valuesYear(M, 'C', yr, macroCl);
       macroVal = valuesYear(M, 'A', yr, macroCorp, lvtFactor);
       poolGrowth = macroVal.ev / prevCoreEv - 1;
@@ -1248,6 +1248,7 @@ function runFiscalSimulation(p, horizon = 35) {
           rate: { nominal: pct(macroRate.nominal), real: pct(macroRate.real), ...terms(macroRate) },
           clRate: { nominal: pct(macroClRate.nominal), real: pct(macroClRate.real), ...terms(macroClRate) },
           netForeignLiabilitiesPctGdpStart: pct(macroCorp.nfl / prevNomGdp), clNetForeignLiabilitiesPctGdpStart: pct(macroCl.nfl / M.C.yPrevNom),
+          convenienceYieldPct: pct(-macroRate.terms.convenienceYield), clConvenienceYieldPct: pct(-macroClRate.terms.convenienceYield),
           nationalIncome: +(macroNi.nationalIncome / 1e12).toFixed(3), clNationalIncome: +(macroNiCl.nationalIncome / 1e12).toFixed(3),
           realNationalIncomePerCap: Math.round(macroNi.nationalIncome / priceLevel / pop), clRealNationalIncomePerCap: Math.round(macroNiCl.nationalIncome / clPriceLevel / nativePop),
           realGdpPerCap: Math.round(realGdp / pop), clRealGdpPerCap: Math.round(clRealGdp / nativePop),
@@ -1275,6 +1276,9 @@ function runFiscalSimulation(p, horizon = 35) {
       const flows = (x, y) => ({ privateSavingPctGdp: pct(x.privateSaving / y), federalSavingPctGdp: pct(x.publicSaving / y), businessNetInvestmentPctGdp: pct(x.businessInvestment / y),
         domesticInvestmentPctGdp: pct(x.investment / y), borrowingFromAbroadPctGdp: pct(x.borrowing / y), netForeignLiabilitiesPctGdpEnd: pct(x.nflEnd / y) });
       macroRow.macro.saving = { accord: flows(sa, nominalGdp), currentLaw: flows(sv, clNomGdp) };
+      Object.assign(macroRow.macro.levels, { debtGdpEnd: debt / nominalGdp, clDebtGdpEnd: clDebt / clNomGdp,
+        rate: effectiveRate, clRate, rateTerms: macroRate.terms, clRateTerms: macroClRate.terms,
+        debtGdpStart: macroRate.debtGdp, clDebtGdpStart: macroClRate.debtGdp });
       // Debt dynamics: primary balance = interest less the change in debt (Treasury-tranche cash and
       // unit sales that retire debt included); nominal GDP growth.
       macroRow.macro.debtDynamics = {
