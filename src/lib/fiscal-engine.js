@@ -24,7 +24,7 @@ export function ssBenefitPhase(yr) {
 import { STABLE_RENT_FRAC, pollutionFeeReal } from '@/lib/rent-taxes';
 import { HOUSING_DEFAULTS, stepHousing, initialHousingState, CL_COMPLETIONS_0 } from '@/lib/housing';
 import { cboFiscalShares, CBO_REV_MIX_2026 } from '@/lib/cbo-baseline';
-import { initMacro, outputCL, outputAccord, corporateYear, valuesYear, valuesYear0, rateYear, nationalIncomeYear, recordShare } from '@/lib/macro/growth-core';
+import { initMacro, outputCL, outputAccord, corporateYear, valuesYear, valuesYear0, rateYear, savingYear, nationalIncomeYear, recordShare } from '@/lib/macro/growth-core';
 import { runWithMacroCore } from '@/lib/macro/driver';
 import { FEDERAL_CORP_TAX_RATE, GROWTH_TAX_CAPITAL_SHARE } from '@/lib/macro/inputs';
 import { HEALTH_DEFAULTS, healthExemptFor, healthFiscalYear, medicareGdp, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler } from '@/lib/health';
@@ -225,7 +225,7 @@ const BASE_PARAMS = {
   // are replaced. Off (default): the engine as before.
   macroCoreOn:            false,
   macroGrowthBaseline:    'cbo',  // current-law real growth the TFP path reproduces: 'cbo' (CBO_ECON) or 'engine' (baseRealGdpGrowth)
-  macroErpMode:           'implied', // 'implied': premium that makes Year-0 current-law equity equal Z.1; 'damodaran': 5.1%
+  macroErpMode:           'central', // 'central': 3.84% (ruled 2026-12-07); 'implied': premium that makes Year-0 current-law equity equal Z.1; 'damodaran': 5.1%. macroErp (number) overrides
   macroEquityTarget:      'avg2015_2025', // Year-0 Z.1 nonfinancial equity: 2015-2025 average or 'q3_2025'
 };
 
@@ -714,8 +714,8 @@ function runFiscalSimulation(p, horizon = 35) {
     // labor share), added residents as effective persons; the remaining channels are output levels.
     const macroLaborPeople = M ? nativePop + IMMIGRANT_OUTPUT_RATIO * (1 + immPremium) * arrivalsEffective : 0;
     const macroHours = M ? 1 + (laborLevel - 1) / LABOR_OUTPUT_SHARE : 1;
-    const macroYa = M ? outputAccord(M, yr, macroLaborPeople, macroHours,
-      growthLevelFactor(yr, p.growthCase, p.growthTaxRate > 0, true) * (1 + untyingGdpGain(yr, p))) : 0;
+    const macroChannels = M ? growthLevelFactor(yr, p.growthCase, p.growthTaxRate > 0, true) * (1 + untyingGdpGain(yr, p)) : 1;
+    const macroYa = M ? outputAccord(M, yr, macroLaborPeople, macroHours, macroChannels) : 0;
     const engineGrowthLevel = M ? 0 : growthLevelFactor(yr, p.growthCase, p.growthTaxRate > 0) * laborLevel * (1 + untyingGdpGain(yr, p));
     const accordLevel = M ? macroYa / macroYcl : engineGrowthLevel * immLevel;
     const growthLevel = M ? accordLevel / immLevel : engineGrowthLevel;
@@ -1157,8 +1157,8 @@ function runFiscalSimulation(p, horizon = 35) {
     prevDebtGdp = debtToGdp;
     const creditTarget = (p.assetRateCreditBp / 10000) * 100 * (tClaim / nominalGdp);
     creditBp += (creditTarget - creditBp) / ASSET_CREDIT_PHASE_YEARS;
-    // Macro core: the closure adds the demographic (and, if modeled, private-saving) terms.
-    const macroRate = M ? rateYear(M, 'A', yr, { debtGdp: debtToGdp, laborPeople: macroLaborPeople, creditBp }) : null;
+    // Macro core: the rate is the return on capital in place less the equity premium (no asset credit).
+    const macroRate = M ? rateYear(M, 'A', yr, { yPot: macroYa, tauFed: 0, omega: macroCorp.omega }) : null;
     const effectiveRate = M ? macroRate.nominal : Math.min(MAX_INTEREST_RATE, Math.max(0.005,
       p.baseInterestRate + p.interestReflexivity * (debtToGdp - p.reflexivityThreshold) / 100 - creditBp));
     const interest = debt * effectiveRate;
@@ -1181,6 +1181,7 @@ function runFiscalSimulation(p, horizon = 35) {
     const healthDiscretionary = hlth ? Math.max(0, discretionaryAMCF) * p.healthDiscretionaryShare : 0;
     let deficit = totalOutlays - totalRev - healthDiscretionary
       - (p.bankPostBrake ? discretionaryAMCF - healthDiscretionary : Math.min(0, discretionaryAMCF));
+    const debtStart = debt;
     debt = debt + deficit - debtReductionAMCF;
     // Debt floor (decided 2026-10-25): once debt held by the public reaches the floor, surpluses that
     // would push it lower are spent, with the use left to Congress. Kept as unallocated spending.
@@ -1218,7 +1219,7 @@ function runFiscalSimulation(p, horizon = 35) {
     const clRevDamping = CL_REV_MIX.reduce((a, m) => a + m.share * Math.max(0, 1 - (m.elasticity - 1) * clCycGap), 0);
     const clRev = clNomGdp * cbo.revenue * clRevDamping;
     const clDtG = clDebt / clNomGdp;
-    const macroClRate = M ? rateYear(M, 'C', yr, { debtGdp: clDtG, laborPeople: nativePop }) : null;
+    const macroClRate = M ? rateYear(M, 'C', yr, { yPot: macroYcl, tauFed: FEDERAL_CORP_TAX_RATE, omega: 0 }) : null;
     const clRate = M ? macroClRate.nominal : Math.min(MAX_INTEREST_RATE, Math.max(0.005,
       p.baseInterestRate + p.interestReflexivity * (clDtG - p.reflexivityThreshold) / 100));
     const clInterest = clDebt * clRate;
@@ -1227,8 +1228,8 @@ function runFiscalSimulation(p, horizon = 35) {
     let macroNi = null, macroNiCl = null, macroRow = {};
     if (M) {
       const sNow = amcfOwnershipPct + workerOwnership;
-      macroNi = nationalIncomeYear(M, 'A', yr, { nominalGdp, interest, profits: macroCorp.profits, tauFed: 0, s: sNow });
-      macroNiCl = nationalIncomeYear(M, 'C', yr, { nominalGdp: clNomGdp, interest: clInterest, profits: macroCl.profits, tauFed: FEDERAL_CORP_TAX_RATE, s: 0 });
+      macroNi = nationalIncomeYear(M, 'A', yr, { nominalGdp, interest, rate: effectiveRate, profits: macroCorp.profits, tauFed: 0, s: sNow });
+      macroNiCl = nationalIncomeYear(M, 'C', yr, { nominalGdp: clNomGdp, interest: clInterest, rate: clRate, profits: macroCl.profits, tauFed: FEDERAL_CORP_TAX_RATE, s: 0 });
       recordShare(M, yr, sNow);
       const r4 = v => +v.toFixed(4), pct = v => +(v * 100).toFixed(3);
       const terms = r => Object.fromEntries(Object.entries(r.terms).map(([k, v]) => [k, pct(v)]));
@@ -1242,15 +1243,21 @@ function runFiscalSimulation(p, horizon = 35) {
           payoutsPctGdp: pct(macroCorp.payouts / nominalGdp), clPayoutsPctGdp: pct(macroCl.payouts / clNomGdp),
           equityValue: +(macroVal.equity / 1e12).toFixed(3), clEquityValue: +(macroValCl.equity / 1e12).toFixed(3), equityValuePctGdp: pct(macroVal.equity / nominalGdp), clEquityValuePctGdp: pct(macroValCl.equity / clNomGdp),
           payoutYieldPct: pct(macroVal.yield), clPayoutYieldPct: pct(macroValCl.yield), equityShareOfEv: r4(macroVal.lam), equityPremiumPct: pct(M.erp),
-          rate: { nominal: pct(macroRate.nominal), real: pct(macroRate.real), laborGrowth: pct(macroRate.laborGrowth), ...terms(macroRate) },
-          clRate: { nominal: pct(macroClRate.nominal), real: pct(macroClRate.real), laborGrowth: pct(macroClRate.laborGrowth), ...terms(macroClRate) },
+          rate: { nominal: pct(macroRate.nominal), real: pct(macroRate.real), mpk: pct(macroRate.mpk), ...terms(macroRate) },
+          clRate: { nominal: pct(macroClRate.nominal), real: pct(macroClRate.real), mpk: pct(macroClRate.mpk), ...terms(macroClRate) },
           nationalIncome: +(macroNi.nationalIncome / 1e12).toFixed(3), clNationalIncome: +(macroNiCl.nationalIncome / 1e12).toFixed(3),
           realNationalIncomePerCap: Math.round(macroNi.nationalIncome / priceLevel / pop), clRealNationalIncomePerCap: Math.round(macroNiCl.nationalIncome / clPriceLevel / nativePop),
           realGdpPerCap: Math.round(realGdp / pop), clRealGdpPerCap: Math.round(clRealGdp / nativePop),
-          netIncomeAbroadPctGdp: { other: pct(macroNi.parts.other / nominalGdp), interest: pct(macroNi.parts.interest / nominalGdp), equity: pct(macroNi.parts.equity / nominalGdp) },
-          clNetIncomeAbroadPctGdp: { other: pct(macroNiCl.parts.other / clNomGdp), interest: pct(macroNiCl.parts.interest / clNomGdp), equity: pct(macroNiCl.parts.equity / clNomGdp) },
+          netIncomeAbroadPctGdp: { other: pct(macroNi.parts.other / nominalGdp), interest: pct(macroNi.parts.interest / nominalGdp), equity: pct(macroNi.parts.equity / nominalGdp), extraDebt: pct(macroNi.parts.extraDebt / nominalGdp) },
+          clNetIncomeAbroadPctGdp: { other: pct(macroNiCl.parts.other / clNomGdp), interest: pct(macroNiCl.parts.interest / clNomGdp), equity: pct(macroNiCl.parts.equity / clNomGdp), extraDebt: pct(macroNiCl.parts.extraDebt / clNomGdp) },
+          extraForeignDebtPctGdp: pct(macroCorp.extraForeignDebt / nominalGdp), clExtraForeignDebtPctGdp: pct(macroCl.extraForeignDebt / clNomGdp),
           foreignEquityShare: r4(macroCorp.f), clForeignEquityShare: r4(macroCl.f),
           clRealGdpGrowthPct: pct(trendGrowth),
+          foreignFinancingPctGdp: pct(macroCorp.foreignFinancing / nominalGdp), clForeignFinancingPctGdp: pct(macroCl.foreignFinancing / clNomGdp),
+          // Unrounded levels for the per-person and gap diagnostics (real, Year-0 dollars; persons).
+          levels: { yPot: macroYa, clYPot: macroYcl, realGdp, clRealGdp, capital: macroCorp.K, clCapital: macroCl.K,
+            laborPeople: macroLaborPeople, hours: macroHours, channels: macroChannels, pop, nativePop,
+            realNationalIncome: macroNi.nationalIncome / priceLevel, clRealNationalIncome: macroNiCl.nationalIncome / clPriceLevel },
         },
       };
     }
@@ -1258,6 +1265,15 @@ function runFiscalSimulation(p, horizon = 35) {
     const clStabilizer = clTrendNom * CL_STABILIZER_ELASTICITY * clCycGap;
     const clDeficit = clTrendNom * cbo.noninterest + clStabilizer + clInterest - clRev;
     clDebt += clDeficit;
+    // Macro core: this year's domestic saving finances next year's investment. Federal saving is
+    // minus the change in debt; net unit-sale proceeds are an asset sale, not saving.
+    if (M) {
+      const sv = savingYear(M, 'C', yr, { nominalGdp: clNomGdp, nationalIncome: macroNiCl.nationalIncome, publicSaving: -clDeficit });
+      const sa = savingYear(M, 'A', yr, { nominalGdp, nationalIncome: macroNi.nationalIncome, publicSaving: -(debt - debtStart) - unitSaleProceeds });
+      const pct = v => +(v * 100).toFixed(3);
+      macroRow.macro.saving = { privatePctGdp: pct(sa.privateSaving), federalPctGdp: pct(sa.publicSaving), availablePctGdp: pct(sa.sDom),
+        clPrivatePctGdp: pct(sv.privateSaving), clFederalPctGdp: pct(sv.publicSaving), clAvailablePctGdp: pct(sv.sDom) };
+    }
 
     prevCycGap = cycGap;
     prevNomGdp = nominalGdp;
