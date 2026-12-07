@@ -79,7 +79,7 @@ const holdings = YEARS.map(y => { const r = row(on, y); return { year: y, treasu
   coreOff: { treasuryTranche: row(off, y).treasuryEquity, citizenUnits: row(off, y).citizenEquity, workerTrust: row(off, y).workerEquity } }; });
 
 // Cases (sixth ruling): central = world rate B ('cbo'), s = 2 bp, Damodaran premium 4.01%, q +10%
-// at enactment (permanent). Debt effect 1 and 3 bp, premium 1 point either side and world rate A
+// at enactment, reverting toward the pre-enactment level. Debt effect 1 and 3 bp, premium 1 point either side and world rate A
 // re-calibrate the deficit offsets on their own current law; the q cases leave current law as it is.
 const run = extra => F.runFiscalSimulation({ ...P, macroCoreOn: true, ...extra }, 75);
 const ERP = I.EQUITY_PREMIUM_DAMODARAN_2025_10, SPREAD = I.EQUITY_PREMIUM_CASE_SPREAD;
@@ -93,7 +93,7 @@ for (const [k, extra] of Object.entries(CASE_DEFS)) if (k !== 'B') {
   offsets[k] = { crowding: c.crowding, savingCoef: c.savingCoef };
 }
 const caseParams = Object.fromEntries(Object.entries(CASE_DEFS).map(([k, extra]) => [k, { ...extra, macroDeficitCrowding: offsets[k].crowding, macroPrivateSavingOffset: offsets[k].savingCoef }]));
-Object.assign(caseParams, { B_q065: { macroQRepeal: I.Q_REPEAL.low }, B_q15: { macroQRepeal: I.Q_REPEAL.high }, B_qDecay: { macroQRepealPath: 'decay' } });
+Object.assign(caseParams, { B_q065: { macroQRepeal: I.Q_REPEAL.low }, B_q15: { macroQRepeal: I.Q_REPEAL.high }, B_qPermanent: { macroQRepealPath: 'permanent' } });
 const cases = Object.fromEntries(Object.entries(caseParams).map(([k, extra]) => [k, k === 'B' ? on : run(extra)]));
 const WORLD = { B: 'cbo', A: 'flat' };
 const caseTable = res => YEARS.map(y => { const r = row(res, y); return { year: y,
@@ -231,7 +231,7 @@ const calibration = { worldRealRateYear1Pct: { B: r3(cases.B.rows[0].macro.rate.
 // Tobin's q, equity value and payout yield by year.
 const qPath = [1, 2, 5, 10, 20, 30, 35, 50].map(y => { const m = row(on, y).macro; return { year: y, accord: { q: m.tobinQ, equityPctGdp: m.equityValuePctGdp, payoutYieldPct: m.payoutYieldPct },
   currentLaw: { q: m.clTobinQ, equityPctGdp: m.clEquityValuePctGdp, payoutYieldPct: m.clPayoutYieldPct } }; });
-const valuesAtEnactment = ['B', 'B_q065', 'B_q15', 'B_qDecay'].map(k => atEnactment(cases[k], k));
+const valuesAtEnactment = ['B', 'B_q065', 'B_q15', 'B_qPermanent'].map(k => atEnactment(cases[k], k));
 
 const out = { generated: new Date().toISOString().slice(0, 10), convergence: on.macro, horizonInvariant, headline, rateTerms: rateTermsByCase, currentLaw: { debtVsCbo: cboDebt, growth: clGrowth },
   capitalOutput: capitalOutputByCase, capitalOutputSource: { bea2024: r3(I.CAPITAL_OUTPUT_2024), ...I.CAPITAL_OUTPUT_HISTORY }, valuesAtEnactment, qPath, holdings,

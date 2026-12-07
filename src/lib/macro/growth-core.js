@@ -177,7 +177,7 @@ export function valuesYear(M, key, yr, c, lvtFactor = 1) {
   const S = M[key], p = M.p, theta = p.macroQReversion ?? I.Q_REVERSION_SPEED;
   const x = qDriver(c.mpk, c.rE);
   S.beta = (1 - theta) * S.beta + Math.log(x / S.xPrev); S.xPrev = x;
-  if ((p.macroQRepealPath ?? 'permanent') === 'decay') S.b *= 1 - theta;
+  if ((p.macroQRepealPath ?? 'decay') === 'decay') S.b *= 1 - theta;
   const rc = M.rc0 * c.Knext / M.K1 * c.priceLevel;
   const q = M.q0 * Math.exp(S.beta + S.b), qNr = M.q0 * Math.exp(S.beta);
   const vN = Math.max(0.01 * rc, q * rc - c.nfcDebt), vNr = Math.max(0.01 * rc, qNr * rc - c.nfcDebt);

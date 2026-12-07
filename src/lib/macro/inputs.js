@@ -91,6 +91,7 @@ export const NFC_TOBIN_Q_2015_2025 = 2.214;
 // investment closes at that speed [U].
 export const Q_REVERSION_SPEED = CAPITAL_ADJUSTMENT_SPEED;
 // Corporate tax repeal raises q at enactment: 10%, cases 6.5% and 15% (ruled 4.9) [S, as ruled].
+// The increase reverts toward the pre-enactment level at Q_REVERSION_SPEED (valuation.js).
 // Pass-throughs pay no corporate tax and get no increase.
 export const Q_REPEAL = { central: 0.10, low: 0.065, high: 0.15 };
 

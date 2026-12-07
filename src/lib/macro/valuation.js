@@ -8,9 +8,14 @@
 //   beta_t = (1 - theta) beta_{t-1} + ln(x_t / x_{t-1}),  beta_0 = 0
 //   x_t = (1 - state tax) x MPK_t / (required return_t + depreciation)   (Hayashi 1982 steady state,
 //         federal tax excluded; the repeal enters through b)
-//   b: ln(1 + repeal increase) on the Accord path from enactment, 0 on current law. It is permanent
-//      (q reverts toward the Accord's own Year-0 level, after the increase; macroQRepealPath
-//      'permanent', default) or decays with beta ('decay', q reverts toward the pre-enactment level).
+//   b: ln(1 + repeal increase) on the Accord path at enactment, 0 on current law. Default
+//      (macroQRepealPath 'decay', theory-session call 2026-12-07, Claude's interpretation): b decays
+//      at theta like beta, so the increase is one more part of q's deviation and q reverts toward
+//      the pre-enactment level, with no repeal term in the long run; the gain passes into a larger
+//      capital stock (with adjustment costs, long-run q is set by adjustment costs, not the tax).
+//      The driver x also falls as that capital raises MPK's denominator, so during the transition q
+//      falls through both the reversion and the driver. 'permanent': b stays, and q reverts toward
+//      the Accord's post-enactment level.
 // Payouts (sources-and-uses identity, growth-core.js corporateYear) are the cash the public fund and
 // trusts receive; the payout yield is payouts over nonfinancial equity. Values are end-of-year.
 import * as I from '@/lib/macro/inputs';

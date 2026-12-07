@@ -228,7 +228,7 @@ const BASE_PARAMS = {
   macroErp:               null,      // equity premium in the user cost; null: Damodaran's implied US premium, 1 October 2025 (4.01%)
   macroWorldRate:         'cbo',     // world real rate: 'cbo' (case B, central: CBO's average real rate net of the debt effect) or 'flat' (case A, low-rate case: 1.07%, HLW r* Canada and euro area) or a number
   macroQRepeal:           null,      // increase in Tobin's q at enactment from corporate tax repeal; null: Q_REPEAL.central (10%)
-  macroQRepealPath:       'permanent', // 'permanent': q reverts toward the Accord's Year-0 level after the increase; 'decay': the increase decays with q's other deviations
+  macroQRepealPath:       'decay',   // 'decay': the increase is part of q's deviation and reverts toward the pre-enactment level; 'permanent': q reverts toward the Accord's post-enactment level
   macroDeficitCrowding:   null,      // direct crowding of the capital target per dollar of cumulated added borrowing; null: DEFICIT_CROWDING
   macroDebtRateBp:        null,      // bp of Treasury rate per point of debt/GDP above Year 0; null: DEBT_RATE_BP.central (2)
   macroEquityTarget:      'avg2015_2025', // Year-0 Z.1 nonfinancial equity: 2015-2025 average or 'q3_2025'
