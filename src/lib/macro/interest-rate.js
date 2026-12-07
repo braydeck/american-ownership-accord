@@ -1,13 +1,12 @@
-// Interest-rate closure (BUILD-BRIEF piece 3; ruled 2026-12-07). The US real rate is the world real
-// rate plus a premium that rises with net foreign liabilities over GDP above their Year-0 level
-// (debt-elastic premium, Schmitt-Grohe and Uribe 2003); owners require it plus the equity premium.
-// The average rate on debt held by the public is the US real rate less the change in the Treasury
-// convenience yield from Year 0, plus inflation, clamped as in the engine. The convenience yield
-// falls as federal debt over GDP rises (Krishnamurthy and Vissing-Jorgensen; inputs.js), the debt
-// effect that is not crowding out. The engine's Treasury-tranche credit is not applied. All debt
-// reprices each year.
+// Interest-rate closure (BUILD-BRIEF piece 3; ruled 2026-12-07, fourth ruling). The average nominal
+// rate on debt held by the public is the world real rate plus s x (federal debt held by the public
+// over GDP less its Year-0 level) plus inflation, clamped as in the engine. s is the published
+// reduced-form debt effect (DEBT_RATE_BP), which already contains crowding out and the convenience
+// yield; foreign borrowing is reported but does not feed back into the rate. Owners require the
+// Treasury real rate plus the equity premium. The engine's Treasury-tranche credit is not applied.
+// All debt reprices each year.
 import * as I from '@/lib/macro/inputs';
-import { cboEcon } from '@/lib/cbo-baseline';
+import { cboEcon, CBO_DEBT_PUBLIC } from '@/lib/cbo-baseline';
 
 export const RATE_FLOOR = 0.005, RATE_CEILING = 0.10; // the engine's clamps (MAX_INTEREST_RATE)
 const DELTA = I.DEPRECIATION_RATE, PSI_N = I.NFC_CAPITAL_SHARE, PSI_GT = I.GROWTH_TAX_CAPITAL_SHARE, PHI_E = I.EQUITY_FINANCED_SHARE;
@@ -23,26 +22,38 @@ export function userCost(rE, tauFed, omega) {
   return 1 / (PSI_N / corp + (PSI_GT - PSI_N) / pass + (1 - PSI_GT) / other);
 }
 
-// World real rate in engine year yr: flat (default) or CBO's average rate less CBO inflation ('cbo').
+// s in rate units per unit of debt/GDP.
+export const debtRateSlope = p => (p.macroDebtRateBp ?? I.DEBT_RATE_BP.central) / 1e4 * 100;
+
+// CBO debt held by the public / GDP at the end of fiscal year fy, linear between published points.
+export function cboDebtGdp(fy) {
+  const pts = Object.entries(CBO_DEBT_PUBLIC).map(([y, d]) => [+y, d / 100]).sort((a, b) => a[0] - b[0]);
+  if (fy <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) if (fy <= pts[i][0]) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    return y0 + (fy - x0) / (x1 - x0) * (y1 - y0);
+  }
+  return pts[pts.length - 1][1];
+}
+
+// World real rate in engine year yr (fiscal year 2025 + yr).
+//   'flat' (case A): WORLD_REAL_RATE.
+//   'cbo' (case B, default): CBO's average real rate on debt held by the public (nominal average rate
+//     less GDP price inflation) less s x (CBO's start-of-year debt/GDP less its FY2025 level), so a
+//     path with CBO's debt has CBO's real rate.
 export function worldRealRate(p, yr) {
-  if (p.macroWorldRate === 'cbo') { const e = cboEcon(2025 + yr); return e.rate - e.inflation; }
+  if (p.macroWorldRate === 'cbo') {
+    const fy = 2025 + yr, e = cboEcon(fy);
+    return e.rate - e.inflation - debtRateSlope(p) * (cboDebtGdp(fy - 1) - cboDebtGdp(2025));
+  }
   return typeof p.macroWorldRate === 'number' ? p.macroWorldRate : I.WORLD_REAL_RATE;
 }
 
-// Convenience yield relative to Year 0: B ln(d / d0), with d federal debt held by the public over GDP.
-export function convenienceYield(debtGdp, debtGdp0) {
-  return I.CONVENIENCE_YIELD_SEMI_ELASTICITY * Math.log(Math.max(0.01, debtGdp) / debtGdp0);
-}
-
-// nflGap: net foreign liabilities over GDP less the Year-0 ratio. debtGdp, debtGdp0: federal debt
-// over GDP at the start of the year and at Year 0. Returns the Treasury rate (nominal, real) and the
-// US real rate owners discount at (usReal).
-export function closureRate(p, yr, nflGap, debtGdp, debtGdp0) {
-  const slope = (p.macroNflPremiumBp ?? I.NFL_PREMIUM_BP.central) / 1e4 * 100; // per unit of GDP
-  const world = worldRealRate(p, yr), premium = slope * nflGap;
-  const cy = convenienceYield(debtGdp, debtGdp0);
-  const unclamped = world + premium - cy + p.inflationRate;
+// debtGdp, debtGdp0: federal debt held by the public over GDP at the start of the year and at Year 0.
+export function closureRate(p, yr, debtGdp, debtGdp0) {
+  const world = worldRealRate(p, yr), debtTerm = debtRateSlope(p) * (debtGdp - debtGdp0);
+  const unclamped = world + debtTerm + p.inflationRate;
   const nominal = Math.min(RATE_CEILING, Math.max(RATE_FLOOR, unclamped));
-  return { nominal, real: nominal - p.inflationRate, usReal: world + premium,
-    terms: { worldReal: world, nflPremium: premium, convenienceYield: -cy, inflation: p.inflationRate, clamp: nominal - unclamped } };
+  return { nominal, real: nominal - p.inflationRate,
+    terms: { worldReal: world, debtTerm, inflation: p.inflationRate, clamp: nominal - unclamped } };
 }

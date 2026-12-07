@@ -8,17 +8,17 @@
 //   L: native population (current law) or native population plus added residents weighted by the
 //      engine's arrival-output path, times the hours response from the engine's labor-supply channel.
 //   K: private nonresidential fixed capital. Net investment follows a target at the user cost of the
-//      US real rate plus the equity premium: capital moves with its target's expected growth and
+//      Treasury real rate plus the equity premium: capital moves with its target's expected growth and
 //      closes CAPITAL_ADJUSTMENT_SPEED of the gap each year (error-correction form). Target:
 //      K* = c (A / uc)^(1/(1-alpha)) L, c set so Year-0 capital is at its current-law target.
 //   Open economy: domestic saving (NET_PRIVATE_SAVING_RATE x national income plus federal saving,
 //      minus the change in debt with unit-sale proceeds excluded as asset sales) less domestic
 //      investment (business net investment plus a residual share of GDP for other investment net of
 //      other saving, set so current law's Year-1 borrowing from abroad is FOREIGN_BORROWING_GDP) is
-//      borrowed from abroad and added to net foreign liabilities. The US real rate (interest-rate.js)
-//      is the world rate plus a premium on net foreign liabilities over GDP above the Year-0 level;
-//      the Treasury rate also carries the change in the convenience yield with federal debt over GDP.
-//      Both ratios are measured at the start of the year on last year's GDP.
+//      borrowed from abroad and added to net foreign liabilities, which set net income paid abroad
+//      but not the rate. The Treasury rate (interest-rate.js) is the world real rate plus the
+//      published debt effect on federal debt over GDP, measured at the start of the year on last
+//      year's GDP.
 //   uc: user cost (interest-rate.js), depreciation plus the required real return over the share
 //      owners keep. The Accord removes the federal tax; the public fund and worker trust add a
 //      dilution wedge on equity-financed projects (red-team FINDINGS 3.6, credited design).
@@ -110,12 +110,11 @@ export function corporateYear(M, key, yr, q) {
     const uc0 = userCost(M.r0 + M.erp, I.FEDERAL_CORP_TAX_RATE, 0);
     M.lnc = Math.log(M.K0) - (Math.log(M.A0) - Math.log(uc0)) / (1 - ALPHA) - Math.log(M.L0);
   }
-  // This year's US rate, from net foreign liabilities at the start of the year.
-  const nflGap = S.nfl / S.yPrevNom - M.n0;
+  // This year's Treasury rate, from federal debt at the start of the year.
   const debtGdp = q.federalDebt / S.yPrevNom;
-  const rate = closureRate(p, yr, nflGap, debtGdp, M.d0);
-  S.rateNow = { ...rate, nflGap, debtGdp };
-  const rE = rate.usReal + M.erp;
+  const rate = closureRate(p, yr, debtGdp, M.d0);
+  S.rateNow = { ...rate, debtGdp };
+  const rE = rate.real + M.erp;
   const omega = key === 'A' ? dilutionWedge(S.sPrev, q.sExpPath, yr, rE) : 0;
   const uc = userCost(rE, q.tauFed, omega);
   const lnTarget = M.lnc + (Math.log(tfpAt(M, yr)) - Math.log(uc)) / (1 - ALPHA) + Math.log(q.labor);
@@ -134,7 +133,7 @@ export function corporateYear(M, key, yr, q) {
   if (M.X == null && key === 'C' && yr === 1) M.X = (afterTax - PSI_N * netInv + newDebt) / Ynom - I.NFC_PAYOUT_GDP;
   const payouts = afterTax - PSI_N * netInv + newDebt - M.X * Ynom;
   const payoutsNoRepeal = payouts - (I.FEDERAL_CORP_TAX_RATE - q.tauFed) * profits;
-  const res = { K: S.K, Knext, uc, omega, rE, gap, netInv, nfcDebt, newDebt, profits, afterTax, payouts, payoutsNoRepeal, nfl: S.nfl, nflGap };
+  const res = { K: S.K, Knext, uc, omega, rE, gap, netInv, nfcDebt, newDebt, profits, afterTax, payouts, payoutsNoRepeal, nfl: S.nfl };
   S.Lprev = q.labor; S.debtPrev = nfcDebt; S.Kcur = S.K; S.K = Knext; S.netInvNow = netInv;
   S.out.K[yr] = res.K; S.out.D[yr] = payouts; S.out.Dnr[yr] = payoutsNoRepeal;
   return res;
@@ -182,12 +181,11 @@ export function valuesYear0(M, key, lvtFactor = 1) {
   return { equity, ev, lam: equity / ev, nfc: vN };
 }
 
-// Interest rate for a path in year yr (set in corporateYear). Records the US real rate, which owners
-// discount at (plus the equity premium; capital earns no convenience yield), for valuation and the
-// next pass's expectations.
+// Interest rate for a path in year yr (set in corporateYear). Records the real rate, which owners
+// discount at plus the equity premium, for valuation and the next pass's expectations.
 export function rateYear(M, key, yr) {
   const S = M[key], r = S.rateNow;
-  S.rRealPrev = r.usReal; S.out.rReal[yr] = r.usReal;
+  S.rRealPrev = r.real; S.out.rReal[yr] = r.real;
   return r;
 }
 
