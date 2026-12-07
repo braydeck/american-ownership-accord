@@ -151,7 +151,7 @@ const report = {
     blockLengthMethod: 'Politis and White (2004) automatic selection with the Patton, Politis and White (2009) correction, per series (matches the Python arch package optimal_block_length to 6 decimals); joint mean block length = the largest of the four [U: combining rule]',
     jointMeanBlockLength: r2(S.BLOCK_LENGTH), indicesSha256: hashIdx(idxC), reproducibleFromSeed: reproducible, sameDrawRunTwiceIdentical: repeatIdentical },
   deterministicUnchanged: { shockFreeFinalRunMatchesDefault: same(det, detFromExp), nullDrawMatchesDefault: same(det, detNullDraw),
-    note: 'scripts/measures/check-core-on.mjs compares every row field to the 78c17ad snapshot; scripts/measures/check-switch-off.mjs covers the core off' },
+    note: 'scripts/measures/check-core-on.mjs compares every row field to the stored core-on snapshot; scripts/measures/check-switch-off.mjs covers the core off' },
   drawCheck: { series: seriesCheck, correlations: pairs },
   runs: { completed: acc.ok, failures: acc.failures, note: 'statistics below are over completed draws; a failed draw is one whose run turns non-finite' },
   mapping: {

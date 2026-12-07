@@ -633,7 +633,7 @@ function runFiscalSimulation(p, horizon = 35) {
   const smallShare = (corpEv0 * p.smallFirmEvShare + passEv0 * p.passThroughSmallShare) / ev0;
   let fundInc = ev0, fundEnt = 0;
   let valGap = 1;
-  let prevNomGdp = p.startingGdp, prevEvTotal = ev0;
+  let prevNomGdp = p.startingGdp, prevEvTotal = ev0, prevLam = macroStart?.lam ?? 1;
   let prevImmigrants = 0, prevPop = p.startingPopulation, prevWageSupplement = 0;
   // Real prebate per person relative to Year 0: grows each year with real GDP per person to the
   // year's indexing share, which rises toward prebateIndexHigh as debt nears the floor.
@@ -808,7 +808,9 @@ function runFiscalSimulation(p, horizon = 35) {
     // already weighted for the phase-in.
     const headcountIn = smallShare * (p.smallFirmHeadcountShare ?? 0);
     const trustEV = lam * totalEV * (1 - smallShare + headcountIn - 0.5 * (p.phaseInBandEvShare ?? 0));
-    const carriedWorker = workerEquity * (prevEvTotal > 0 ? totalEV / prevEvTotal : 1);
+    // The trust holds equity, so its stake moves with equity value (enterprise value x equity share);
+    // with the macro core off the equity share is 1 and this is enterprise value.
+    const carriedWorker = workerEquity * (prevEvTotal > 0 ? totalEV * lam / (prevEvTotal * prevLam) : 1);
     // The excise stops at the cap within the year it is reached, so the trust never overshoots 21%.
     const equityExcise = workerAtCap ? 0 : Math.min(trustEV * p.equityExciseRate, Math.max(0, trustEV * WORKER_EQUITY_CAP - carriedWorker));
     workerEquity = workerAtCap ? trustEV * WORKER_EQUITY_CAP : carriedWorker + equityExcise;
@@ -1303,7 +1305,7 @@ function runFiscalSimulation(p, horizon = 35) {
     prevCycGap = cycGap;
     prevNomGdp = nominalGdp;
     prevImmigrants = immigrants; prevPop = pop;
-    prevEvTotal = totalEV;
+    prevEvTotal = totalEV; prevLam = lam;
 
     const T = v => +(v / 1e12).toFixed(3);
     rows.push({

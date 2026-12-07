@@ -1,13 +1,15 @@
 // Core-on check for the macro core (src/lib/macro/). With params.macroCoreOn true and no shock draw
-// (macroShockDraw null), runFiscalSimulation(BASE_PARAMS, 75) must reproduce the deterministic core
-// as it stood at commit 78c17ad (pieces 1-3, before the shocks of piece 4). `--write` stores the
+// (macroShockDraw null), runFiscalSimulation(BASE_PARAMS, 75) must reproduce the stored deterministic
+// core. Snapshot history: commit 78c17ad (pieces 1-3); refreshed when worker-trust equity began to
+// move with equity value rather than enterprise value (Accord debt/GDP +0.000/+0.006/+0.014/+0.018
+// points at Years 1/10/30/35, current law unchanged). Any other refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.
 // Run: node scripts/measures/check-core-on.mjs [--write]
 import { createServer } from 'vite';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
-const SNAP = 'scripts/output/measures/core-on-snapshot-78c17ad.json';
+const SNAP = 'scripts/output/measures/core-on-snapshot.json';
 const server = await createServer({ root: process.cwd(), logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
 const F = await server.ssrLoadModule('/src/lib/fiscal-engine.js');
 const { rows, milestones } = F.runFiscalSimulation({ ...F.BASE_PARAMS, macroCoreOn: true }, 75);
