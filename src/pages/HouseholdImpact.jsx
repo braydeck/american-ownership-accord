@@ -305,7 +305,7 @@ const noData = (
 const INC_LAYERS = [
   { key:'base',    name:'Income before the reform',              fill:'#94a3b8', prov:null    },
   { key:'taxGain', name:'Tax and health changes, gain',          fill:'#a9cde0', prov:'TAX'   },
-  { key:'pre',     name:'Prebate + carbon dividend, less programs replaced', fill:'#307ca6', prov:'PRE' },
+  { key:'pre',     name:'Prebate, less programs replaced', fill:'#307ca6', prov:'PRE' },
   { key:'amcf',    name:'AMCF grant',                            fill:'#3b82f6', prov:'AMCF'  },
   { key:'psuD',    name:'Worker dividends',                      fill:'#a855f7', prov:'PSU_D' },
   { key:'taxCost', name:'Tax and health changes, cost',          fill:'#e3bda6', prov:'TAX'   },
@@ -804,7 +804,7 @@ const CF_BARS = [
   { key:'carb',     name:'Carbon Burden',       fill:'#fcd34d', prov:'TAX'  },
   { key:'payFix',   name:'SS Above Cap',         fill:'#d97706', prov:'TAX'  },
   { key:'assigned', name:'Business Land & Rent Taxes', fill:'#b45309', prov:'TAX' },
-  { key:'health',   name:'Health Net (wages, premiums, contribution)', fill:'#0f766e', prov:'TAX' },
+  { key:'health',   name:'Health Net (wages, premiums, taxes)', fill:'#0f766e', prov:'TAX' },
   { key:'progLost', name:'Programs Replaced',    fill:'#9a5530', prov:'PRE'  },
   { key:'pre',      name:'Prebate',             fill:'#307ca6', prov:'PRE'  },
   { key:'cdiv',     name:'Carbon Dividend',     fill:'#a9cde0', prov:'PRE'  },
@@ -927,7 +927,7 @@ function cfRows(k, y, P, fx = FISCAL_DEFAULTS) {
     rows.push({ name:'Carbon Burden',   value: pt.carb,   fill:'#fcd34d' });
     rows.push({ name:'SS Above Cap',     value: pt.payFix, fill:'#d97706' });
     rows.push({ name:'Business Land & Rent Taxes', value: pt.assigned, fill:'#b45309' });
-    rows.push({ name:'Health Net (wages, premiums, contribution)', value: pt.health, fill:'#0f766e' });
+    rows.push({ name:'Health Net (wages, premiums, taxes)', value: pt.health, fill:'#0f766e' });
   }
   if (P.has('PRE')) {
     rows.push({ name:'Programs Replaced', value: pt.progLost, fill:'#9a5530' });

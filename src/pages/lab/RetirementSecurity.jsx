@@ -328,8 +328,8 @@ export default function RetirementSecurity() {
           and those in the top quintile {signedK(results[4].retiree.net)}, without building career equity.
         </p>
         <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
-          Today's retirees receive the prebate, carbon dividend and Year-1 AMCF grant, and pay the VAT, carbon costs,
-          residential LVT and the health contribution. They keep Medicare. Social Security keeps its current-law taxability, and
+          Today's retirees receive the prebate and the Year-1 AMCF grant, and pay the VAT, the residential LVT and the
+          Accord's income tax. They keep Medicare. Social Security keeps its current-law taxability, and
           the rest of the income tax follows the Accord's schedule. Assumes a 1.6-person retiree household; income is Social
           Security plus a 4% draw on existing savings.
         </p>
@@ -471,8 +471,8 @@ export default function RetirementSecurity() {
         Accord additions, from the shared household model at the site's defaults: per-person AMCF grants (2024 dollars:
         ${amcfGrant(10).toLocaleString()} at Year 10, ${amcfGrant(20).toLocaleString()} at Year 20, ${amcfGrant(35).toLocaleString()} at
         Year 35, held at that level after) compounding at 5% real; Worker Equity Fund units, Sectoral Fund balances and worker trust
-        payouts for the worker's income bracket; and the prebate, carbon dividend, income tax change, VAT, residential LVT, carbon
-        costs, health contribution, and the converted wages and premiums saved under the Health Fund, with the added cash saved at
+        payouts for the worker's income bracket; and the prebate, income tax change, VAT, residential LVT, and the converted
+        wages and premiums saved under the Health Fund, with the added cash saved at
         income-appropriate rates. The worker starts at 22 in Year 1, so has no childhood AMCF account. Values past Year 35 hold the
         engine's Year-35 real levels. All values in 2024 dollars. BLS age-earnings profiles applied.
       </InfoBox>

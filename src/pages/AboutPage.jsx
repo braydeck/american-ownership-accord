@@ -23,6 +23,12 @@ const REC5_Y30 = REC5.rows[29];
 const REC5_PEAK_INT = Math.max(...REC5.rows.map(r => r.intToRev));
 const LOW_Y30 = runFiscalSimulation({ ...P, growthCase: 'low' }, 35).rows[29];
 const MAX_INT_SHARE = Math.max(...SIM.rows.map(r => r.intToRev));
+// Debt path: its peak through Year 30, so the text says "falls every year" only when it does.
+const DEBT_PEAK = SIM.rows.slice(0, 30).reduce((m, r, i) => r.debtToGdp > m.pct ? { pct: r.debtToGdp, year: i + 1 } : m, { pct: -Infinity, year: 0 });
+const DEBT_FALLS_EVERY_YEAR = DEBT_PEAK.year === 1;
+// Health financing: a dedicated contribution, or general revenue when the rate is 0.
+const HEALTH_CONTRIB_ON = P.healthContributionRate > 0;
+const CARBON_ON = P.carbonRate > 0;
 // The lowest rate on income: the starting rate or the minimum rate on all income, whichever is higher.
 const START_RATE = Math.max(P.incomeTaxLow, P.incomeTaxFloorRate ?? 0);
 const startRatePct = `${+(START_RATE * 100).toFixed(1)}%`;
@@ -94,7 +100,7 @@ const exact = v => `$${Math.round(v).toLocaleString()}`;
 const COVERAGE_STATS = [
   { value: `${Math.round(HEALTH_2024.lawfulUninsured / 1e6)} million`, label: 'Uninsured residents who gain coverage in Year 1' },
   { value: '$0', label: 'Premiums and deductibles, in Medicare Plus or a private plan' },
-  { value: `+${exact(MEDIAN_HEALTH_Y10)}`, label: 'A year for the median household by Year 10, net of the health contribution' },
+  { value: `+${exact(MEDIAN_HEALTH_Y10)}`, label: HEALTH_CONTRIB_ON ? 'A year for the median household by Year 10, net of the health contribution' : 'A year for the median household by Year 10, net of the taxes on the new wages' },
 ];
 
 const HERO_STATS = [
@@ -108,7 +114,7 @@ const SECTIONS = [
     title: 'Income',
     lead: `${Math.round(AHEAD_EVERY_YEAR * 100)}% of households are ahead of current law on income in every year from 1 to 30.`,
     stats: INC_POINTS.map(s => ({ label: s.label, value: pctChange(s.accord, s.cl), sub: `${exact(s.accord)}, against ${exact(s.cl)} under current law` })),
-    body: `Year 1 gains come mostly from the cash prebate: $${P.prebatePerCapita.toLocaleString()} a person, so $${(P.prebatePerCapita * 4).toLocaleString()} for a family of four, plus a $${Math.round(carbonDividendPerCapita(P.carbonRate))} carbon dividend each. By Year 30, fund dividends, worker profit-sharing and a ${startRatePct} income tax on the first $${START_BAND_K}K add to it. The top 10% pay more in every year.`,
+    body: `Year 1 gains come mostly from the cash prebate: $${P.prebatePerCapita.toLocaleString()} a person, so $${(P.prebatePerCapita * 4).toLocaleString()} for a family of four${CARBON_ON ? `, plus a $${Math.round(carbonDividendPerCapita(P.carbonRate))} carbon dividend each` : ''}. By Year 30, fund dividends, worker profit-sharing and a ${startRatePct} income tax on the first $${START_BAND_K}K add to it. The top 10% pay more in every year.`,
   },
   {
     title: 'Wealth',
@@ -133,14 +139,16 @@ const SECTIONS = [
     lead: `Every lawful resident under 65 is covered from birth or arrival, with no premium and no deductible. ${Math.round(HEALTH_2024.lawfulUninsured / 1e6)} million uninsured residents gain coverage in Year 1.`,
     stats: [
       { label: 'National health spending at Year 30', value: `${(NHE_Y30.accord * 100).toFixed(1)}% of GDP`, sub: `Current law: ${(NHE_Y30.currentLaw * 100).toFixed(1)}%` },
-      { label: 'Health gain for the median household, Year 10', value: exact(MEDIAN_HEALTH_Y10), sub: 'New wages, premiums and copays saved, less the health contribution' },
+      { label: 'Health gain for the median household, Year 10', value: exact(MEDIAN_HEALTH_Y10), sub: HEALTH_CONTRIB_ON ? 'New wages, premiums and copays saved, less the health contribution' : 'New wages and premiums and copays saved, less the taxes on the new wages' },
       { label: 'Healthcare Reserve funding at Year 10', value: billions(HEALTH_RESERVE_Y10), sub: 'A year from fund dividends, paid into the Health Fund' },
     ],
-    body: `Employers turn their premium payments into wages over two years. ${HEALTH_RATE_ARTICLE === 'an' ? 'An' : 'A'} ${HEALTH_RATE} health contribution on income above $${P.healthContribExempt.toLocaleString()} per tax filer replaces premiums and deductibles. Hospitals are paid ${HOSPITAL_RATE}% of Medicare rates for patients under 65${HELD_HARMLESS ? `, with ${HELD_HARMLESS} held harmless` : ''}, and health spending grows more slowly than under current law. Medical residency slots double, from 35,000 to 70,000 a year.`,
+    body: `Employers turn their premium payments into wages over two years. ${HEALTH_CONTRIB_ON ? `${HEALTH_RATE_ARTICLE === 'an' ? 'An' : 'A'} ${HEALTH_RATE} health contribution on income above $${P.healthContribExempt.toLocaleString()} per tax filer replaces premiums and deductibles.` : 'Federal revenue pays for the Health Fund in place of premiums and deductibles, with no separate health contribution.'} Hospitals are paid ${HOSPITAL_RATE}% of Medicare rates for patients under 65${HELD_HARMLESS ? `, with ${HELD_HARMLESS} held harmless` : ''}, and health spending grows more slowly than under current law. Medical residency slots double, from 35,000 to 70,000 a year.`,
   },
   {
     title: 'The federal budget',
-    lead: `Federal debt falls every year, from ${pct0(Y1.debtToGdp)} of GDP in Year 1 to ${pct0(Y30.debtToGdp)} at Year 30. Under current law it rises to ${pct0(Y30.clDebtToGdp)}.`,
+    lead: DEBT_FALLS_EVERY_YEAR
+      ? `Federal debt falls every year, from ${pct0(Y1.debtToGdp)} of GDP in Year 1 to ${pct0(Y30.debtToGdp)} at Year 30. Under current law it rises to ${pct0(Y30.clDebtToGdp)}.`
+      : `Federal debt is ${pct0(Y1.debtToGdp)} of GDP in Year 1, peaks at ${pct0(DEBT_PEAK.pct)} in Year ${DEBT_PEAK.year} and falls to ${pct0(Y30.debtToGdp)} at Year 30. Under current law it rises to ${pct0(Y30.clDebtToGdp)}.`,
     stats: [
       { label: 'Federal debt at Year 30 after a 2008-scale recession in Year 5', value: pct0(REC5_Y30.debtToGdp), sub: `Current law: ${pct0(REC5_Y30.clDebtToGdp)}` },
       { label: 'Federal debt at Year 30 with slower growth', value: pct0(LOW_Y30.debtToGdp), sub: `Current law: ${pct0(LOW_Y30.clDebtToGdp)}` },
@@ -193,7 +201,7 @@ const PILLARS = [
     points: [
       <>The <B>corporate income tax is repealed</B></>,
       <>Income tax is <B>{startRatePct} up to ${START_BAND_K}K</B>, rising smoothly to <B>{pct(P.incomeTaxHigh)} at ${Math.round(P.incomeTaxRiseEnd / 1000)}K</B>, with no deductions</>,
-      <>A <B>{pct(P.vatRate)} VAT</B>, a <B>{pct(P.lvtRate)} land value tax</B> and a <B>${P.carbonRate}/ton carbon tax</B></>,
+      <>A <B>{pct(P.vatRate)} VAT</B>, a <B>{pct(P.lvtRate)} land value tax</B> and {CARBON_ON ? <>a <B>${P.carbonRate}/ton carbon tax</B></> : <>a <B>fee on industrial air pollution</B></>}</>,
     ],
   },
   {
@@ -201,7 +209,7 @@ const PILLARS = [
     title: 'A cash floor replaces means-tested aid',
     points: [
       <><B>${P.prebatePerCapita.toLocaleString()} a person a year</B> in cash, rising with prices and income growth</>,
-      <>Plus a <B>${Math.round(carbonDividendPerCapita(P.carbonRate))} carbon dividend</B></>,
+      ...(CARBON_ON ? [<>Plus a <B>${Math.round(carbonDividendPerCapita(P.carbonRate))} carbon dividend</B></>] : []),
       <>Replaces <B>SNAP, the EITC, the child tax credit, TANF and WIC</B>, and their phase-outs</>,
     ],
   },
@@ -228,13 +236,15 @@ const PILLARS = [
     title: 'Everyone is covered, with no premiums',
     points: [
       <>Every lawful resident under 65 is <B>covered automatically</B>, in Medicare Plus or a private plan</>,
-      <>Employer premiums become <B>wages</B>, and {HEALTH_RATE_ARTICLE} <B>{HEALTH_RATE} health contribution</B> on income replaces premiums</>,
+      HEALTH_CONTRIB_ON
+        ? <>Employer premiums become <B>wages</B>, and {HEALTH_RATE_ARTICLE} <B>{HEALTH_RATE} health contribution</B> on income replaces premiums</>
+        : <>Employer premiums become <B>wages</B>, and <B>federal revenue</B> replaces premiums</>,
       <><B>One national rate schedule</B> for every plan, with treatment <B>within 30 days</B></>,
     ],
   },
   {
     tag: 'Budget',
-    title: 'Debt falls every year',
+    title: DEBT_FALLS_EVERY_YEAR ? 'Debt falls every year' : `Debt falls after Year ${DEBT_PEAK.year}`,
     points: [
       <>Fund dividends and asset sales <B>pay down federal debt</B></>,
       <>Debt falls to <B>{pct0(Y30.debtToGdp)} of GDP</B> by Year 30</>,
@@ -372,8 +382,9 @@ export default function AboutPage({ onNavigate }) {
           <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl">
             No application, no premium and no deductible. Coverage stays the same when you change
             jobs, start a business or stop working. Employers turn their premium payments into
-            wages, and {HEALTH_RATE_ARTICLE} {HEALTH_RATE} health contribution on income above
-            ${P.healthContribExempt.toLocaleString()} per tax filer replaces premiums. National
+            wages, and {HEALTH_CONTRIB_ON
+              ? <>{HEALTH_RATE_ARTICLE} {HEALTH_RATE} health contribution on income above ${P.healthContribExempt.toLocaleString()} per tax filer</>
+              : 'federal revenue'} replaces premiums. National
             health spending is {(NHE_Y30.accord * 100).toFixed(1)}% of GDP at Year 30, against{' '}
             {(NHE_Y30.currentLaw * 100).toFixed(1)}% under current law.
           </p>
