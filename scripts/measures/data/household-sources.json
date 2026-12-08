@@ -124,6 +124,10 @@
   "healthShare": 0.078,
   "legallyRequiredShare": 0.069
  },
+ "widTopPt1": {
+  "2024": 0.1028,
+  "2025": 0.1055
+ },
  "widPretax": {
   "2024": {
    "bottom50": 0.1354,
@@ -137,5 +141,15 @@
    "p80p99": 0.4096,
    "top1": 0.2112
   }
+ },
+ "nipaFy2025": {
+  "nationalIncome": 25461.1,
+  "cfc": 4981.4,
+  "compensation": 15536.7,
+  "proprietors": 1997.9,
+  "rental": 1127.4,
+  "corporateProfits": 3932.0,
+  "netInterest": 603.5,
+  "nationalIncome2015": 15685.2
  }
 }
