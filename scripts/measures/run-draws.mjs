@@ -93,7 +93,7 @@ const acc = { debt: { A: Object.fromEntries(YRS.map(y => [y, []])), C: Object.fr
   g: { A: [], C: [] }, gDev: { A: [], C: [] }, gWithinSd: { A: [], C: [] }, eq: { A: [], C: [] }, eqDev: { A: [], C: [] }, eqWithinSd: { A: [], C: [] },
   floorYears: { A: 0, C: 0 }, floorDraws: { y35: { A: 0, C: 0, either: 0 }, y75: { A: 0, C: 0, either: 0 } },
   accordBelowCl35: 0, y35BelowY25: { A: 0, C: 0 }, equityFloor: { y35: { A: 0, C: 0 }, y75: { A: 0, C: 0 } },
-  inv: { rateFloorCL: [] }, fund: { amcfMaxRelErr: 0, workerMaxRelErr: 0, amcfYearsOver: 0, workerYearsOver: 0, kMax: -Infinity, kMin: Infinity, kMaxAt: null, capTopUpShareOfNavMax: 0 }, perPathDev: [], perPathLevel: [], pooledDev: Object.fromEntries(MOMENT_NAMES.map(k => [k, []])),
+  inv: { rateFloorCL: [] }, fund: { amcfMaxRelErr: 0, workerMaxRelErr: 0, amcfYearsOver: 0, workerYearsOver: 0, kMax: -Infinity, kMin: Infinity, kMaxAt: null }, perPathDev: [], perPathLevel: [], pooledDev: Object.fromEntries(MOMENT_NAMES.map(k => [k, []])),
   pooledLevel: Object.fromEntries(MOMENT_NAMES.map(k => [k, []])), maxTargetMiss: { g: 0, r: 0 }, failures: [], ok: 0, complete75: 0, fundNavAbove5xGdpByYear35: 0 };
 const runTwice = () => F.runFiscalSimulation({ ...P, __macroExp: exp, __macroCentral: central, macroShockDraw: 0 }, HORIZON).rows;
 const sameDrawRunTwiceIdentical = JSON.stringify(runTwice()) === JSON.stringify(runTwice());
@@ -118,7 +118,6 @@ for (let d = 0; d < N; d++) {
     F_.amcfMaxRelErr = Math.max(F_.amcfMaxRelErr, ea); F_.workerMaxRelErr = Math.max(F_.workerMaxRelErr, ew);
     if (ea > 1e-9) F_.amcfYearsOver++; if (ew > 1e-9) F_.workerYearsOver++;
     if (t > 1) { if (f.amcf.k > F_.kMax) { F_.kMax = f.amcf.k; F_.kMaxAt = { draw: d, year: t, marketReturn: f.amcf.marketReturn }; } F_.kMin = Math.min(F_.kMin, f.amcf.k); }
-    if (f.worker.navEnd > 0) F_.capTopUpShareOfNavMax = Math.max(F_.capTopUpShareOfNavMax, f.worker.capTopUp / f.worker.navEnd);
   }
   for (const y of YRS) { acc.debt.A[y].push(L[y - 1].debtGdpEnd * 100); acc.debt.C[y].push(L[y - 1].clDebtGdpEnd * 100); }
   if (L[34].debtGdpEnd < L[34].clDebtGdpEnd) acc.accordBelowCl35++;
@@ -196,9 +195,9 @@ const report = {
   draws: { count: N, years: HORIZON, seed: S.SHOCK_SEED, prng: 'src/lib/prng.js makeRng (LCG)', method: 'stationary bootstrap (Politis and Romano 1994), joint years for all four series, series demeaned to 1950-2025 means',
     blockLengthMethod: 'Politis and White (2004) automatic selection with the Patton, Politis and White (2009) correction, per series (matches the Python arch package optimal_block_length to 6 decimals); joint mean block length = the largest of the four [U: combining rule]',
     jointMeanBlockLength: r2(S.BLOCK_LENGTH), indicesSha256: hashIdx(idxC), reproducibleFromSeed: reproducible, sameDrawRunTwiceIdentical },
-  mappingMethod: 'growth and rate by inversion: each year current law solves the TFP level and rate shock that reproduce the drawn growth and real-rate deviations from the central path, and the Accord takes the same structural shocks; valuation: the drawn Z.1 AR(1) innovation is added to ln q on both paths; inflation enters directly. Stochastic rate bounds: floor 0% nominal, no ceiling.',
+  mappingMethod: 'growth and rate by inversion: each year current law solves the TFP level and rate shock that reproduce the drawn growth and real-rate deviations from the central path, and the Accord takes the same structural shocks; valuation: q = q from the driver on the central path inputs (the Accord driver also seeing its own rate gap against current law) times exp(x), x_t = rho x_{t-1} + drawn Z.1 AR(1) innovation, the same x on both paths; inflation enters directly. Stochastic rate bounds: floor 0% nominal, no ceiling.',
   qAr1: { estimate1950_2025: H.Q_AR1, check1951_2025: H.Q_AR1_1951, reversionSpeed: r4(1 - H.Q_AR1.rho) },
-  fundConservation: { tolerance: 1e-9, ...acc.fund, note: 'relative error |NAV_t - (NAV_{t-1}(1 + market return) + inflows)| / max(1, NAV_t), every finite year of every included draw; k = navBefore / claimsPrev, the AMCF claims rescaling; capTopUp = worker-trust top-up at the 21% cap for new firms, booked as an inflow' },
+  fundConservation: { tolerance: 1e-9, ...acc.fund, note: 'relative error |NAV_t - (NAV_{t-1}(1 + market return) + inflows)| / max(1, NAV_t), every finite year of every included draw; k = navBefore / claimsPrev, the AMCF claims rescaling' },
   deterministicUnchanged: { shockFreeFinalRunMatchesDefault: same(det, detFromExp), nullDrawMatchesDefault: same(det, detNullDraw),
     note: 'scripts/measures/check-core-on.mjs compares every row field to the stored core-on snapshot; scripts/measures/check-switch-off.mjs covers the core off' },
   drawCheck: { series: seriesCheck, correlations: pairs },

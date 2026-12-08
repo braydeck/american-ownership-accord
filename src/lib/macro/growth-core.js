@@ -47,8 +47,9 @@
 //   rate shock: current law's real Treasury rate = central real rate before the engine's clamps
 //     + drawn rate deviation (closed form: shock = target - world real rate - current law's debt
 //     term). Stochastic bounds: floor 0% nominal, no ceiling (interest-rate.js).
-// Valuation: the drawn Z.1 valuation innovation (the residual of the AR(1) on ln q that sets q's
-// reversion speed) is added to ln q's shock state on both paths, with no inversion (valuesYear).
+// Valuation: q = q from the driver on the central path's inputs (the Accord's also seeing its own
+// rate gap against current law) times exp(x), x_t = rho x_{t-1} + e_t, e_t the drawn Z.1 valuation
+// innovation (the residual of the AR(1) on ln q that sets rho), the same x on both paths (valuesYear).
 // Inflation: the drawn deviation is added to the engine's inflation path (yearInflation).
 // Draw-years where the rate target needs a negative nominal rate are held at the floor and recorded
 // in M.shock.inv. After the draw ends (Year SHOCK_YEARS) the TFP level holds and the other shocks are
@@ -110,7 +111,7 @@ export function initMacro(p, exp) {
   const path = b => ({ K: K1, Lprev: L0, debtPrev: debt0, rRealPrev: r0, sPrev: 0, nfl: n0 * Y0, yPrevNom: Y0,
     beta: 0, xPrev: x0, b, excessDebt: 0,
     eqShock: 0,
-    out: { K: [K0], D: [0], Dnr: [0], rReal: [r0], s: [0], V: [], EV: [], q: [], nfp: [], ni: [], nfl: [n0], Vn: [], Pl: [], VnFloor: [] } });
+    out: { K: [K0], D: [0], Dnr: [0], rReal: [r0], s: [0], V: [], EV: [], q: [], nfp: [], ni: [], nfl: [n0], Vn: [], Pl: [], VnFloor: [], mpk: [], rE: [] } });
   // Shock draw: drawn deviations, the central path, and the structural shocks solved each year
   // (z TFP level with z[0] = 1, sr rate shock).
   let shock = null;
@@ -234,7 +235,15 @@ export function savingYear(M, key, yr, { nominalGdp, nationalIncome, publicSavin
 // (valuation.js). c: this year's corporateYear result.
 export function valuesYear(M, key, yr, c, lvtFactor = 1) {
   const S = M[key], p = M.p, theta = p.macroQReversion ?? I.Q_REVERSION_SPEED;
-  const x = qDriver(c.mpk, c.rE);
+  // Shock draw: the drawn valuation innovation already contains q's response to rates and growth, so
+  // the driver is evaluated on the central path's inputs; the Accord's driver also sees its own rate
+  // gap against current law (the debt effect on the gap in debt) relative to the central gap.
+  let x;
+  if (M.shock) {
+    const cen = M.shock.central, own = key === 'A' ? cen.accordQ : cen.clQ;
+    const gapDev = key === 'A' ? (S.rateNow.terms.debtTerm - M.C.rateNow.terms.debtTerm) - (own.debtTerm[yr] - cen.clQ.debtTerm[yr]) : 0;
+    x = qDriver(own.mpk[yr], own.rE[yr] + gapDev);
+  } else x = qDriver(c.mpk, c.rE);
   S.beta = (1 - theta) * S.beta + Math.log(x / S.xPrev); S.xPrev = x;
   if ((p.macroQRepealPath ?? 'decay') === 'decay') S.b *= 1 - theta;
   const rc = M.rc0 * c.Knext / M.K1 * c.priceLevel;
@@ -248,7 +257,7 @@ export function valuesYear(M, key, yr, c, lvtFactor = 1) {
   const equity = nfc + fin + pass;
   const ev = equity + c.nfcDebt;
   S.out.V[yr] = equity; S.out.EV[yr] = ev; S.out.q[yr] = q; S.out.Vn[yr] = nfc; S.out.Pl[yr] = c.priceLevel;
-  S.out.VnFloor[yr] = q * rc - c.nfcDebt < 0.01 * rc;
+  S.out.VnFloor[yr] = q * rc - c.nfcDebt < 0.01 * rc; S.out.mpk[yr] = c.mpk; S.out.rE[yr] = c.rE;
   return { nfc, fin, pass, equity, ev, q, x, replacementCost: rc, yield: c.payouts / vN, lam: equity / ev };
 }
 

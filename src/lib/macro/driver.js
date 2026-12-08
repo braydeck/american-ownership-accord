@@ -33,15 +33,19 @@ export function macroExpectations(p, horizon, run) {
 
 // The deterministic central path a shock draw is measured against (growth-core.js, Shocks): current
 // law's real GDP (index 0 = Year 0), real Treasury rate before the engine's clamps, real nonfinancial
-// equity total return, and the real trend that sizes rigid spending (fiscal-engine.js), by year.
+// equity total return, the real trend that sizes rigid spending (fiscal-engine.js), and q's driver
+// inputs on both paths, by year.
 export function macroCentral(p, horizon, run, exp) {
-  const res = run({ ...p, macroShockDraw: null, __macroExp: exp }, horizon), o = res.macroState.C.out;
+  const res = run({ ...p, macroShockDraw: null, __macroExp: exp }, horizon), o = res.macroState.C.out, oA = res.macroState.A.out;
   const lv = res.rows.map(r => r.macro.levels);
   return {
     clRealGdp: [p.startingGdp, ...lv.map(l => l.clRealGdp)],
     clRealRateRef: [null, ...lv.map(l => l.clRateTerms.worldReal + l.clRateTerms.debtTerm)],
     clEquityReturn: [null, ...lv.map((_, i) => (o.Vn[i + 1] + o.D[i + 1]) / o.Vn[i] / (o.Pl[i + 1] / o.Pl[i]) - 1)],
     trend: [p.startingGdp, ...lv.map(l => l.clYPot)],
+    // q's driver inputs by path: marginal product of capital, required return, debt term of the rate.
+    accordQ: { mpk: oA.mpk, rE: oA.rE, debtTerm: [null, ...lv.map(l => l.rateTerms.debtTerm)] },
+    clQ: { mpk: o.mpk, rE: o.rE, debtTerm: [null, ...lv.map(l => l.clRateTerms.debtTerm)] },
   };
 }
 
