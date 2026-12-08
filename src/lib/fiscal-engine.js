@@ -657,7 +657,7 @@ function runFiscalSimulation(p, horizon = 35) {
 
   // Claims on the AMCF: Treasury tranche, citizen units, private unit holders; plus a
   // diversified pool bought with reinvested citizen dividends.
-  let tClaim = 0, cClaim = 0, pClaim = 0, diversified = 0;
+  let tClaim = 0, cClaim = 0, pClaim = 0, diversified = 0, amcfAssetsPrev = 0;
   const inheritanceGdpShare = p.inheritanceTaxOn ? inheritanceTax(p).gdpShare : 0;
   const retState = { balance: 0 };
   let eClaim = 0, advanceBalance = 0, brakeLastYear = true;
@@ -814,9 +814,15 @@ function runFiscalSimulation(p, horizon = 35) {
     const trustEV = lam * totalEV * (1 - smallShare + headcountIn - 0.5 * (p.phaseInBandEvShare ?? 0));
     // The trust holds equity, so its stake moves with equity value (enterprise value x equity share);
     // with the macro core off the equity share is 1 and this is enterprise value.
-    const carriedWorker = workerEquity * (prevEvTotal > 0 ? totalEV * lam / (prevEvTotal * prevLam) : 1);
+    // Macro core: the trust's existing stakes earn the return on existing firms, so this year's births
+    // (new firms and issuance, entrantShare) do not raise their value; new firms' stakes arrive as
+    // inflows (the excise, or the top-up to the cap). Core off keeps the engine's carry with total
+    // enterprise value, births included.
+    const existingEV = M ? totalEV - births * valGap : totalEV;
+    const carriedWorker = workerEquity * (prevEvTotal > 0 ? existingEV * lam / (prevEvTotal * prevLam) : 1);
     // The excise stops at the cap within the year it is reached, so the trust never overshoots 21%.
     const equityExcise = workerAtCap ? 0 : Math.min(trustEV * p.equityExciseRate, Math.max(0, trustEV * WORKER_EQUITY_CAP - carriedWorker));
+    const workerEquityPrev = workerEquity;
     workerEquity = workerAtCap ? trustEV * WORKER_EQUITY_CAP : carriedWorker + equityExcise;
     if (!workerAtCap && workerEquity >= trustEV * WORKER_EQUITY_CAP * (1 - 1e-9)) workerAtCap = true;
     const creditGenerated = equityExcise;
@@ -836,8 +842,9 @@ function runFiscalSimulation(p, horizon = 35) {
     diversified *= (1 + nomGrowth - e); // existing holdings are diluted by new issuance like the domestic stake
     const navBefore = domesticBefore + diversified;
     const claimsPrev = tClaim + cClaim + pClaim + eClaim + scripReserve;
+    const amcfK = claimsPrev > 0 ? navBefore / claimsPrev : 1;
     if (claimsPrev > 0) {
-      const k = navBefore / claimsPrev;
+      const k = amcfK;
       tClaim *= k; cClaim *= k; pClaim *= k; eClaim *= k; advanceBalance *= k; scripReserve *= k;
       for (const c of privateCohorts) c.value *= k;
     }
@@ -1015,6 +1022,28 @@ function runFiscalSimulation(p, horizon = 35) {
     const unitSaleProceeds = citizenBuysT + privateBuysT * (1 - p.unitSaleDiscount)
       - treasuryBuysW - expiryBuyback;
     const fundDomestic = (fInc * evInc + fEnt * evEnt) * lam;
+    // Fund conservation check (macro core only; scripts/measures/run-draws.mjs): NAV_t = NAV_{t-1} x
+    // (1 + market return on holdings) + inflows - outflows. AMCF: claims (Treasury tranche, citizen,
+    // private and endowment units, the reserve) against holdings (domestic stake + diversified pool);
+    // market return = holdings' revaluation before this year's flows; inflows = scrip, reinvested
+    // dividends, endowment and reserve cash; unit trades between holders net to zero. Worker trusts:
+    // market return on existing firms' equity; inflows = the excise and, at the cap, the top-up that
+    // gives new firms' trusts their 21%.
+    if (M) {
+      const amcfReturn = amcfAssetsPrev > 0 ? navBefore / amcfAssetsPrev - 1 : 0;
+      const amcfInflows = amcfNetScrip + reinvested + cashE + cashR;
+      const workerReturn = prevEvTotal > 0 ? (totalEV - births * valGap) * lam / (prevEvTotal * prevLam) - 1 : 0;
+      const workerInflows = workerAtCap ? workerEquity - carriedWorker : equityExcise;
+      (M.fundCheck ??= [])[yr] = {
+        amcf: { navPrev: claimsPrev, navEnd: tClaim + cClaim + pClaim + eClaim + scripReserve, predicted: claimsPrev * (1 + amcfReturn) + amcfInflows,
+          holdingsEnd: fundDomestic + diversified, k: amcfK, marketReturn: amcfReturn, inflows: amcfInflows },
+        worker: { navPrev: workerEquityPrev, navEnd: workerEquity, predicted: workerEquityPrev * (1 + workerReturn) + workerInflows,
+          marketReturn: workerReturn, excise: equityExcise, capTopUp: workerAtCap ? workerEquity - carriedWorker : 0,
+          // What the engine's earlier carry (total enterprise value, births included) added on top.
+          birthsCarryExcess: prevEvTotal > 0 ? workerEquityPrev * births * valGap * lam / (prevEvTotal * prevLam) : 0 },
+      };
+      amcfAssetsPrev = fundDomestic + diversified;
+    }
     const amcfOwnershipPct = totalEV > 0 ? fundDomestic / (totalEV * lam) : 0;
     const workerOwnership = totalEV > 0 ? workerEquity / (totalEV * lam) : 0;
 

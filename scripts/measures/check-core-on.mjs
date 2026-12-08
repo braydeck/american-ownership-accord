@@ -4,7 +4,9 @@
 // move with equity value rather than enterprise value (Accord debt/GDP +0.000/+0.006/+0.014/+0.018
 // points at Years 1/10/30/35, current law unchanged); refreshed when q's reversion speed became
 // 1 - rho from the Z.1 AR(1), 0.0247 in place of 0.15 (Accord debt/GDP +0.006/-0.319/-1.830/-2.572
-// points at Years 1/10/30/35, current law unchanged). Any other refresh needs a stated reason. `--write` stores the
+// points at Years 1/10/30/35, current law unchanged); refreshed when the worker trusts' existing stakes
+// stopped earning this year's births (Accord debt/GDP +0.000/+0.035/+0.080/+0.099 points at Years
+// 1/10/30/35, current law unchanged). Any other refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.
 // Run: node scripts/measures/check-core-on.mjs [--write]
