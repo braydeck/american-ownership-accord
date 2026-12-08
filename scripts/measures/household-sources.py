@@ -69,6 +69,9 @@ def share(yr, lo, hi):
     pts = g[yr]
     if f'p{lo}p{hi}' in pts: return pts[f'p{lo}p{hi}']
     return sum(pts[f'p{a}p{a + 1}'] for a in range(lo, hi))
+# WID adult population (individuals aged 20+, npopul992i), the equal-split-adult base PSZ use.
+out['widAdults'] = {r[3]: float(r[4]) for r in csv.reader(open(os.path.join(DATA, 'wid', 'WID_data_US.csv')), delimiter=';')
+                    if r[1] == 'npopul992i' and r[2] == 'p0p100' and r[3] in ('2024', '2025')}
 out['widTopPt1'] = {yr: g[yr]['p99.9p100'] for yr in sorted(g) if 'p99.9p100' in g[yr]}
 out['widPretax'] = {yr: {'bottom50': share(yr, 0, 50), 'p50p80': share(yr, 50, 80), 'p80p99': share(yr, 80, 99), 'top1': g[yr]['p99p100']}
                     for yr in sorted(g)}

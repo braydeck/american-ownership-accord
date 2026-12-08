@@ -155,7 +155,7 @@ U('U4', 'An added-resident household has the native average household size (pers
 // assignedByHoldings), and the persona's land-tax credit gain scaled by its home value over the
 // persona group's mean [D].
 U('U5', 'Household wealth other than equity and business interests (housing, deposits, pensions, debt) grows with real GDP per person on each path; no baseline saving model.');
-U('U6', 'Every SCF household in a persona income group (ranked by SCF income: deciles, P90-99, top 1%) receives that persona\'s non-land Accord layers in dollars (citizen units scaled by adults); the SCF top 0.06% by income takes the T1 persona.');
+U('U6', 'Every SCF household in a persona income group (ranked by SCF income: deciles, P90-99, top 1%) receives that persona\'s non-land Accord layers scaled to the household: the saved tax change, saved prebate, saved worker dividends and Worker Equity Fund units by the household\'s SCF income over the group\'s mean SCF income (theory call 2026-12-07, Claude\'s interpretation); citizen units by adults; the land-tax credit by home value. The SCF top 0.06% by income takes the T1 persona.');
 const scf = readFileSync('scripts/measures/data/scf2025-households.csv', 'utf8').trim().split('\n').slice(1).map(l => {
   const [imp, wgt, income, nw, eq, bus, houses, adults, kids, wageinc, businc, intdiv, kginc, ssret, transf, age, fin, retq, oresre, nnresre, mrthel, debt] = l.split(',').map(Number);
   return { imp, wgt, income, nw, eq, bus, houses, adults, kids, wageinc, businc, intdiv, kginc, ssret, transf, age, fin, retq, oresre, nnresre, mrthel, debt };
@@ -188,11 +188,13 @@ const synthHoldings = synth.reduce((t, x) => t + x.households * x.nw * (D.DEMOS[
 const sumW = f => scf.reduce((t, x) => t + x.wgt * f(x), 0);
 const HOUSES_TOTAL = sumW(x => x.houses), HOLDINGS_TOTAL = sumW(x => Math.max(0, x.eq + x.bus)) + synthHoldings;
 const meanHouses = Object.fromEntries(D.DEMO_KEYS.map(k => { const xs = scf.filter(x => x.k === k); const w = xs.reduce((t, x) => t + x.wgt, 0); return [k, w > 0 ? xs.reduce((t, x) => t + x.wgt * x.houses, 0) / w : 0]; }));
+const meanIncome = Object.fromEntries(D.DEMO_KEYS.map(k => { const xs = scf.filter(x => x.k === k); const w = xs.reduce((t, x) => t + x.wgt, 0); return [k, w > 0 ? xs.reduce((t, x) => t + x.wgt * Math.max(0, x.income), 0) / w : 0]; }));
+const incRatio = x => meanIncome[x.k] > 0 ? Math.max(0, x.income) / meanIncome[x.k] : 1;
 const householdLayers = (x, y) => {
   const L = layers(x.k, y), h = fx.hh[y];
   const land = -(h.ownerLandLoss ?? 0) * x.houses / HOUSES_TOTAL - (h.nonResLandLoss ?? 0) * 0.7 * Math.max(0, x.eq + x.bus) / HOLDINGS_TOTAL
     + (meanHouses[x.k] > 0 ? L.credit * x.houses / meanHouses[x.k] : 0);
-  return L.rest + L.amcf * x.adults / Math.min(D.DEMOS[x.k].hhSz, 2) + land;
+  return L.rest * incRatio(x) + L.amcf * x.adults / Math.min(D.DEMOS[x.k].hhSz, 2) + land;
 };
 const drag = (k, y) => Math.pow(1 - (D.DEMOS[k].nwG - H.computeAccordNWG(k)), y);
 const nwStats = (pts, totalPop) => {
@@ -267,7 +269,7 @@ const addedNW = (() => {
 // core laborPeople), their citizen and Worker Equity Fund units, prebate, Health Fund and taxes.
 U('U11', 'Housing and government depreciation, proprietors\' income and the production-tax residual keep their Year-0 ratio to output.');
 U('U12', 'Capital income other than proprietors\' splits corporate : rental : net interest at the FY2025 NIPA shares on both paths.');
-U('U13', 'Adults per SCF household are the head and any spouse or partner; spouses have the head\'s age for Medicare.');
+U('U13', 'The SCF public extract has no ages for household members other than the head and spouse, so equal-split adults are the head and any spouse or partner scaled by one factor to the WID adult population (aged 20+, npopul992i, 2025; 265.1M) and grown with the native population; the same factor applies in every household, so ranks and shares are unchanged and only levels per adult are. Household persons are scaled to the Year-0 population the same way. Spouses have the head\'s age for Medicare.');
 U('U14', 'Allocation keys are the SCF 2025 cross-section held fixed over time; only citizen units, Worker Equity Fund units and the Accord\'s ownership shares change.');
 U('U15', 'Coverage (PSZ B.5.1 allocates by enrollment): 65+ on Medicare; under-65 employer coverage at the KFF ESI rate by poverty ratio in households with wages; Medicaid under 65 = 1 - ESI rate - uninsured rate below 138% of poverty, 0 above; marketplace subsidies to under-65 non-ESI persons at 138-400%; Medicaid and Health Fund long-term care (33% of Medicaid) to 65+ below 200% of poverty.');
 U('U16', 'Federal debt interest received by US households is two thirds of federal interest (the rest held abroad or by the Federal Reserve).');
@@ -276,7 +278,10 @@ U('U18', 'State and local taxes and spending other than Medicaid are left out of
 U('U19', 'Federal spending other than health, prebate, childcare, family leave and Social Security is collective consumption allocated by disposable income (PSZ B.5.2 benchmark); this includes cash transfers such as SNAP and SSI.');
 U('U20', 'Income tax receipts are allocated by the persona effective rate at the household\'s income group times SCF income; added residents at the native average rate.');
 const NIPA = S.nipaFy2025, M0 = res0.macroState;
-const ADDED_ADULT_SHARE = sumW(x => x.adults) / sumW(x => x.adults + x.kids);
+const ADDED_ADULT_SHARE = S.widAdults['2025'] / P.startingPopulation;
+const ADULT_SCALE = S.widAdults['2025'] / (sumW(x => x.adults) + synth.reduce((t, x) => t + 2 * x.households, 0));
+const PERSON_SCALE = P.startingPopulation / (sumW(x => x.adults + x.kids) + synth.reduce((t, x) => t + 2 * x.households, 0));
+const PERSON_KEYS = new Set(['persons', 'kids', 'u65', 'o65', 'esiP', 'mcaidP', 'mktP', 'ltcP']);
 const sh = { comp: NIPA.compensation / NIPA.nationalIncome, prop: NIPA.proprietors / NIPA.nationalIncome, rent: NIPA.rental / NIPA.nationalIncome,
   corp: NIPA.corporateProfits / NIPA.nationalIncome, int: NIPA.netInterest / NIPA.nationalIncome };
 sh.prod = 1 - sh.comp - sh.prop - sh.rent - sh.corp - sh.int;
@@ -316,7 +321,7 @@ const dinaYear = (y, path) => {
   const A = path === 'A', y0 = y === 0, row = rows[Math.max(1, y) - 1], L = row.macro.levels, h = fx.hh[y];
   const Pl = A ? row.priceLevel : L.clNomGdp / L.clRealGdp, s0 = y0 ? Y0 / L.clRealGdp : 1;
   const real = v => v * 1e12 / Pl * s0;                // engine $T nominal -> real Year-0 $
-  const clScale = L.clNomGdp / L.nominalGdp;
+  const clScale = L.clNomGdp / L.nominalGdp, popGrowth = y0 ? 1 : L.nativePop / P.startingPopulation;
   const Y = y0 ? Y0 : A ? L.yPot : L.clYPot;
   const K = y0 ? M0.K0 : (A ? row.macro.capital : row.macro.clCapital) * 1e12 / Pl;
   const cfc = MI.DEPRECIATION_RATE * K + cfcOther * Y / Y0;
@@ -327,18 +332,20 @@ const dinaYear = (y, path) => {
   const addedShare = A ? (L.laborPeople - L.nativePop) / L.laborPeople : 0, nAdded = A ? L.pop - L.nativePop : 0;
   // Holdings that change: citizen units and Worker Equity Fund units per unit.
   const us = units.map(u => {
-    if (!A || y === 0) return { ...u, cu: 0, wef: 0 };
-    if (u.synth) { const n = H.getNW(u.k, y, ALL, fx); return { ...u, cu: n.amcf, wef: n.psuC }; }
+    const ea = u.adults * ADULT_SCALE * popGrowth;
+    if (!A || y === 0) return { ...u, ea, cu: 0, wef: 0 };
+    if (u.synth) { const n = H.getNW(u.k, y, ALL, fx); return { ...u, ea, cu: n.amcf, wef: n.psuC }; }
     const Lk = layers(u.k, y), wb = wefCache[`${u.k}${y}`] ??= H.wefBalAt(u.k, y, fx);
-    return { ...u, cu: Lk.amcf * u.adults / Math.min(D.DEMOS[u.k].hhSz, 2), wef: meanWage[u.k] > 0 ? wb * u.wage / meanWage[u.k] : 0 };
+    return { ...u, ea, cu: Lk.amcf * u.adults / Math.min(D.DEMOS[u.k].hhSz, 2), wef: wb * incRatio(u.src) };
   });
   const ad = A ? addedNW[y] : null;
-  const addedUnit = A ? { added: true, w: 1, adults: nAdded * ADDED_ADULT_SHARE, persons: nAdded, kids: nAdded * (1 - ADDED_ADULT_SHARE), u65: nAdded, o65: 0,
+  const addedUnit = A ? { added: true, w: 1, adults: nAdded * ADDED_ADULT_SHARE, ea: nAdded * ADDED_ADULT_SHARE, persons: nAdded, kids: nAdded * (1 - ADDED_ADULT_SHARE), u65: nAdded, o65: 0,
     wage: 0, bizInc: 0, bus: 0, eq: 0, kg: 0, ssret: 0, fix: 0, own: 0, houses: 0, rental: 0, nonHousing: 0, cons: 0, income: 0,
     esiP: 0, mcaidP: 0, mktP: 0, ltcP: 0, cu: ad.citizenUnits * nAdded, wef: ad.wefUnits * nAdded } : null;
   const all = addedUnit ? [...us, addedUnit] : us;
   const N = all.length, pre = new Float64Array(N), parts = {};
-  const keyOf = (u, f) => (u[f] ?? 0) * scaleOf(u);
+  // Top-0.1% scale on income and wealth keys only; person counts scaled to the population.
+  const keyOf = (u, f) => (u[f] ?? 0) * (PERSON_KEYS.has(f) ? (u.added ? 1 : PERSON_SCALE * popGrowth) : scaleOf(u));
   const alloc = (name, amount, f, set = all) => {
     const tot = set.reduce((t, u) => t + u.w * (typeof f === 'function' ? f(u) : keyOf(u, f)), 0);
     const out = new Float64Array(N);
@@ -486,6 +493,11 @@ const dinaYear = (y, path) => {
   add(alloc('treasuryTrancheIncome', fundInc * ts, halfKey));
   // National income deflator: market-price national income over the core's.
   const nid = 1 + vatFat / nni;
+  // Factor-cost pre-tax (theory call 2026-12-07): no sales and excise taxes (current-law sales and
+  // excise, the VAT and FAT), producer price level.
+  const salesArr = pieces.find(q => q.name === 'salesExciseOther').arr, vatArr = pieces.find(q => q.name === 'vatFat').arr;
+  const preFactor = new Float64Array(N);
+  for (let i = 0; i < N; i++) preFactor[i] = pre[i] - salesArr[i] - vatArr[i];
   for (let i = 0; i < N; i++) pre[i] /= nid;
   // Post-tax: pre-tax less taxes, plus cash and in-kind benefits, collective spending by disposable
   // income (PSZ B.5.2), and the primary balance of the counted items 50/50 (PSZ B.6.2).
@@ -496,12 +508,12 @@ const dinaYear = (y, path) => {
   const defA = alloc('primaryBalance', primary, halfKey);
   pieces.push({ name: collA.label, arr: collA, s: 1, stage: 'post' }, { name: defA.label, arr: defA, s: 1, stage: 'post' });
   for (let i = 0; i < N; i++) post[i] = pre[i] + (-taxes[i] + cash[i] + inkind[i] + collA[i] + defA[i]) / nid;
-  return { all, pre, post, nni, nid, cfc, pieces, parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, typeof v === 'number' && Math.abs(v) > 1e6 ? r2(v / 1e12) : r4(v)])),
+  return { all, pre, preFactor, post, nni, nid, cfc, pieces, parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, typeof v === 'number' && Math.abs(v) > 1e6 ? r2(v / 1e12) : r4(v)])),
     primaryBalanceT: r2(primary / 1e12), engineDeficitT: r2(real(A ? row.deficit - row.interest : row.clDeficit - row.clInterest) / 1e12) };
 };
 // Group statistics per adult, natives (SCF and BILL/ELON), ranked by the concept's own income.
 const dinaStats = (d, arr) => {
-  const pts = d.all.filter(u => !u.added).map(u => ({ w: u.w * u.adults, v: arr[u.i] / (u.w * u.adults) })).sort((a, b) => a.v - b.v);
+  const pts = d.all.filter(u => !u.added).map(u => ({ w: u.w * u.ea, v: arr[u.i] / (u.w * u.ea) })).sort((a, b) => a.v - b.v);
   const Wt = pts.reduce((t, p) => t + p.w, 0), V = pts.reduce((t, p) => t + p.w * p.v, 0);
   const edges = { bottom50: [0, 0.5], p50p80: [0.5, 0.8], p80p99: [0.8, 0.99], top1: [0.99, 1], topPt1: [0.999, 1] };
   const g = Object.fromEntries(Object.keys(edges).map(k => [k, { w: 0, v: 0 }]));
@@ -514,7 +526,7 @@ const dinaStats = (d, arr) => {
   const addedU = d.all.find(u => u.added), total = arr.reduce((a, b) => a + b, 0);
   return { perAdult: Object.fromEntries(Object.entries(g).map(([k, x]) => [k, r0(x.v / x.w)])), median: r0(median),
     shareOfNativeTotal: Object.fromEntries(Object.entries(g).map(([k, x]) => [k, r4(x.v / V)])),
-    addedResidentsPerAdult: addedU ? r0(arr[addedU.i] / addedU.adults) : null, addedResidentsShareOfTotal: addedU ? r4(arr[addedU.i] / total) : 0,
+    addedResidentsPerAdult: addedU ? r0(arr[addedU.i] / addedU.ea) : null, addedResidentsShareOfTotal: addedU ? r4(arr[addedU.i] / total) : 0,
     totalT: r2(total / 1e12), nativeAdultsM: r1(Wt / 1e6) };
 };
 // Year-0 calibration of the top 0.1% (see above), by bisection on the key scale.
@@ -528,14 +540,15 @@ const dinaStats = (d, arr) => {
   let lo = 0.2, hi = 20;
   for (let it = 0; it < 40; it++) { topScale = (lo + hi) / 2; const d = dinaYear(0, 'C'), s = dinaStats(d, d.pre).shareOfNativeTotal.topPt1; if (s > target) hi = topScale; else lo = topScale; }
 }
-const dina0 = (() => { const d = dinaYear(0, 'C'); return { pre: dinaStats(d, d.pre), nniT: r2(d.nni / 1e12) }; })();
+const dina0 = (() => { const d = dinaYear(0, 'C'); return { pre: dinaStats(d, d.pre), preFactorCost: dinaStats(d, d.preFactor), nniT: r2(d.nni / 1e12) }; })();
 const dinaYears = Object.fromEntries(YEARS.map(y => {
   const a = dinaYear(y, 'A'), c = dinaYear(y, 'C');
   const pick = (s1, s2) => ({ accord: s1, currentLaw: s2 });
-  return [y, { preTax: pick(dinaStats(a, a.pre), dinaStats(c, c.pre)), postTax: pick(dinaStats(a, a.post), dinaStats(c, c.post)),
+  return [y, { preTaxFactorCost: pick(dinaStats(a, a.preFactor), dinaStats(c, c.preFactor)), preTax: pick(dinaStats(a, a.pre), dinaStats(c, c.pre)), postTax: pick(dinaStats(a, a.post), dinaStats(c, c.post)),
     reconciliation: { netNationalIncomeT: { accord: r2(a.nni / 1e12), currentLaw: r2(c.nni / 1e12) }, cfcT: { accord: r2(a.cfc / 1e12), currentLaw: r2(c.cfc / 1e12) },
       coreNationalIncomeT: { accord: r2(lv(y).realNationalIncome / 1e12), currentLaw: r2(lv(y).clRealNationalIncome / 1e12) },
       preTaxSumT: { accord: r2(a.pre.reduce((s, v) => s + v, 0) / 1e12), currentLaw: r2(c.pre.reduce((s, v) => s + v, 0) / 1e12) },
+      preTaxFactorCostSumT: { accord: r2(a.preFactor.reduce((s, v) => s + v, 0) / 1e12), currentLaw: r2(c.preFactor.reduce((s, v) => s + v, 0) / 1e12) },
       postTaxSumT: { accord: r2(a.post.reduce((s, v) => s + v, 0) / 1e12), currentLaw: r2(c.post.reduce((s, v) => s + v, 0) / 1e12) },
       nationalIncomeDeflatorVsEngine: { accord: r4(a.nid), currentLaw: 1 },
       primaryBalanceAllocatedT: { accord: a.primaryBalanceT, currentLaw: c.primaryBalanceT }, enginePrimaryBalanceT: { accord: -a.engineDeficitT, currentLaw: -c.engineDeficitT } },
@@ -550,12 +563,12 @@ const CATS = [['labor', /^(compensation|mixedLabor)/], ['ownCapital', /^(mixedCa
   ['cashBenefits', /^benefit_(prebate|childcare)/], ['inKindHealth', /^benefit_/], ['collectiveSpending', /^collective/], ['primaryBalance', /^primaryBalance/]];
 const catOf = name => CATS.find(([, re]) => re.test(name))?.[0] ?? 'other';
 const groupItems = (d, lo, hi) => {
-  const pts = d.all.filter(u => !u.added).map(u => ({ u, v: d.pre[u.i] / (u.w * u.adults), w: u.w * u.adults })).sort((a, b) => a.v - b.v);
+  const pts = d.all.filter(u => !u.added).map(u => ({ u, v: d.pre[u.i] / (u.w * u.ea), w: u.w * u.ea })).sort((a, b) => a.v - b.v);
   const Wt = pts.reduce((t, p) => t + p.w, 0); let cw = 0, gw = 0; const acc = {};
   for (const p of pts) {
     const a = cw / Wt; cw += p.w; const b = cw / Wt, ov = Math.max(0, Math.min(b, hi) - Math.max(a, lo)) * Wt;
     if (ov <= 0) continue; gw += ov;
-    for (const pc of d.pieces) { const c = catOf(pc.name); acc[c] = (acc[c] ?? 0) + ov * pc.s * pc.arr[p.u.i] / (p.u.w * p.u.adults) / d.nid; }
+    for (const pc of d.pieces) { const c = catOf(pc.name); acc[c] = (acc[c] ?? 0) + ov * pc.s * pc.arr[p.u.i] / (p.u.w * p.u.ea) / d.nid; }
   }
   return Object.fromEntries(Object.entries(acc).map(([k, v]) => [k, v / gw]));
 };
@@ -641,22 +654,22 @@ const nwParts = (x, y, A) => {
   const homeLand = -(h.ownerLandLoss ?? 0) * x.houses / HOUSES_TOTAL + (meanHouses[x.k] > 0 ? Lk.credit * x.houses / meanHouses[x.k] : 0);
   const nonRes = -(h.nonResLandLoss ?? 0) * 0.7 * Math.max(0, x.eq + x.bus) / HOLDINGS_TOTAL;
   return { homeValue: x.houses * c.g.A * dr, homeLand, otherEquity: (x.eq * c.price.A * own + x.bus * c.passPrice.A * (1 - 0.7 * h.fundOwn)) * dr + nonRes,
-    citizenUnits: Lk.amcf * x.adults / Math.min(D.DEMOS[x.k].hhSz, 2), workerFundUnits: Lk.psuC, savedTaxChange: Lk.tax, savedPrebate: Lk.pre, savedWorkerDividends: Lk.psuD,
+    citizenUnits: Lk.amcf * x.adults / Math.min(D.DEMOS[x.k].hhSz, 2), workerFundUnits: Lk.psuC * incRatio(x), savedTaxChange: Lk.tax * incRatio(x), savedPrebate: Lk.pre * incRatio(x), savedWorkerDividends: Lk.psuD * incRatio(x),
     mortgageDebt: -x.mrthel * c.g.A * dr, otherDebt: -(x.debt - x.mrthel) * c.g.A * dr, other: (x.nw - x.eq - x.bus - x.houses + x.debt) * c.g.A * dr };
 };
 const nwGroupParts = (y, A, lo, hi, byPersona) => {
-  const pts = scf.map(x => { const p = nwParts(x, y, A); return { w: x.wgt, k: x.k, p, v: Object.values(p).reduce((a, b) => a + b, 0) }; })
+  const pts = scf.map(x => { const p = nwParts(x, y, A); return { w: x.wgt, k: x.k, own: x.houses > 0 ? 1 : 0, p, v: Object.values(p).reduce((a, b) => a + b, 0) }; })
     .concat(synth.map(s => { const v = H.getNW(s.k, y, A ? ALL : H.BASE_ONLY, fx).total; return { w: s.households, p: { other: v }, v }; }))
     .sort((a, b) => a.v - b.v);
-  const Wt = pts.reduce((t, p) => t + p.w, 0); let cw = 0, gw = 0; const acc = Object.fromEntries(NW_COMPONENTS.map(k => [k, 0])); let tot = 0;
+  const Wt = pts.reduce((t, p) => t + p.w, 0); let cw = 0, gw = 0; const acc = Object.fromEntries(NW_COMPONENTS.map(k => [k, 0])); let tot = 0, ownW = 0;
   for (const p of pts) {
     const a = cw / Wt; cw += p.w; const b = cw / Wt, ov = Math.max(0, Math.min(b, hi) - Math.max(a, lo)) * Wt;
-    if (ov <= 0) continue; gw += ov; tot += ov * p.v;
+    if (ov <= 0) continue; gw += ov; tot += ov * p.v; ownW += ov * (p.own ?? 0);
     for (const k of NW_COMPONENTS) acc[k] += ov * (p.p[k] ?? 0);
     if (byPersona && p.k) { const b = (acc.byPersona ??= {}); b[p.k] ??= { households: 0, value: 0 }; b[p.k].households += ov; b[p.k].value += ov * p.p[byPersona]; }
   }
   if (byPersona) return Object.fromEntries(Object.entries(acc.byPersona).map(([k, v]) => [k, { shareOfGroupHouseholds: r4(v.households / gw), perGroupHousehold: r0(v.value / gw) }]));
-  return { total: tot / gw, ...Object.fromEntries(NW_COMPONENTS.map(k => [k, acc[k] / gw])) };
+  return { total: tot / gw, ...Object.fromEntries(NW_COMPONENTS.map(k => [k, acc[k] / gw])), homeownerSharePct: 100 * ownW / gw };
 };
 const rowOf = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, r0(v)]));
 const diffOf = (a, c) => Object.fromEntries(Object.keys(a).map(k => [k, r0(a[k] - c[k])]));
@@ -693,7 +706,7 @@ const report = {
   netWorth: { year0: nw0, years: netWorthYears, addedResidentsPerPerson: addedNW,
     method: 'SCF 2025 households benchmarked to DFA 2025:Q3 wealth-group counts and net worth; Gini by the Lorenz trapezoid on household-level points, negatives kept; median = weighted 50th percentile household.' },
   dina: { year0: dina0, widPretaxShares2025: S.widPretax['2025'], widTopPt1Share2025: S.widTopPt1['2025'], topPt1KeyScale: r4(topScale), years: dinaYears,
-    method: 'Piketty-Saez-Zucman (2018) items and incidence (appendix sections in household-report.mjs); equal-split adults; national income net of depreciation; national income deflator; theory calls 2026-12-07 (Claude interpretation, Brayden may reverse).' },
+    method: 'Piketty-Saez-Zucman (2018) items and incidence (appendix sections in household-report.mjs); equal-split adults; national income net of depreciation; national income deflator; theory calls 2026-12-07 (Claude interpretation, Brayden may reverse). preTax is the PSZ market-price series (comparable with WID); preTaxFactorCost leaves out sales and excise taxes (incl. VAT and FAT) and is deflated by the producer price level, the headline for the ownership pillars (framework 2.2). State and local taxes and spending other than Medicaid are outside post-tax income (U18; accepted 2026-12-07 for now).' },
   decompositions: { dinaItemGapsPerAdult: dinaItemGaps, wageGap: decompWage, netWorthByComponent: decompNetWorth, netWorthYear30To35: decompNw3035 },
   unsourced,
 };
