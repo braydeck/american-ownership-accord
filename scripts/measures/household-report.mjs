@@ -155,7 +155,7 @@ U('U4', 'An added-resident household has the native average household size (pers
 // assignedByHoldings), and the persona's land-tax credit gain scaled by its home value over the
 // persona group's mean [D].
 U('U5', 'Household wealth other than equity and business interests (housing, deposits, pensions, debt) grows with real GDP per person on each path; no baseline saving model.');
-U('U6', 'Every SCF household in a persona income group (ranked by SCF income: deciles, P90-99, top 1%) receives that persona\'s non-land Accord layers scaled to the household: the saved tax change, saved prebate, saved worker dividends and Worker Equity Fund units by the household\'s SCF income over the group\'s mean SCF income (theory call 2026-12-07, Claude\'s interpretation); citizen units by adults; the land-tax credit by home value. The SCF top 0.06% by income takes the T1 persona.');
+U('U6', 'Every SCF household in a persona income group (ranked by SCF income: deciles, P90-99, top 1%) receives that persona\'s non-land Accord layers scaled to the household: the saved prebate, saved worker dividends and Worker Equity Fund units by the household\'s SCF income over the group\'s mean SCF income, and the saved tax change the same way except in the portfolio-paid groups (T10, T1), where it goes by the household\'s net worth over the group\'s mean (theory calls 2026-12-07, Claude\'s interpretation); citizen units by adults; the land-tax credit by home value. The SCF top 0.06% by income takes the T1 persona.');
 const scf = readFileSync('scripts/measures/data/scf2025-households.csv', 'utf8').trim().split('\n').slice(1).map(l => {
   const [imp, wgt, income, nw, eq, bus, houses, adults, kids, wageinc, businc, intdiv, kginc, ssret, transf, age, fin, retq, oresre, nnresre, mrthel, debt] = l.split(',').map(Number);
   return { imp, wgt, income, nw, eq, bus, houses, adults, kids, wageinc, businc, intdiv, kginc, ssret, transf, age, fin, retq, oresre, nnresre, mrthel, debt };
@@ -190,11 +190,17 @@ const HOUSES_TOTAL = sumW(x => x.houses), HOLDINGS_TOTAL = sumW(x => Math.max(0,
 const meanHouses = Object.fromEntries(D.DEMO_KEYS.map(k => { const xs = scf.filter(x => x.k === k); const w = xs.reduce((t, x) => t + x.wgt, 0); return [k, w > 0 ? xs.reduce((t, x) => t + x.wgt * x.houses, 0) / w : 0]; }));
 const meanIncome = Object.fromEntries(D.DEMO_KEYS.map(k => { const xs = scf.filter(x => x.k === k); const w = xs.reduce((t, x) => t + x.wgt, 0); return [k, w > 0 ? xs.reduce((t, x) => t + x.wgt * Math.max(0, x.income), 0) / w : 0]; }));
 const incRatio = x => meanIncome[x.k] > 0 ? Math.max(0, x.income) / meanIncome[x.k] : 1;
+// Personas that pay the reform out of their portfolio (household-model.js portfolioPaid: wealth over
+// 10x income; T10, T1) have the saved-tax-change layer scaled by net worth instead (theory call
+// 2026-12-07, Claude's interpretation).
+const portfolioPaid = k => D.DEMOS[k].nw > 10 * D.DEMOS[k].income;
+const meanNW = Object.fromEntries(D.DEMO_KEYS.map(k => { const xs = scf.filter(x => x.k === k); const w = xs.reduce((t, x) => t + x.wgt, 0); return [k, w > 0 ? xs.reduce((t, x) => t + x.wgt * Math.max(0, x.nw), 0) / w : 0]; }));
+const taxRatio = x => portfolioPaid(x.k) ? (meanNW[x.k] > 0 ? Math.max(0, x.nw) / meanNW[x.k] : 1) : incRatio(x);
 const householdLayers = (x, y) => {
   const L = layers(x.k, y), h = fx.hh[y];
   const land = -(h.ownerLandLoss ?? 0) * x.houses / HOUSES_TOTAL - (h.nonResLandLoss ?? 0) * 0.7 * Math.max(0, x.eq + x.bus) / HOLDINGS_TOTAL
     + (meanHouses[x.k] > 0 ? L.credit * x.houses / meanHouses[x.k] : 0);
-  return L.rest * incRatio(x) + L.amcf * x.adults / Math.min(D.DEMOS[x.k].hhSz, 2) + land;
+  return (L.rest - L.tax) * incRatio(x) + L.tax * taxRatio(x) + L.amcf * x.adults / Math.min(D.DEMOS[x.k].hhSz, 2) + land;
 };
 const drag = (k, y) => Math.pow(1 - (D.DEMOS[k].nwG - H.computeAccordNWG(k)), y);
 const nwStats = (pts, totalPop) => {
@@ -654,7 +660,7 @@ const nwParts = (x, y, A) => {
   const homeLand = -(h.ownerLandLoss ?? 0) * x.houses / HOUSES_TOTAL + (meanHouses[x.k] > 0 ? Lk.credit * x.houses / meanHouses[x.k] : 0);
   const nonRes = -(h.nonResLandLoss ?? 0) * 0.7 * Math.max(0, x.eq + x.bus) / HOLDINGS_TOTAL;
   return { homeValue: x.houses * c.g.A * dr, homeLand, otherEquity: (x.eq * c.price.A * own + x.bus * c.passPrice.A * (1 - 0.7 * h.fundOwn)) * dr + nonRes,
-    citizenUnits: Lk.amcf * x.adults / Math.min(D.DEMOS[x.k].hhSz, 2), workerFundUnits: Lk.psuC * incRatio(x), savedTaxChange: Lk.tax * incRatio(x), savedPrebate: Lk.pre * incRatio(x), savedWorkerDividends: Lk.psuD * incRatio(x),
+    citizenUnits: Lk.amcf * x.adults / Math.min(D.DEMOS[x.k].hhSz, 2), workerFundUnits: Lk.psuC * incRatio(x), savedTaxChange: Lk.tax * taxRatio(x), savedPrebate: Lk.pre * incRatio(x), savedWorkerDividends: Lk.psuD * incRatio(x),
     mortgageDebt: -x.mrthel * c.g.A * dr, otherDebt: -(x.debt - x.mrthel) * c.g.A * dr, other: (x.nw - x.eq - x.bus - x.houses + x.debt) * c.g.A * dr };
 };
 const nwGroupParts = (y, A, lo, hi, byPersona) => {
@@ -680,6 +686,14 @@ const decompNetWorth = Object.fromEntries([1, 10].map(y => [y, Object.fromEntrie
 // (c) Bottom-50% net worth per household and the Gini, Accord path, Years 30 to 35, by component;
 // the Gini with each component held at its Year-30 value per household (one at a time, each
 // household keeping its own Year-35 other components) shows which component moves it.
+// P50-P80 net worth gap by component, and the first year the group is at or above current law.
+const p5080 = (() => {
+  const out = Object.fromEntries([1, 10, 20].map(y => { const a = nwGroupParts(y, true, 0.5, 0.8), c = nwGroupParts(y, false, 0.5, 0.8); return [y, { accord: rowOf(a), currentLaw: rowOf(c), accordMinusCurrentLaw: diffOf(a, c) }]; }));
+  const byYear = {};
+  for (let y = 1; y <= 35; y++) { const v = nwYear(y); byYear[y] = { accord: v.accord.groupsPerHousehold.p50p80, currentLaw: v.currentLaw.groupsPerHousehold.p50p80 }; }
+  const first = Object.keys(byYear).map(Number).find(y => Object.keys(byYear).map(Number).filter(t => t >= y).every(t => byYear[t].accord >= byYear[t].currentLaw)) ?? null;
+  return { byComponent: out, firstYearAtOrAboveThereafter: first, perHouseholdByYear: byYear };
+})();
 const decompNw3035 = (() => {
   const b30 = nwGroupParts(30, true, 0, 0.5), b35 = nwGroupParts(35, true, 0, 0.5);
   const t30 = nwGroupParts(30, true, 0.99, 1), t35 = nwGroupParts(35, true, 0.99, 1);
@@ -707,7 +721,7 @@ const report = {
     method: 'SCF 2025 households benchmarked to DFA 2025:Q3 wealth-group counts and net worth; Gini by the Lorenz trapezoid on household-level points, negatives kept; median = weighted 50th percentile household.' },
   dina: { year0: dina0, widPretaxShares2025: S.widPretax['2025'], widTopPt1Share2025: S.widTopPt1['2025'], topPt1KeyScale: r4(topScale), years: dinaYears,
     method: 'Piketty-Saez-Zucman (2018) items and incidence (appendix sections in household-report.mjs); equal-split adults; national income net of depreciation; national income deflator; theory calls 2026-12-07 (Claude interpretation, Brayden may reverse). preTax is the PSZ market-price series (comparable with WID); preTaxFactorCost leaves out sales and excise taxes (incl. VAT and FAT) and is deflated by the producer price level, the headline for the ownership pillars (framework 2.2). State and local taxes and spending other than Medicaid are outside post-tax income (U18; accepted 2026-12-07 for now).' },
-  decompositions: { dinaItemGapsPerAdult: dinaItemGaps, wageGap: decompWage, netWorthByComponent: decompNetWorth, netWorthYear30To35: decompNw3035 },
+  decompositions: { dinaItemGapsPerAdult: dinaItemGaps, wageGap: decompWage, netWorthByComponent: decompNetWorth, netWorthYear30To35: decompNw3035, netWorthP50P80: p5080 },
   unsourced,
 };
 mkdirSync('scripts/output/measures', { recursive: true });

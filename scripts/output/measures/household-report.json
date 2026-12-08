@@ -1888,13 +1888,13 @@
     "accord": {
      "median": 198276,
      "mean": 1164412,
-     "gini": 0.8235,
+     "gini": 0.8234,
      "bottomHalfShare": 0.0179,
      "groupsPerHousehold": {
       "bottom50": 41698,
       "p50p80": 520083,
-      "p80p99": 3212028,
-      "top1": 37725267
+      "p80p99": 3216516,
+      "top1": 37639987
      },
      "totalT": 157.58
     },
@@ -1916,13 +1916,13 @@
     "accord": {
      "median": 223510,
      "mean": 1066345,
-     "gini": 0.7965,
+     "gini": 0.7961,
      "bottomHalfShare": 0.0279,
      "groupsPerHousehold": {
       "bottom50": 59525,
-      "p50p80": 535964,
-      "p80p99": 2939649,
-      "top1": 31726039
+      "p50p80": 536088,
+      "p80p99": 2962903,
+      "top1": 31280485
      },
      "totalT": 144.31
     },
@@ -1942,15 +1942,15 @@
    },
    "10": {
     "accord": {
-     "median": 278416,
+     "median": 279050,
      "mean": 1107912,
-     "gini": 0.765,
-     "bottomHalfShare": 0.043,
+     "gini": 0.763,
+     "bottomHalfShare": 0.0434,
      "groupsPerHousehold": {
-      "bottom50": 95338,
-      "p50p80": 606204,
-      "p80p99": 3018392,
-      "top1": 30488785
+      "bottom50": 96131,
+      "p50p80": 609575,
+      "p80p99": 3067282,
+      "top1": 29419057
      },
      "totalT": 149.93
     },
@@ -1970,15 +1970,15 @@
    },
    "20": {
     "accord": {
-     "median": 402047,
+     "median": 405514,
      "mean": 1186950,
-     "gini": 0.7138,
-     "bottomHalfShare": 0.0691,
+     "gini": 0.6932,
+     "bottomHalfShare": 0.078,
      "groupsPerHousehold": {
-      "bottom50": 163991,
-      "p50p80": 752588,
-      "p80p99": 3154172,
-      "top1": 27988600
+      "bottom50": 185217,
+      "p50p80": 762844,
+      "p80p99": 3232382,
+      "top1": 25133594
      },
      "totalT": 160.63
     },
@@ -1998,15 +1998,15 @@
    },
    "30": {
     "accord": {
-     "median": 585766,
+     "median": 594429,
      "mean": 1305933,
-     "gini": 0.6882,
-     "bottomHalfShare": 0.0826,
+     "gini": 0.6199,
+     "bottomHalfShare": 0.1158,
      "groupsPerHousehold": {
-      "bottom50": 215851,
-      "p50p80": 960125,
-      "p80p99": 3415871,
-      "top1": 26095465
+      "bottom50": 302347,
+      "p50p80": 976321,
+      "p80p99": 3435109,
+      "top1": 20919277
      },
      "totalT": 176.73
     },
@@ -2026,15 +2026,15 @@
    },
    "35": {
     "accord": {
-     "median": 700210,
+     "median": 706032,
      "mean": 1373552,
-     "gini": 0.6981,
-     "bottomHalfShare": 0.0777,
+     "gini": 0.6017,
+     "bottomHalfShare": 0.1262,
      "groupsPerHousehold": {
-      "bottom50": 213459,
-      "p50p80": 1090094,
-      "p80p99": 3585535,
-      "top1": 25854278
+      "bottom50": 346579,
+      "p50p80": 1097419,
+      "p80p99": 3524340,
+      "top1": 20141238
      },
      "totalT": 185.88
     },
@@ -3982,18 +3982,18 @@
    "10": {
     "bottom50": {
      "accord": {
-      "total": 95338,
-      "homeValue": 119001,
-      "homeLand": -18412,
-      "otherEquity": 14320,
-      "citizenUnits": 7429,
-      "workerFundUnits": 28269,
-      "savedTaxChange": -10842,
-      "savedPrebate": 15905,
+      "total": 96131,
+      "homeValue": 116316,
+      "homeLand": -17972,
+      "otherEquity": 11354,
+      "citizenUnits": 7417,
+      "workerFundUnits": 28300,
+      "savedTaxChange": -5029,
+      "savedPrebate": 15810,
       "savedWorkerDividends": 1842,
-      "mortgageDebt": -73937,
-      "otherDebt": -33793,
-      "other": 45556,
+      "mortgageDebt": -73154,
+      "otherDebt": -32981,
+      "other": 44227,
       "homeownerSharePct": 39
      },
      "currentLaw": {
@@ -4012,36 +4012,36 @@
       "homeownerSharePct": 38
      },
      "accordMinusCurrentLaw": {
-      "total": 28045,
-      "homeValue": 10302,
-      "homeLand": -18412,
-      "otherEquity": 1776,
-      "citizenUnits": 7429,
-      "workerFundUnits": 28269,
-      "savedTaxChange": -10842,
-      "savedPrebate": 15905,
+      "total": 28838,
+      "homeValue": 7617,
+      "homeLand": -17972,
+      "otherEquity": -1190,
+      "citizenUnits": 7417,
+      "workerFundUnits": 28300,
+      "savedTaxChange": -5029,
+      "savedPrebate": 15810,
       "savedWorkerDividends": 1842,
-      "mortgageDebt": -6641,
-      "otherDebt": -823,
-      "other": -760,
+      "mortgageDebt": -5858,
+      "otherDebt": -11,
+      "other": -2089,
       "homeownerSharePct": 1
      }
     },
     "median": {
      "accord": {
-      "total": 278548,
-      "homeValue": 346799,
-      "homeLand": -53652,
-      "otherEquity": 48241,
-      "citizenUnits": 11599,
-      "workerFundUnits": 29105,
-      "savedTaxChange": -19596,
-      "savedPrebate": 23429,
-      "savedWorkerDividends": 2335,
-      "mortgageDebt": -183857,
-      "otherDebt": -33306,
-      "other": 107450,
-      "homeownerSharePct": 81
+      "total": 279617,
+      "homeValue": 344316,
+      "homeLand": -53272,
+      "otherEquity": 40024,
+      "citizenUnits": 11594,
+      "workerFundUnits": 29220,
+      "savedTaxChange": -14650,
+      "savedPrebate": 23303,
+      "savedWorkerDividends": 2342,
+      "mortgageDebt": -182708,
+      "otherDebt": -29848,
+      "other": 109296,
+      "homeownerSharePct": 80
      },
      "currentLaw": {
       "total": 282865,
@@ -4059,18 +4059,18 @@
       "homeownerSharePct": 86
      },
      "accordMinusCurrentLaw": {
-      "total": -4317,
-      "homeValue": 49093,
-      "homeLand": -53652,
-      "otherEquity": 12573,
-      "citizenUnits": 11599,
-      "workerFundUnits": 29105,
-      "savedTaxChange": -19596,
-      "savedPrebate": 23429,
-      "savedWorkerDividends": 2335,
-      "mortgageDebt": -52602,
-      "otherDebt": 3327,
-      "other": -9929,
+      "total": -3248,
+      "homeValue": 46610,
+      "homeLand": -53272,
+      "otherEquity": 4356,
+      "citizenUnits": 11594,
+      "workerFundUnits": 29220,
+      "savedTaxChange": -14650,
+      "savedPrebate": 23303,
+      "savedWorkerDividends": 2342,
+      "mortgageDebt": -51453,
+      "otherDebt": 6786,
+      "other": -8084,
       "homeownerSharePct": -5
      }
     }
@@ -4079,189 +4079,189 @@
   "netWorthYear30To35": {
    "bottom50": {
     "year30": {
-     "total": 215851,
-     "homeValue": 199562,
-     "homeLand": -34971,
-     "otherEquity": 79886,
-     "citizenUnits": 54453,
-     "workerFundUnits": 129317,
-     "savedTaxChange": -251627,
-     "savedPrebate": 74129,
-     "savedWorkerDividends": 16018,
-     "mortgageDebt": -112631,
-     "otherDebt": -46040,
-     "other": 107755,
+     "total": 302347,
+     "homeValue": 178396,
+     "homeLand": -30506,
+     "otherEquity": 27779,
+     "citizenUnits": 54096,
+     "workerFundUnits": 130124,
+     "savedTaxChange": -55167,
+     "savedPrebate": 70419,
+     "savedWorkerDividends": 15951,
+     "mortgageDebt": -107754,
+     "otherDebt": -44429,
+     "other": 63439,
      "homeownerSharePct": 40
     },
     "year35": {
-     "total": 213459,
-     "homeValue": 228839,
-     "homeLand": -40901,
-     "otherEquity": 107149,
-     "citizenUnits": 75735,
-     "workerFundUnits": 162025,
-     "savedTaxChange": -376150,
-     "savedPrebate": 95506,
-     "savedWorkerDividends": 22474,
-     "mortgageDebt": -123381,
-     "otherDebt": -50132,
-     "other": 112294,
+     "total": 346579,
+     "homeValue": 216254,
+     "homeLand": -38103,
+     "otherEquity": 101739,
+     "citizenUnits": 75382,
+     "workerFundUnits": 162582,
+     "savedTaxChange": -194208,
+     "savedPrebate": 91797,
+     "savedWorkerDividends": 22362,
+     "mortgageDebt": -120098,
+     "otherDebt": -49067,
+     "other": 77939,
      "homeownerSharePct": 40
     },
     "change": {
-     "total": -2392,
-     "homeValue": 29277,
-     "homeLand": -5930,
-     "otherEquity": 27263,
-     "citizenUnits": 21282,
-     "workerFundUnits": 32708,
-     "savedTaxChange": -124524,
-     "savedPrebate": 21377,
-     "savedWorkerDividends": 6456,
-     "mortgageDebt": -10749,
-     "otherDebt": -4092,
-     "other": 4539,
+     "total": 44232,
+     "homeValue": 37859,
+     "homeLand": -7598,
+     "otherEquity": 73960,
+     "citizenUnits": 21286,
+     "workerFundUnits": 32458,
+     "savedTaxChange": -139041,
+     "savedPrebate": 21378,
+     "savedWorkerDividends": 6411,
+     "mortgageDebt": -12344,
+     "otherDebt": -4638,
+     "other": 14500,
      "homeownerSharePct": 1
     }
    },
    "top1": {
     "year30": {
-     "total": 26095465,
-     "homeValue": 3013410,
-     "homeLand": -551067,
-     "otherEquity": 18135628,
-     "citizenUnits": 108312,
-     "workerFundUnits": 141389,
-     "savedTaxChange": -6294475,
-     "savedPrebate": 385885,
-     "savedWorkerDividends": 37441,
-     "mortgageDebt": -305831,
-     "otherDebt": -279798,
-     "other": 11704572,
+     "total": 20919277,
+     "homeValue": 2951143,
+     "homeLand": -531810,
+     "otherEquity": 17172057,
+     "citizenUnits": 107545,
+     "workerFundUnits": 153611,
+     "savedTaxChange": -10400361,
+     "savedPrebate": 410507,
+     "savedWorkerDividends": 40293,
+     "mortgageDebt": -312018,
+     "otherDebt": -274104,
+     "other": 11602415,
      "homeownerSharePct": 97
     },
     "year35": {
-     "total": 25854278,
-     "homeValue": 3055579,
-     "homeLand": -564705,
-     "otherEquity": 17537889,
-     "citizenUnits": 148252,
-     "workerFundUnits": 178950,
-     "savedTaxChange": -6689381,
-     "savedPrebate": 471488,
-     "savedWorkerDividends": 52557,
-     "mortgageDebt": -308053,
-     "otherDebt": -263154,
-     "other": 12234857,
+     "total": 20141238,
+     "homeValue": 2598321,
+     "homeLand": -455138,
+     "otherEquity": 13453098,
+     "citizenUnits": 149098,
+     "workerFundUnits": 197353,
+     "savedTaxChange": -6365006,
+     "savedPrebate": 463985,
+     "savedWorkerDividends": 55256,
+     "mortgageDebt": -286604,
+     "otherDebt": -247923,
+     "other": 10578796,
      "homeownerSharePct": 97
     },
     "change": {
-     "total": -241187,
-     "homeValue": 42169,
-     "homeLand": -13638,
-     "otherEquity": -597739,
-     "citizenUnits": 39940,
-     "workerFundUnits": 37561,
-     "savedTaxChange": -394905,
-     "savedPrebate": 85603,
-     "savedWorkerDividends": 15116,
-     "mortgageDebt": -2222,
-     "otherDebt": 16644,
-     "other": 530285,
+     "total": -778040,
+     "homeValue": -352821,
+     "homeLand": 76673,
+     "otherEquity": -3718958,
+     "citizenUnits": 41553,
+     "workerFundUnits": 43742,
+     "savedTaxChange": 4035355,
+     "savedPrebate": 53478,
+     "savedWorkerDividends": 14963,
+     "mortgageDebt": 25414,
+     "otherDebt": 26182,
+     "other": -1023619,
      "homeownerSharePct": 0
     }
    },
    "savedTaxChangeByPersona": {
     "year30": {
-     "T1": {
-      "shareOfGroupHouseholds": 0.0115,
-      "perGroupHousehold": -203118
-     },
      "T10": {
-      "shareOfGroupHouseholds": 0.0395,
-      "perGroupHousehold": -57349
+      "shareOfGroupHouseholds": 0.0398,
+      "perGroupHousehold": -57648
+     },
+     "T1": {
+      "shareOfGroupHouseholds": 0.0012,
+      "perGroupHousehold": -6548
      },
      "B10": {
-      "shareOfGroupHouseholds": 0.1832,
+      "shareOfGroupHouseholds": 0.1834,
       "perGroupHousehold": -909
      },
      "P10": {
-      "shareOfGroupHouseholds": 0.1662,
-      "perGroupHousehold": -235
+      "shareOfGroupHouseholds": 0.1668,
+      "perGroupHousehold": -236
      },
      "P70": {
-      "shareOfGroupHouseholds": 0.0407,
-      "perGroupHousehold": 806
+      "shareOfGroupHouseholds": 0.0433,
+      "perGroupHousehold": 864
      },
      "P50": {
-      "shareOfGroupHouseholds": 0.0782,
-      "perGroupHousehold": 3235
+      "shareOfGroupHouseholds": 0.0797,
+      "perGroupHousehold": 3298
      },
      "P30": {
-      "shareOfGroupHouseholds": 0.1351,
-      "perGroupHousehold": 2922
+      "shareOfGroupHouseholds": 0.1366,
+      "perGroupHousehold": 2957
      },
      "P80": {
-      "shareOfGroupHouseholds": 0.042,
-      "perGroupHousehold": -5719
+      "shareOfGroupHouseholds": 0.0426,
+      "perGroupHousehold": -5803
      },
      "P20": {
-      "shareOfGroupHouseholds": 0.1459,
-      "perGroupHousehold": 2871
+      "shareOfGroupHouseholds": 0.1464,
+      "perGroupHousehold": 2882
      },
      "P40": {
-      "shareOfGroupHouseholds": 0.1021,
-      "perGroupHousehold": 3493
+      "shareOfGroupHouseholds": 0.1033,
+      "perGroupHousehold": 3539
      },
      "P60": {
-      "shareOfGroupHouseholds": 0.0554,
-      "perGroupHousehold": 2376
+      "shareOfGroupHouseholds": 0.0568,
+      "perGroupHousehold": 2438
      }
     },
     "year35": {
      "T1": {
-      "shareOfGroupHouseholds": 0.0134,
-      "perGroupHousehold": -297729
+      "shareOfGroupHouseholds": 0.0066,
+      "perGroupHousehold": -115638
      },
      "T10": {
-      "shareOfGroupHouseholds": 0.0477,
-      "perGroupHousehold": -91468
+      "shareOfGroupHouseholds": 0.0478,
+      "perGroupHousehold": -91777
      },
      "B10": {
-      "shareOfGroupHouseholds": 0.1843,
-      "perGroupHousehold": -1095
+      "shareOfGroupHouseholds": 0.1845,
+      "perGroupHousehold": -1097
      },
      "P10": {
-      "shareOfGroupHouseholds": 0.1701,
-      "perGroupHousehold": -205
+      "shareOfGroupHouseholds": 0.1704,
+      "perGroupHousehold": -206
      },
      "P70": {
-      "shareOfGroupHouseholds": 0.0355,
-      "perGroupHousehold": 1154
+      "shareOfGroupHouseholds": 0.0364,
+      "perGroupHousehold": 1186
      },
      "P30": {
-      "shareOfGroupHouseholds": 0.1353,
-      "perGroupHousehold": 4097
+      "shareOfGroupHouseholds": 0.1356,
+      "perGroupHousehold": 4105
      },
      "P50": {
-      "shareOfGroupHouseholds": 0.0761,
-      "perGroupHousehold": 4345
+      "shareOfGroupHouseholds": 0.0766,
+      "perGroupHousehold": 4376
      },
      "P20": {
-      "shareOfGroupHouseholds": 0.1469,
-      "perGroupHousehold": 3934
+      "shareOfGroupHouseholds": 0.1478,
+      "perGroupHousehold": 3959
      },
      "P80": {
-      "shareOfGroupHouseholds": 0.0417,
-      "perGroupHousehold": -6893
+      "shareOfGroupHouseholds": 0.0423,
+      "perGroupHousehold": -6994
      },
      "P40": {
-      "shareOfGroupHouseholds": 0.1005,
-      "perGroupHousehold": 4766
+      "shareOfGroupHouseholds": 0.1019,
+      "perGroupHousehold": 4831
      },
      "P60": {
-      "shareOfGroupHouseholds": 0.0485,
-      "perGroupHousehold": 2945
+      "shareOfGroupHouseholds": 0.0502,
+      "perGroupHousehold": 3048
      }
     }
    },
@@ -4320,20 +4320,20 @@
     }
    },
    "gini": {
-    "year30": 0.6882,
-    "year35": 0.6981,
+    "year30": 0.6199,
+    "year35": 0.6017,
     "year35WithComponentHeldAtYear30": {
-     "homeValue": 0.7059,
-     "homeLand": 0.6964,
-     "otherEquity": 0.6968,
-     "citizenUnits": 0.7095,
-     "workerFundUnits": 0.7152,
-     "savedTaxChange": 0.6623,
-     "savedPrebate": 0.7088,
-     "savedWorkerDividends": 0.7014,
-     "mortgageDebt": 0.694,
-     "otherDebt": 0.6965,
-     "other": 0.6992
+     "homeValue": 0.6068,
+     "homeLand": 0.6007,
+     "otherEquity": 0.5993,
+     "citizenUnits": 0.611,
+     "workerFundUnits": 0.6163,
+     "savedTaxChange": 0.603,
+     "savedPrebate": 0.6097,
+     "savedWorkerDividends": 0.6044,
+     "mortgageDebt": 0.5984,
+     "otherDebt": 0.6004,
+     "other": 0.5995
     }
    },
    "accordPath": {
@@ -4352,6 +4352,294 @@
     "gdpPerPerson": {
      "30": 1.4763,
      "35": 1.5784
+    }
+   }
+  },
+  "netWorthP50P80": {
+   "byComponent": {
+    "1": {
+     "accord": {
+      "total": 520083,
+      "homeValue": 441293,
+      "homeLand": -91678,
+      "otherEquity": 121464,
+      "citizenUnits": 931,
+      "workerFundUnits": 1028,
+      "savedTaxChange": -2778,
+      "savedPrebate": 2213,
+      "savedWorkerDividends": 40,
+      "mortgageDebt": -137307,
+      "otherDebt": -35140,
+      "other": 220014,
+      "homeownerSharePct": 88
+     },
+     "currentLaw": {
+      "total": 618567,
+      "homeValue": 452228,
+      "homeLand": 0,
+      "otherEquity": 125377,
+      "citizenUnits": 0,
+      "workerFundUnits": 0,
+      "savedTaxChange": 0,
+      "savedPrebate": 0,
+      "savedWorkerDividends": 0,
+      "mortgageDebt": -148996,
+      "otherDebt": -35918,
+      "other": 225876,
+      "homeownerSharePct": 91
+     },
+     "accordMinusCurrentLaw": {
+      "total": -98484,
+      "homeValue": -10935,
+      "homeLand": -91678,
+      "otherEquity": -3913,
+      "citizenUnits": 931,
+      "workerFundUnits": 1028,
+      "savedTaxChange": -2778,
+      "savedPrebate": 2213,
+      "savedWorkerDividends": 40,
+      "mortgageDebt": 11689,
+      "otherDebt": 778,
+      "other": -5862,
+      "homeownerSharePct": -2
+     }
+    },
+    "10": {
+     "accord": {
+      "total": 609575,
+      "homeValue": 495384,
+      "homeLand": -76583,
+      "otherEquity": 105622,
+      "citizenUnits": 11727,
+      "workerFundUnits": 29848,
+      "savedTaxChange": -22014,
+      "savedPrebate": 25586,
+      "savedWorkerDividends": 2490,
+      "mortgageDebt": -162946,
+      "otherDebt": -39013,
+      "other": 239473,
+      "homeownerSharePct": 90
+     },
+     "currentLaw": {
+      "total": 679955,
+      "homeValue": 516504,
+      "homeLand": 0,
+      "otherEquity": 123344,
+      "citizenUnits": 0,
+      "workerFundUnits": 0,
+      "savedTaxChange": 0,
+      "savedPrebate": 0,
+      "savedWorkerDividends": 0,
+      "mortgageDebt": -170547,
+      "otherDebt": -40951,
+      "other": 251605,
+      "homeownerSharePct": 91
+     },
+     "accordMinusCurrentLaw": {
+      "total": -70379,
+      "homeValue": -21120,
+      "homeLand": -76583,
+      "otherEquity": -17721,
+      "citizenUnits": 11727,
+      "workerFundUnits": 29848,
+      "savedTaxChange": -22014,
+      "savedPrebate": 25586,
+      "savedWorkerDividends": 2490,
+      "mortgageDebt": 7601,
+      "otherDebt": 1938,
+      "other": -12132,
+      "homeownerSharePct": -1
+     }
+    },
+    "20": {
+     "accord": {
+      "total": 762844,
+      "homeValue": 556593,
+      "homeLand": -91856,
+      "otherEquity": 115469,
+      "citizenUnits": 37714,
+      "workerFundUnits": 77389,
+      "savedTaxChange": -44260,
+      "savedPrebate": 62870,
+      "savedWorkerDividends": 9451,
+      "mortgageDebt": -185463,
+      "otherDebt": -47290,
+      "other": 272228,
+      "homeownerSharePct": 89
+     },
+     "currentLaw": {
+      "total": 763023,
+      "homeValue": 588942,
+      "homeLand": 0,
+      "otherEquity": 129779,
+      "citizenUnits": 0,
+      "workerFundUnits": 0,
+      "savedTaxChange": 0,
+      "savedPrebate": 0,
+      "savedWorkerDividends": 0,
+      "mortgageDebt": -195116,
+      "otherDebt": -46873,
+      "other": 286290,
+      "homeownerSharePct": 91
+     },
+     "accordMinusCurrentLaw": {
+      "total": -179,
+      "homeValue": -32350,
+      "homeLand": -91856,
+      "otherEquity": -14310,
+      "citizenUnits": 37714,
+      "workerFundUnits": 77389,
+      "savedTaxChange": -44260,
+      "savedPrebate": 62870,
+      "savedWorkerDividends": 9451,
+      "mortgageDebt": 9652,
+      "otherDebt": -417,
+      "other": -14062,
+      "homeownerSharePct": -2
+     }
+    }
+   },
+   "firstYearAtOrAboveThereafter": 21,
+   "perHouseholdByYear": {
+    "1": {
+     "accord": 520083,
+     "currentLaw": 618567
+    },
+    "2": {
+     "accord": 520065,
+     "currentLaw": 625035
+    },
+    "3": {
+     "accord": 522406,
+     "currentLaw": 631161
+    },
+    "4": {
+     "accord": 527603,
+     "currentLaw": 636719
+    },
+    "5": {
+     "accord": 536088,
+     "currentLaw": 641721
+    },
+    "6": {
+     "accord": 553294,
+     "currentLaw": 649278
+    },
+    "7": {
+     "accord": 570490,
+     "currentLaw": 656952
+    },
+    "8": {
+     "accord": 584232,
+     "currentLaw": 664629
+    },
+    "9": {
+     "accord": 596689,
+     "currentLaw": 672289
+    },
+    "10": {
+     "accord": 609575,
+     "currentLaw": 679955
+    },
+    "11": {
+     "accord": 622324,
+     "currentLaw": 687646
+    },
+    "12": {
+     "accord": 635960,
+     "currentLaw": 695893
+    },
+    "13": {
+     "accord": 650071,
+     "currentLaw": 704201
+    },
+    "14": {
+     "accord": 664483,
+     "currentLaw": 712507
+    },
+    "15": {
+     "accord": 679483,
+     "currentLaw": 720833
+    },
+    "16": {
+     "accord": 694765,
+     "currentLaw": 729182
+    },
+    "17": {
+     "accord": 710646,
+     "currentLaw": 737560
+    },
+    "18": {
+     "accord": 727363,
+     "currentLaw": 746020
+    },
+    "19": {
+     "accord": 744718,
+     "currentLaw": 754505
+    },
+    "20": {
+     "accord": 762844,
+     "currentLaw": 763023
+    },
+    "21": {
+     "accord": 781462,
+     "currentLaw": 771542
+    },
+    "22": {
+     "accord": 800745,
+     "currentLaw": 780054
+    },
+    "23": {
+     "accord": 820650,
+     "currentLaw": 788555
+    },
+    "24": {
+     "accord": 841171,
+     "currentLaw": 796943
+    },
+    "25": {
+     "accord": 862467,
+     "currentLaw": 805216
+    },
+    "26": {
+     "accord": 884204,
+     "currentLaw": 813363
+    },
+    "27": {
+     "accord": 906376,
+     "currentLaw": 821399
+    },
+    "28": {
+     "accord": 929266,
+     "currentLaw": 829395
+    },
+    "29": {
+     "accord": 952674,
+     "currentLaw": 837268
+    },
+    "30": {
+     "accord": 976321,
+     "currentLaw": 845008
+    },
+    "31": {
+     "accord": 1000654,
+     "currentLaw": 852649
+    },
+    "32": {
+     "accord": 1026070,
+     "currentLaw": 860371
+    },
+    "33": {
+     "accord": 1049658,
+     "currentLaw": 867325
+    },
+    "34": {
+     "accord": 1073528,
+     "currentLaw": 874379
+    },
+    "35": {
+     "accord": 1097419,
+     "currentLaw": 881526
     }
    }
   }
@@ -4391,7 +4679,7 @@
   },
   {
    "id": "U6",
-   "text": "Every SCF household in a persona income group (ranked by SCF income: deciles, P90-99, top 1%) receives that persona's non-land Accord layers scaled to the household: the saved tax change, saved prebate, saved worker dividends and Worker Equity Fund units by the household's SCF income over the group's mean SCF income (theory call 2026-12-07, Claude's interpretation); citizen units by adults; the land-tax credit by home value. The SCF top 0.06% by income takes the T1 persona."
+   "text": "Every SCF household in a persona income group (ranked by SCF income: deciles, P90-99, top 1%) receives that persona's non-land Accord layers scaled to the household: the saved prebate, saved worker dividends and Worker Equity Fund units by the household's SCF income over the group's mean SCF income, and the saved tax change the same way except in the portfolio-paid groups (T10, T1), where it goes by the household's net worth over the group's mean (theory calls 2026-12-07, Claude's interpretation); citizen units by adults; the land-tax credit by home value. The SCF top 0.06% by income takes the T1 persona."
   },
   {
    "id": "U7",
