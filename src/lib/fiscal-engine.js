@@ -1378,6 +1378,18 @@ function runFiscalSimulation(p, horizon = 35) {
         currentLaw: { primaryBalancePctGdp: pct((clInterest - clDeficit) / clNomGdp), ratePct: pct(clRate), nominalGrowthPct: pct(clNomGdp / clNomGdpPrev - 1) } };
     }
 
+    // Public-sector perimeter hook (src/lib/macro/public-sector.js, BUILD-BRIEF piece 5), macro core
+    // only: the unrounded flows the perimeter books. Read-only; nothing in the engine uses it.
+    if (M) (M.perimeter ??= [])[yr] = {
+      nominalGdp, clNomGdp, priceLevel, clPriceLevel, inflation: inflNow, trendNomGdpBase,
+      rate: effectiveRate, clRate, debtStart, debtEnd: debt, interest, clDebtStart: clDebt - clDeficit, clDebtEnd: clDebt, clInterest,
+      treasuryTranche: tClaim, citizenReserve: scripReserve, lvtLienGrown: lienGrown, lvtLienEnd: lienStock,
+      lvtBackfill, lvtBuildingCredit, lvtUnderwaterCover, zoningSpend, nhcLandPayments,
+      healthOn: !!hlth, healthClawback,
+      slgSocialSecurity: nominalGdp * ret.slgSS * el('incomeTax') * (1 - (1 - IMMIGRANT_REVENUE_FACTOR) * immGdpShare),
+      housing: { nhc: housing.nhc, nhcStock: housing.nhcStock, rentGap: housing.rentGap, costGap: housing.costGap ?? 0,
+        stock: housing.stock, clStock: housing.clStock, resFactor },
+    };
     prevCycGap = cycGap;
     prevNomGdp = nominalGdp;
     prevImmigrants = immigrants; prevPop = pop;

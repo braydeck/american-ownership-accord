@@ -1,0 +1,84 @@
+{
+  "fetched": "2026-12-08",
+  "files": {
+    "z1_S1311_s.csv": {
+      "url": "https://www.federalreserve.gov/releases/z1/current/z1_csv_files.zip",
+      "member": "csv/S1311_s.csv",
+      "bytes": 63166,
+      "sha256": "5054ed6273e1308c9ea4c6fef701e6575aef7ad8551c7a5599410109ac743b32"
+    },
+    "z1_S13M_s.csv": {
+      "url": "https://www.federalreserve.gov/releases/z1/current/z1_csv_files.zip",
+      "member": "csv/S13M_s.csv",
+      "bytes": 51867,
+      "sha256": "fb6d5d71866285b5b8bb468e6270d510dfebfbc5d15fc911ed0afd05f8d2a93f"
+    },
+    "z1_S13M_i_a.csv": {
+      "url": "https://www.federalreserve.gov/releases/z1/current/z1_csv_files.zip",
+      "member": "csv/S13M_i_a.csv",
+      "bytes": 53732,
+      "sha256": "3c840cc2c5b3136370af40c1919f60d344e9daf1f031bc2fd2bef802e8686ba9"
+    },
+    "z1_S1311_s.txt": {
+      "url": "https://www.federalreserve.gov/releases/z1/current/z1_csv_files.zip",
+      "member": "data_dictionary/S1311_s.txt",
+      "bytes": 6910,
+      "sha256": "71b9ee2a585f42f38d33e067c7527292920d0eeb9918d6945af789411c4fe222"
+    },
+    "z1_S13M_s.txt": {
+      "url": "https://www.federalreserve.gov/releases/z1/current/z1_csv_files.zip",
+      "member": "data_dictionary/S13M_s.txt",
+      "bytes": 5899,
+      "sha256": "f6a060f7ca24de097f287e692aad62045980554c3e72ea360ea3fa55df69e936"
+    },
+    "z1_S13M_i_a.txt": {
+      "url": "https://www.federalreserve.gov/releases/z1/current/z1_csv_files.zip",
+      "member": "data_dictionary/S13M_i_a.txt",
+      "bytes": 21979,
+      "sha256": "0c3e83a41edb3f9e9f24304422519f4639363afa37c6e410e2051fbdd9a310e9"
+    },
+    "BEA_depreciation_rates.pdf": {
+      "url": "https://apps.bea.gov/national/pdf/BEA_depreciation_rates.pdf",
+      "label": "BEA Depreciation Estimates: rates, service lives, declining-balance rates",
+      "bytes": 84793,
+      "sha256": "d147407b6165f66f6b4be9b26a9cffd9132e5c38ceb4c298425c0e839bb75f59"
+    },
+    "DTRSRC1A027NBEA.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTRSRC1A027NBEA",
+      "label": "BEA NIPA 2.4.5 line: rental of tenant-occupied nonfarm housing, annual ($B)",
+      "bytes": 1894,
+      "sha256": "35fd8c94463c737c119e791a9d0266994c90577bc108ff16772e6592181baba0"
+    },
+    "ERNTOCCUSQ176N.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ERNTOCCUSQ176N",
+      "label": "Census Housing Vacancy Survey: renter-occupied housing units, quarterly (thousands)",
+      "bytes": 1951,
+      "sha256": "da84d86fac26f2f5c09c005d3b433370ef328c7025ade6072525610511b1e880"
+    },
+    "RRVRUSQ156N.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRVRUSQ156N",
+      "label": "Census Housing Vacancy Survey: rental vacancy rate, quarterly (%)",
+      "bytes": 4390,
+      "sha256": "0b88d4b39a54dbfcaeb9e59ba8c795085821b30d6020bb770ba2197c60d99f60"
+    },
+    "rhfs2024_opex_columns.csv": {
+      "url": "https://www2.census.gov/programs-surveys/rhfs/Information/rhfspuf2024.csv",
+      "label": "Rental Housing Finance Survey 2024 PUF V1.0, columns used by scripts/measures/rhfs-opex.py",
+      "fullFileBytes": 9678277,
+      "fullFileSha256": "dcc7c2331337bf10e3fa90027a30508c20268b7087d2c61d7e88a6dfbb3bf96f",
+      "bytes": 297000,
+      "sha256": "039fa625671bfa3dddb0561488b3b489143fb191b489f5dc98e7657f387bbdf9"
+    },
+    "soma2017_ann17t2.xlsx": {
+      "url": "https://www2.census.gov/programs-surveys/soma/tables/2017/2017-annual-absorptions/ann17t2.xlsx",
+      "label": "Census SOMA 2017 report, Table 2: asking rent of unfurnished apartments completed in 2016 (median asking rent, United States)",
+      "bytes": 15124,
+      "sha256": "721392a4073a45d35b0562b3bfbda596790d5770f94c8395af2ec0115032850f"
+    }
+  },
+  "z1Package": {
+    "url": "https://www.federalreserve.gov/releases/z1/current/z1_csv_files.zip",
+    "bytes": 8336582,
+    "sha256": "b63af9755437df0fb88b7cf346f8f9eaeb22bf1aa2b5df1709334135c43de4b6"
+  }
+}
