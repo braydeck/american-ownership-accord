@@ -1,0 +1,159 @@
+{
+ "dfa2025q3": {
+  "byWealth": {
+   "TopPt1": {
+    "Net worth": 24662319000000.0,
+    "Corporate equities and mutual fund shares": 13395079000000.0,
+    "DC pension entitlements": 218779000000.0,
+    "Unincorporated businesses": 4645157000000.0,
+    "Real estate": 1915066000000.0,
+    "Liabilities": 279578000000.0,
+    "households": 136912.0
+   },
+   "RemainingTop1": {
+    "Net worth": 29279568000000.0,
+    "Corporate equities and mutual fund shares": 14113745000000.0,
+    "DC pension entitlements": 1633476000000.0,
+    "Unincorporated businesses": 4022901000000.0,
+    "Real estate": 4549397000000.0,
+    "Liabilities": 851140000000.0,
+    "households": 1215406.0
+   },
+   "Next9": {
+    "Net worth": 62302671000000.0,
+    "Corporate equities and mutual fund shares": 20281467000000.0,
+    "DC pension entitlements": 7086035000000.0,
+    "Unincorporated businesses": 5189615000000.0,
+    "Real estate": 14633756000000.0,
+    "Liabilities": 4070849000000.0,
+    "households": 12177803.0
+   },
+   "Next40": {
+    "Net worth": 50455723000000.0,
+    "Corporate equities and mutual fund shares": 6321547000000.0,
+    "DC pension entitlements": 6304356000000.0,
+    "Unincorporated businesses": 2330686000000.0,
+    "Real estate": 22292231000000.0,
+    "Liabilities": 8684205000000.0,
+    "households": 54117467.0
+   },
+   "Bottom50": {
+    "Net worth": 4079083000000.0,
+    "Corporate equities and mutual fund shares": 308869000000.0,
+    "DC pension entitlements": 753097000000.0,
+    "Unincorporated businesses": 168204000000.0,
+    "Real estate": 4831841000000.0,
+    "Liabilities": 5865790000000.0,
+    "households": 67682316.0
+   }
+  },
+  "byIncome": {
+   "pct99to100": {
+    "Net worth": 41678272000000.0,
+    "Corporate equities and mutual fund shares": 21219236000000.0,
+    "DC pension entitlements": 1601311000000.0,
+    "Unincorporated businesses": 6337547000000.0,
+    "Real estate": 6126704000000.0,
+    "Liabilities": 1469760000000.0,
+    "households": 1354274.0
+   },
+   "pct80to99": {
+    "Net worth": 81001880000000.0,
+    "Corporate equities and mutual fund shares": 26152793000000.0,
+    "DC pension entitlements": 9988359000000.0,
+    "Unincorporated businesses": 6667784000000.0,
+    "Real estate": 21115582000000.0,
+    "Liabilities": 8327139000000.0,
+    "households": 25713465.0
+   },
+   "pct60to80": {
+    "Net worth": 22760682000000.0,
+    "Corporate equities and mutual fund shares": 3739731000000.0,
+    "DC pension entitlements": 2894682000000.0,
+    "Unincorporated businesses": 1307848000000.0,
+    "Real estate": 9024219000000.0,
+    "Liabilities": 4672188000000.0,
+    "households": 27064221.0
+   },
+   "pct40to60": {
+    "Net worth": 13340873000000.0,
+    "Corporate equities and mutual fund shares": 1887027000000.0,
+    "DC pension entitlements": 1080255000000.0,
+    "Unincorporated businesses": 1121391000000.0,
+    "Real estate": 5951248000000.0,
+    "Liabilities": 2930857000000.0,
+    "households": 27072030.0
+   },
+   "pct20to40": {
+    "Net worth": 7096784000000.0,
+    "Corporate equities and mutual fund shares": 567691000000.0,
+    "DC pension entitlements": 335424000000.0,
+    "Unincorporated businesses": 368635000000.0,
+    "Real estate": 3545406000000.0,
+    "Liabilities": 1501313000000.0,
+    "households": 27060351.0
+   },
+   "pct00to20": {
+    "Net worth": 4900872000000.0,
+    "Corporate equities and mutual fund shares": 854230000000.0,
+    "DC pension entitlements": 95715000000.0,
+    "Unincorporated businesses": 553359000000.0,
+    "Real estate": 2459132000000.0,
+    "Liabilities": 850305000000.0,
+    "households": 27065564.0
+   }
+  }
+ },
+ "epi2025": {
+  "percentiles": {
+   "10th": 14.557999992370608,
+   "20th": 17.222000045776365,
+   "30th": 19.70200012207032,
+   "40th": 22.45700019836426,
+   "50th": 25.67000007629395,
+   "60th": 30.37800003051758,
+   "70th": 36.79,
+   "80th": 46.2800001525879,
+   "90th": 65.375
+  },
+  "average": 35.29879665588197
+ },
+ "ecec2025q3": {
+  "wagesShare": 0.688,
+  "benefitsShare": 0.312,
+  "healthShare": 0.078,
+  "legallyRequiredShare": 0.069
+ },
+ "widAdults": {
+  "2024": 262814969.0,
+  "2025": 265065969.0
+ },
+ "widTopPt1": {
+  "2024": 0.1028,
+  "2025": 0.1055
+ },
+ "widPretax": {
+  "2024": {
+   "bottom50": 0.1354,
+   "p50p80": 0.2499,
+   "p80p99": 0.4099,
+   "top1": 0.2051
+  },
+  "2025": {
+   "bottom50": 0.1332,
+   "p50p80": 0.2458,
+   "p80p99": 0.4096,
+   "top1": 0.2112
+  }
+ },
+ "nipaFy2025": {
+  "nationalIncome": 25461.1,
+  "cfc": 4981.4,
+  "compensation": 15536.7,
+  "proprietors": 1997.9,
+  "rental": 1127.4,
+  "corporateProfits": 3932.0,
+  "netInterest": 603.5,
+  "nationalIncome2015": 15685.2
+ }
+}

@@ -1,0 +1,4729 @@
+{
+ "generated": "scripts/measures/household-report.mjs",
+ "params": "BASE_PARAMS, macroCoreOn true, deterministic central case",
+ "years": [
+  1,
+  5,
+  10,
+  20,
+  30,
+  35
+ ],
+ "deflator": "engine price level (no VAT/FAT pass-through; producer prices), Year 0 = FY2025 dollars",
+ "wageTest": {
+  "result": {
+   "1": {
+    "accordOverCurrentLawPct": -0.11,
+    "atOrAbove": false
+   },
+   "5": {
+    "accordOverCurrentLawPct": -0.61,
+    "atOrAbove": false
+   },
+   "10": {
+    "accordOverCurrentLawPct": -0.45,
+    "atOrAbove": false
+   },
+   "20": {
+    "accordOverCurrentLawPct": -0.24,
+    "atOrAbove": false
+   },
+   "30": {
+    "accordOverCurrentLawPct": 1.1,
+    "atOrAbove": true
+   },
+   "35": {
+    "accordOverCurrentLawPct": 2.45,
+    "atOrAbove": true
+   }
+  },
+  "allYears": [
+   {
+    "year": 1,
+    "pct": -0.11,
+    "atOrAbove": false
+   },
+   {
+    "year": 2,
+    "pct": -0.36,
+    "atOrAbove": false
+   },
+   {
+    "year": 3,
+    "pct": -0.44,
+    "atOrAbove": false
+   },
+   {
+    "year": 4,
+    "pct": -0.55,
+    "atOrAbove": false
+   },
+   {
+    "year": 5,
+    "pct": -0.61,
+    "atOrAbove": false
+   },
+   {
+    "year": 6,
+    "pct": -0.74,
+    "atOrAbove": false
+   },
+   {
+    "year": 7,
+    "pct": -0.59,
+    "atOrAbove": false
+   },
+   {
+    "year": 8,
+    "pct": -0.53,
+    "atOrAbove": false
+   },
+   {
+    "year": 9,
+    "pct": -0.48,
+    "atOrAbove": false
+   },
+   {
+    "year": 10,
+    "pct": -0.45,
+    "atOrAbove": false
+   },
+   {
+    "year": 11,
+    "pct": -0.43,
+    "atOrAbove": false
+   },
+   {
+    "year": 12,
+    "pct": -0.42,
+    "atOrAbove": false
+   },
+   {
+    "year": 13,
+    "pct": -0.42,
+    "atOrAbove": false
+   },
+   {
+    "year": 14,
+    "pct": -0.41,
+    "atOrAbove": false
+   },
+   {
+    "year": 15,
+    "pct": -0.4,
+    "atOrAbove": false
+   },
+   {
+    "year": 16,
+    "pct": -0.39,
+    "atOrAbove": false
+   },
+   {
+    "year": 17,
+    "pct": -0.37,
+    "atOrAbove": false
+   },
+   {
+    "year": 18,
+    "pct": -0.34,
+    "atOrAbove": false
+   },
+   {
+    "year": 19,
+    "pct": -0.3,
+    "atOrAbove": false
+   },
+   {
+    "year": 20,
+    "pct": -0.24,
+    "atOrAbove": false
+   },
+   {
+    "year": 21,
+    "pct": -0.17,
+    "atOrAbove": false
+   },
+   {
+    "year": 22,
+    "pct": -0.08,
+    "atOrAbove": false
+   },
+   {
+    "year": 23,
+    "pct": 0.01,
+    "atOrAbove": true
+   },
+   {
+    "year": 24,
+    "pct": 0.12,
+    "atOrAbove": true
+   },
+   {
+    "year": 25,
+    "pct": 0.25,
+    "atOrAbove": true
+   },
+   {
+    "year": 26,
+    "pct": 0.38,
+    "atOrAbove": true
+   },
+   {
+    "year": 27,
+    "pct": 0.53,
+    "atOrAbove": true
+   },
+   {
+    "year": 28,
+    "pct": 0.7,
+    "atOrAbove": true
+   },
+   {
+    "year": 29,
+    "pct": 0.89,
+    "atOrAbove": true
+   },
+   {
+    "year": 30,
+    "pct": 1.1,
+    "atOrAbove": true
+   },
+   {
+    "year": 31,
+    "pct": 1.33,
+    "atOrAbove": true
+   },
+   {
+    "year": 32,
+    "pct": 1.57,
+    "atOrAbove": true
+   },
+   {
+    "year": 33,
+    "pct": 1.84,
+    "atOrAbove": true
+   },
+   {
+    "year": 34,
+    "pct": 2.13,
+    "atOrAbove": true
+   },
+   {
+    "year": 35,
+    "pct": 2.45,
+    "atOrAbove": true
+   }
+  ],
+  "firstYearAtOrAboveThereafter": 23,
+  "groups": {
+   "p10": {
+    "year0": {
+     "cashWagePerHour": 14.56,
+     "employerPremiumPerHour": 1.65,
+     "totalCompPerHour": 21.16,
+     "irsBracket": 3
+    },
+    "years": {
+     "1": {
+      "totalCompPerHour": {
+       "accord": 21.55,
+       "currentLaw": 21.57,
+       "diffPct": -0.11
+      },
+      "cashWagePerHour": {
+       "accord": 15.61,
+       "currentLaw": 14.82
+      },
+      "convertedPremiumPerHour": 0.8,
+      "hoursIndex": {
+       "accord": 0.9941,
+       "currentLaw": 1
+      }
+     },
+     "5": {
+      "totalCompPerHour": {
+       "accord": 22.84,
+       "currentLaw": 22.98,
+       "diffPct": -0.61
+      },
+      "cashWagePerHour": {
+       "accord": 17.39,
+       "currentLaw": 15.69
+      },
+      "convertedPremiumPerHour": 1.75,
+      "hoursIndex": {
+       "accord": 0.9824,
+       "currentLaw": 1
+      }
+     },
+     "10": {
+      "totalCompPerHour": {
+       "accord": 24.49,
+       "currentLaw": 24.6,
+       "diffPct": -0.45
+      },
+      "cashWagePerHour": {
+       "accord": 18.64,
+       "currentLaw": 16.66
+      },
+      "convertedPremiumPerHour": 2,
+      "hoursIndex": {
+       "accord": 0.9848,
+       "currentLaw": 1
+      }
+     },
+     "20": {
+      "totalCompPerHour": {
+       "accord": 28.02,
+       "currentLaw": 28.09,
+       "diffPct": -0.24
+      },
+      "cashWagePerHour": {
+       "accord": 21.3,
+       "currentLaw": 18.73
+      },
+      "convertedPremiumPerHour": 2.55,
+      "hoursIndex": {
+       "accord": 0.987,
+       "currentLaw": 1
+      }
+     },
+     "30": {
+      "totalCompPerHour": {
+       "accord": 32,
+       "currentLaw": 31.65,
+       "diffPct": 1.1
+      },
+      "cashWagePerHour": {
+       "accord": 24.32,
+       "currentLaw": 20.87
+      },
+      "convertedPremiumPerHour": 3.14,
+      "hoursIndex": {
+       "accord": 0.987,
+       "currentLaw": 1
+      }
+     },
+     "35": {
+      "totalCompPerHour": {
+       "accord": 34.22,
+       "currentLaw": 33.4,
+       "diffPct": 2.45
+      },
+      "cashWagePerHour": {
+       "accord": 26,
+       "currentLaw": 21.91
+      },
+      "convertedPremiumPerHour": 3.46,
+      "hoursIndex": {
+       "accord": 0.9869,
+       "currentLaw": 1
+      }
+     }
+    }
+   },
+   "p20": {
+    "year0": {
+     "cashWagePerHour": 17.22,
+     "employerPremiumPerHour": 1.65,
+     "totalCompPerHour": 24.64,
+     "irsBracket": 3
+    },
+    "years": {
+     "1": {
+      "totalCompPerHour": {
+       "accord": 25.09,
+       "currentLaw": 25.12,
+       "diffPct": -0.11
+      },
+      "cashWagePerHour": {
+       "accord": 18.33,
+       "currentLaw": 17.54
+      },
+      "convertedPremiumPerHour": 0.8,
+      "hoursIndex": {
+       "accord": 0.9941,
+       "currentLaw": 1
+      }
+     },
+     "5": {
+      "totalCompPerHour": {
+       "accord": 26.6,
+       "currentLaw": 26.76,
+       "diffPct": -0.61
+      },
+      "cashWagePerHour": {
+       "accord": 20.27,
+       "currentLaw": 18.59
+      },
+      "convertedPremiumPerHour": 1.75,
+      "hoursIndex": {
+       "accord": 0.9824,
+       "currentLaw": 1
+      }
+     },
+     "10": {
+      "totalCompPerHour": {
+       "accord": 28.52,
+       "currentLaw": 28.64,
+       "diffPct": -0.45
+      },
+      "cashWagePerHour": {
+       "accord": 21.72,
+       "currentLaw": 19.76
+      },
+      "convertedPremiumPerHour": 2,
+      "hoursIndex": {
+       "accord": 0.9848,
+       "currentLaw": 1
+      }
+     },
+     "20": {
+      "totalCompPerHour": {
+       "accord": 32.62,
+       "currentLaw": 32.7,
+       "diffPct": -0.24
+      },
+      "cashWagePerHour": {
+       "accord": 24.83,
+       "currentLaw": 22.27
+      },
+      "convertedPremiumPerHour": 2.55,
+      "hoursIndex": {
+       "accord": 0.987,
+       "currentLaw": 1
+      }
+     },
+     "30": {
+      "totalCompPerHour": {
+       "accord": 37.26,
+       "currentLaw": 36.85,
+       "diffPct": 1.1
+      },
+      "cashWagePerHour": {
+       "accord": 28.35,
+       "currentLaw": 24.85
+      },
+      "convertedPremiumPerHour": 3.14,
+      "hoursIndex": {
+       "accord": 0.987,
+       "currentLaw": 1
+      }
+     },
+     "35": {
+      "totalCompPerHour": {
+       "accord": 39.84,
+       "currentLaw": 38.89,
+       "diffPct": 2.45
+      },
+      "cashWagePerHour": {
+       "accord": 30.3,
+       "currentLaw": 26.11
+      },
+      "convertedPremiumPerHour": 3.46,
+      "hoursIndex": {
+       "accord": 0.9869,
+       "currentLaw": 1
+      }
+     }
+    }
+   },
+   "p30": {
+    "year0": {
+     "cashWagePerHour": 19.7,
+     "employerPremiumPerHour": 2.82,
+     "totalCompPerHour": 29.4,
+     "irsBracket": 4
+    },
+    "years": {
+     "1": {
+      "totalCompPerHour": {
+       "accord": 29.95,
+       "currentLaw": 29.98,
+       "diffPct": -0.11
+      },
+      "cashWagePerHour": {
+       "accord": 21.41,
+       "currentLaw": 20.05
+      },
+      "convertedPremiumPerHour": 1.36,
+      "hoursIndex": {
+       "accord": 0.9941,
+       "currentLaw": 1
+      }
+     },
+     "5": {
+      "totalCompPerHour": {
+       "accord": 31.74,
+       "currentLaw": 31.94,
+       "diffPct": -0.61
+      },
+      "cashWagePerHour": {
+       "accord": 24.13,
+       "currentLaw": 21.19
+      },
+      "convertedPremiumPerHour": 2.98,
+      "hoursIndex": {
+       "accord": 0.9824,
+       "currentLaw": 1
+      }
+     },
+     "10": {
+      "totalCompPerHour": {
+       "accord": 34.03,
+       "currentLaw": 34.18,
+       "diffPct": -0.45
+      },
+      "cashWagePerHour": {
+       "accord": 25.86,
+       "currentLaw": 22.45
+      },
+      "convertedPremiumPerHour": 3.41,
+      "hoursIndex": {
+       "accord": 0.9848,
+       "currentLaw": 1
+      }
+     },
+     "20": {
+      "totalCompPerHour": {
+       "accord": 38.93,
+       "currentLaw": 39.03,
+       "diffPct": -0.24
+      },
+      "cashWagePerHour": {
+       "accord": 29.55,
+       "currentLaw": 25.14
+      },
+      "convertedPremiumPerHour": 4.36,
+      "hoursIndex": {
+       "accord": 0.987,
+       "currentLaw": 1
+      }
+     },
+     "30": {
+      "totalCompPerHour": {
+       "accord": 44.46,
+       "currentLaw": 43.98,
+       "diffPct": 1.1
+      },
+      "cashWagePerHour": {
+       "accord": 33.73,
+       "currentLaw": 27.92
+      },
+      "convertedPremiumPerHour": 5.36,
+      "hoursIndex": {
+       "accord": 0.987,
+       "currentLaw": 1
+      }
+     },
+     "35": {
+      "totalCompPerHour": {
+       "accord": 47.55,
+       "currentLaw": 46.41,
+       "diffPct": 2.45
+      },
+      "cashWagePerHour": {
+       "accord": 36.05,
+       "currentLaw": 29.27
+      },
+      "convertedPremiumPerHour": 5.91,
+      "hoursIndex": {
+       "accord": 0.9869,
+       "currentLaw": 1
+      }
+     }
+    }
+   },
+   "p40": {
+    "year0": {
+     "cashWagePerHour": 22.46,
+     "employerPremiumPerHour": 2.82,
+     "totalCompPerHour": 33,
+     "irsBracket": 4
+    },
+    "years": {
+     "1": {
+      "totalCompPerHour": {
+       "accord": 33.61,
+       "currentLaw": 33.65,
+       "diffPct": -0.11
+      },
+      "cashWagePerHour": {
+       "accord": 24.22,
+       "currentLaw": 22.86
+      },
+      "convertedPremiumPerHour": 1.36,
+      "hoursIndex": {
+       "accord": 0.9941,
+       "currentLaw": 1
+      }
+     },
+     "5": {
+      "totalCompPerHour": {
+       "accord": 35.62,
+       "currentLaw": 35.84,
+       "diffPct": -0.61
+      },
+      "cashWagePerHour": {
+       "accord": 27.1,
+       "currentLaw": 24.19
+      },
+      "convertedPremiumPerHour": 2.98,
+      "hoursIndex": {
+       "accord": 0.9824,
+       "currentLaw": 1
+      }
+     },
+     "10": {
+      "totalCompPerHour": {
+       "accord": 38.19,
+       "currentLaw": 38.37,
+       "diffPct": -0.45
+      },
+      "cashWagePerHour": {
+       "accord": 29.04,
+       "currentLaw": 25.65
+      },
+      "convertedPremiumPerHour": 3.41,
+      "hoursIndex": {
+       "accord": 0.9848,
+       "currentLaw": 1
+      }
+     },
+     "20": {
+      "totalCompPerHour": {
+       "accord": 43.7,
+       "currentLaw": 43.8,
+       "diffPct": -0.24
+      },
+      "cashWagePerHour": {
+       "accord": 33.2,
+       "currentLaw": 28.8
+      },
+      "convertedPremiumPerHour": 4.36,
+      "hoursIndex": {
+       "accord": 0.987,
+       "currentLaw": 1
+      }
+     },
+     "30": {
+      "totalCompPerHour": {
+       "accord": 49.9,
+       "currentLaw": 49.36,
+       "diffPct": 1.1
+      },
+      "cashWagePerHour": {
+       "accord": 37.89,
+       "currentLaw": 32.04
+      },
+      "convertedPremiumPerHour": 5.36,
+      "hoursIndex": {
+       "accord": 0.987,
+       "currentLaw": 1
+      }
+     },
+     "35": {
+      "totalCompPerHour": {
+       "accord": 53.36,
+       "currentLaw": 52.08,
+       "diffPct": 2.45
+      },
+      "cashWagePerHour": {
+       "accord": 40.51,
+       "currentLaw": 33.62
+      },
+      "convertedPremiumPerHour": 5.91,
+      "hoursIndex": {
+       "accord": 0.9869,
+       "currentLaw": 1
+      }
+     }
+    }
+   },
+   "p50": {
+    "year0": {
+     "cashWagePerHour": 25.67,
+     "employerPremiumPerHour": 2.82,
+     "totalCompPerHour": 37.2,
+     "irsBracket": 4
+    },
+    "years": {
+     "1": {
+      "totalCompPerHour": {
+       "accord": 37.88,
+       "currentLaw": 37.92,
+       "diffPct": -0.11
+      },
+      "cashWagePerHour": {
+       "accord": 27.49,
+       "currentLaw": 26.13
+      },
+      "convertedPremiumPerHour": 1.36,
+      "hoursIndex": {
+       "accord": 0.9941,
+       "currentLaw": 1
+      }
+     },
+     "5": {
+      "totalCompPerHour": {
+       "accord": 40.15,
+       "currentLaw": 40.4,
+       "diffPct": -0.61
+      },
+      "cashWagePerHour": {
+       "accord": 30.57,
+       "currentLaw": 27.68
+      },
+      "convertedPremiumPerHour": 2.98,
+      "hoursIndex": {
+       "accord": 0.9824,
+       "currentLaw": 1
+      }
+     },
+     "10": {
+      "totalCompPerHour": {
+       "accord": 43.05,
+       "currentLaw": 43.24,
+       "diffPct": -0.45
+      },
+      "cashWagePerHour": {
+       "accord": 32.76,
+       "currentLaw": 29.39
+      },
+      "convertedPremiumPerHour": 3.41,
+      "hoursIndex": {
+       "accord": 0.9848,
+       "currentLaw": 1
+      }
+     },
+     "20": {
+      "totalCompPerHour": {
+       "accord": 49.25,
+       "currentLaw": 49.37,
+       "diffPct": -0.24
+      },
+      "cashWagePerHour": {
+       "accord": 37.46,
+       "currentLaw": 33.07
+      },
+      "convertedPremiumPerHour": 4.36,
+      "hoursIndex": {
+       "accord": 0.987,
+       "currentLaw": 1
+      }
+     },
+     "30": {
+      "totalCompPerHour": {
+       "accord": 56.25,
+       "currentLaw": 55.63,
+       "diffPct": 1.1
+      },
+      "cashWagePerHour": {
+       "accord": 42.75,
+       "currentLaw": 36.84
+      },
+      "convertedPremiumPerHour": 5.36,
+      "hoursIndex": {
+       "accord": 0.987,
+       "currentLaw": 1
+      }
+     },
+     "35": {
+      "totalCompPerHour": {
+       "accord": 60.14,
+       "currentLaw": 58.7,
+       "diffPct": 2.45
+      },
+      "cashWagePerHour": {
+       "accord": 45.7,
+       "currentLaw": 38.69
+      },
+      "convertedPremiumPerHour": 5.91,
+      "hoursIndex": {
+       "accord": 0.9869,
+       "currentLaw": 1
+      }
+     }
+    }
+   },
+   "p60": {
+    "year0": {
+     "cashWagePerHour": 30.38,
+     "employerPremiumPerHour": 3.09,
+     "totalCompPerHour": 43.7,
+     "irsBracket": 5
+    },
+    "years": {
+     "1": {
+      "totalCompPerHour": {
+       "accord": 44.5,
+       "currentLaw": 44.55,
+       "diffPct": -0.11
+      },
+      "cashWagePerHour": {
+       "accord": 32.41,
+       "currentLaw": 30.93
+      },
+      "convertedPremiumPerHour": 1.49,
+      "hoursIndex": {
+       "accord": 0.9941,
+       "currentLaw": 1
+      }
+     },
+     "5": {
+      "totalCompPerHour": {
+       "accord": 47.17,
+       "currentLaw": 47.46,
+       "diffPct": -0.61
+      },
+      "cashWagePerHour": {
+       "accord": 35.93,
+       "currentLaw": 32.77
+      },
+      "convertedPremiumPerHour": 3.27,
+      "hoursIndex": {
+       "accord": 0.9824,
+       "currentLaw": 1
+      }
+     },
+     "10": {
+      "totalCompPerHour": {
+       "accord": 50.57,
+       "currentLaw": 50.8,
+       "diffPct": -0.45
+      },
+      "cashWagePerHour": {
+       "accord": 38.51,
+       "currentLaw": 34.82
+      },
+      "convertedPremiumPerHour": 3.74,
+      "hoursIndex": {
+       "accord": 0.9848,
+       "currentLaw": 1
+      }
+     },
+     "20": {
+      "totalCompPerHour": {
+       "accord": 57.86,
+       "currentLaw": 58,
+       "diffPct": -0.24
+      },
+      "cashWagePerHour": {
+       "accord": 44.02,
+       "currentLaw": 39.22
+      },
+      "convertedPremiumPerHour": 4.78,
+      "hoursIndex": {
+       "accord": 0.987,
+       "currentLaw": 1
+      }
+     },
+     "30": {
+      "totalCompPerHour": {
+       "accord": 66.08,
+       "currentLaw": 65.36,
+       "diffPct": 1.1
+      },
+      "cashWagePerHour": {
+       "accord": 50.25,
+       "currentLaw": 43.74
+      },
+      "convertedPremiumPerHour": 5.88,
+      "hoursIndex": {
+       "accord": 0.987,
+       "currentLaw": 1
+      }
+     },
+     "35": {
+      "totalCompPerHour": {
+       "accord": 70.66,
+       "currentLaw": 68.97,
+       "diffPct": 2.45
+      },
+      "cashWagePerHour": {
+       "accord": 53.72,
+       "currentLaw": 45.95
+      },
+      "convertedPremiumPerHour": 6.48,
+      "hoursIndex": {
+       "accord": 0.9869,
+       "currentLaw": 1
+      }
+     }
+    }
+   },
+   "p70": {
+    "year0": {
+     "cashWagePerHour": 36.79,
+     "employerPremiumPerHour": 3.52,
+     "totalCompPerHour": 52.62,
+     "irsBracket": 6
+    },
+    "years": {
+     "1": {
+      "totalCompPerHour": {
+       "accord": 53.6,
+       "currentLaw": 53.65,
+       "diffPct": -0.11
+      },
+      "cashWagePerHour": {
+       "accord": 39.15,
+       "currentLaw": 37.46
+      },
+      "convertedPremiumPerHour": 1.7,
+      "hoursIndex": {
+       "accord": 0.9941,
+       "currentLaw": 1
+      }
+     },
+     "5": {
+      "totalCompPerHour": {
+       "accord": 56.81,
+       "currentLaw": 57.16,
+       "diffPct": -0.61
+      },
+      "cashWagePerHour": {
+       "accord": 43.28,
+       "currentLaw": 39.7
+      },
+      "convertedPremiumPerHour": 3.72,
+      "hoursIndex": {
+       "accord": 0.9824,
+       "currentLaw": 1
+      }
+     },
+     "10": {
+      "totalCompPerHour": {
+       "accord": 60.9,
+       "currentLaw": 61.18,
+       "diffPct": -0.45
+      },
+      "cashWagePerHour": {
+       "accord": 46.39,
+       "currentLaw": 42.2
+      },
+      "convertedPremiumPerHour": 4.25,
+      "hoursIndex": {
+       "accord": 0.9848,
+       "currentLaw": 1
+      }
+     },
+     "20": {
+      "totalCompPerHour": {
+       "accord": 69.68,
+       "currentLaw": 69.85,
+       "diffPct": -0.24
+      },
+      "cashWagePerHour": {
+       "accord": 53.04,
+       "currentLaw": 47.58
+      },
+      "convertedPremiumPerHour": 5.44,
+      "hoursIndex": {
+       "accord": 0.987,
+       "currentLaw": 1
+      }
+     },
+     "30": {
+      "totalCompPerHour": {
+       "accord": 79.58,
+       "currentLaw": 78.71,
+       "diffPct": 1.1
+      },
+      "cashWagePerHour": {
+       "accord": 60.54,
+       "currentLaw": 53.09
+      },
+      "convertedPremiumPerHour": 6.69,
+      "hoursIndex": {
+       "accord": 0.987,
+       "currentLaw": 1
+      }
+     },
+     "35": {
+      "totalCompPerHour": {
+       "accord": 85.09,
+       "currentLaw": 83.06,
+       "diffPct": 2.45
+      },
+      "cashWagePerHour": {
+       "accord": 64.72,
+       "currentLaw": 55.79
+      },
+      "convertedPremiumPerHour": 7.37,
+      "hoursIndex": {
+       "accord": 0.9869,
+       "currentLaw": 1
+      }
+     }
+    }
+   },
+   "p80": {
+    "year0": {
+     "cashWagePerHour": 46.28,
+     "employerPremiumPerHour": 3.52,
+     "totalCompPerHour": 65.01,
+     "irsBracket": 6
+    },
+    "years": {
+     "1": {
+      "totalCompPerHour": {
+       "accord": 66.22,
+       "currentLaw": 66.29,
+       "diffPct": -0.11
+      },
+      "cashWagePerHour": {
+       "accord": 48.81,
+       "currentLaw": 47.14
+      },
+      "convertedPremiumPerHour": 1.7,
+      "hoursIndex": {
+       "accord": 0.9941,
+       "currentLaw": 1
+      }
+     },
+     "5": {
+      "totalCompPerHour": {
+       "accord": 70.18,
+       "currentLaw": 70.62,
+       "diffPct": -0.61
+      },
+      "cashWagePerHour": {
+       "accord": 53.53,
+       "currentLaw": 50.01
+      },
+      "convertedPremiumPerHour": 3.72,
+      "hoursIndex": {
+       "accord": 0.9824,
+       "currentLaw": 1
+      }
+     },
+     "10": {
+      "totalCompPerHour": {
+       "accord": 75.24,
+       "currentLaw": 75.58,
+       "diffPct": -0.45
+      },
+      "cashWagePerHour": {
+       "accord": 57.37,
+       "currentLaw": 53.24
+      },
+      "convertedPremiumPerHour": 4.25,
+      "hoursIndex": {
+       "accord": 0.9848,
+       "currentLaw": 1
+      }
+     },
+     "20": {
+      "totalCompPerHour": {
+       "accord": 86.09,
+       "currentLaw": 86.29,
+       "diffPct": -0.24
+      },
+      "cashWagePerHour": {
+       "accord": 65.6,
+       "currentLaw": 60.17
+      },
+      "convertedPremiumPerHour": 5.44,
+      "hoursIndex": {
+       "accord": 0.987,
+       "currentLaw": 1
+      }
+     },
+     "30": {
+      "totalCompPerHour": {
+       "accord": 98.31,
+       "currentLaw": 97.24,
+       "diffPct": 1.1
+      },
+      "cashWagePerHour": {
+       "accord": 74.89,
+       "currentLaw": 67.29
+      },
+      "convertedPremiumPerHour": 6.69,
+      "hoursIndex": {
+       "accord": 0.987,
+       "currentLaw": 1
+      }
+     },
+     "35": {
+      "totalCompPerHour": {
+       "accord": 105.13,
+       "currentLaw": 102.61,
+       "diffPct": 2.45
+      },
+      "cashWagePerHour": {
+       "accord": 80.07,
+       "currentLaw": 70.77
+      },
+      "convertedPremiumPerHour": 7.37,
+      "hoursIndex": {
+       "accord": 0.9869,
+       "currentLaw": 1
+      }
+     }
+    }
+   }
+  },
+  "addedResidents": {
+   "1": {
+    "relativeToNativeAverage": 0.825,
+    "totalCompPerHour": 43.11,
+    "nativeAverageAccord": 52.25,
+    "nativeAverageCurrentLaw": 52.31
+   },
+   "5": {
+    "relativeToNativeAverage": 0.8594,
+    "totalCompPerHour": 47.6,
+    "nativeAverageAccord": 55.38,
+    "nativeAverageCurrentLaw": 55.73
+   },
+   "10": {
+    "relativeToNativeAverage": 0.9015,
+    "totalCompPerHour": 53.53,
+    "nativeAverageAccord": 59.38,
+    "nativeAverageCurrentLaw": 59.65
+   },
+   "20": {
+    "relativeToNativeAverage": 0.947,
+    "totalCompPerHour": 64.33,
+    "nativeAverageAccord": 67.94,
+    "nativeAverageCurrentLaw": 68.1
+   },
+   "30": {
+    "relativeToNativeAverage": 0.9621,
+    "totalCompPerHour": 74.64,
+    "nativeAverageAccord": 77.59,
+    "nativeAverageCurrentLaw": 76.74
+   },
+   "35": {
+    "relativeToNativeAverage": 0.9664,
+    "totalCompPerHour": 80.17,
+    "nativeAverageAccord": 82.96,
+    "nativeAverageCurrentLaw": 80.97
+   }
+  },
+  "note": "Total compensation per hour moves with the core marginal product of labor per native hour; the index is common to every group."
+ },
+ "consumptionTax": {
+  "1": {
+   "groups": {
+    "bottom50": {
+     "accord": {
+      "prebate": 12409,
+      "vat": 6529,
+      "fat": 875,
+      "net": 5005
+     },
+     "currentLaw": 0
+    },
+    "p50p80": {
+     "accord": {
+      "prebate": 14362,
+      "vat": 10635,
+      "fat": 1425,
+      "net": 2303
+     },
+     "currentLaw": 0
+    },
+    "p80p99": {
+     "accord": {
+      "prebate": 13818,
+      "vat": 19645,
+      "fat": 2631,
+      "net": -8458
+     },
+     "currentLaw": 0
+    },
+    "top1": {
+     "accord": {
+      "prebate": 12064,
+      "vat": 53482,
+      "fat": 7164,
+      "net": -48582
+     },
+     "currentLaw": 0
+    }
+   },
+   "personas": {
+    "B10": {
+     "prebate": 10341,
+     "vat": 4100,
+     "fat": 549,
+     "net": 5692
+    },
+    "P10": {
+     "prebate": 12064,
+     "vat": 6179,
+     "fat": 828,
+     "net": 5058
+    },
+    "P20": {
+     "prebate": 12639,
+     "vat": 6759,
+     "fat": 905,
+     "net": 4974
+    },
+    "P30": {
+     "prebate": 13213,
+     "vat": 7349,
+     "fat": 984,
+     "net": 4880
+    },
+    "P40": {
+     "prebate": 13788,
+     "vat": 8259,
+     "fat": 1106,
+     "net": 4422
+    },
+    "P50": {
+     "prebate": 14362,
+     "vat": 9213,
+     "fat": 1234,
+     "net": 3915
+    },
+    "P60": {
+     "prebate": 14362,
+     "vat": 10501,
+     "fat": 1407,
+     "net": 2455
+    },
+    "P70": {
+     "prebate": 14362,
+     "vat": 12192,
+     "fat": 1633,
+     "net": 538
+    },
+    "P80": {
+     "prebate": 14362,
+     "vat": 16048,
+     "fat": 2150,
+     "net": -3835
+    },
+    "T10": {
+     "prebate": 13213,
+     "vat": 23642,
+     "fat": 3167,
+     "net": -13596
+    },
+    "T1": {
+     "prebate": 12064,
+     "vat": 50521,
+     "fat": 6767,
+     "net": -45223
+    },
+    "BILL": {
+     "prebate": 11490,
+     "vat": 4504642,
+     "fat": 603403,
+     "net": -5096555
+    },
+    "ELON": {
+     "prebate": 5745,
+     "vat": 151015637,
+     "fat": 20228742,
+     "net": -171238634
+    }
+   },
+   "addedResidentHousehold": {
+    "income": 68530,
+    "prebate": 13260,
+    "vat": 8441,
+    "fat": 1131,
+    "net": 3688
+   }
+  },
+  "5": {
+   "groups": {
+    "bottom50": {
+     "accord": {
+      "prebate": 12789,
+      "vat": 6821,
+      "fat": 914,
+      "net": 5055
+     },
+     "currentLaw": 0
+    },
+    "p50p80": {
+     "accord": {
+      "prebate": 14802,
+      "vat": 11099,
+      "fat": 1487,
+      "net": 2217
+     },
+     "currentLaw": 0
+    },
+    "p80p99": {
+     "accord": {
+      "prebate": 14242,
+      "vat": 20434,
+      "fat": 2737,
+      "net": -8930
+     },
+     "currentLaw": 0
+    },
+    "top1": {
+     "accord": {
+      "prebate": 12434,
+      "vat": 54171,
+      "fat": 7256,
+      "net": -48994
+     },
+     "currentLaw": 0
+    }
+   },
+   "personas": {
+    "B10": {
+     "prebate": 10658,
+     "vat": 4290,
+     "fat": 575,
+     "net": 5793
+    },
+    "P10": {
+     "prebate": 12434,
+     "vat": 6452,
+     "fat": 864,
+     "net": 5118
+    },
+    "P20": {
+     "prebate": 13026,
+     "vat": 7061,
+     "fat": 946,
+     "net": 5019
+    },
+    "P30": {
+     "prebate": 13618,
+     "vat": 7678,
+     "fat": 1028,
+     "net": 4912
+    },
+    "P40": {
+     "prebate": 14210,
+     "vat": 8623,
+     "fat": 1155,
+     "net": 4433
+    },
+    "P50": {
+     "prebate": 14803,
+     "vat": 9616,
+     "fat": 1288,
+     "net": 3899
+    },
+    "P60": {
+     "prebate": 14803,
+     "vat": 10961,
+     "fat": 1468,
+     "net": 2373
+    },
+    "P70": {
+     "prebate": 14803,
+     "vat": 12719,
+     "fat": 1704,
+     "net": 380
+    },
+    "P80": {
+     "prebate": 14803,
+     "vat": 16729,
+     "fat": 2241,
+     "net": -4167
+    },
+    "T10": {
+     "prebate": 13618,
+     "vat": 24551,
+     "fat": 3289,
+     "net": -14221
+    },
+    "T1": {
+     "prebate": 12434,
+     "vat": 51323,
+     "fat": 6875,
+     "net": -45764
+    },
+    "BILL": {
+     "prebate": 11842,
+     "vat": 4336056,
+     "fat": 580820,
+     "net": -4905035
+    },
+    "ELON": {
+     "prebate": 5921,
+     "vat": 144721693,
+     "fat": 19385660,
+     "net": -164101432
+    }
+   },
+   "addedResidentHousehold": {
+    "income": 74221,
+    "prebate": 13666,
+    "vat": 8795,
+    "fat": 1178,
+    "net": 3693
+   }
+  },
+  "10": {
+   "groups": {
+    "bottom50": {
+     "accord": {
+      "prebate": 13470,
+      "vat": 7328,
+      "fat": 982,
+      "net": 5160
+     },
+     "currentLaw": 0
+    },
+    "p50p80": {
+     "accord": {
+      "prebate": 15590,
+      "vat": 11920,
+      "fat": 1597,
+      "net": 2074
+     },
+     "currentLaw": 0
+    },
+    "p80p99": {
+     "accord": {
+      "prebate": 14999,
+      "vat": 21925,
+      "fat": 2937,
+      "net": -9863
+     },
+     "currentLaw": 0
+    },
+    "top1": {
+     "accord": {
+      "prebate": 13095,
+      "vat": 58200,
+      "fat": 7796,
+      "net": -52901
+     },
+     "currentLaw": 0
+    }
+   },
+   "personas": {
+    "B10": {
+     "prebate": 11225,
+     "vat": 4609,
+     "fat": 617,
+     "net": 5999
+    },
+    "P10": {
+     "prebate": 13096,
+     "vat": 6933,
+     "fat": 929,
+     "net": 5234
+    },
+    "P20": {
+     "prebate": 13719,
+     "vat": 7587,
+     "fat": 1016,
+     "net": 5116
+    },
+    "P30": {
+     "prebate": 14343,
+     "vat": 8249,
+     "fat": 1105,
+     "net": 4989
+    },
+    "P40": {
+     "prebate": 14966,
+     "vat": 9263,
+     "fat": 1241,
+     "net": 4462
+    },
+    "P50": {
+     "prebate": 15590,
+     "vat": 10329,
+     "fat": 1384,
+     "net": 3878
+    },
+    "P60": {
+     "prebate": 15590,
+     "vat": 11773,
+     "fat": 1577,
+     "net": 2240
+    },
+    "P70": {
+     "prebate": 15590,
+     "vat": 13658,
+     "fat": 1829,
+     "net": 103
+    },
+    "P80": {
+     "prebate": 15590,
+     "vat": 17960,
+     "fat": 2406,
+     "net": -4775
+    },
+    "T10": {
+     "prebate": 14343,
+     "vat": 26331,
+     "fat": 3527,
+     "net": -15516
+    },
+    "T1": {
+     "prebate": 13096,
+     "vat": 55121,
+     "fat": 7384,
+     "net": -49409
+    },
+    "BILL": {
+     "prebate": 12472,
+     "vat": 4686822,
+     "fat": 627806,
+     "net": -5302156
+    },
+    "ELON": {
+     "prebate": 6236,
+     "vat": 156501978,
+     "fat": 20963645,
+     "net": -177459386
+    }
+   },
+   "addedResidentHousehold": {
+    "income": 83584,
+    "prebate": 14393,
+    "vat": 9419,
+    "fat": 1262,
+    "net": 3713
+   }
+  },
+  "20": {
+   "groups": {
+    "bottom50": {
+     "accord": {
+      "prebate": 14926,
+      "vat": 8406,
+      "fat": 1126,
+      "net": 5393
+     },
+     "currentLaw": 0
+    },
+    "p50p80": {
+     "accord": {
+      "prebate": 17275,
+      "vat": 13670,
+      "fat": 1831,
+      "net": 1774
+     },
+     "currentLaw": 0
+    },
+    "p80p99": {
+     "accord": {
+      "prebate": 16620,
+      "vat": 25117,
+      "fat": 3364,
+      "net": -11861
+     },
+     "currentLaw": 0
+    },
+    "top1": {
+     "accord": {
+      "prebate": 14511,
+      "vat": 67161,
+      "fat": 8996,
+      "net": -61647
+     },
+     "currentLaw": 0
+    }
+   },
+   "personas": {
+    "B10": {
+     "prebate": 12438,
+     "vat": 5284,
+     "fat": 708,
+     "net": 6446
+    },
+    "P10": {
+     "prebate": 14511,
+     "vat": 7955,
+     "fat": 1066,
+     "net": 5491
+    },
+    "P20": {
+     "prebate": 15202,
+     "vat": 8703,
+     "fat": 1166,
+     "net": 5333
+    },
+    "P30": {
+     "prebate": 15893,
+     "vat": 9462,
+     "fat": 1267,
+     "net": 5164
+    },
+    "P40": {
+     "prebate": 16584,
+     "vat": 10626,
+     "fat": 1423,
+     "net": 4534
+    },
+    "P50": {
+     "prebate": 17275,
+     "vat": 11848,
+     "fat": 1587,
+     "net": 3840
+    },
+    "P60": {
+     "prebate": 17275,
+     "vat": 13502,
+     "fat": 1809,
+     "net": 1965
+    },
+    "P70": {
+     "prebate": 17275,
+     "vat": 15659,
+     "fat": 2098,
+     "net": -482
+    },
+    "P80": {
+     "prebate": 17275,
+     "vat": 20587,
+     "fat": 2758,
+     "net": -6069
+    },
+    "T10": {
+     "prebate": 15893,
+     "vat": 30150,
+     "fat": 4039,
+     "net": -18296
+    },
+    "T1": {
+     "prebate": 14511,
+     "vat": 63538,
+     "fat": 8511,
+     "net": -57539
+    },
+    "BILL": {
+     "prebate": 13820,
+     "vat": 5512248,
+     "fat": 738373,
+     "net": -6236801
+    },
+    "ELON": {
+     "prebate": 6910,
+     "vat": 184331589,
+     "fat": 24691457,
+     "net": -209016137
+    }
+   },
+   "addedResidentHousehold": {
+    "income": 100700,
+    "prebate": 15949,
+    "vat": 10596,
+    "fat": 1419,
+    "net": 3934
+   }
+  },
+  "30": {
+   "groups": {
+    "bottom50": {
+     "accord": {
+      "prebate": 16489,
+      "vat": 9609,
+      "fat": 1287,
+      "net": 5594
+     },
+     "currentLaw": 0
+    },
+    "p50p80": {
+     "accord": {
+      "prebate": 19085,
+      "vat": 15627,
+      "fat": 2093,
+      "net": 1365
+     },
+     "currentLaw": 0
+    },
+    "p80p99": {
+     "accord": {
+      "prebate": 18362,
+      "vat": 28734,
+      "fat": 3849,
+      "net": -14221
+     },
+     "currentLaw": 0
+    },
+    "top1": {
+     "accord": {
+      "prebate": 16031,
+      "vat": 77863,
+      "fat": 10430,
+      "net": -72262
+     },
+     "currentLaw": 0
+    }
+   },
+   "personas": {
+    "B10": {
+     "prebate": 13741,
+     "vat": 6035,
+     "fat": 808,
+     "net": 6898
+    },
+    "P10": {
+     "prebate": 16031,
+     "vat": 9096,
+     "fat": 1218,
+     "net": 5717
+    },
+    "P20": {
+     "prebate": 16795,
+     "vat": 9949,
+     "fat": 1333,
+     "net": 5513
+    },
+    "P30": {
+     "prebate": 17558,
+     "vat": 10815,
+     "fat": 1449,
+     "net": 5295
+    },
+    "P40": {
+     "prebate": 18322,
+     "vat": 12149,
+     "fat": 1627,
+     "net": 4546
+    },
+    "P50": {
+     "prebate": 19085,
+     "vat": 13545,
+     "fat": 1814,
+     "net": 3726
+    },
+    "P60": {
+     "prebate": 19085,
+     "vat": 15433,
+     "fat": 2067,
+     "net": 1584
+    },
+    "P70": {
+     "prebate": 19085,
+     "vat": 17901,
+     "fat": 2398,
+     "net": -1214
+    },
+    "P80": {
+     "prebate": 19085,
+     "vat": 23538,
+     "fat": 3153,
+     "net": -7606
+    },
+    "T10": {
+     "prebate": 17558,
+     "vat": 34507,
+     "fat": 4622,
+     "net": -21571
+    },
+    "T1": {
+     "prebate": 16031,
+     "vat": 73544,
+     "fat": 9851,
+     "net": -67364
+    },
+    "BILL": {
+     "prebate": 15268,
+     "vat": 6568962,
+     "fat": 879921,
+     "net": -7433615
+    },
+    "ELON": {
+     "prebate": 7634,
+     "vat": 220182025,
+     "fat": 29493670,
+     "net": -249668061
+    }
+   },
+   "addedResidentHousehold": {
+    "income": 117130,
+    "prebate": 17620,
+    "vat": 11616,
+    "fat": 1556,
+    "net": 4448
+   }
+  },
+  "35": {
+   "groups": {
+    "bottom50": {
+     "accord": {
+      "prebate": 17338,
+      "vat": 10279,
+      "fat": 1377,
+      "net": 5683
+     },
+     "currentLaw": 0
+    },
+    "p50p80": {
+     "accord": {
+      "prebate": 20067,
+      "vat": 16718,
+      "fat": 2239,
+      "net": 1110
+     },
+     "currentLaw": 0
+    },
+    "p80p99": {
+     "accord": {
+      "prebate": 19307,
+      "vat": 30766,
+      "fat": 4121,
+      "net": -15580
+     },
+     "currentLaw": 0
+    },
+    "top1": {
+     "accord": {
+      "prebate": 16856,
+      "vat": 84010,
+      "fat": 11253,
+      "net": -78408
+     },
+     "currentLaw": 0
+    }
+   },
+   "personas": {
+    "B10": {
+     "prebate": 14449,
+     "vat": 6453,
+     "fat": 864,
+     "net": 7131
+    },
+    "P10": {
+     "prebate": 16857,
+     "vat": 9733,
+     "fat": 1304,
+     "net": 5820
+    },
+    "P20": {
+     "prebate": 17659,
+     "vat": 10643,
+     "fat": 1426,
+     "net": 5591
+    },
+    "P30": {
+     "prebate": 18462,
+     "vat": 11568,
+     "fat": 1550,
+     "net": 5344
+    },
+    "P40": {
+     "prebate": 19265,
+     "vat": 12998,
+     "fat": 1741,
+     "net": 4526
+    },
+    "P50": {
+     "prebate": 20067,
+     "vat": 14491,
+     "fat": 1941,
+     "net": 3635
+    },
+    "P60": {
+     "prebate": 20067,
+     "vat": 16511,
+     "fat": 2212,
+     "net": 1345
+    },
+    "P70": {
+     "prebate": 20067,
+     "vat": 19153,
+     "fat": 2566,
+     "net": -1651
+    },
+    "P80": {
+     "prebate": 20067,
+     "vat": 25189,
+     "fat": 3374,
+     "net": -8496
+    },
+    "T10": {
+     "prebate": 18462,
+     "vat": 36961,
+     "fat": 4951,
+     "net": -23450
+    },
+    "T1": {
+     "prebate": 16857,
+     "vat": 79281,
+     "fat": 10620,
+     "net": -73044
+    },
+    "BILL": {
+     "prebate": 16054,
+     "vat": 7192467,
+     "fat": 963440,
+     "net": -8139853
+    },
+    "ELON": {
+     "prebate": 8027,
+     "vat": 241385489,
+     "fat": 32333902,
+     "net": -273711364
+    }
+   },
+   "addedResidentHousehold": {
+    "income": 126008,
+    "prebate": 18527,
+    "vat": 12128,
+    "fat": 1625,
+    "net": 4775
+   }
+  }
+ },
+ "netWorth": {
+  "year0": {
+   "median": 247706,
+   "mean": 1261948,
+   "gini": 0.8083,
+   "bottomHalfShare": 0.0239,
+   "groupsPerHousehold": {
+    "bottom50": 60220,
+    "p50p80": 608160,
+    "p80p99": 3424664,
+    "top1": 39870422
+   },
+   "totalT": 170.78
+  },
+  "years": {
+   "1": {
+    "accord": {
+     "median": 198276,
+     "mean": 1164412,
+     "gini": 0.8234,
+     "bottomHalfShare": 0.0179,
+     "groupsPerHousehold": {
+      "bottom50": 41698,
+      "p50p80": 520083,
+      "p80p99": 3216516,
+      "top1": 37639987
+     },
+     "totalT": 157.58
+    },
+    "currentLaw": {
+     "median": 252510,
+     "mean": 1279234,
+     "gini": 0.8078,
+     "bottomHalfShare": 0.0239,
+     "groupsPerHousehold": {
+      "bottom50": 61251,
+      "p50p80": 618567,
+      "p80p99": 3473356,
+      "top1": 40310046
+     },
+     "totalT": 173.12
+    }
+   },
+   "5": {
+    "accord": {
+     "median": 223510,
+     "mean": 1066345,
+     "gini": 0.7961,
+     "bottomHalfShare": 0.0279,
+     "groupsPerHousehold": {
+      "bottom50": 59525,
+      "p50p80": 536088,
+      "p80p99": 2962903,
+      "top1": 31280485
+     },
+     "totalT": 144.31
+    },
+    "currentLaw": {
+     "median": 265411,
+     "mean": 1278183,
+     "gini": 0.8021,
+     "bottomHalfShare": 0.0249,
+     "groupsPerHousehold": {
+      "bottom50": 63529,
+      "p50p80": 641721,
+      "p80p99": 3490776,
+      "top1": 39065539
+     },
+     "totalT": 172.98
+    }
+   },
+   "10": {
+    "accord": {
+     "median": 279050,
+     "mean": 1107912,
+     "gini": 0.763,
+     "bottomHalfShare": 0.0434,
+     "groupsPerHousehold": {
+      "bottom50": 96131,
+      "p50p80": 609575,
+      "p80p99": 3067282,
+      "top1": 29419057
+     },
+     "totalT": 149.93
+    },
+    "currentLaw": {
+     "median": 282112,
+     "mean": 1335010,
+     "gini": 0.7999,
+     "bottomHalfShare": 0.0252,
+     "groupsPerHousehold": {
+      "bottom50": 67293,
+      "p50p80": 679955,
+      "p80p99": 3654571,
+      "top1": 40300877
+     },
+     "totalT": 180.67
+    }
+   },
+   "20": {
+    "accord": {
+     "median": 405514,
+     "mean": 1186950,
+     "gini": 0.6932,
+     "bottomHalfShare": 0.078,
+     "groupsPerHousehold": {
+      "bottom50": 185217,
+      "p50p80": 762844,
+      "p80p99": 3232382,
+      "top1": 25133594
+     },
+     "totalT": 160.63
+    },
+    "currentLaw": {
+     "median": 318896,
+     "mean": 1461923,
+     "gini": 0.796,
+     "bottomHalfShare": 0.0258,
+     "groupsPerHousehold": {
+      "bottom50": 75478,
+      "p50p80": 763023,
+      "p80p99": 4018136,
+      "top1": 43183112
+     },
+     "totalT": 197.84
+    }
+   },
+   "30": {
+    "accord": {
+     "median": 594429,
+     "mean": 1305933,
+     "gini": 0.6199,
+     "bottomHalfShare": 0.1158,
+     "groupsPerHousehold": {
+      "bottom50": 302347,
+      "p50p80": 976321,
+      "p80p99": 3435109,
+      "top1": 20919277
+     },
+     "totalT": 176.73
+    },
+    "currentLaw": {
+     "median": 354689,
+     "mean": 1578856,
+     "gini": 0.792,
+     "bottomHalfShare": 0.0264,
+     "groupsPerHousehold": {
+      "bottom50": 83507,
+      "p50p80": 845008,
+      "p80p99": 4357701,
+      "top1": 45563712
+     },
+     "totalT": 213.67
+    }
+   },
+   "35": {
+    "accord": {
+     "median": 706032,
+     "mean": 1373552,
+     "gini": 0.6017,
+     "bottomHalfShare": 0.1262,
+     "groupsPerHousehold": {
+      "bottom50": 346579,
+      "p50p80": 1097419,
+      "p80p99": 3524340,
+      "top1": 20141238
+     },
+     "totalT": 185.88
+    },
+    "currentLaw": {
+     "median": 370865,
+     "mean": 1620131,
+     "gini": 0.7893,
+     "bottomHalfShare": 0.0269,
+     "groupsPerHousehold": {
+      "bottom50": 87033,
+      "p50p80": 881526,
+      "p80p99": 4484419,
+      "top1": 46011749
+     },
+     "totalT": 219.25
+    }
+   }
+  },
+  "addedResidentsPerPerson": {
+   "1": {
+    "perResident": 616,
+    "citizenUnits": 410,
+    "wefUnits": 206,
+    "addedResidentsM": 4.09
+   },
+   "5": {
+    "perResident": 3368,
+    "citizenUnits": 1047,
+    "wefUnits": 2321,
+    "addedResidentsM": 21.12
+   },
+   "10": {
+    "perResident": 8325,
+    "citizenUnits": 2605,
+    "wefUnits": 5720,
+    "addedResidentsM": 43.97
+   },
+   "20": {
+    "perResident": 20020,
+    "citizenUnits": 6712,
+    "wefUnits": 13308,
+    "addedResidentsM": 95.3
+   },
+   "30": {
+    "perResident": 33899,
+    "citizenUnits": 11412,
+    "wefUnits": 22487,
+    "addedResidentsM": 155
+   },
+   "35": {
+    "perResident": 41882,
+    "citizenUnits": 14387,
+    "wefUnits": 27495,
+    "addedResidentsM": 188.34
+   }
+  },
+  "method": "SCF 2025 households benchmarked to DFA 2025:Q3 wealth-group counts and net worth; Gini by the Lorenz trapezoid on household-level points, negatives kept; median = weighted 50th percentile household."
+ },
+ "dina": {
+  "year0": {
+   "pre": {
+    "perAdult": {
+     "bottom50": 28583,
+     "p50p80": 79680,
+     "p80p99": 202534,
+     "top1": 1892149,
+     "topPt1": 10090415
+    },
+    "median": 56495,
+    "shareOfNativeTotal": {
+     "bottom50": 0.1495,
+     "p50p80": 0.25,
+     "p80p99": 0.4025,
+     "top1": 0.1979,
+     "topPt1": 0.1056
+    },
+    "addedResidentsPerAdult": null,
+    "addedResidentsShareOfTotal": 0,
+    "totalT": 25.34,
+    "nativeAdultsM": 265.1
+   },
+   "preFactorCost": {
+    "perAdult": {
+     "bottom50": 24658,
+     "p50p80": 73778,
+     "p80p99": 192650,
+     "top1": 1856254,
+     "topPt1": 9928311
+    },
+    "median": 51827,
+    "shareOfNativeTotal": {
+     "bottom50": 0.1376,
+     "p50p80": 0.2469,
+     "p80p99": 0.4084,
+     "top1": 0.2071,
+     "topPt1": 0.1108
+    },
+    "addedResidentsPerAdult": null,
+    "addedResidentsShareOfTotal": 0,
+    "totalT": 23.76,
+    "nativeAdultsM": 265.1
+   },
+   "nniT": 25.34
+  },
+  "widPretaxShares2025": {
+   "bottom50": 0.1332,
+   "p50p80": 0.2458,
+   "p80p99": 0.4096,
+   "top1": 0.2112
+  },
+  "widTopPt1Share2025": 0.1055,
+  "topPt1KeyScale": 2.9128,
+  "years": {
+   "1": {
+    "preTaxFactorCost": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 25802,
+       "p50p80": 73141,
+       "p80p99": 196105,
+       "top1": 1907187,
+       "topPt1": 10149504
+      },
+      "median": 50737,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1415,
+       "p50p80": 0.2407,
+       "p80p99": 0.4087,
+       "top1": 0.2092,
+       "topPt1": 0.1113
+      },
+      "addedResidentsPerAdult": 42447,
+      "addedResidentsShareOfTotal": 0.0055,
+      "totalT": 24.4,
+      "nativeAdultsM": 266.1
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 25177,
+       "p50p80": 75329,
+       "p80p99": 196840,
+       "top1": 1897795,
+       "topPt1": 10154640
+      },
+      "median": 52923,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1375,
+       "p50p80": 0.2468,
+       "p80p99": 0.4085,
+       "top1": 0.2073,
+       "topPt1": 0.1109
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 24.37,
+      "nativeAdultsM": 266.1
+     }
+    },
+    "preTax": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 32527,
+       "p50p80": 80584,
+       "p80p99": 202329,
+       "top1": 1829360,
+       "topPt1": 9669320
+      },
+      "median": 57977,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1674,
+       "p50p80": 0.2488,
+       "p80p99": 0.3956,
+       "top1": 0.1883,
+       "topPt1": 0.0995
+      },
+      "addedResidentsPerAdult": 51207,
+      "addedResidentsShareOfTotal": 0.0063,
+      "totalT": 26.02,
+      "nativeAdultsM": 266.1
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 29177,
+       "p50p80": 81349,
+       "p80p99": 206917,
+       "top1": 1934389,
+       "topPt1": 10319918
+      },
+      "median": 57693,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1494,
+       "p50p80": 0.2499,
+       "p80p99": 0.4026,
+       "top1": 0.1981,
+       "topPt1": 0.1057
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 25.99,
+      "nativeAdultsM": 266.1
+     }
+    },
+    "postTax": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 42732,
+       "p50p80": 87485,
+       "p80p99": 186149,
+       "top1": 1415534,
+       "topPt1": 7054129
+      },
+      "median": 67321,
+      "shareOfNativeTotal": {
+       "bottom50": 0.22,
+       "p50p80": 0.2702,
+       "p80p99": 0.3641,
+       "top1": 0.1457,
+       "topPt1": 0.0726
+      },
+      "addedResidentsPerAdult": 54501,
+      "addedResidentsShareOfTotal": 0.0067,
+      "totalT": 26.02,
+      "nativeAdultsM": 266.1
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 38569,
+       "p50p80": 81375,
+       "p80p99": 195479,
+       "top1": 1681340,
+       "topPt1": 8713912
+      },
+      "median": 60551,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1975,
+       "p50p80": 0.25,
+       "p80p99": 0.3803,
+       "top1": 0.1722,
+       "topPt1": 0.0892
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 25.99,
+      "nativeAdultsM": 266.1
+     }
+    },
+    "reconciliation": {
+     "netNationalIncomeT": {
+      "accord": 26.02,
+      "currentLaw": 25.99
+     },
+     "cfcT": {
+      "accord": 5.08,
+      "currentLaw": 5.07
+     },
+     "coreNationalIncomeT": {
+      "accord": 31.1,
+      "currentLaw": 31.06
+     },
+     "preTaxSumT": {
+      "accord": 26.02,
+      "currentLaw": 25.99
+     },
+     "preTaxFactorCostSumT": {
+      "accord": 24.4,
+      "currentLaw": 24.37
+     },
+     "postTaxSumT": {
+      "accord": 26.02,
+      "currentLaw": 25.99
+     },
+     "nationalIncomeDeflatorVsEngine": {
+      "accord": 1.0915,
+      "currentLaw": 1
+     },
+     "primaryBalanceAllocatedT": {
+      "accord": -1.49,
+      "currentLaw": -0.53
+     },
+     "enginePrimaryBalanceT": {
+      "accord": -1.38,
+      "currentLaw": -0.79
+     }
+    },
+    "itemsT": {
+     "accord": {
+      "compensationWages": 15.72,
+      "compensationEmployerHealth": 0,
+      "compensationAddedResidents": 0.15,
+      "mixedLabor": 1.43,
+      "mixedCapital": 0.61,
+      "corporateOwners": 3.84,
+      "fundIncomeCitizenUnits": 0.01,
+      "fundIncomePrivateUnits": 0,
+      "workerProfitSharing": 0.05,
+      "workerFundUnits": 0.1,
+      "imputedRentOwners": 0.96,
+      "rentalLandlords": 0.2,
+      "netInterest": 0.62,
+      "propertyTaxResidential": 0.28,
+      "propertyTaxBusiness": 0.41,
+      "salesExciseOther": 1.62,
+      "vatFat": 2.38,
+      "ssContributions": 1.79,
+      "ssContributionsCapital": 0.21,
+      "ssBenefits": 1.66,
+      "tax_consumption": 3,
+      "tax_propertyOwner": 0.35,
+      "tax_propertyBusiness": 0.23,
+      "tax_payroll": 0.57,
+      "tax_capitalGains": 0.58,
+      "tax_income": 2.72,
+      "tax_stateClawback": 0.33,
+      "immigrantRevenueFactor": 0.9974,
+      "benefit_medicare": 1.03,
+      "benefit_healthFund": 2.82,
+      "benefit_healthFundLongTermCare": 0.34,
+      "benefit_prebate": 1.99,
+      "benefit_childcareFamilyLeave": 0.15,
+      "ssBenefitsKey": 1.66,
+      "ssSurplus": 0.34,
+      "govInterestReceived": 0.64,
+      "govInterestDeducted": 0.64,
+      "treasuryTrancheIncome": 0.02,
+      "collective": 2.95,
+      "primaryBalance": -1.49
+     },
+     "currentLaw": {
+      "compensationWages": 14.68,
+      "compensationEmployerHealth": 1.14,
+      "mixedLabor": 1.42,
+      "mixedCapital": 0.61,
+      "corporateOwners": 4.04,
+      "fundIncomeCitizenUnits": 0,
+      "fundIncomePrivateUnits": 0,
+      "workerProfitSharing": 0,
+      "workerFundUnits": 0,
+      "imputedRentOwners": 0.96,
+      "rentalLandlords": 0.2,
+      "netInterest": 0.62,
+      "propertyTaxResidential": 0.27,
+      "propertyTaxBusiness": 0.41,
+      "salesExciseOther": 1.62,
+      "vatFat": 0,
+      "ssContributions": 1.4,
+      "ssContributionsCapital": 0,
+      "ssBenefits": 1.66,
+      "tax_income": 2.68,
+      "tax_payroll": 0.38,
+      "tax_corporate": 0.39,
+      "tax_other": 0.6,
+      "tax_stateMedicaid": 0.37,
+      "benefit_medicare": 1.03,
+      "benefit_medicaid": 0.68,
+      "benefit_medicaidLongTermCare": 0.34,
+      "benefit_marketplaceSubsidies": 0.13,
+      "ssBenefitsKey": 1.66,
+      "ssSurplus": -0.27,
+      "govInterestReceived": 0.64,
+      "govInterestDeducted": 0.64,
+      "treasuryTrancheIncome": 0,
+      "collective": 2.77,
+      "primaryBalance": -0.53
+     }
+    }
+   },
+   "5": {
+    "preTaxFactorCost": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 28974,
+       "p50p80": 79313,
+       "p80p99": 207466,
+       "top1": 1975583,
+       "topPt1": 10460864
+      },
+      "median": 55984,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1487,
+       "p50p80": 0.2442,
+       "p80p99": 0.4045,
+       "top1": 0.2027,
+       "topPt1": 0.1073
+      },
+      "addedResidentsPerAdult": 47225,
+      "addedResidentsShareOfTotal": 0.0286,
+      "totalT": 27.13,
+      "nativeAdultsM": 270.4
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 26298,
+       "p50p80": 80347,
+       "p80p99": 210584,
+       "top1": 2029650,
+       "topPt1": 10860992
+      },
+      "median": 56294,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1348,
+       "p50p80": 0.2471,
+       "p80p99": 0.4101,
+       "top1": 0.208,
+       "topPt1": 0.1113
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 26.38,
+      "nativeAdultsM": 270.4
+     }
+    },
+    "preTax": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 36095,
+       "p50p80": 86981,
+       "p80p99": 213272,
+       "top1": 1883160,
+       "topPt1": 9900552
+      },
+      "median": 63352,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1744,
+       "p50p80": 0.2521,
+       "p80p99": 0.3915,
+       "top1": 0.182,
+       "topPt1": 0.0957
+      },
+      "addedResidentsPerAdult": 57460,
+      "addedResidentsShareOfTotal": 0.0326,
+      "totalT": 28.93,
+      "nativeAdultsM": 270.4
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 30561,
+       "p50p80": 86761,
+       "p80p99": 221315,
+       "top1": 2068569,
+       "topPt1": 11037053
+      },
+      "median": 61463,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1469,
+       "p50p80": 0.2502,
+       "p80p99": 0.4042,
+       "top1": 0.1988,
+       "topPt1": 0.1061
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 28.13,
+      "nativeAdultsM": 270.4
+     }
+    },
+    "postTax": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 46473,
+       "p50p80": 94486,
+       "p80p99": 196603,
+       "top1": 1441278,
+       "topPt1": 7051072
+      },
+      "median": 73058,
+      "shareOfNativeTotal": {
+       "bottom50": 0.2248,
+       "p50p80": 0.2743,
+       "p80p99": 0.3614,
+       "top1": 0.1395,
+       "topPt1": 0.0682
+      },
+      "addedResidentsPerAdult": 59856,
+      "addedResidentsShareOfTotal": 0.034,
+      "totalT": 28.93,
+      "nativeAdultsM": 270.4
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 41206,
+       "p50p80": 86442,
+       "p80p99": 208228,
+       "top1": 1794527,
+       "topPt1": 9312261
+      },
+      "median": 64516,
+      "shareOfNativeTotal": {
+       "bottom50": 0.198,
+       "p50p80": 0.2492,
+       "p80p99": 0.3803,
+       "top1": 0.1725,
+       "topPt1": 0.0895
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 28.13,
+      "nativeAdultsM": 270.4
+     }
+    },
+    "reconciliation": {
+     "netNationalIncomeT": {
+      "accord": 28.93,
+      "currentLaw": 28.13
+     },
+     "cfcT": {
+      "accord": 5.53,
+      "currentLaw": 5.44
+     },
+     "coreNationalIncomeT": {
+      "accord": 34.46,
+      "currentLaw": 33.57
+     },
+     "preTaxSumT": {
+      "accord": 28.93,
+      "currentLaw": 28.13
+     },
+     "preTaxFactorCostSumT": {
+      "accord": 27.13,
+      "currentLaw": 26.38
+     },
+     "postTaxSumT": {
+      "accord": 28.93,
+      "currentLaw": 28.13
+     },
+     "nationalIncomeDeflatorVsEngine": {
+      "accord": 1.1021,
+      "currentLaw": 1
+     },
+     "primaryBalanceAllocatedT": {
+      "accord": -1.63,
+      "currentLaw": -0.39
+     },
+     "enginePrimaryBalanceT": {
+      "accord": -1.43,
+      "currentLaw": -0.69
+     }
+    },
+    "itemsT": {
+     "accord": {
+      "compensationWages": 16.73,
+      "compensationEmployerHealth": 0,
+      "compensationAddedResidents": 0.87,
+      "mixedLabor": 1.58,
+      "mixedCapital": 0.66,
+      "corporateOwners": 3.55,
+      "fundIncomeCitizenUnits": 0.06,
+      "fundIncomePrivateUnits": 0.02,
+      "workerProfitSharing": 0.27,
+      "workerFundUnits": 0.55,
+      "imputedRentOwners": 1.07,
+      "rentalLandlords": 0.22,
+      "netInterest": 0.69,
+      "propertyTaxResidential": 0.31,
+      "propertyTaxBusiness": 0.46,
+      "salesExciseOther": 1.8,
+      "vatFat": 2.95,
+      "ssContributions": 2,
+      "ssContributionsCapital": 0.31,
+      "ssBenefits": 1.81,
+      "tax_consumption": 3.58,
+      "tax_propertyOwner": 0.37,
+      "tax_propertyBusiness": 0.26,
+      "tax_payroll": 0,
+      "tax_capitalGains": 0.63,
+      "tax_income": 3.15,
+      "tax_stateClawback": 0.34,
+      "immigrantRevenueFactor": 0.9871,
+      "benefit_medicare": 1.07,
+      "benefit_healthFund": 3.25,
+      "benefit_healthFundLongTermCare": 0.39,
+      "benefit_prebate": 2.18,
+      "benefit_childcareFamilyLeave": 0.16,
+      "ssBenefitsKey": 1.81,
+      "ssSurplus": 0.49,
+      "govInterestReceived": 1.07,
+      "govInterestDeducted": 1.07,
+      "treasuryTrancheIncome": 0.08,
+      "collective": 2.91,
+      "primaryBalance": -1.63
+     },
+     "currentLaw": {
+      "compensationWages": 15.83,
+      "compensationEmployerHealth": 1.3,
+      "mixedLabor": 1.54,
+      "mixedCapital": 0.66,
+      "corporateOwners": 4.38,
+      "fundIncomeCitizenUnits": 0,
+      "fundIncomePrivateUnits": 0,
+      "workerProfitSharing": 0,
+      "workerFundUnits": 0,
+      "imputedRentOwners": 1.04,
+      "rentalLandlords": 0.21,
+      "netInterest": 0.67,
+      "propertyTaxResidential": 0.3,
+      "propertyTaxBusiness": 0.45,
+      "salesExciseOther": 1.75,
+      "vatFat": 0,
+      "ssContributions": 1.51,
+      "ssContributionsCapital": 0,
+      "ssBenefits": 1.81,
+      "tax_income": 2.92,
+      "tax_payroll": 0.43,
+      "tax_corporate": 0.43,
+      "tax_other": 0.65,
+      "tax_stateMedicaid": 0.41,
+      "benefit_medicare": 1.19,
+      "benefit_medicaid": 0.76,
+      "benefit_medicaidLongTermCare": 0.37,
+      "benefit_marketplaceSubsidies": 0.14,
+      "ssBenefitsKey": 1.81,
+      "ssSurplus": -0.31,
+      "govInterestReceived": 0.95,
+      "govInterestDeducted": 0.95,
+      "treasuryTrancheIncome": 0,
+      "collective": 2.75,
+      "primaryBalance": -0.39
+     }
+    }
+   },
+   "10": {
+    "preTaxFactorCost": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 32094,
+       "p50p80": 87334,
+       "p80p99": 229230,
+       "top1": 2191213,
+       "topPt1": 11642684
+      },
+      "median": 61605,
+      "shareOfNativeTotal": {
+       "bottom50": 0.149,
+       "p50p80": 0.2432,
+       "p80p99": 0.4044,
+       "top1": 0.2034,
+       "topPt1": 0.1081
+      },
+      "addedResidentsPerAdult": 53135,
+      "addedResidentsShareOfTotal": 0.0576,
+      "totalT": 31.53,
+      "nativeAdultsM": 275.9
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 27996,
+       "p50p80": 86462,
+       "p80p99": 227418,
+       "top1": 2193411,
+       "topPt1": 11749688
+      },
+      "median": 60494,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1332,
+       "p50p80": 0.2468,
+       "p80p99": 0.4112,
+       "top1": 0.2087,
+       "topPt1": 0.1118
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 28.99,
+      "nativeAdultsM": 275.9
+     }
+    },
+    "preTax": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 39702,
+       "p50p80": 95287,
+       "p80p99": 234331,
+       "top1": 2077944,
+       "topPt1": 10958897
+      },
+      "median": 69604,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1745,
+       "p50p80": 0.2513,
+       "p80p99": 0.3914,
+       "top1": 0.1827,
+       "topPt1": 0.0964
+      },
+      "addedResidentsPerAdult": 65541,
+      "addedResidentsShareOfTotal": 0.0666,
+      "totalT": 33.62,
+      "nativeAdultsM": 275.9
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 32559,
+       "p50p80": 93338,
+       "p80p99": 238891,
+       "top1": 2235031,
+       "topPt1": 11938095
+      },
+      "median": 66162,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1453,
+       "p50p80": 0.25,
+       "p80p99": 0.4052,
+       "top1": 0.1995,
+       "topPt1": 0.1066
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 30.9,
+      "nativeAdultsM": 275.9
+     }
+    },
+    "postTax": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 51632,
+       "p50p80": 103404,
+       "p80p99": 215772,
+       "top1": 1591005,
+       "topPt1": 7845447
+      },
+      "median": 80303,
+      "shareOfNativeTotal": {
+       "bottom50": 0.227,
+       "p50p80": 0.2727,
+       "p80p99": 0.3604,
+       "top1": 0.1399,
+       "topPt1": 0.069
+      },
+      "addedResidentsPerAdult": 65505,
+      "addedResidentsShareOfTotal": 0.0666,
+      "totalT": 33.62,
+      "nativeAdultsM": 275.9
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 44251,
+       "p50p80": 92735,
+       "p80p99": 224484,
+       "top1": 1942270,
+       "topPt1": 10100942
+      },
+      "median": 68988,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1975,
+       "p50p80": 0.2484,
+       "p80p99": 0.3808,
+       "top1": 0.1734,
+       "topPt1": 0.0902
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 30.9,
+      "nativeAdultsM": 275.9
+     }
+    },
+    "reconciliation": {
+     "netNationalIncomeT": {
+      "accord": 33.62,
+      "currentLaw": 30.9
+     },
+     "cfcT": {
+      "accord": 6.24,
+      "currentLaw": 5.79
+     },
+     "coreNationalIncomeT": {
+      "accord": 39.86,
+      "currentLaw": 36.69
+     },
+     "preTaxSumT": {
+      "accord": 33.62,
+      "currentLaw": 30.9
+     },
+     "preTaxFactorCostSumT": {
+      "accord": 31.53,
+      "currentLaw": 28.99
+     },
+     "postTaxSumT": {
+      "accord": 33.62,
+      "currentLaw": 30.9
+     },
+     "nationalIncomeDeflatorVsEngine": {
+      "accord": 1.1076,
+      "currentLaw": 1
+     },
+     "primaryBalanceAllocatedT": {
+      "accord": -1.77,
+      "currentLaw": -0.36
+     },
+     "enginePrimaryBalanceT": {
+      "accord": -1.48,
+      "currentLaw": -0.76
+     }
+    },
+    "itemsT": {
+     "accord": {
+      "compensationWages": 18.34,
+      "compensationEmployerHealth": 0,
+      "compensationAddedResidents": 2.05,
+      "mixedLabor": 1.84,
+      "mixedCapital": 0.75,
+      "corporateOwners": 3.95,
+      "fundIncomeCitizenUnits": 0.16,
+      "fundIncomePrivateUnits": 0.04,
+      "workerProfitSharing": 0.32,
+      "workerFundUnits": 0.64,
+      "imputedRentOwners": 1.26,
+      "rentalLandlords": 0.26,
+      "netInterest": 0.81,
+      "propertyTaxResidential": 0.35,
+      "propertyTaxBusiness": 0.53,
+      "salesExciseOther": 2.09,
+      "vatFat": 3.62,
+      "ssContributions": 2.32,
+      "ssContributionsCapital": 0.36,
+      "ssBenefits": 2.05,
+      "tax_consumption": 4.26,
+      "tax_propertyOwner": 0.37,
+      "tax_propertyBusiness": 0.3,
+      "tax_payroll": 0,
+      "tax_capitalGains": 0.72,
+      "tax_income": 3.66,
+      "tax_stateClawback": 0.35,
+      "immigrantRevenueFactor": 0.9741,
+      "benefit_medicare": 1.29,
+      "benefit_healthFund": 3.92,
+      "benefit_healthFundLongTermCare": 0.47,
+      "benefit_prebate": 2.49,
+      "benefit_childcareFamilyLeave": 0.18,
+      "ssBenefitsKey": 2.05,
+      "ssSurplus": 0.63,
+      "govInterestReceived": 1.46,
+      "govInterestDeducted": 1.46,
+      "treasuryTrancheIncome": 0.22,
+      "collective": 3.09,
+      "primaryBalance": -1.77
+     },
+     "currentLaw": {
+      "compensationWages": 17.19,
+      "compensationEmployerHealth": 1.52,
+      "mixedLabor": 1.68,
+      "mixedCapital": 0.72,
+      "corporateOwners": 4.9,
+      "fundIncomeCitizenUnits": 0,
+      "fundIncomePrivateUnits": 0,
+      "workerProfitSharing": 0,
+      "workerFundUnits": 0,
+      "imputedRentOwners": 1.17,
+      "rentalLandlords": 0.24,
+      "netInterest": 0.75,
+      "propertyTaxResidential": 0.32,
+      "propertyTaxBusiness": 0.49,
+      "salesExciseOther": 1.91,
+      "vatFat": 0,
+      "ssContributions": 1.65,
+      "ssContributionsCapital": 0,
+      "ssBenefits": 2.05,
+      "tax_income": 3.2,
+      "tax_payroll": 0.47,
+      "tax_corporate": 0.47,
+      "tax_other": 0.72,
+      "tax_stateMedicaid": 0.45,
+      "benefit_medicare": 1.38,
+      "benefit_medicaid": 0.83,
+      "benefit_medicaidLongTermCare": 0.41,
+      "benefit_marketplaceSubsidies": 0.16,
+      "ssBenefitsKey": 2.05,
+      "ssSurplus": -0.4,
+      "govInterestReceived": 1.2,
+      "govInterestDeducted": 1.2,
+      "treasuryTrancheIncome": 0,
+      "collective": 2.89,
+      "primaryBalance": -0.36
+     }
+    }
+   },
+   "20": {
+    "preTaxFactorCost": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 39567,
+       "p50p80": 105328,
+       "p80p99": 277125,
+       "top1": 2663425,
+       "topPt1": 14235024
+      },
+      "median": 74461,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1514,
+       "p50p80": 0.2418,
+       "p80p99": 0.403,
+       "top1": 0.2038,
+       "topPt1": 0.1089
+      },
+      "addedResidentsPerAdult": 64315,
+      "addedResidentsShareOfTotal": 0.1127,
+      "totalT": 42.28,
+      "nativeAdultsM": 287.1
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 31618,
+       "p50p80": 99335,
+       "p80p99": 262008,
+       "top1": 2523538,
+       "topPt1": 13531297
+      },
+      "median": 69335,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1311,
+       "p50p80": 0.247,
+       "p80p99": 0.4127,
+       "top1": 0.2092,
+       "topPt1": 0.1122
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 34.63,
+      "nativeAdultsM": 287.1
+     }
+    },
+    "preTax": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 47515,
+       "p50p80": 113247,
+       "p80p99": 280432,
+       "top1": 2515990,
+       "topPt1": 13352634
+      },
+      "median": 82464,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1745,
+       "p50p80": 0.2495,
+       "p80p99": 0.3913,
+       "top1": 0.1848,
+       "topPt1": 0.0981
+      },
+      "addedResidentsPerAdult": 80609,
+      "addedResidentsShareOfTotal": 0.1325,
+      "totalT": 45.07,
+      "nativeAdultsM": 287.1
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 36828,
+       "p50p80": 107190,
+       "p80p99": 275098,
+       "top1": 2571028,
+       "topPt1": 13746198
+      },
+      "median": 75861,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1432,
+       "p50p80": 0.2502,
+       "p80p99": 0.4066,
+       "top1": 0.2,
+       "topPt1": 0.1069
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 36.91,
+      "nativeAdultsM": 287.1
+     }
+    },
+    "postTax": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 63260,
+       "p50p80": 123500,
+       "p80p99": 258940,
+       "top1": 1935592,
+       "topPt1": 9683979
+      },
+      "median": 96560,
+      "shareOfNativeTotal": {
+       "bottom50": 0.2305,
+       "p50p80": 0.27,
+       "p80p99": 0.3585,
+       "top1": 0.141,
+       "topPt1": 0.0706
+      },
+      "addedResidentsPerAdult": 76496,
+      "addedResidentsShareOfTotal": 0.1257,
+      "totalT": 45.07,
+      "nativeAdultsM": 287.1
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 50634,
+       "p50p80": 106050,
+       "p80p99": 258138,
+       "top1": 2237164,
+       "topPt1": 11658340
+      },
+      "median": 78764,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1969,
+       "p50p80": 0.2475,
+       "p80p99": 0.3815,
+       "top1": 0.174,
+       "topPt1": 0.0907
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 36.91,
+      "nativeAdultsM": 287.1
+     }
+    },
+    "reconciliation": {
+     "netNationalIncomeT": {
+      "accord": 45.07,
+      "currentLaw": 36.91
+     },
+     "cfcT": {
+      "accord": 8.09,
+      "currentLaw": 6.67
+     },
+     "coreNationalIncomeT": {
+      "accord": 53.16,
+      "currentLaw": 43.58
+     },
+     "preTaxSumT": {
+      "accord": 45.07,
+      "currentLaw": 36.91
+     },
+     "preTaxFactorCostSumT": {
+      "accord": 42.28,
+      "currentLaw": 34.63
+     },
+     "postTaxSumT": {
+      "accord": 45.07,
+      "currentLaw": 36.91
+     },
+     "nationalIncomeDeflatorVsEngine": {
+      "accord": 1.1069,
+      "currentLaw": 1
+     },
+     "primaryBalanceAllocatedT": {
+      "accord": -2.28,
+      "currentLaw": -0.2
+     },
+     "enginePrimaryBalanceT": {
+      "accord": -1.77,
+      "currentLaw": -0.88
+     }
+    },
+    "itemsT": {
+     "accord": {
+      "compensationWages": 21.89,
+      "compensationEmployerHealth": 0,
+      "compensationAddedResidents": 5.35,
+      "mixedLabor": 2.45,
+      "mixedCapital": 0.94,
+      "corporateOwners": 4.85,
+      "fundIncomeCitizenUnits": 0.51,
+      "fundIncomePrivateUnits": 0.05,
+      "workerProfitSharing": 0.44,
+      "workerFundUnits": 0.87,
+      "imputedRentOwners": 1.71,
+      "rentalLandlords": 0.35,
+      "netInterest": 1.1,
+      "propertyTaxResidential": 0.47,
+      "propertyTaxBusiness": 0.71,
+      "salesExciseOther": 2.79,
+      "vatFat": 4.82,
+      "ssContributions": 3.12,
+      "ssContributionsCapital": 0.49,
+      "ssBenefits": 2.65,
+      "tax_consumption": 5.5,
+      "tax_propertyOwner": 0.49,
+      "tax_propertyBusiness": 0.39,
+      "tax_payroll": 0,
+      "tax_capitalGains": 0.94,
+      "tax_income": 4.9,
+      "tax_stateClawback": 0.44,
+      "immigrantRevenueFactor": 0.9492,
+      "benefit_medicare": 1.74,
+      "benefit_healthFund": 5.64,
+      "benefit_healthFundLongTermCare": 0.68,
+      "benefit_prebate": 3.21,
+      "benefit_childcareFamilyLeave": 0.2,
+      "ssBenefitsKey": 2.65,
+      "ssSurplus": 0.96,
+      "govInterestReceived": 2.25,
+      "govInterestDeducted": 2.25,
+      "treasuryTrancheIncome": 0.58,
+      "collective": 3.47,
+      "primaryBalance": -2.28
+     },
+     "currentLaw": {
+      "compensationWages": 20.22,
+      "compensationEmployerHealth": 2.01,
+      "mixedLabor": 2,
+      "mixedCapital": 0.86,
+      "corporateOwners": 5.96,
+      "fundIncomeCitizenUnits": 0,
+      "fundIncomePrivateUnits": 0,
+      "workerProfitSharing": 0,
+      "workerFundUnits": 0,
+      "imputedRentOwners": 1.42,
+      "rentalLandlords": 0.29,
+      "netInterest": 0.91,
+      "propertyTaxResidential": 0.39,
+      "propertyTaxBusiness": 0.58,
+      "salesExciseOther": 2.27,
+      "vatFat": 0,
+      "ssContributions": 1.97,
+      "ssContributionsCapital": 0,
+      "ssBenefits": 2.65,
+      "tax_income": 3.92,
+      "tax_payroll": 0.63,
+      "tax_corporate": 0.58,
+      "tax_other": 0.88,
+      "tax_stateMedicaid": 0.53,
+      "benefit_medicare": 1.74,
+      "benefit_medicaid": 0.98,
+      "benefit_medicaidLongTermCare": 0.48,
+      "benefit_marketplaceSubsidies": 0.18,
+      "ssBenefitsKey": 2.65,
+      "ssSurplus": -0.68,
+      "govInterestReceived": 1.78,
+      "govInterestDeducted": 1.78,
+      "treasuryTrancheIncome": 0,
+      "collective": 3.34,
+      "primaryBalance": -0.2
+     }
+    }
+   },
+   "30": {
+    "preTaxFactorCost": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 48363,
+       "p50p80": 126055,
+       "p80p99": 332529,
+       "top1": 3223106,
+       "topPt1": 17348129
+      },
+      "median": 89581,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1536,
+       "p50p80": 0.2402,
+       "p80p99": 0.4014,
+       "top1": 0.2048,
+       "topPt1": 0.1102
+      },
+      "addedResidentsPerAdult": 74989,
+      "addedResidentsShareOfTotal": 0.1611,
+      "totalT": 56.07,
+      "nativeAdultsM": 298.8
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 35200,
+       "p50p80": 112208,
+       "p80p99": 296224,
+       "top1": 2843535,
+       "topPt1": 15245311
+      },
+      "median": 78136,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1294,
+       "p50p80": 0.2476,
+       "p80p99": 0.4139,
+       "top1": 0.2091,
+       "topPt1": 0.1121
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 40.63,
+      "nativeAdultsM": 298.8
+     }
+    },
+    "preTax": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 56225,
+       "p50p80": 133165,
+       "p80p99": 332560,
+       "top1": 3029987,
+       "topPt1": 16202708
+      },
+      "median": 97087,
+      "shareOfNativeTotal": {
+       "bottom50": 0.174,
+       "p50p80": 0.2473,
+       "p80p99": 0.3911,
+       "top1": 0.1876,
+       "topPt1": 0.1003
+      },
+      "addedResidentsPerAdult": 95393,
+      "addedResidentsShareOfTotal": 0.1923,
+      "totalT": 59.76,
+      "nativeAdultsM": 298.8
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 41073,
+       "p50p80": 121058,
+       "p80p99": 310975,
+       "top1": 2897039,
+       "topPt1": 15486855
+      },
+      "median": 85644,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1417,
+       "p50p80": 0.2506,
+       "p80p99": 0.4077,
+       "top1": 0.1999,
+       "topPt1": 0.1069
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 43.3,
+      "nativeAdultsM": 298.8
+     }
+    },
+    "postTax": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 75984,
+       "p50p80": 146564,
+       "p80p99": 310808,
+       "top1": 2383668,
+       "topPt1": 12127975
+      },
+      "median": 115198,
+      "shareOfNativeTotal": {
+       "bottom50": 0.2305,
+       "p50p80": 0.2667,
+       "p80p99": 0.3582,
+       "top1": 0.1446,
+       "topPt1": 0.0736
+      },
+      "addedResidentsPerAdult": 87203,
+      "addedResidentsShareOfTotal": 0.1758,
+      "totalT": 59.76,
+      "nativeAdultsM": 298.8
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 56347,
+       "p50p80": 119418,
+       "p80p99": 292463,
+       "top1": 2534265,
+       "topPt1": 13212203
+      },
+      "median": 88043,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1944,
+       "p50p80": 0.2472,
+       "p80p99": 0.3835,
+       "top1": 0.1749,
+       "topPt1": 0.0912
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 43.3,
+      "nativeAdultsM": 298.8
+     }
+    },
+    "reconciliation": {
+     "netNationalIncomeT": {
+      "accord": 59.76,
+      "currentLaw": 43.3
+     },
+     "cfcT": {
+      "accord": 10.69,
+      "currentLaw": 7.68
+     },
+     "coreNationalIncomeT": {
+      "accord": 70.45,
+      "currentLaw": 50.98
+     },
+     "preTaxSumT": {
+      "accord": 59.76,
+      "currentLaw": 43.3
+     },
+     "preTaxFactorCostSumT": {
+      "accord": 56.07,
+      "currentLaw": 40.63
+     },
+     "postTaxSumT": {
+      "accord": 59.76,
+      "currentLaw": 43.3
+     },
+     "nationalIncomeDeflatorVsEngine": {
+      "accord": 1.1065,
+      "currentLaw": 1
+     },
+     "primaryBalanceAllocatedT": {
+      "accord": -2.97,
+      "currentLaw": 0.02
+     },
+     "enginePrimaryBalanceT": {
+      "accord": -2.18,
+      "currentLaw": -1.12
+     }
+    },
+    "itemsT": {
+     "accord": {
+      "compensationWages": 26.01,
+      "compensationEmployerHealth": 0,
+      "compensationAddedResidents": 10.09,
+      "mixedLabor": 3.25,
+      "mixedCapital": 1.22,
+      "corporateOwners": 6.11,
+      "fundIncomeCitizenUnits": 1.01,
+      "fundIncomePrivateUnits": 0,
+      "workerProfitSharing": 0.58,
+      "workerFundUnits": 1.16,
+      "imputedRentOwners": 2.27,
+      "rentalLandlords": 0.47,
+      "netInterest": 1.47,
+      "propertyTaxResidential": 0.63,
+      "propertyTaxBusiness": 0.94,
+      "salesExciseOther": 3.7,
+      "vatFat": 6.36,
+      "ssContributions": 4.16,
+      "ssContributionsCapital": 0.66,
+      "ssBenefits": 3.46,
+      "tax_consumption": 7.1,
+      "tax_propertyOwner": 0.65,
+      "tax_propertyBusiness": 0.51,
+      "tax_payroll": -0.0008,
+      "tax_capitalGains": 1.22,
+      "tax_income": 6.46,
+      "tax_stateClawback": 0.53,
+      "immigrantRevenueFactor": 0.9277,
+      "benefit_medicare": 2.16,
+      "benefit_healthFund": 7.68,
+      "benefit_healthFundLongTermCare": 0.93,
+      "benefit_prebate": 4.12,
+      "benefit_childcareFamilyLeave": 0.24,
+      "ssBenefitsKey": 3.46,
+      "ssSurplus": 1.35,
+      "govInterestReceived": 2.97,
+      "govInterestDeducted": 2.97,
+      "treasuryTrancheIncome": 0.86,
+      "collective": 4.32,
+      "primaryBalance": -2.97
+     },
+     "currentLaw": {
+      "compensationWages": 23.53,
+      "compensationEmployerHealth": 2.54,
+      "mixedLabor": 2.35,
+      "mixedCapital": 1.01,
+      "corporateOwners": 7,
+      "fundIncomeCitizenUnits": 0,
+      "fundIncomePrivateUnits": 0,
+      "workerProfitSharing": 0,
+      "workerFundUnits": 0,
+      "imputedRentOwners": 1.66,
+      "rentalLandlords": 0.34,
+      "netInterest": 1.07,
+      "propertyTaxResidential": 0.45,
+      "propertyTaxBusiness": 0.68,
+      "salesExciseOther": 2.67,
+      "vatFat": 0,
+      "ssContributions": 2.33,
+      "ssContributionsCapital": 0,
+      "ssBenefits": 3.46,
+      "tax_income": 4.72,
+      "tax_payroll": 0.8,
+      "tax_corporate": 0.69,
+      "tax_other": 1.05,
+      "tax_stateMedicaid": 0.59,
+      "benefit_medicare": 2,
+      "benefit_medicaid": 1.1,
+      "benefit_medicaidLongTermCare": 0.54,
+      "benefit_marketplaceSubsidies": 0.2,
+      "ssBenefitsKey": 3.46,
+      "ssSurplus": -1.14,
+      "govInterestReceived": 2.5,
+      "govInterestDeducted": 2.5,
+      "treasuryTrancheIncome": 0,
+      "collective": 4,
+      "primaryBalance": 0.02
+     }
+    }
+   },
+   "35": {
+    "preTaxFactorCost": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 53280,
+       "p50p80": 137769,
+       "p80p99": 364509,
+       "top1": 3553045,
+       "topPt1": 19197050
+      },
+      "median": 98154,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1542,
+       "p50p80": 0.2392,
+       "p80p99": 0.4009,
+       "top1": 0.2057,
+       "topPt1": 0.1111
+      },
+      "addedResidentsPerAdult": 80625,
+      "addedResidentsShareOfTotal": 0.1831,
+      "totalT": 64.46,
+      "nativeAdultsM": 304.8
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 36613,
+       "p50p80": 118369,
+       "p80p99": 313271,
+       "top1": 2999691,
+       "topPt1": 16071452
+      },
+      "median": 82149,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1277,
+       "p50p80": 0.2477,
+       "p80p99": 0.4153,
+       "top1": 0.2093,
+       "topPt1": 0.1121
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 43.69,
+      "nativeAdultsM": 304.8
+     }
+    },
+    "preTax": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 60966,
+       "p50p80": 144236,
+       "p80p99": 362220,
+       "top1": 3331394,
+       "topPt1": 17887849
+      },
+      "median": 105172,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1733,
+       "p50p80": 0.246,
+       "p80p99": 0.3913,
+       "top1": 0.1894,
+       "topPt1": 0.1017
+      },
+      "addedResidentsPerAdult": 103146,
+      "addedResidentsShareOfTotal": 0.2198,
+      "totalT": 68.71,
+      "nativeAdultsM": 304.8
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 42813,
+       "p50p80": 127706,
+       "p80p99": 328830,
+       "top1": 3056152,
+       "topPt1": 16325722
+      },
+      "median": 90302,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1401,
+       "p50p80": 0.2508,
+       "p80p99": 0.409,
+       "top1": 0.2001,
+       "topPt1": 0.1069
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 46.56,
+      "nativeAdultsM": 304.8
+     }
+    },
+    "postTax": {
+     "accord": {
+      "perAdult": {
+       "bottom50": 82841,
+       "p50p80": 159464,
+       "p80p99": 341311,
+       "top1": 2661860,
+       "topPt1": 13666318
+      },
+      "median": 125053,
+      "shareOfNativeTotal": {
+       "bottom50": 0.2292,
+       "p50p80": 0.2647,
+       "p80p99": 0.3588,
+       "top1": 0.1473,
+       "topPt1": 0.0756
+      },
+      "addedResidentsPerAdult": 93074,
+      "addedResidentsShareOfTotal": 0.1983,
+      "totalT": 68.71,
+      "nativeAdultsM": 304.8
+     },
+     "currentLaw": {
+      "perAdult": {
+       "bottom50": 58496,
+       "p50p80": 125719,
+       "p80p99": 310442,
+       "top1": 2680992,
+       "topPt1": 13962807
+      },
+      "median": 92206,
+      "shareOfNativeTotal": {
+       "bottom50": 0.1915,
+       "p50p80": 0.2469,
+       "p80p99": 0.3861,
+       "top1": 0.1755,
+       "topPt1": 0.0914
+      },
+      "addedResidentsPerAdult": null,
+      "addedResidentsShareOfTotal": 0,
+      "totalT": 46.56,
+      "nativeAdultsM": 304.8
+     }
+    },
+    "reconciliation": {
+     "netNationalIncomeT": {
+      "accord": 68.71,
+      "currentLaw": 46.56
+     },
+     "cfcT": {
+      "accord": 12.35,
+      "currentLaw": 8.17
+     },
+     "coreNationalIncomeT": {
+      "accord": 81.07,
+      "currentLaw": 54.73
+     },
+     "preTaxSumT": {
+      "accord": 68.71,
+      "currentLaw": 46.56
+     },
+     "preTaxFactorCostSumT": {
+      "accord": 64.46,
+      "currentLaw": 43.69
+     },
+     "postTaxSumT": {
+      "accord": 68.71,
+      "currentLaw": 46.56
+     },
+     "nationalIncomeDeflatorVsEngine": {
+      "accord": 1.1064,
+      "currentLaw": 1
+     },
+     "primaryBalanceAllocatedT": {
+      "accord": -3.14,
+      "currentLaw": 0.24
+     },
+     "enginePrimaryBalanceT": {
+      "accord": -2.17,
+      "currentLaw": -1.21
+     }
+    },
+    "itemsT": {
+     "accord": {
+      "compensationWages": 28.38,
+      "compensationEmployerHealth": 0,
+      "compensationAddedResidents": 13.17,
+      "mixedLabor": 3.74,
+      "mixedCapital": 1.39,
+      "corporateOwners": 6.91,
+      "fundIncomeCitizenUnits": 1.31,
+      "fundIncomePrivateUnits": 0,
+      "workerProfitSharing": 0.66,
+      "workerFundUnits": 1.33,
+      "imputedRentOwners": 2.6,
+      "rentalLandlords": 0.54,
+      "netInterest": 1.68,
+      "propertyTaxResidential": 0.72,
+      "propertyTaxBusiness": 1.08,
+      "salesExciseOther": 4.25,
+      "vatFat": 7.31,
+      "ssContributions": 4.79,
+      "ssContributionsCapital": 0.76,
+      "ssBenefits": 3.97,
+      "tax_consumption": 8.07,
+      "tax_propertyOwner": 0.74,
+      "tax_propertyBusiness": 0.58,
+      "tax_payroll": 0.0007,
+      "tax_capitalGains": 1.39,
+      "tax_income": 7.4,
+      "tax_stateClawback": 0.58,
+      "immigrantRevenueFactor": 0.918,
+      "benefit_medicare": 2.31,
+      "benefit_healthFund": 8.78,
+      "benefit_healthFundLongTermCare": 1.06,
+      "benefit_prebate": 4.66,
+      "benefit_childcareFamilyLeave": 0.26,
+      "ssBenefitsKey": 3.97,
+      "ssSurplus": 1.58,
+      "govInterestReceived": 3.34,
+      "govInterestDeducted": 3.34,
+      "treasuryTrancheIncome": 0.95,
+      "collective": 4.84,
+      "primaryBalance": -3.14
+     },
+     "currentLaw": {
+      "compensationWages": 25.24,
+      "compensationEmployerHealth": 2.82,
+      "mixedLabor": 2.53,
+      "mixedCapital": 1.08,
+      "corporateOwners": 7.5,
+      "fundIncomeCitizenUnits": 0,
+      "fundIncomePrivateUnits": 0,
+      "workerProfitSharing": 0,
+      "workerFundUnits": 0,
+      "imputedRentOwners": 1.78,
+      "rentalLandlords": 0.37,
+      "netInterest": 1.15,
+      "propertyTaxResidential": 0.49,
+      "propertyTaxBusiness": 0.73,
+      "salesExciseOther": 2.87,
+      "vatFat": 0,
+      "ssContributions": 2.51,
+      "ssContributionsCapital": 0,
+      "ssBenefits": 3.97,
+      "tax_income": 5.09,
+      "tax_payroll": 0.86,
+      "tax_corporate": 0.75,
+      "tax_other": 1.14,
+      "tax_stateMedicaid": 0.61,
+      "benefit_medicare": 2.04,
+      "benefit_medicaid": 1.14,
+      "benefit_medicaidLongTermCare": 0.56,
+      "benefit_marketplaceSubsidies": 0.21,
+      "ssBenefitsKey": 3.97,
+      "ssSurplus": -1.45,
+      "govInterestReceived": 3.08,
+      "govInterestDeducted": 3.08,
+      "treasuryTrancheIncome": 0,
+      "collective": 4.26,
+      "primaryBalance": 0.24
+     }
+    }
+   }
+  },
+  "method": "Piketty-Saez-Zucman (2018) items and incidence (appendix sections in household-report.mjs); equal-split adults; national income net of depreciation; national income deflator; theory calls 2026-12-07 (Claude interpretation, Brayden may reverse). preTax is the PSZ market-price series (comparable with WID); preTaxFactorCost leaves out sales and excise taxes (incl. VAT and FAT) and is deflated by the producer price level, the headline for the ownership pillars (framework 2.2). State and local taxes and spending other than Medicaid are outside post-tax income (U18; accepted 2026-12-07 for now)."
+ },
+ "decompositions": {
+  "dinaItemGapsPerAdult": {
+   "1": {
+    "bottom50": {
+     "labor": -1899,
+     "ownCapital": -654,
+     "workerDividendsAndFundUnits": 396,
+     "citizenUnitIncome": 26,
+     "salesTaxesInPreTax": 4843,
+     "socialSecurity": 250,
+     "governmentInterestAndTreasuryTranche": 387,
+     "taxes": -5151,
+     "cashBenefits": 7131,
+     "inKindHealth": 2214,
+     "collectiveSpending": 666,
+     "primaryBalance": -1914
+    },
+    "p50p80": {
+     "labor": -7818,
+     "ownCapital": -1041,
+     "workerDividendsAndFundUnits": 521,
+     "citizenUnitIncome": 48,
+     "salesTaxesInPreTax": 7562,
+     "socialSecurity": 267,
+     "governmentInterestAndTreasuryTranche": -303,
+     "taxes": -7387,
+     "cashBenefits": 7416,
+     "inKindHealth": 9994,
+     "collectiveSpending": -94,
+     "primaryBalance": -2938
+    },
+    "top1": {
+     "labor": -37995,
+     "ownCapital": -103477,
+     "workerDividendsAndFundUnits": 3065,
+     "citizenUnitIncome": 65,
+     "salesTaxesInPreTax": 45483,
+     "socialSecurity": -15101,
+     "governmentInterestAndTreasuryTranche": 2931,
+     "taxes": -156374,
+     "cashBenefits": 6839,
+     "inKindHealth": 8905,
+     "collectiveSpending": -30249,
+     "primaryBalance": -32539
+    }
+   },
+   "10": {
+    "bottom50": {
+     "labor": -2225,
+     "ownCapital": -800,
+     "workerDividendsAndFundUnits": 2308,
+     "citizenUnitIncome": 363,
+     "salesTaxesInPreTax": 6091,
+     "socialSecurity": 576,
+     "governmentInterestAndTreasuryTranche": 830,
+     "taxes": -5132,
+     "cashBenefits": 7668,
+     "inKindHealth": 2282,
+     "collectiveSpending": 644,
+     "primaryBalance": -2588
+    },
+    "p50p80": {
+     "labor": -11510,
+     "ownCapital": -1088,
+     "workerDividendsAndFundUnits": 2946,
+     "citizenUnitIncome": 582,
+     "salesTaxesInPreTax": 9603,
+     "socialSecurity": 1220,
+     "governmentInterestAndTreasuryTranche": 196,
+     "taxes": -6388,
+     "cashBenefits": 7823,
+     "inKindHealth": 11352,
+     "collectiveSpending": -550,
+     "primaryBalance": -3458
+    },
+    "top1": {
+     "labor": -46376,
+     "ownCapital": -197121,
+     "workerDividendsAndFundUnits": 15816,
+     "citizenUnitIncome": 770,
+     "salesTaxesInPreTax": 58280,
+     "socialSecurity": -13565,
+     "governmentInterestAndTreasuryTranche": 25109,
+     "taxes": -173086,
+     "cashBenefits": 7161,
+     "inKindHealth": 9692,
+     "collectiveSpending": -49693,
+     "primaryBalance": -45920
+    }
+   },
+   "35": {
+    "bottom50": {
+     "labor": -390,
+     "ownCapital": 77,
+     "workerDividendsAndFundUnits": 3754,
+     "citizenUnitIncome": 2596,
+     "salesTaxesInPreTax": 6551,
+     "socialSecurity": 1849,
+     "governmentInterestAndTreasuryTranche": 3716,
+     "taxes": -4167,
+     "cashBenefits": 9872,
+     "inKindHealth": 8900,
+     "collectiveSpending": 559,
+     "primaryBalance": -5169
+    },
+    "p50p80": {
+     "labor": -11941,
+     "ownCapital": 2952,
+     "workerDividendsAndFundUnits": 4599,
+     "citizenUnitIncome": 3719,
+     "salesTaxesInPreTax": 10439,
+     "socialSecurity": 4051,
+     "governmentInterestAndTreasuryTranche": 2712,
+     "taxes": -3611,
+     "cashBenefits": 9919,
+     "inKindHealth": 17862,
+     "collectiveSpending": -1891,
+     "primaryBalance": -5835
+    },
+    "top1": {
+     "labor": 124065,
+     "ownCapital": -30635,
+     "workerDividendsAndFundUnits": 22221,
+     "citizenUnitIncome": 4789,
+     "salesTaxesInPreTax": 63665,
+     "socialSecurity": 23171,
+     "governmentInterestAndTreasuryTranche": 67966,
+     "taxes": -226055,
+     "cashBenefits": 9187,
+     "inKindHealth": 15210,
+     "collectiveSpending": -73783,
+     "primaryBalance": -89636
+    }
+   }
+  },
+  "wageGap": {
+   "1": {
+    "wageGapLogPts": -0.11,
+    "wageGapPct": -0.11,
+    "outputChannels": 0.03,
+    "capitalPerHour": -0.14,
+    "ofWhichDeficitCrowdingDirect": 0,
+    "ofWhichTreasuryRate": 0,
+    "ofWhichCorporateTaxRepeal": 0,
+    "ofWhichGrowthTaxAndExciseWedge": 0,
+    "ofWhichQ": 0,
+    "ofWhichCapitalFollowingLabor": 0,
+    "ofWhichHoursAndAddedLabor": -0.14,
+    "hoursAndAddedLaborSplit": {
+     "hours": 0.21,
+     "addedResidentsEffectiveLabor": -0.34
+    },
+    "capitalRecursionResidual": 0,
+    "identityResidual": 0
+   },
+   "6": {
+    "wageGapLogPts": -0.74,
+    "wageGapPct": -0.74,
+    "outputChannels": 0.21,
+    "capitalPerHour": -0.95,
+    "ofWhichDeficitCrowdingDirect": -0.18,
+    "ofWhichTreasuryRate": -0.2,
+    "ofWhichCorporateTaxRepeal": 1.16,
+    "ofWhichGrowthTaxAndExciseWedge": -1.43,
+    "ofWhichQ": 0,
+    "ofWhichCapitalFollowingLabor": 1.29,
+    "ofWhichHoursAndAddedLabor": -1.59,
+    "hoursAndAddedLaborSplit": {
+     "hours": 0.57,
+     "addedResidentsEffectiveLabor": -2.15
+    },
+    "capitalRecursionResidual": 0,
+    "identityResidual": 0
+   },
+   "10": {
+    "wageGapLogPts": -0.45,
+    "wageGapPct": -0.45,
+    "outputChannels": 0.31,
+    "capitalPerHour": -0.76,
+    "ofWhichDeficitCrowdingDirect": -0.52,
+    "ofWhichTreasuryRate": -0.44,
+    "ofWhichCorporateTaxRepeal": 1.66,
+    "ofWhichGrowthTaxAndExciseWedge": -1.31,
+    "ofWhichQ": 0,
+    "ofWhichCapitalFollowingLabor": 3.03,
+    "ofWhichHoursAndAddedLabor": -3.17,
+    "hoursAndAddedLaborSplit": {
+     "hours": 0.54,
+     "addedResidentsEffectiveLabor": -3.71
+    },
+    "capitalRecursionResidual": 0,
+    "identityResidual": 0
+   },
+   "20": {
+    "wageGapLogPts": -0.24,
+    "wageGapPct": -0.24,
+    "outputChannels": 0.39,
+    "capitalPerHour": -0.63,
+    "ofWhichDeficitCrowdingDirect": -1.22,
+    "ofWhichTreasuryRate": -0.51,
+    "ofWhichCorporateTaxRepeal": 2.13,
+    "ofWhichGrowthTaxAndExciseWedge": -1.01,
+    "ofWhichQ": 0,
+    "ofWhichCapitalFollowingLabor": 7.17,
+    "ofWhichHoursAndAddedLabor": -7.19,
+    "hoursAndAddedLaborSplit": {
+     "hours": 0.46,
+     "addedResidentsEffectiveLabor": -7.65
+    },
+    "capitalRecursionResidual": 0,
+    "identityResidual": 0
+   }
+  },
+  "netWorthByComponent": {
+   "1": {
+    "bottom50": {
+     "accord": {
+      "total": 41698,
+      "homeValue": 108999,
+      "homeLand": -22644,
+      "otherEquity": 11637,
+      "citizenUnits": 556,
+      "workerFundUnits": 972,
+      "savedTaxChange": -846,
+      "savedPrebate": 1407,
+      "savedWorkerDividends": 31,
+      "mortgageDebt": -67985,
+      "otherDebt": -29001,
+      "other": 38572,
+      "homeownerSharePct": 40
+     },
+     "currentLaw": {
+      "total": 61251,
+      "homeValue": 95782,
+      "homeLand": 0,
+      "otherEquity": 12349,
+      "citizenUnits": 0,
+      "workerFundUnits": 0,
+      "savedTaxChange": 0,
+      "savedPrebate": 0,
+      "savedWorkerDividends": 0,
+      "mortgageDebt": -58684,
+      "otherDebt": -28841,
+      "other": 40645,
+      "homeownerSharePct": 38
+     },
+     "accordMinusCurrentLaw": {
+      "total": -19553,
+      "homeValue": 13218,
+      "homeLand": -22644,
+      "otherEquity": -712,
+      "citizenUnits": 556,
+      "workerFundUnits": 972,
+      "savedTaxChange": -846,
+      "savedPrebate": 1407,
+      "savedWorkerDividends": 31,
+      "mortgageDebt": -9301,
+      "otherDebt": -160,
+      "other": -2074,
+      "homeownerSharePct": 2
+     }
+    },
+    "median": {
+     "accord": {
+      "total": 198458,
+      "homeValue": 281584,
+      "homeLand": -58510,
+      "otherEquity": 36679,
+      "citizenUnits": 879,
+      "workerFundUnits": 1015,
+      "savedTaxChange": -1106,
+      "savedPrebate": 1997,
+      "savedWorkerDividends": 39,
+      "mortgageDebt": -126554,
+      "otherDebt": -30896,
+      "other": 93331,
+      "homeownerSharePct": 84
+     },
+     "currentLaw": {
+      "total": 255021,
+      "homeValue": 258842,
+      "homeLand": 0,
+      "otherEquity": 37098,
+      "citizenUnits": 0,
+      "workerFundUnits": 0,
+      "savedTaxChange": 0,
+      "savedPrebate": 0,
+      "savedWorkerDividends": 0,
+      "mortgageDebt": -110507,
+      "otherDebt": -34606,
+      "other": 104195,
+      "homeownerSharePct": 85
+     },
+     "accordMinusCurrentLaw": {
+      "total": -56563,
+      "homeValue": 22742,
+      "homeLand": -58510,
+      "otherEquity": -418,
+      "citizenUnits": 879,
+      "workerFundUnits": 1015,
+      "savedTaxChange": -1106,
+      "savedPrebate": 1997,
+      "savedWorkerDividends": 39,
+      "mortgageDebt": -16047,
+      "otherDebt": 3710,
+      "other": -10864,
+      "homeownerSharePct": -1
+     }
+    }
+   },
+   "10": {
+    "bottom50": {
+     "accord": {
+      "total": 96131,
+      "homeValue": 116316,
+      "homeLand": -17972,
+      "otherEquity": 11354,
+      "citizenUnits": 7417,
+      "workerFundUnits": 28300,
+      "savedTaxChange": -5029,
+      "savedPrebate": 15810,
+      "savedWorkerDividends": 1842,
+      "mortgageDebt": -73154,
+      "otherDebt": -32981,
+      "other": 44227,
+      "homeownerSharePct": 39
+     },
+     "currentLaw": {
+      "total": 67293,
+      "homeValue": 108699,
+      "homeLand": 0,
+      "otherEquity": 12544,
+      "citizenUnits": 0,
+      "workerFundUnits": 0,
+      "savedTaxChange": 0,
+      "savedPrebate": 0,
+      "savedWorkerDividends": 0,
+      "mortgageDebt": -67296,
+      "otherDebt": -32970,
+      "other": 46316,
+      "homeownerSharePct": 38
+     },
+     "accordMinusCurrentLaw": {
+      "total": 28838,
+      "homeValue": 7617,
+      "homeLand": -17972,
+      "otherEquity": -1190,
+      "citizenUnits": 7417,
+      "workerFundUnits": 28300,
+      "savedTaxChange": -5029,
+      "savedPrebate": 15810,
+      "savedWorkerDividends": 1842,
+      "mortgageDebt": -5858,
+      "otherDebt": -11,
+      "other": -2089,
+      "homeownerSharePct": 1
+     }
+    },
+    "median": {
+     "accord": {
+      "total": 279617,
+      "homeValue": 344316,
+      "homeLand": -53272,
+      "otherEquity": 40024,
+      "citizenUnits": 11594,
+      "workerFundUnits": 29220,
+      "savedTaxChange": -14650,
+      "savedPrebate": 23303,
+      "savedWorkerDividends": 2342,
+      "mortgageDebt": -182708,
+      "otherDebt": -29848,
+      "other": 109296,
+      "homeownerSharePct": 80
+     },
+     "currentLaw": {
+      "total": 282865,
+      "homeValue": 297706,
+      "homeLand": 0,
+      "otherEquity": 35668,
+      "citizenUnits": 0,
+      "workerFundUnits": 0,
+      "savedTaxChange": 0,
+      "savedPrebate": 0,
+      "savedWorkerDividends": 0,
+      "mortgageDebt": -131255,
+      "otherDebt": -36634,
+      "other": 117379,
+      "homeownerSharePct": 86
+     },
+     "accordMinusCurrentLaw": {
+      "total": -3248,
+      "homeValue": 46610,
+      "homeLand": -53272,
+      "otherEquity": 4356,
+      "citizenUnits": 11594,
+      "workerFundUnits": 29220,
+      "savedTaxChange": -14650,
+      "savedPrebate": 23303,
+      "savedWorkerDividends": 2342,
+      "mortgageDebt": -51453,
+      "otherDebt": 6786,
+      "other": -8084,
+      "homeownerSharePct": -5
+     }
+    }
+   }
+  },
+  "netWorthYear30To35": {
+   "bottom50": {
+    "year30": {
+     "total": 302347,
+     "homeValue": 178396,
+     "homeLand": -30506,
+     "otherEquity": 27779,
+     "citizenUnits": 54096,
+     "workerFundUnits": 130124,
+     "savedTaxChange": -55167,
+     "savedPrebate": 70419,
+     "savedWorkerDividends": 15951,
+     "mortgageDebt": -107754,
+     "otherDebt": -44429,
+     "other": 63439,
+     "homeownerSharePct": 40
+    },
+    "year35": {
+     "total": 346579,
+     "homeValue": 216254,
+     "homeLand": -38103,
+     "otherEquity": 101739,
+     "citizenUnits": 75382,
+     "workerFundUnits": 162582,
+     "savedTaxChange": -194208,
+     "savedPrebate": 91797,
+     "savedWorkerDividends": 22362,
+     "mortgageDebt": -120098,
+     "otherDebt": -49067,
+     "other": 77939,
+     "homeownerSharePct": 40
+    },
+    "change": {
+     "total": 44232,
+     "homeValue": 37859,
+     "homeLand": -7598,
+     "otherEquity": 73960,
+     "citizenUnits": 21286,
+     "workerFundUnits": 32458,
+     "savedTaxChange": -139041,
+     "savedPrebate": 21378,
+     "savedWorkerDividends": 6411,
+     "mortgageDebt": -12344,
+     "otherDebt": -4638,
+     "other": 14500,
+     "homeownerSharePct": 1
+    }
+   },
+   "top1": {
+    "year30": {
+     "total": 20919277,
+     "homeValue": 2951143,
+     "homeLand": -531810,
+     "otherEquity": 17172057,
+     "citizenUnits": 107545,
+     "workerFundUnits": 153611,
+     "savedTaxChange": -10400361,
+     "savedPrebate": 410507,
+     "savedWorkerDividends": 40293,
+     "mortgageDebt": -312018,
+     "otherDebt": -274104,
+     "other": 11602415,
+     "homeownerSharePct": 97
+    },
+    "year35": {
+     "total": 20141238,
+     "homeValue": 2598321,
+     "homeLand": -455138,
+     "otherEquity": 13453098,
+     "citizenUnits": 149098,
+     "workerFundUnits": 197353,
+     "savedTaxChange": -6365006,
+     "savedPrebate": 463985,
+     "savedWorkerDividends": 55256,
+     "mortgageDebt": -286604,
+     "otherDebt": -247923,
+     "other": 10578796,
+     "homeownerSharePct": 97
+    },
+    "change": {
+     "total": -778040,
+     "homeValue": -352821,
+     "homeLand": 76673,
+     "otherEquity": -3718958,
+     "citizenUnits": 41553,
+     "workerFundUnits": 43742,
+     "savedTaxChange": 4035355,
+     "savedPrebate": 53478,
+     "savedWorkerDividends": 14963,
+     "mortgageDebt": 25414,
+     "otherDebt": 26182,
+     "other": -1023619,
+     "homeownerSharePct": 0
+    }
+   },
+   "savedTaxChangeByPersona": {
+    "year30": {
+     "T10": {
+      "shareOfGroupHouseholds": 0.0398,
+      "perGroupHousehold": -57648
+     },
+     "T1": {
+      "shareOfGroupHouseholds": 0.0012,
+      "perGroupHousehold": -6548
+     },
+     "B10": {
+      "shareOfGroupHouseholds": 0.1834,
+      "perGroupHousehold": -909
+     },
+     "P10": {
+      "shareOfGroupHouseholds": 0.1668,
+      "perGroupHousehold": -236
+     },
+     "P70": {
+      "shareOfGroupHouseholds": 0.0433,
+      "perGroupHousehold": 864
+     },
+     "P50": {
+      "shareOfGroupHouseholds": 0.0797,
+      "perGroupHousehold": 3298
+     },
+     "P30": {
+      "shareOfGroupHouseholds": 0.1366,
+      "perGroupHousehold": 2957
+     },
+     "P80": {
+      "shareOfGroupHouseholds": 0.0426,
+      "perGroupHousehold": -5803
+     },
+     "P20": {
+      "shareOfGroupHouseholds": 0.1464,
+      "perGroupHousehold": 2882
+     },
+     "P40": {
+      "shareOfGroupHouseholds": 0.1033,
+      "perGroupHousehold": 3539
+     },
+     "P60": {
+      "shareOfGroupHouseholds": 0.0568,
+      "perGroupHousehold": 2438
+     }
+    },
+    "year35": {
+     "T1": {
+      "shareOfGroupHouseholds": 0.0066,
+      "perGroupHousehold": -115638
+     },
+     "T10": {
+      "shareOfGroupHouseholds": 0.0478,
+      "perGroupHousehold": -91777
+     },
+     "B10": {
+      "shareOfGroupHouseholds": 0.1845,
+      "perGroupHousehold": -1097
+     },
+     "P10": {
+      "shareOfGroupHouseholds": 0.1704,
+      "perGroupHousehold": -206
+     },
+     "P70": {
+      "shareOfGroupHouseholds": 0.0364,
+      "perGroupHousehold": 1186
+     },
+     "P30": {
+      "shareOfGroupHouseholds": 0.1356,
+      "perGroupHousehold": 4105
+     },
+     "P50": {
+      "shareOfGroupHouseholds": 0.0766,
+      "perGroupHousehold": 4376
+     },
+     "P20": {
+      "shareOfGroupHouseholds": 0.1478,
+      "perGroupHousehold": 3959
+     },
+     "P80": {
+      "shareOfGroupHouseholds": 0.0423,
+      "perGroupHousehold": -6994
+     },
+     "P40": {
+      "shareOfGroupHouseholds": 0.1019,
+      "perGroupHousehold": 4831
+     },
+     "P60": {
+      "shareOfGroupHouseholds": 0.0502,
+      "perGroupHousehold": 3048
+     }
+    }
+   },
+   "personaTaxLayerPerHousehold": {
+    "B10": {
+     "30": -4898,
+     "35": -5865
+    },
+    "P10": {
+     "30": -1424,
+     "35": -1213
+    },
+    "P20": {
+     "30": 19651,
+     "35": 26761
+    },
+    "P30": {
+     "30": 21668,
+     "35": 30329
+    },
+    "P40": {
+     "30": 34133,
+     "35": 47301
+    },
+    "P50": {
+     "30": 41728,
+     "35": 57734
+    },
+    "P60": {
+     "30": 43177,
+     "35": 61448
+    },
+    "P70": {
+     "30": 20208,
+     "35": 33471
+    },
+    "P80": {
+     "30": -144477,
+     "35": -175587
+    },
+    "T10": {
+     "30": -1709815,
+     "35": -2186131
+    },
+    "T1": {
+     "30": -17618616,
+     "35": -22435339
+    },
+    "BILL": {
+     "30": -6361904508,
+     "35": -8056438152
+    },
+    "ELON": {
+     "30": -441663628744,
+     "35": -569989246151
+    }
+   },
+   "gini": {
+    "year30": 0.6199,
+    "year35": 0.6017,
+    "year35WithComponentHeldAtYear30": {
+     "homeValue": 0.6068,
+     "homeLand": 0.6007,
+     "otherEquity": 0.5993,
+     "citizenUnits": 0.611,
+     "workerFundUnits": 0.6163,
+     "savedTaxChange": 0.603,
+     "savedPrebate": 0.6097,
+     "savedWorkerDividends": 0.6044,
+     "mortgageDebt": 0.5984,
+     "otherDebt": 0.6004,
+     "other": 0.5995
+    }
+   },
+   "accordPath": {
+    "fundOwn": {
+     "30": 0.178,
+     "35": 0.187
+    },
+    "workerOwn": {
+     "30": 0.182,
+     "35": 0.182
+    },
+    "equityPrice": {
+     "30": 1.4995,
+     "35": 1.5995
+    },
+    "gdpPerPerson": {
+     "30": 1.4763,
+     "35": 1.5784
+    }
+   }
+  },
+  "netWorthP50P80": {
+   "byComponent": {
+    "1": {
+     "accord": {
+      "total": 520083,
+      "homeValue": 441293,
+      "homeLand": -91678,
+      "otherEquity": 121464,
+      "citizenUnits": 931,
+      "workerFundUnits": 1028,
+      "savedTaxChange": -2778,
+      "savedPrebate": 2213,
+      "savedWorkerDividends": 40,
+      "mortgageDebt": -137307,
+      "otherDebt": -35140,
+      "other": 220014,
+      "homeownerSharePct": 88
+     },
+     "currentLaw": {
+      "total": 618567,
+      "homeValue": 452228,
+      "homeLand": 0,
+      "otherEquity": 125377,
+      "citizenUnits": 0,
+      "workerFundUnits": 0,
+      "savedTaxChange": 0,
+      "savedPrebate": 0,
+      "savedWorkerDividends": 0,
+      "mortgageDebt": -148996,
+      "otherDebt": -35918,
+      "other": 225876,
+      "homeownerSharePct": 91
+     },
+     "accordMinusCurrentLaw": {
+      "total": -98484,
+      "homeValue": -10935,
+      "homeLand": -91678,
+      "otherEquity": -3913,
+      "citizenUnits": 931,
+      "workerFundUnits": 1028,
+      "savedTaxChange": -2778,
+      "savedPrebate": 2213,
+      "savedWorkerDividends": 40,
+      "mortgageDebt": 11689,
+      "otherDebt": 778,
+      "other": -5862,
+      "homeownerSharePct": -2
+     }
+    },
+    "10": {
+     "accord": {
+      "total": 609575,
+      "homeValue": 495384,
+      "homeLand": -76583,
+      "otherEquity": 105622,
+      "citizenUnits": 11727,
+      "workerFundUnits": 29848,
+      "savedTaxChange": -22014,
+      "savedPrebate": 25586,
+      "savedWorkerDividends": 2490,
+      "mortgageDebt": -162946,
+      "otherDebt": -39013,
+      "other": 239473,
+      "homeownerSharePct": 90
+     },
+     "currentLaw": {
+      "total": 679955,
+      "homeValue": 516504,
+      "homeLand": 0,
+      "otherEquity": 123344,
+      "citizenUnits": 0,
+      "workerFundUnits": 0,
+      "savedTaxChange": 0,
+      "savedPrebate": 0,
+      "savedWorkerDividends": 0,
+      "mortgageDebt": -170547,
+      "otherDebt": -40951,
+      "other": 251605,
+      "homeownerSharePct": 91
+     },
+     "accordMinusCurrentLaw": {
+      "total": -70379,
+      "homeValue": -21120,
+      "homeLand": -76583,
+      "otherEquity": -17721,
+      "citizenUnits": 11727,
+      "workerFundUnits": 29848,
+      "savedTaxChange": -22014,
+      "savedPrebate": 25586,
+      "savedWorkerDividends": 2490,
+      "mortgageDebt": 7601,
+      "otherDebt": 1938,
+      "other": -12132,
+      "homeownerSharePct": -1
+     }
+    },
+    "20": {
+     "accord": {
+      "total": 762844,
+      "homeValue": 556593,
+      "homeLand": -91856,
+      "otherEquity": 115469,
+      "citizenUnits": 37714,
+      "workerFundUnits": 77389,
+      "savedTaxChange": -44260,
+      "savedPrebate": 62870,
+      "savedWorkerDividends": 9451,
+      "mortgageDebt": -185463,
+      "otherDebt": -47290,
+      "other": 272228,
+      "homeownerSharePct": 89
+     },
+     "currentLaw": {
+      "total": 763023,
+      "homeValue": 588942,
+      "homeLand": 0,
+      "otherEquity": 129779,
+      "citizenUnits": 0,
+      "workerFundUnits": 0,
+      "savedTaxChange": 0,
+      "savedPrebate": 0,
+      "savedWorkerDividends": 0,
+      "mortgageDebt": -195116,
+      "otherDebt": -46873,
+      "other": 286290,
+      "homeownerSharePct": 91
+     },
+     "accordMinusCurrentLaw": {
+      "total": -179,
+      "homeValue": -32350,
+      "homeLand": -91856,
+      "otherEquity": -14310,
+      "citizenUnits": 37714,
+      "workerFundUnits": 77389,
+      "savedTaxChange": -44260,
+      "savedPrebate": 62870,
+      "savedWorkerDividends": 9451,
+      "mortgageDebt": 9652,
+      "otherDebt": -417,
+      "other": -14062,
+      "homeownerSharePct": -2
+     }
+    }
+   },
+   "firstYearAtOrAboveThereafter": 21,
+   "perHouseholdByYear": {
+    "1": {
+     "accord": 520083,
+     "currentLaw": 618567
+    },
+    "2": {
+     "accord": 520065,
+     "currentLaw": 625035
+    },
+    "3": {
+     "accord": 522406,
+     "currentLaw": 631161
+    },
+    "4": {
+     "accord": 527603,
+     "currentLaw": 636719
+    },
+    "5": {
+     "accord": 536088,
+     "currentLaw": 641721
+    },
+    "6": {
+     "accord": 553294,
+     "currentLaw": 649278
+    },
+    "7": {
+     "accord": 570490,
+     "currentLaw": 656952
+    },
+    "8": {
+     "accord": 584232,
+     "currentLaw": 664629
+    },
+    "9": {
+     "accord": 596689,
+     "currentLaw": 672289
+    },
+    "10": {
+     "accord": 609575,
+     "currentLaw": 679955
+    },
+    "11": {
+     "accord": 622324,
+     "currentLaw": 687646
+    },
+    "12": {
+     "accord": 635960,
+     "currentLaw": 695893
+    },
+    "13": {
+     "accord": 650071,
+     "currentLaw": 704201
+    },
+    "14": {
+     "accord": 664483,
+     "currentLaw": 712507
+    },
+    "15": {
+     "accord": 679483,
+     "currentLaw": 720833
+    },
+    "16": {
+     "accord": 694765,
+     "currentLaw": 729182
+    },
+    "17": {
+     "accord": 710646,
+     "currentLaw": 737560
+    },
+    "18": {
+     "accord": 727363,
+     "currentLaw": 746020
+    },
+    "19": {
+     "accord": 744718,
+     "currentLaw": 754505
+    },
+    "20": {
+     "accord": 762844,
+     "currentLaw": 763023
+    },
+    "21": {
+     "accord": 781462,
+     "currentLaw": 771542
+    },
+    "22": {
+     "accord": 800745,
+     "currentLaw": 780054
+    },
+    "23": {
+     "accord": 820650,
+     "currentLaw": 788555
+    },
+    "24": {
+     "accord": 841171,
+     "currentLaw": 796943
+    },
+    "25": {
+     "accord": 862467,
+     "currentLaw": 805216
+    },
+    "26": {
+     "accord": 884204,
+     "currentLaw": 813363
+    },
+    "27": {
+     "accord": 906376,
+     "currentLaw": 821399
+    },
+    "28": {
+     "accord": 929266,
+     "currentLaw": 829395
+    },
+    "29": {
+     "accord": 952674,
+     "currentLaw": 837268
+    },
+    "30": {
+     "accord": 976321,
+     "currentLaw": 845008
+    },
+    "31": {
+     "accord": 1000654,
+     "currentLaw": 852649
+    },
+    "32": {
+     "accord": 1026070,
+     "currentLaw": 860371
+    },
+    "33": {
+     "accord": 1049658,
+     "currentLaw": 867325
+    },
+    "34": {
+     "accord": 1073528,
+     "currentLaw": 874379
+    },
+    "35": {
+     "accord": 1097419,
+     "currentLaw": 881526
+    }
+   }
+  }
+ },
+ "unsourced": [
+  {
+   "id": "U1",
+   "text": "Added residents work the same hours per person as natives (pay per hour, wage income, Worker Equity Fund units by hours)."
+  },
+  {
+   "id": "U8",
+   "text": "Core-on persona income: the Year-0 split into wages (WAGE_SHARE), holdings income and the rest is held; the rest (transfers, pensions, other) grows with real GDP per person; the persona growth rates (incG) are dropped."
+  },
+  {
+   "id": "U9",
+   "text": "Core-on persona saved flows (prebate, tax changes, withdrawals, worker dividends) earn the core Accord equity return on the persona's dilutable share and the real Treasury rate on the rest."
+  },
+  {
+   "id": "U10",
+   "text": "Citizen units' diversified holdings (grown with nominal GDP in the engine) earn the same return as the unit price plus payout yield."
+  },
+  {
+   "id": "U2",
+   "text": "Non-health employer benefits are the same share of compensation at every wage (ECEC civilian average, 23.4%)."
+  },
+  {
+   "id": "U3",
+   "text": "A worker at an EPI wage percentile is placed in the IRS bracket of a 2,080-hour year at that wage, single earner, for the employer premium per hour."
+  },
+  {
+   "id": "U4",
+   "text": "An added-resident household has the native average household size (persona-weighted, 2.31) and earns its effective labor units times the native average wage income per household, with no capital income."
+  },
+  {
+   "id": "U5",
+   "text": "Household wealth other than equity and business interests (housing, deposits, pensions, debt) grows with real GDP per person on each path; no baseline saving model."
+  },
+  {
+   "id": "U6",
+   "text": "Every SCF household in a persona income group (ranked by SCF income: deciles, P90-99, top 1%) receives that persona's non-land Accord layers scaled to the household: the saved prebate, saved worker dividends and Worker Equity Fund units by the household's SCF income over the group's mean SCF income, and the saved tax change the same way except in the portfolio-paid groups (T10, T1), where it goes by the household's net worth over the group's mean (theory calls 2026-12-07, Claude's interpretation); citizen units by adults; the land-tax credit by home value. The SCF top 0.06% by income takes the T1 persona."
+  },
+  {
+   "id": "U7",
+   "text": "Added residents arrive with no wealth and hold only citizen units and Worker Equity Fund units (no saving out of income)."
+  },
+  {
+   "id": "U11",
+   "text": "Housing and government depreciation, proprietors' income and the production-tax residual keep their Year-0 ratio to output."
+  },
+  {
+   "id": "U12",
+   "text": "Capital income other than proprietors' splits corporate : rental : net interest at the FY2025 NIPA shares on both paths."
+  },
+  {
+   "id": "U13",
+   "text": "The SCF public extract has no ages for household members other than the head and spouse, so equal-split adults are the head and any spouse or partner scaled by one factor to the WID adult population (aged 20+, npopul992i, 2025; 265.1M) and grown with the native population; the same factor applies in every household, so ranks and shares are unchanged and only levels per adult are. Household persons are scaled to the Year-0 population the same way. Spouses have the head's age for Medicare."
+  },
+  {
+   "id": "U14",
+   "text": "Allocation keys are the SCF 2025 cross-section held fixed over time; only citizen units, Worker Equity Fund units and the Accord's ownership shares change."
+  },
+  {
+   "id": "U15",
+   "text": "Coverage (PSZ B.5.1 allocates by enrollment): 65+ on Medicare; under-65 employer coverage at the KFF ESI rate by poverty ratio in households with wages; Medicaid under 65 = 1 - ESI rate - uninsured rate below 138% of poverty, 0 above; marketplace subsidies to under-65 non-ESI persons at 138-400%; Medicaid and Health Fund long-term care (33% of Medicaid) to 65+ below 200% of poverty."
+  },
+  {
+   "id": "U16",
+   "text": "Federal debt interest received by US households is two thirds of federal interest (the rest held abroad or by the Federal Reserve)."
+  },
+  {
+   "id": "U17",
+   "text": "Current-law Social Security income is the Accord path's less the payroll fix, employer retirement contributions and Social Security on converted premiums (scaled to current-law GDP); current-law benefits equal the Accord path's benefits to natives."
+  },
+  {
+   "id": "U18",
+   "text": "State and local taxes and spending other than Medicaid are left out of post-tax income (assumed allocated by the same key, so they net out); state Medicaid spending (current law) and the state clawback payment (Accord) are financed by a tax allocated by consumption."
+  },
+  {
+   "id": "U19",
+   "text": "Federal spending other than health, prebate, childcare, family leave and Social Security is collective consumption allocated by disposable income (PSZ B.5.2 benchmark); this includes cash transfers such as SNAP and SSI."
+  },
+  {
+   "id": "U20",
+   "text": "Income tax receipts are allocated by the persona effective rate at the household's income group times SCF income; added residents at the native average rate."
+  }
+ ]
+}

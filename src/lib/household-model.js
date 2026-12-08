@@ -32,6 +32,13 @@ export const FISCAL_DEFAULTS = {
   hh: householdFiscalSeries(BASE_PARAMS),
 };
 const hhAt = (fx, y) => fx.hh[Math.min(Math.max(0, Math.round(y)), fx.hh.length - 1)];
+// Macro core indices for year y (src/lib/macro/household-core.js), or undefined with the core off.
+// With the core on, persona wages, capital income, equity values and the returns on saved flows come
+// from the core; with it off every function below runs exactly as before.
+const coreAt = (fx, y) => fx?.hh ? hhAt(fx, y).core : undefined;
+// The core's Accord path applies when the tax reform is on (its corporate tax repeal, Growth Tax and
+// Equity Excise drive the core); otherwise current law's.
+const corePath = P => P.has('TAX') ? 'A' : 'C';
 
 // ─── LVT INCIDENCE (residential owner/renter split) ─────────────────────────
 // Per-filer net LVT = homeowner LVT − renter rent relief on the household's primary residence.
@@ -185,11 +192,29 @@ export const PAYROLL_RATE = Object.fromEntries(DEMO_KEYS.map(k => {
 }));
 
 
-export const incomeAt = (k, y) => DEMOS[k].income * Math.pow(1 + DEMOS[k].incG, y);
-export const clTaxAt = (k, y) => clIncomeTaxMix(incomeAt(k, y), DEMO_BRACKET[k], prefShare(k));
+// Current-law income. Core on: the persona's Year-0 income split into wages (the bracket's wage
+// share), holdings income (holdingsIncomeShare) and the rest, each moved by the core's current-law
+// index: wages by compensation per native person (constant group shares of the marginal product of
+// labor), holdings income by payouts per native person, the rest by real GDP per person [U]. The
+// persona growth rates (incG) do not apply.
+export const incomeAt = (k, y, fx) => {
+  const c = coreAt(fx, y);
+  return c ? coreIncome(k, c, 'C', 1) : DEMOS[k].income * Math.pow(1 + DEMOS[k].incG, y);
+};
+// Year-0 income parts for the core path: wages capped so wages plus holdings income fit the income.
+function incomeParts(k) {
+  const d = DEMOS[k], h = holdingsIncomeShare(k), w = Math.min(WAGE_SHARE[DEMO_BRACKET[k]], 1 - h);
+  return { wages: d.income * w, holdings: d.income * h, other: d.income * (1 - w - h) };
+}
+// holdingsKept: private holders' share of payouts relative to current law (1 on current law).
+function coreIncome(k, c, path, holdingsKept) {
+  const x = incomeParts(k);
+  return x.wages * c.earn[path] + x.holdings * c.pay[path] * holdingsKept + x.other * c.g[path];
+}
+export const clTaxAt = (k, y, fx) => clIncomeTaxMix(incomeAt(k, y, fx), DEMO_BRACKET[k], prefShare(k));
 // Income tax reform delta at year y: Accord minus current law on the same income.
-export const taxAt = (k, y, fx = FISCAL_DEFAULTS, inc = incomeAt(k, y)) =>
-  accordIncomeTaxWithSsRelief(inc, DEMOS[k].hhSz, fx, y, ssEmployeeDeduction(DEMO_BRACKET[k], WAGE_SHARE[DEMO_BRACKET[k]] * inc, y, fx)) - clTaxAt(k, y);
+export const taxAt = (k, y, fx = FISCAL_DEFAULTS, inc = incomeAt(k, y, fx)) =>
+  accordIncomeTaxWithSsRelief(inc, DEMOS[k].hhSz, fx, y, ssEmployeeDeduction(DEMO_BRACKET[k], WAGE_SHARE[DEMO_BRACKET[k]] * inc, y, fx)) - clTaxAt(k, y, fx);
 // Germany model (decided 2026-12-03): the worker's 6.2% Social Security contribution on wages below
 // the cap comes off the Accord income-tax base.
 // Germany-model relief on the worker's contribution: a credit at the schedule's bottom rate
@@ -206,7 +231,7 @@ function ssEmployeeDeduction(bi, wages, y, fx) {
 // Social Security contribution above the cap: 12.4% on all income above the per-worker cap,
 // with no benefit credit, plus 12.4% on market capital income below the cap above the $8,000
 // exemption (decided 2026-12-02). The cap and exemption follow average wages (wageIndex).
-export const payrollFix = (k, y, fx = FISCAL_DEFAULTS, inc = incomeAt(k, y)) =>
+export const payrollFix = (k, y, fx = FISCAL_DEFAULTS, inc = incomeAt(k, y, fx)) =>
   payrollFixBi(DEMO_BRACKET[k], y, fx, inc);
 function payrollFixBi(bi, y, fx, inc) {
   const jFrac = BRACKETS[bi].jFrac;
@@ -267,9 +292,11 @@ const smallBizShare = k => DEMOS[k].bizPct * (1 - (LARGE_BIZ_SHARE[k] ?? 0)) * S
 const smallBizFactor = (y, P, fx) => 1 - (P.has('AMCF') ? hhAt(fx, y).fundOwn : 0);
 // Private holders' value relative to current law: the corporate-tax revaluation (TAX), less
 // the AMCF's stake (AMCF) and the worker pool (PSU) on the engine's ownership paths.
+// Core on: the revaluation is the core's Accord equity price over current law's (Tobin's q, the
+// repeal increase and the Accord's capital path), in place of the fixed revaluation.
 export function dilutionFactor(y, P, fx = FISCAL_DEFAULTS) {
-  const h = hhAt(fx, y);
-  const reval = P.has('TAX') ? h.reval : 1;
+  const h = hhAt(fx, y), c = h.core;
+  const reval = P.has('TAX') ? (c ? c.price.A / c.price.C : h.reval) : 1;
   const fund = P.has('AMCF') ? h.fundOwn : 0;
   const worker = (P.has('PSU_D') || P.has('PSU_C')) ? h.workerOwn : 0;
   return reval * (1 - fund - worker);
@@ -286,9 +313,18 @@ const holdingsIncomeShare = k => {
 // Pre-tax income under the active provisions: holdings income is revalued and diluted with the
 // household's stakes. Small business payouts (at the engine's payout yield on current-law
 // holdings) lose the AMCF's share.
+// Core on: wages, holdings income and the rest move with the core's path for these provisions
+// (corePath); holdings income keeps the private holders' share of payouts after the AMCF's and the
+// worker pool's stakes.
 export function accordIncomeAt(k, y, P, fx = FISCAL_DEFAULTS) {
   const s = holdingsIncomeShare(k);
-  const smallBizPayout = clBaseNW(k, y) * smallBizShare(k) * hhAt(fx, y).wefYield;
+  const smallBizPayout = clBaseNW(k, y, fx) * smallBizShare(k) * hhAt(fx, y).wefYield;
+  const c = coreAt(fx, y);
+  if (c) {
+    const h = hhAt(fx, y);
+    const kept = 1 - (P.has('AMCF') ? h.fundOwn : 0) - ((P.has('PSU_D') || P.has('PSU_C')) ? h.workerOwn : 0);
+    return coreIncome(k, c, corePath(P), kept) - smallBizPayout * (1 - smallBizFactor(y, P, fx));
+  }
   return incomeAt(k, y) * (1 - s + s * dilutionFactor(y, P, fx)) - smallBizPayout * (1 - smallBizFactor(y, P, fx));
 }
 
@@ -299,10 +335,19 @@ export function accordIncomeAt(k, y, P, fx = FISCAL_DEFAULTS) {
 // and institutional owners. Assumption.
 const US_HOUSEHOLD_SHARE = 0.70;
 const HOUSEHOLDS_Y0 = 133e6;
-const clBaseNW = (k, y) => {
-  const d = DEMOS[k];
-  return d.nw >= 0 ? d.nw * Math.pow(1 + d.nwG, y) : 0;
+const clBaseNW = (k, y, fx) => {
+  const d = DEMOS[k], c = coreAt(fx, y);
+  if (d.nw < 0) return 0;
+  return c ? d.nw * coreWealthGrowth(k, c, 'C') : d.nw * Math.pow(1 + d.nwG, y);
 };
+// Core on: growth of Year-0 wealth before ownership dilution. Dilutable equity moves with the core's
+// equity price, small-business equity with the pass-through price, the rest with real GDP per
+// person [U: housing, deposits and pensions keep their ratio to GDP per person]. The persona growth
+// rates (nwG), which also carried saving, do not apply.
+function coreWealthGrowth(k, c, path) {
+  const ds = dilutableShare(k), sb = smallBizShare(k);
+  return (1 - ds - sb) * c.g[path] + ds * c.price[path] + sb * c.passPrice[path];
+}
 // Taxes on gains realized at death and on gifts fall on estates above the $5M exclusion, so
 // they are assigned to the top 1% personas by the same holdings weights.
 const REALIZATION_PAYERS = ['T1', 'BILL', 'ELON'];
@@ -313,14 +358,14 @@ const REALIZATION_EXEMPT_INDIVIDUALS = ['ELON'];
 // A US-household total split by the same holdings weights as assignedRentTax, per household.
 function assignedByHoldings(k, y, fx, total) {
   const h = hhAt(fx, y);
-  const wt = j => clBaseNW(j, y) * dilutableShare(j);
+  const wt = j => clBaseNW(j, y, fx) * dilutableShare(j);
   const hh = j => POP[j] * HOUSEHOLDS_Y0 * (h.popScale ?? 1);
   const denom = DEMO_KEYS.reduce((s, j) => s + wt(j) * hh(j), 0);
   return denom > 0 ? total * US_HOUSEHOLD_SHARE * wt(k) / denom : 0;
 }
 export function assignedRentTax(k, y, fx = FISCAL_DEFAULTS) {
   const h = hhAt(fx, y);
-  const wt = j => clBaseNW(j, y) * dilutableShare(j);
+  const wt = j => clBaseNW(j, y, fx) * dilutableShare(j);
   const hh = j => POP[j] * HOUSEHOLDS_Y0 * (h.popScale ?? 1);
   const denom = DEMO_KEYS.reduce((s, j) => s + wt(j) * hh(j), 0);
   // Landlords' share of the rental building-tax cut and businesses' cut come off by holdings.
@@ -588,9 +633,21 @@ export const wefPriceAt = (t, fx = FISCAL_DEFAULTS) => hhAt(fx, t).wefPrice / hh
 // compounding at 5% real, as in the custodial layer of getNW.
 export function childAccountAt18(fx = FISCAL_DEFAULTS) {
   let acct = 0;
-  for (let t = 1; t <= 18; t++) acct = acct * 1.05 + amcfG(t, fx);
+  for (let t = 1; t <= 18; t++) acct = acct * unitGrowthAt(fx, t) + amcfG(t, fx);
   return acct;
 }
+// Growth of a citizen-unit account over year t: 5% real with the core off; the core's real unit
+// return (price plus payout yield) with it on.
+const unitGrowthAt = (fx, t) => { const c = coreAt(fx, t); return c ? 1 + c.unitReturn : 1.05; };
+// Return on a persona's saved flows in year t: the persona's return with the core off; with it on,
+// the core's Accord-path equity return on the persona's dilutable share and the real Treasury rate
+// on the rest [U: saved flows are invested in the persona's Year-0 mix].
+const savedReturnAt = (k, fx, t) => {
+  const c = coreAt(fx, t);
+  if (!c) return DEMOS[k].ret;
+  const ds = dilutableShare(k);
+  return ds * c.equityReturn.A + (1 - ds) * c.realRate.A;
+};
 
 // All tax-reform cash costs for one persona in year y (positive = cost): income tax delta,
 // VAT, residential LVT, carbon, the payroll fix and assigned rent taxes.
@@ -656,6 +713,8 @@ export function getInc(k, y, P, fx = FISCAL_DEFAULTS) {
 function baseNW(k, y, P, fx) {
   const d = DEMOS[k];
   if (d.nw < 0) return Math.max(d.nw, d.nw + d.income * d.save * Math.min(y, 30));
+  const c = coreAt(fx, y);
+  if (c) return coreBaseNW(k, y, P, fx, c, true);
   const nwGr = P.has('TAX') ? computeAccordNWG(k) : d.nwG;
   const ds = dilutableShare(k), sb = smallBizShare(k);
   return d.nw * Math.pow(1 + nwGr, y) * (1 - ds - sb + ds * dilutionFactor(y, P, fx) + sb * smallBizFactor(y, P, fx));
@@ -663,9 +722,21 @@ function baseNW(k, y, P, fx) {
 
 // Change in pre-reform wealth from the public fund's and worker trusts' new shares alone: the
 // diluted base less the same base at the revalued price with no new shares (0 when the layers are off).
+// Core on: Year-0 wealth on the provisions' core path, the equity price taken from that path
+// (dilutionFactor's reval is A over C), the higher capital-gains tax as a drag on the whole of it
+// (computeAccordNWG's drag, compounded), and the stakes when `diluted`.
+function coreBaseNW(k, y, P, fx, c, diluted) {
+  const d = DEMOS[k], path = corePath(P), h = hhAt(fx, y);
+  const ds = dilutableShare(k), sb = smallBizShare(k);
+  const own = diluted ? 1 - (P.has('AMCF') ? h.fundOwn : 0) - ((P.has('PSU_D') || P.has('PSU_C')) ? h.workerOwn : 0) : 1;
+  const drag = P.has('TAX') ? Math.pow(1 - (d.nwG - computeAccordNWG(k)), y) : 1;
+  return d.nw * drag * ((1 - ds - sb) * c.g[path] + ds * c.price[path] * own + sb * c.passPrice[path] * (diluted ? smallBizFactor(y, P, fx) : 1));
+}
 export function dilutionLoss(k, y, P, fx = FISCAL_DEFAULTS) {
   const d = DEMOS[k];
   if (d.nw < 0) return 0;
+  const c = coreAt(fx, y);
+  if (c) return coreBaseNW(k, y, P, fx, c, true) - coreBaseNW(k, y, P, fx, c, false);
   const reval = P.has('TAX') ? hhAt(fx, y).reval : 1;
   const ds = dilutableShare(k), sb = smallBizShare(k);
   const undiluted = d.nw * Math.pow(1 + (P.has('TAX') ? computeAccordNWG(k) : d.nwG), y) * (1 - ds - sb + ds * reval + sb);
@@ -685,12 +756,13 @@ export function getNW(k, y, P, fx = FISCAL_DEFAULTS) {
     // the cost compounds at the portfolio's growth rate, and the tax on their investment income
     // (the bracket's gains share of income) shrinks as the taxes draw their holdings down.
     // Dilution already lowers that income (accordIncomeAt), so only the tax drawdown counts here.
-    const rc = portfolioPaid(k) ? Math.min(r, computeAccordNWG(k)) : r;
     const capShare = portfolioPaid(k) ? BRACKETS[DEMO_BRACKET[k]].cgShare : 0;
     let c = 0;
     for (let t = 1; t <= y; t++) {
+      const rt = savedReturnAt(k, fx, t);
+      const rc = portfolioPaid(k) ? Math.min(rt, computeAccordNWG(k)) : rt;
       const costs = reformCosts(k, t, P, fx);
-      const clW = clBaseNW(k, t - 1);
+      const clW = clBaseNW(k, t - 1, fx);
       const bW = baseNW(k, t - 1, P, fx);
       const held = clW > 0 ? Math.min(1, Math.max(0, (bW + c) / clW)) : 1;
       const heldAfterTax = bW > 0 ? Math.min(1, Math.max(0, (bW + c) / bW)) : 1;
@@ -704,7 +776,7 @@ export function getNW(k, y, P, fx = FISCAL_DEFAULTS) {
     let c = 0;
     for (let t = 1; t <= y; t++) {
       const ann = prebatePC(P, fx, t) * d.hhSz + carbonDivPC(fx.carbonRate, t) * d.hhSz - progLost(k, fx, t);
-      c = c * (1 + r) + ann * d.save;
+      c = c * (1 + savedReturnAt(k, fx, t)) + ann * d.save;
     }
     pre = c;
   }
@@ -716,8 +788,9 @@ export function getNW(k, y, P, fx = FISCAL_DEFAULTS) {
     for (let c = 1; c <= y; c++) {
       const grantYears = Math.min(c, 18);
       let acct = 0;
-      for (let t = c - grantYears + 1; t <= c; t++) acct = acct * 1.05 + amcfG(t, fx);
-      acct *= Math.pow(1.05, y - c);
+      for (let t = c - grantYears + 1; t <= c; t++) acct = acct * unitGrowthAt(fx, t) + amcfG(t, fx);
+      if (coreAt(fx, y)) for (let t = c + 1; t <= y; t++) acct *= unitGrowthAt(fx, t);
+      else acct *= Math.pow(1.05, y - c);
       cust += acct;
     }
     cust /= WORK_SPAN;
@@ -726,14 +799,14 @@ export function getNW(k, y, P, fx = FISCAL_DEFAULTS) {
       const grant = amcfG(t, fx) * grantCount(k, t, fx);
       const lr = liqRate(k, t);
       const netW = AMCF_QUALIFIED_SHARE + (1 - AMCF_QUALIFIED_SHARE) * extraNetShare(k, t, P, fx);
-      retainedAcc = retainedAcc * 1.05 + grant * (1 - lr);
-      liqSavings  = liqSavings  * (1 + r) + grant * lr * netW * d.save;
+      retainedAcc = retainedAcc * unitGrowthAt(fx, t) + grant * (1 - lr);
+      liqSavings  = liqSavings  * (1 + savedReturnAt(k, fx, t)) + grant * lr * netW * d.save;
     }
     ag = cust + retainedAcc + liqSavings;
   }
   if (P.has('PSU_D')) {
     let c = 0;
-    for (let t = 1; t <= y; t++) c = c * (1 + r) + psuDAt(k, t, fx) * extraNetShare(k, t, P, fx) * d.save;
+    for (let t = 1; t <= y; t++) c = c * (1 + savedReturnAt(k, fx, t)) + psuDAt(k, t, fx) * extraNetShare(k, t, P, fx) * d.save;
     pd = c;
   }
   if (P.has('PSU_C')) pc = wefBalAt(k, y, fx);
@@ -759,7 +832,7 @@ export function billionaireETR(k, y, P, fx = FISCAL_DEFAULTS) {
   const unrealBiz = nwY * d.bizPct * d.nwG;
   const unrealFin = nwY * d.finPct * d.ret * 0.80;
   const econInc   = incY + unrealBiz + unrealFin;
-  let taxes = clTaxAt(k, y) + incomeAt(k, y) * PAYROLL_RATE[k];
+  let taxes = clTaxAt(k, y, fx) + incomeAt(k, y, fx) * PAYROLL_RATE[k];
   if (P.has('TAX')) {
     const c = reformCosts(k, y, P, fx);
     taxes += sumCosts(c) + c.healthGain;
@@ -776,7 +849,7 @@ export function getETR(k, y, P, fx = FISCAL_DEFAULTS) {
   if (k === 'BILL' || k === 'ELON') return billionaireETR(k, y, P, fx);
   const d = DEMOS[k];
   let g = accordIncomeAt(k, y, P, fx);
-  let taxes = clTaxAt(k, y) + incomeAt(k, y) * PAYROLL_RATE[k] - CL_TAX_CREDITS[k], bens = 0;
+  let taxes = clTaxAt(k, y, fx) + incomeAt(k, y, fx) * PAYROLL_RATE[k] - CL_TAX_CREDITS[k], bens = 0;
   if (P.has('TAX')) {
     const c = reformCosts(k, y, P, fx);
     taxes += sumCosts(c) + c.healthGain;
@@ -806,7 +879,7 @@ export function computeGini(pts) {
 export function cashFlowPt(k, y, P, norm, fx = FISCAL_DEFAULTS) {
   const d = DEMOS[k];
   const gross = accordIncomeAt(k, y, P, fx);
-  const clTax = -(clTaxAt(k, y) + incomeAt(k, y) * PAYROLL_RATE[k]);
+  const clTax = -(clTaxAt(k, y, fx) + incomeAt(k, y, fx) * PAYROLL_RATE[k]);
   const c = P.has('TAX') ? reformCosts(k, y, P, fx) : null;
   const taxRef = c ? -c.incomeTax : 0;
   const vat  = c ? -c.vat : 0;
