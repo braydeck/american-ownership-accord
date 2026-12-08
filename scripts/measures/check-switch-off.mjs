@@ -2,7 +2,8 @@
 // default), runFiscalSimulation(BASE_PARAMS, 75) must reproduce the engine as it stood before the
 // core was added (commit 3a61d91). `--write` stores the snapshot; without it the script compares
 // every row of debtToGdp, totalRev and clDebtToGdp (plus all other numeric row fields) to it.
-// Deterministic: the engine has no randomness.
+// Also checks that no row field is added with the core off and that the public-sector perimeter hook
+// (src/lib/macro/public-sector.js) stays inert there. Deterministic: the engine has no randomness.
 // Run: node scripts/measures/check-switch-off.mjs [--write]
 import { createServer } from 'vite';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -27,7 +28,20 @@ if (process.argv.includes('--write') || !existsSync(SNAP)) {
   });
   const ms = JSON.stringify(ref.milestones) === JSON.stringify(now.milestones);
   const key = ['debtToGdp', 'totalRev', 'clDebtToGdp'].map(k => ref.rows.every((r, i) => r[k] === now.rows[i][k]) ? `${k} identical` : `${k} DIFFERS`).join(', ');
-  console.log(`${key}; ${checked} values checked, ${diffs} differ; milestones ${ms ? 'identical' : 'DIFFER'}`);
-  if (diffs || !ms) process.exitCode = 1;
+  // No row field added with the core off beyond the known ones (new modules may only hook in when
+  // it is on). clEffectiveRate: current law's Treasury rate, a reporting field added in 4a9c825.
+  const KNOWN_ADDED = new Set(['clEffectiveRate']);
+  const addedKeys = [...new Set(now.rows.flatMap((r, i) => Object.keys(r).filter(k => !(k in ref.rows[i]) && !KNOWN_ADDED.has(k))))];
+  const added = addedKeys.length;
+  if (added) console.log(`added fields: ${addedKeys.join(', ')}`);
+  // Public-sector perimeter (src/lib/macro/public-sector.js): its engine hook records only with the
+  // core on, so a core-off run carries no macro state and the perimeter refuses it.
+  const PS = await server.ssrLoadModule('/src/lib/macro/public-sector.js');
+  const res = F.runFiscalSimulation(F.BASE_PARAMS, 75);
+  let refused = false;
+  try { PS.publicPerimeter(res, F.BASE_PARAMS); } catch { refused = true; }
+  const perimeterInert = res.macroState === undefined && refused;
+  console.log(`${key}; ${checked} values checked, ${diffs} differ, ${added} fields added; milestones ${ms ? 'identical' : 'DIFFER'}; perimeter hook ${perimeterInert ? 'inert' : 'ACTIVE'} with the core off`);
+  if (diffs || added || !ms || !perimeterInert) process.exitCode = 1;
 }
 await server.close();
