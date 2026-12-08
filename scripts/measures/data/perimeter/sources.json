@@ -60,6 +60,14 @@
       "label": "Census Housing Vacancy Survey: rental vacancy rate, quarterly (%)",
       "bytes": 4390,
       "sha256": "0b88d4b39a54dbfcaeb9e59ba8c795085821b30d6020bb770ba2197c60d99f60"
+    },
+    "rhfs2024_opex_columns.csv": {
+      "url": "https://www2.census.gov/programs-surveys/rhfs/Information/rhfspuf2024.csv",
+      "label": "Rental Housing Finance Survey 2024 PUF V1.0, columns used by scripts/measures/rhfs-opex.py",
+      "fullFileBytes": 9678277,
+      "fullFileSha256": "dcc7c2331337bf10e3fa90027a30508c20268b7087d2c61d7e88a6dfbb3bf96f",
+      "bytes": 297000,
+      "sha256": "039fa625671bfa3dddb0561488b3b489143fb191b489f5dc98e7657f387bbdf9"
     }
   },
   "z1Package": {

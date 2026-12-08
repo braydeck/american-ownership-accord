@@ -1376,7 +1376,7 @@ function runFiscalSimulation(p, horizon = 35) {
     if (M) (M.perimeter ??= [])[yr] = {
       nominalGdp, clNomGdp, priceLevel, clPriceLevel, inflation: inflNow, trendNomGdpBase,
       rate: effectiveRate, clRate, debtStart, debtEnd: debt, interest, clDebtStart: clDebt - clDeficit, clDebtEnd: clDebt, clInterest,
-      treasuryTranche: tClaim, lvtLienGrown: lienGrown, lvtLienEnd: lienStock,
+      treasuryTranche: tClaim, citizenReserve: scripReserve, lvtLienGrown: lienGrown, lvtLienEnd: lienStock,
       lvtBackfill, lvtBuildingCredit, lvtUnderwaterCover, zoningSpend, nhcLandPayments,
       healthOn: !!hlth, healthClawback,
       slgSocialSecurity: nominalGdp * ret.slgSS * el('incomeTax') * (1 - (1 - IMMIGRANT_REVENUE_FACTOR) * immGdpShare),

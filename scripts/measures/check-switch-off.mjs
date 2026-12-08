@@ -29,8 +29,9 @@ if (process.argv.includes('--write') || !existsSync(SNAP)) {
   const ms = JSON.stringify(ref.milestones) === JSON.stringify(now.milestones);
   const key = ['debtToGdp', 'totalRev', 'clDebtToGdp'].map(k => ref.rows.every((r, i) => r[k] === now.rows[i][k]) ? `${k} identical` : `${k} DIFFERS`).join(', ');
   // No row field added with the core off beyond the known ones (new modules may only hook in when
-  // it is on). clEffectiveRate: current law's Treasury rate, a reporting field added in 4a9c825.
-  const KNOWN_ADDED = new Set(['clEffectiveRate']);
+  // it is on). Reporting fields added since the snapshot: clEffectiveRate (current law's Treasury
+  // rate, 4a9c825) and fundDiversified (the AMCF diversified pool, 07990a1).
+  const KNOWN_ADDED = new Set(['clEffectiveRate', 'fundDiversified']);
   const addedKeys = [...new Set(now.rows.flatMap((r, i) => Object.keys(r).filter(k => !(k in ref.rows[i]) && !KNOWN_ADDED.has(k))))];
   const added = addedKeys.length;
   if (added) console.log(`added fields: ${addedKeys.join(', ')}`);

@@ -44,7 +44,7 @@ const sectorRow = y => {
   const g = y.accord.nominalGdp, f = y.accord.federal, s = y.accord.stateLocal, n = y.accord.nhc, gc = y.currentLaw.nominalGdp, fc = y.currentLaw.federal;
   return {
     accord: { federal: { debtHeldByPublic: pct(f.debtHeldByPublic / g), otherLiabilities: pct(f.otherLiabilities / g), otherFinancialAssets: pct(f.otherFinancialAssets / g),
-      treasuryTranche: pct(f.treasuryTranche / g), lvtLiens: pct(f.lvtLiens / g), netFinancialWorth: pct(f.netFinancialWorth / g) },
+      treasuryTranche: pct(f.treasuryTranche / g), citizenReserve: pct(f.citizenReserve / g), lvtLiens: pct(f.lvtLiens / g), netFinancialWorth: pct(f.netFinancialWorth / g) },
       stateLocal: { baseline: pct(s.baselineNfw / g), accordBalance: pct(s.accordBalance / g), netFinancialWorth: pct(s.netFinancialWorth / g) },
       nhc: { netFinancialWorth: pct(n.netFinancialWorth / g), nonfinancialAssets: pct(n.nonfinancialAssets / g) }, ntc: { netFinancialWorth: 0, nonfinancialAssets: 0 },
       memoTreasuriesHeldByNhcPctGdp: pct(y.accord.memo.treasuriesHeldByNhc / g) },
@@ -75,7 +75,7 @@ const corp = Object.fromEntries([10, 35].map(t => {
   return [`year${t}`, {
     nhc: { homesBuiltThisYearK: Math.round(n.homesBuilt / 1e3), homesStockM: +(n.homesStock / 1e6).toFixed(2), rentalHomesM: +(n.rentalHomes / 1e6).toFixed(2),
       structureCostPerHomeNominal: Math.round(n.structureCostPerHome), rentPerHomeNominal: Math.round(n.rentPerHome),
-      carryOnCostPct: pct(n.carry), carryDefinition: '(rents - operating costs - reserve contribution + land payments) / (rental structures + land at book) - bond rate; Canonical 9.10 states 2-3% positive carry',
+      carryOnCostPct: pct(n.carry), canonicalCarryClaimPct: '+2 to +3 (Canonical 9.10)', carryDefinition: '(rents - operating costs - reserve contribution + land payments) / (rental structures + land at book) - bond rate; Canonical 9.10 states 2-3% positive carry',
       ...sheet(n, g) },
     ntc: { ...sheet(y.accord.ntc, g), note: y.accord.ntc.note },
   }];
@@ -104,7 +104,7 @@ const detFromExp = F.runFiscalSimulation({ ...P, __macroExp: exp }, HORIZON);
 const shockFreeMatches = detFromExp.rows.every((r, i) => r.macro.levels.debtGdpEnd === det.rows[i].macro.levels.debtGdpEnd && r.macro.levels.clDebtGdpEnd === det.rows[i].macro.levels.clDebtGdpEnd);
 
 // ── Draws ──
-const acc = { A: { nfw: { 10: [], 25: [], 35: [] }, mad: { 10: [], 35: [] }, rni35: [], nhcBonds35: [] }, C: { nfw: { 10: [], 25: [], 35: [] }, mad: { 10: [], 35: [] }, rni35: [] } };
+const acc = { A: { nfw: { 10: [], 25: [], 35: [] }, mad: { 10: [], 35: [] }, rni35: [], nhcBonds35: [], citizenReserve: { 10: [], 35: [] } }, C: { nfw: { 10: [], 25: [], 35: [] }, mad: { 10: [], 35: [] }, rni35: [] } };
 let ok = 0, failed = 0, higher35 = { A: 0, C: 0 };
 const t0 = Date.now();
 for (let d = 0; d < N; d++) {
@@ -119,6 +119,7 @@ for (let d = 0; d < N; d++) {
     acc[k].rni35.push(B[34][path].realNetInterestGdp * 100);
     if (B[34][path].nfwGdp > B[24][path].nfwGdp) higher35[k]++;
   }
+  for (const t of [10, 35]) acc.A.citizenReserve[t].push(B[t - 1].accord.federal.citizenReserve / B[t - 1].accord.nominalGdp * 100);
   acc.A.nhcBonds35.push(B[34].accord.nhc.liabilities.bonds / B[34].accord.nominalGdp * 100);
 }
 const r2 = v => Math.round(v * 100) / 100;
@@ -132,6 +133,8 @@ for (const [k, path] of [['A', 'accord'], ['C', 'currentLaw']]) {
     realNetInterestPctGdpYear35: dist(acc[k].rni35, pct(at(35)[path].realNetInterestGdp)),
   };
 }
+drawsOut.accord.citizenReservePctGdp = { year10: dist(acc.A.citizenReserve[10], pct(at(10).accord.federal.citizenReserve / at(10).accord.nominalGdp)),
+  year35: dist(acc.A.citizenReserve[35], pct(at(35).accord.federal.citizenReserve / at(35).accord.nominalGdp)) };
 drawsOut.accord.nhcBondsPctGdpYear35 = dist(acc.A.nhcBonds35, pct(at(35).accord.nhc.liabilities.bonds / at(35).accord.nominalGdp));
 
 const U_LIST = [
@@ -142,7 +145,8 @@ const U_LIST = [
   'No change in state pension contributions offsets the employer half of Social Security on newly covered state and local payroll',
   'NHC land at 12.5% of development cost (Canonical 9.2 says about 10-15%, unsourced there)',
   'Current-law real rent per rental home grows with real GDP over the current-law housing stock',
-  'NHC operating costs 35% of rent collected; no property tax on NHC homes',
+  'No property tax on NHC homes',
+  'NHC rent is the average across the rental stock, not the asking rent for new units (theory-session call not built: SOMA after 2017 needs a Census API key)',
   'NHC ownership-track structures sold at replacement cost on completion',
   'NHC capital reserve: no draws within the horizon; reserve and development fund held in Treasury securities',
   'NHC bonds at the Treasury rate plus 0.25 points',
@@ -156,7 +160,7 @@ const report = {
   params: 'BASE_PARAMS with macroCoreOn: true (site defaults); deterministic run and the shock draws of src/lib/macro/shocks.js',
   provisional: 'The AMCF cash rule is being changed on branch bd-framework-measures; the Treasury tranche and every draw result that depends on AMCF cash or values are provisional.',
   definitions: {
-    perimeter: 'federal government, state and local governments, NHC, NTC, and the AMCF Treasury tranche at market value (net asset value under the q-based company values); citizen units, the citizen reserve, private units and the worker trusts are outside',
+    perimeter: 'federal government, state and local governments, NHC, NTC, and the AMCF Treasury tranche and citizen reserve (units not yet granted) at market value (net asset value under the q-based company values); citizen units held by people, private units and the worker trusts are outside',
     netFinancialWorth: 'IMF GFSM 2014: financial assets less liabilities, summed over the perimeter (claims inside it cancel in the sum)',
     netWorth: 'net financial worth plus the NHC\'s and NTC\'s nonfinancial assets (structures and lines at depreciated replacement cost, land); other government nonfinancial assets are not counted',
     marketAccessDebt: 'debt held by the public (engine) plus NHC and NTC bonds; Treasury lending to them is internal (none modeled); Treasuries held by the NHC reserve and fund are shown as a memo, not netted',
@@ -167,8 +171,9 @@ const report = {
       z1Federal2025Q3: PS.Z1_FEDERAL_2025Q3, z1StateLocal2025Q3: PS.Z1_STATE_LOCAL_2025Q3, stateLocalNetInterestGdp2025: PS.SL_NET_INTEREST_GDP_2025,
       rentalVacancy: PS.RENTAL_VACANCY, nhcDepreciation: PS.NHC_DEPRECIATION, ntcDepreciation: PS.NTC_DEPRECIATION, stateLocalEmployerSsShare: PS.SL_EMPLOYER_SS_SHARE,
     },
-    derived: { nhcStructureCost0: Math.round(PS.NHC_STRUCTURE_COST_0), rentPerRentalHome0: Math.round(PS.RENT_PER_RENTAL_HOME_0), baselineShares: D.baselineShares },
-    unsourced: { nhcLandShareOfCost: PS.NHC_LAND_SHARE_OF_COST, nhcOpexShare: PS.NHC_OPEX_SHARE, nhcBondSpread: PS.NHC_BOND_SPREAD },
+    derived: { nhcStructureCost0: Math.round(PS.NHC_STRUCTURE_COST_0), rentPerRentalHome0: Math.round(PS.RENT_PER_RENTAL_HOME_0), baselineShares: D.baselineShares,
+      nhcOpexShare: PS.NHC_OPEX_SHARE, nhcOpexSource: 'Census/HUD Rental Housing Finance Survey 2024 PUF, calendar 2023, 811 properties with 5+ units, operating expenses excluding real estate taxes over rent collected (scripts/measures/rhfs-opex.py)' },
+    unsourced: { nhcLandShareOfCost: PS.NHC_LAND_SHARE_OF_COST, nhcBondSpread: PS.NHC_BOND_SPREAD },
     unsourcedList: U_LIST,
   },
   deterministic,

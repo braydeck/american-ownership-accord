@@ -6,8 +6,9 @@
 //      side's own change shows;
 //   2. National Housing Corporation (NHC) and National Transmission Corporation (NTC) balance sheets;
 //   3. public-sector net financial worth (IMF GFSM 2014: financial assets less liabilities) over
-//      GDP for the perimeter federal + state and local + NHC + NTC + the AMCF's Treasury tranche at
-//      market value (citizen units, the citizen reserve and the worker trusts are outside), net worth
+//      GDP for the perimeter federal + state and local + NHC + NTC + the AMCF's Treasury tranche and
+//      citizen reserve at market value (citizen units held by people, private units and the worker
+//      trusts are outside), net worth
 //      including the NHC's and NTC's nonfinancial assets, and the consolidated market-access debt
 //      (debt held by the public plus NHC and NTC bonds);
 //   4. real net interest of the consolidated perimeter over GDP.
@@ -79,6 +80,11 @@ export const NHC_STRUCTURE_COST_0 = (423.4e9 + 116.2e9) / 1.63e6;
 // Land as a share of NHC development cost: 12.5%, midpoint of Canonical 9.2's "approximately 10-15%",
 // which the Canonical does not source [U]. Land cost is paid in cash at completion.
 export const NHC_LAND_SHARE_OF_COST = 0.125;
+// Theory-session call 2026-12-07: the NHC's rent should be the market rent for newly built units
+// (Census Survey of Market Absorption median asking rent, latest full year). Not built: SOMA tables
+// after 2017 are published only through the Census API, which requires a registered key, and the
+// interactive table creator; the latest static annual table is 2016 completions. The stock-average
+// rent below stays until a key or a manual download is provided.
 // Market rent per occupied rental home, Year 0: BEA rental of tenant-occupied nonfarm housing 2025
 // $703.254B (FRED DTRSRC1A027NBEA) over 46.157M renter-occupied homes, 2025:Q3 (Census HVS, FRED
 // ERNTOCCUSQ176N) = $15,236 a year [D]. Current law: real rent per home grows with real GDP over the
@@ -87,10 +93,15 @@ export const NHC_LAND_SHARE_OF_COST = 0.125;
 export const RENT_PER_RENTAL_HOME_0 = 703.254e9 / 46.157e6;
 // Rental vacancy, 2025:Q3: 7.1% (Census HVS, FRED RRVRUSQ156N) [S].
 export const RENTAL_VACANCY = 0.071;
-// Operating costs (management, routine maintenance, insurance, utilities paid by the owner) as a
-// share of rent collected: 35% [U]. No property tax: federal instrumentalities are immune from
-// state and local tax absent consent, and the engine puts NHC land outside the LVT base [U].
-export const NHC_OPEX_SHARE = 0.35;
+// Operating costs as a share of rent collected: 36.62%, the Census/HUD Rental Housing Finance Survey
+// 2024 (calendar 2023): weighted operating expenses excluding real estate taxes over rent collected,
+// 811 properties with 5 or more units (35.21% for 50 or more units; scripts/measures/rhfs-opex.py)
+// [D from S]. Items: payroll, insurance, utilities, water and sewer, maintenance and repairs,
+// management, professional services, security, grounds, other; capital improvements excluded.
+// Theory-session call 2026-12-07 (Claude's interpretation; Brayden may reverse): sourced ratio in
+// place of the earlier 35% [U]. No property tax: federal instrumentalities are immune from state and
+// local tax absent consent, and the engine puts NHC land outside the LVT base [U].
+export const NHC_OPEX_SHARE = 0.3662;
 // Ownership-track structures are sold at their replacement cost when completed [U]; the NHC keeps the
 // land (Canonical 9.6) and collects the land payments the engine computes (nhcLandPayments).
 // Depreciation of rental structures: BEA geometric rate for new 5-or-more-unit residential structures,
@@ -158,7 +169,10 @@ function nhcAccounts(p, y, H) {
       liabilities: { bonds, treasuryBorrowing: 0 },
       financialAssets: reserve + fund, nonfinancialAssets: structures + land,
       netFinancialWorth: reserve + fund - bonds, netWorth: reserve + fund - bonds + structures + land,
-      flows: { rents, opex, landPayments, sales, construction, reserveContribution: depreciation, bondInterest, fundInterest, reserveInterest, netCash: cash },
+      flows: { rents, opex, landPayments, sales, construction, reserveContribution: depreciation, bondInterest, fundInterest, reserveInterest, netCash: cash,
+        // Net cash split: operations (rents and land payments less operating costs, the reserve
+        // contribution and net interest on bonds and fund) and building (construction less sales).
+        operatingNetCash: rents - opex + landPayments - depreciation - bondInterest + fundInterest, constructionNetOfSales: construction - sales },
       // Net interest paid, nominal: bonds less the reserve and the fund (both held in Treasuries).
       netInterest: bondInterest - fundInterest - reserveInterest,
       // Net interest-bearing debt at the start of the year (bonds less the fund and the reserve).
@@ -226,8 +240,11 @@ export function publicPerimeter(res, p) {
     const fedA = {
       debtHeldByPublic: r.debtEnd, otherLiabilities: b.federalOtherLiabilities * r.nominalGdp,
       otherFinancialAssets: b.federalOtherAssets * r.nominalGdp, treasuryTranche: r.treasuryTranche, lvtLiens: r.lvtLienEnd,
+      // AMCF units not yet granted (the citizen reserve) stay public until they reach households
+      // (GFSM 2014 ownership rule; theory-session call 2026-12-07, Brayden may reverse), at NAV.
+      citizenReserve: r.citizenReserve,
     };
-    fedA.netFinancialWorth = fedA.otherFinancialAssets + fedA.treasuryTranche + fedA.lvtLiens - fedA.debtHeldByPublic - fedA.otherLiabilities;
+    fedA.netFinancialWorth = fedA.otherFinancialAssets + fedA.treasuryTranche + fedA.citizenReserve + fedA.lvtLiens - fedA.debtHeldByPublic - fedA.otherLiabilities;
     const slA = { baselineNfw: b.stateLocalNfw * r.nominalGdp, accordBalance: slBalance };
     slA.netFinancialWorth = slA.baselineNfw + slA.accordBalance;
     const N = nhc[t], T = ntc[t];

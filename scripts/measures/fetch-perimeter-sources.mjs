@@ -9,6 +9,9 @@
 //   - FRED: BEA NIPA rental of tenant-occupied nonfarm housing (DTRSRC1A027NBEA, $B, annual); Census
 //     Housing Vacancy Survey renter-occupied units (ERNTOCCUSQ176N, thousands) and rental vacancy
 //     rate (RRVRUSQ156N, %).
+//   - Census/HUD Rental Housing Finance Survey 2024 public-use file (rhfspuf2024.csv, V1.0): the
+//     columns scripts/measures/rhfs-opex.py uses are kept (rhfs2024_opex_columns.csv); the full
+//     file's SHA-256 is recorded.
 // No randomness. Needs the system `unzip`.
 // Run: node scripts/measures/fetch-perimeter-sources.mjs
 import { writeFileSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
@@ -61,6 +64,16 @@ for (const [id, label] of Object.entries(FRED)) {
   writeFileSync(join(DIR, `${id}.csv`), body);
   log.files[`${id}.csv`] = { url, label, bytes: body.length, sha256: sha(Buffer.from(body)) };
 }
+const RHFS_URL = 'https://www2.census.gov/programs-surveys/rhfs/Information/rhfspuf2024.csv';
+const RHFS_COLS = ['CONTROLPUF', 'NUMUNITS_R', 'TOTCOLL', 'WEIGHT', 'OPPAY', 'OPINSUR', 'OPELGAS', 'OPWTRSWR', 'OPREP', 'OPMNG', 'OPPROTH', 'OPSECUR', 'OPLAND', 'OPOTHEX', 'OPTAX_R'];
+const rhfs = await get(RHFS_URL);
+const [rh, ...rr] = rhfs.toString().trim().split(/\r?\n/).map(l => l.split(','));
+const idx = RHFS_COLS.map(c => rh.indexOf(c));
+if (idx.some(i => i < 0)) throw new Error('RHFS: missing column');
+const subset = [RHFS_COLS.join(','), ...rr.map(r => idx.map(i => r[i]).join(','))].join('\n') + '\n';
+writeFileSync(join(DIR, 'rhfs2024_opex_columns.csv'), subset);
+log.files['rhfs2024_opex_columns.csv'] = { url: RHFS_URL, label: 'Rental Housing Finance Survey 2024 PUF V1.0, columns used by scripts/measures/rhfs-opex.py',
+  fullFileBytes: rhfs.length, fullFileSha256: sha(rhfs), bytes: subset.length, sha256: sha(Buffer.from(subset)) };
 writeFileSync(join(DIR, 'sources.json'), JSON.stringify(log, null, 2));
 
 // ── Values quoted in src/lib/macro/public-sector.js ──
