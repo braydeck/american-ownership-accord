@@ -57,6 +57,7 @@
 // deterministic passes: the draws are not foreseen.
 import * as I from '@/lib/macro/inputs';
 import { closureRate, userCost, worldRealRate } from '@/lib/macro/interest-rate';
+import { EXUS_DIVIDEND_YIELD } from '@/lib/macro/shock-history';
 import { qDriver, repealIncrease, privateShareOfValue } from '@/lib/macro/valuation';
 import { cboEcon } from '@/lib/cbo-baseline';
 import { shockPath } from '@/lib/macro/shocks';
@@ -136,10 +137,20 @@ export function shockAt(M, yr) {
   const s = M.shock;
   if (!s) return null;
   const i = yr - 1, ok = i >= 0 && i < s.g.length;
-  return { g: ok ? s.g[i] : 0, real: ok ? s.r[i] : 0, valuation: ok ? s.v[i] : 0, inflation: ok ? s.pi[i] : 0, inDraw: ok };
+  return { g: ok ? s.g[i] : 0, real: ok ? s.r[i] : 0, valuation: ok ? s.v[i] : 0, inflation: ok ? s.pi[i] : 0, exUs: ok ? s.x[i] : 0, inDraw: ok };
 }
 // Inflation in year yr: the engine's path plus the draw's deviation.
 export const yearInflation = (M, yr) => M.shock ? M.p.inflationRate + shockAt(M, yr).inflation : M.p.inflationRate;
+// AMCF diversified pool, a developed ex-US equity index (theory-session call pending Brayden's ruling
+// on the Canonical's passive mandate). Expected real USD total return: the world real rate plus the
+// equity premium, with no expected currency change; a draw adds its ex-US return deviation (JST /
+// French history, shock-history.js). Cash yield: Damodaran's January 2026 developed ex-US dividend
+// yield (EXUS_DIVIDEND_YIELD); the rest of the total return is price change.
+export function exUsYear(M, yr) {
+  const real = worldRealRate(M.p, yr) + M.erp + (M.shock ? shockAt(M, yr).exUs : 0);
+  const nominal = (1 + real) * (1 + yearInflation(M, yr)) - 1;
+  return { nominal, yield: EXUS_DIVIDEND_YIELD, priceReturn: nominal - EXUS_DIVIDEND_YIELD };
+}
 
 // Current-law potential output in year yr (real, Year-0 dollars).
 // With a draw, this is where the year's TFP level is solved (called before outputAccord).

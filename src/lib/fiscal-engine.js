@@ -24,7 +24,7 @@ export function ssBenefitPhase(yr) {
 import { STABLE_RENT_FRAC, pollutionFeeReal } from '@/lib/rent-taxes';
 import { HOUSING_DEFAULTS, stepHousing, initialHousingState, CL_COMPLETIONS_0 } from '@/lib/housing';
 import { cboFiscalShares, CBO_REV_MIX_2026 } from '@/lib/cbo-baseline';
-import { initMacro, outputCL, outputAccord, corporateYear, valuesYear, valuesYear0, rateYear, savingYear, nationalIncomeYear, recordShare, yearInflation } from '@/lib/macro/growth-core';
+import { initMacro, outputCL, outputAccord, corporateYear, valuesYear, valuesYear0, rateYear, savingYear, nationalIncomeYear, recordShare, yearInflation, exUsYear } from '@/lib/macro/growth-core';
 import { runWithMacroCore } from '@/lib/macro/driver';
 import { FEDERAL_CORP_TAX_RATE, GROWTH_TAX_CAPITAL_SHARE } from '@/lib/macro/inputs';
 import { HEALTH_DEFAULTS, healthExemptFor, healthFiscalYear, medicareGdp, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler } from '@/lib/health';
@@ -863,7 +863,11 @@ function runFiscalSimulation(p, horizon = 35) {
 
     // ── AMCF claims ──
     const domesticBefore = (fInc * evInc + fEnt * evEnt) * lam;
-    diversified *= (1 + nomGrowth - e); // existing holdings are diluted by new issuance like the domestic stake
+    // Macro core: the diversified pool is a developed ex-US equity index (growth-core.js exUsYear) and
+    // revalues at its price return; its dividends are paid as cash below. Core off: the earlier
+    // treatment (diluted by new issuance like the domestic stake, earning the domestic yield).
+    const exUs = M ? exUsYear(M, yr) : null;
+    diversified *= M ? 1 + exUs.priceReturn : 1 + nomGrowth - e;
     const navBefore = domesticBefore + diversified;
     const claimsPrev = tClaim + cClaim + pClaim + eClaim + scripReserve;
     const amcfK = claimsPrev > 0 ? navBefore / claimsPrev : 1;
@@ -968,14 +972,18 @@ function runFiscalSimulation(p, horizon = 35) {
     const payoutGdp = p.payoutGdpStart + (p.payoutGdpMature - p.payoutGdpStart) * Math.min(yr / 20, 1);
     const combinedYield = M ? macroVal.yield : payoutGdp / (p.startingEvRatio * (p.revaluationOn ? 1 + p.revaluationPct : 1));
     const nav = tClaim + cClaim + pClaim + eClaim + scripReserve;
-    const amcfCashFlow = nav * combinedYield;
+    // Macro core: the fund's cash is its ownership share of each US pool's payouts (the stake times the
+    // payout yield on equity) plus the ex-US dividend yield on the diversified pool, so US payouts add
+    // up across holders. Theory-session call; Brayden may reverse.
+    const amcfCashFlow = M ? (fInc * evInc + fEnt * evEnt) * lam * combinedYield + diversified * exUs.yield : nav * combinedYield;
+    const amcfYield = nav > 0 ? amcfCashFlow / nav : combinedYield;
     const cashT = nav > 0 ? amcfCashFlow * tClaim / nav : 0;
     const cashC = nav > 0 ? amcfCashFlow * cClaim / nav : 0;
     const cashE = nav > 0 ? amcfCashFlow * eClaim / nav : 0;
     eClaim += cashE; diversified += cashE;
     const cashR = nav > 0 ? amcfCashFlow * scripReserve / nav : 0;
     scripReserve += cashR; diversified += cashR;
-    advanceBalance *= 1 + combinedYield;
+    advanceBalance *= 1 + (M ? amcfYield : combinedYield);
     // Worker trust: shares stay in trust permanently, so the 21% stake is a permanent endowment.
     // Its dividends go to current workers: part as cash profit-sharing from their own company,
     // the rest as new Worker Equity Fund units by hours worked. Units are portable property,
@@ -1393,7 +1401,7 @@ function runFiscalSimulation(p, horizon = 35) {
       amcfEquity: T(tClaim), treasuryEquity: T(tClaim), citizenEquity: T(cClaim), privateUnitEquity: T(pClaim),
       endowmentEquity: T(eClaim), advanceBalance: T(advanceBalance), deathReturns: T(deathReturns),
       scripReserve: T(scripReserve),
-      fundNav: T(tClaim + cClaim + pClaim + eClaim + scripReserve), fundDomestic: T(fundDomestic),
+      fundNav: T(tClaim + cClaim + pClaim + eClaim + scripReserve), fundDomestic: T(fundDomestic), fundDiversified: T(diversified),
       amcfOwnershipPct: +(amcfOwnershipPct * 100).toFixed(1),
       workerEquity: T(workerEquity), workerDividends: T(workerDividends), workerProfitShare: T(workerProfitShare),
       workerUnitAccrual: T(workerUnitAccrual), wefUnits: T(wefUnits), wefPriceReal: +(wefPrice / priceLevel).toFixed(4), workerOwnershipPct: +(workerOwnership * 100).toFixed(1),

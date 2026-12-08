@@ -51,7 +51,7 @@ const detNullDraw = F.runFiscalSimulation({ ...P, macroShockDraw: null }, HORIZO
 // ── Draw checks ──
 const idxA = S.generateShockIndices(), idxB = S.generateShockIndices(), idxC = S.shockIndices();
 const reproducible = hashIdx(idxA) === hashIdx(idxB) && hashIdx(idxA) === hashIdx(idxC);
-const KEYS = S.DRAWN_SERIES, SHORT = { realGdpGrowth: 'g', realRateFederal: 'r', realEquityReturn: 'e', inflation: 'pi', valuationInnovation: 'v' };
+const KEYS = S.DRAWN_SERIES, SHORT = { realGdpGrowth: 'g', realRateFederal: 'r', realEquityReturn: 'e', inflation: 'pi', valuationInnovation: 'v', exUsRealEquityReturn: 'x' };
 const paths = Array.from({ length: S.SHOCK_DRAWS }, (_, d) => S.shockPath(d));
 const pooled = Object.fromEntries(KEYS.map(k => [k, paths.flatMap(p => p[SHORT[k]])]));
 const hist = Object.fromEntries(KEYS.map(k => [k, H.SHOCK_HISTORY[k].map(v => v - S.HISTORY_MEANS[k])]));
@@ -62,6 +62,20 @@ const seriesCheck = Object.fromEntries(KEYS.map(k => [k, {
   historySd: r4(sd(hist[k])), drawSd: r4(sd(pooled[k])), historyLag1: r4(lag1(hist[k])), drawLag1: r4(lag1Draws(k)),
   blockLength: !S.BLOCK_LENGTHS[k] ? { note: 'drawn with the block years of the other four', ownPolitisWhite: r2(S.politisWhiteBlockLength(H.SHOCK_HISTORY[k]).b) } : { b: r2(S.BLOCK_LENGTHS[k].b), bUncapped: r2(S.BLOCK_LENGTHS[k].bUncapped), bandwidthM: S.BLOCK_LENGTHS[k].M, mHat: S.BLOCK_LENGTHS[k].mHat, cap: S.BLOCK_LENGTHS[k].bMax },
 }]));
+// Ex-US pool return (AMCF diversified pool): per-path statistics over each draw's 75 years, the
+// statistic history's single 75-year path is comparable to.
+const perPathX = { sd: [], corrSp: [], corrV: [], lag1: [] };
+for (const q of paths) { perPathX.sd.push(sd(q.x)); perPathX.corrSp.push(corr(q.x, q.e)); perPathX.corrV.push(corr(q.x, q.v)); perPathX.lag1.push(lag1(q.x)); }
+const histX = hist.exUsRealEquityReturn;
+const exUsCheck = {
+  source: 'JST Macrohistory R6 eq_tr in USD, prior-year USD-GDP weights, 15 countries (no Canada or Ireland), Germany out of the 1950 weights, 1950-2020; French Developed ex US Mkt-RF + RF, 2021-2025; deflated by the US GDP deflator (scripts/measures/shock-history.py)',
+  historyMean1950_2025: r4(S.HISTORY_MEANS.exUsRealEquityReturn),
+  history: { sd: r4(sd(histX)), lag1: r4(lag1(histX)), corrWithSp: r4(corr(histX, hist.realEquityReturn)), corrWithValuationInnovation: r4(corr(histX, hist.valuationInnovation)) },
+  perDrawPath: Object.fromEntries(Object.entries(perPathX).map(([k, a]) => [k, { p5: r4(pctl(a, 0.05)), median: r4(pctl(a, 0.5)), p95: r4(pctl(a, 0.95)) }])),
+  overlapJstVsFrench: H.EXUS_CHECK,
+  dividendYield: { value: r4(H.EXUS_DIVIDEND_YIELD), source: 'Damodaran divfund Europe/Japan/Rest (updated 2026-01-05), total-market rows: sum of Total Dividends (US $ millions) over sum of Market Cap (US $ millions)' },
+  expectedReturn: 'deterministic real USD total return = world real rate + equity premium (4.01%), no expected currency change; a draw adds its ex-US deviation (growth-core.js exUsYear)',
+};
 const pairs = [];
 for (let i = 0; i < KEYS.length; i++) for (let j = i + 1; j < KEYS.length; j++)
   pairs.push({ pair: `${KEYS[i]} x ${KEYS[j]}`, history: r4(corr(hist[KEYS[i]], hist[KEYS[j]])), draws: r4(corr(pooled[KEYS[i]], pooled[KEYS[j]])) });
@@ -192,7 +206,7 @@ const histG = H.SHOCK_HISTORY.realGdpGrowth, histE = H.SHOCK_HISTORY.realEquityR
 const report = {
   generated: new Date().toISOString().slice(0, 10),
   params: 'BASE_PARAMS with macroCoreOn: true (site defaults, CBO-consistent world rate, 2 bp debt effect)',
-  draws: { count: N, years: HORIZON, seed: S.SHOCK_SEED, prng: 'src/lib/prng.js makeRng (LCG)', method: 'stationary bootstrap (Politis and Romano 1994), joint years for all four series, series demeaned to 1950-2025 means',
+  draws: { count: N, years: HORIZON, seed: S.SHOCK_SEED, prng: 'src/lib/prng.js makeRng (LCG)', method: 'stationary bootstrap (Politis and Romano 1994), joint years for all four series, with the valuation innovation and the ex-US real equity return drawn in the same block years, series demeaned to 1950-2025 means',
     blockLengthMethod: 'Politis and White (2004) automatic selection with the Patton, Politis and White (2009) correction, per series (matches the Python arch package optimal_block_length to 6 decimals); joint mean block length = the largest of the four [U: combining rule]',
     jointMeanBlockLength: r2(S.BLOCK_LENGTH), indicesSha256: hashIdx(idxC), reproducibleFromSeed: reproducible, sameDrawRunTwiceIdentical },
   mappingMethod: 'growth and rate by inversion: each year current law solves the TFP level and rate shock that reproduce the drawn growth and real-rate deviations from the central path, and the Accord takes the same structural shocks; valuation: q = q from the driver on the central path inputs (the Accord driver also seeing its own rate gap against current law) times exp(x), x_t = rho x_{t-1} + drawn Z.1 AR(1) innovation, the same x on both paths; inflation enters directly. Stochastic rate bounds: floor 0% nominal, no ceiling.',
@@ -201,6 +215,7 @@ const report = {
   deterministicUnchanged: { shockFreeFinalRunMatchesDefault: same(det, detFromExp), nullDrawMatchesDefault: same(det, detNullDraw),
     note: 'scripts/measures/check-core-on.mjs compares every row field to the stored core-on snapshot; scripts/measures/check-switch-off.mjs covers the core off' },
   drawCheck: { series: seriesCheck, correlations: pairs },
+  exUsPool: exUsCheck,
   runs: { includedThroughYear35: acc.ok, completeThroughYear75: acc.complete75, failures: acc.failures.length, failuresByYear35: acc.failures.filter(f => f.firstNonFiniteYear <= W).length,
     includedWithFundNavAbove5xGdpByYear35: acc.fundNavAbove5xGdpByYear35, failureList: acc.failures,
     note: 'a failed draw is one whose run turns non-finite; statistics are over Years 1-35 of draws finite through Year 35, and 75-year counts over draws that complete all 75 years' },
