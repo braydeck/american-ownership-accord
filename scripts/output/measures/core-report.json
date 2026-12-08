@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-08",
   "convergence": {
     "passes": 10,
     "lastPassMaxDebtChangePts": 0,
@@ -12,7 +12,7 @@
       "coreOn": {
         "accord": {
           "debtToGdp": 102,
-          "realNationalIncomePerCap": 89773,
+          "realNationalIncomePerCap": 89776,
           "realGdpPerCap": 89960,
           "ratePct": 3.27
         },
@@ -42,9 +42,9 @@
       "year": 10,
       "coreOn": {
         "accord": {
-          "debtToGdp": 126.3,
-          "realNationalIncomePerCap": 99938,
-          "realGdpPerCap": 100380,
+          "debtToGdp": 126,
+          "realNationalIncomePerCap": 99932,
+          "realGdpPerCap": 100371,
           "ratePct": 4.67
         },
         "currentLaw": {
@@ -73,10 +73,10 @@
       "year": 30,
       "coreOn": {
         "accord": {
-          "debtToGdp": 154.6,
-          "realNationalIncomePerCap": 130369,
-          "realGdpPerCap": 131222,
-          "ratePct": 4.38
+          "debtToGdp": 152.8,
+          "realNationalIncomePerCap": 130613,
+          "realGdpPerCap": 131434,
+          "ratePct": 4.35
         },
         "currentLaw": {
           "debtToGdp": 168.4,
@@ -104,10 +104,10 @@
       "year": 35,
       "coreOn": {
         "accord": {
-          "debtToGdp": 155.3,
-          "realNationalIncomePerCap": 139297,
-          "realGdpPerCap": 140223,
-          "ratePct": 4.28
+          "debtToGdp": 152.9,
+          "realNationalIncomePerCap": 139654,
+          "realGdpPerCap": 140531,
+          "ratePct": 4.24
         },
         "currentLaw": {
           "debtToGdp": 185,
@@ -156,10 +156,10 @@
       {
         "year": 5,
         "accord": {
-          "nominal": 4.373,
-          "real": 1.873,
+          "nominal": 4.37,
+          "real": 1.87,
           "worldReal": 1.618,
-          "debtTerm": 0.255,
+          "debtTerm": 0.252,
           "inflation": 2.5,
           "clamp": 0
         },
@@ -175,10 +175,10 @@
       {
         "year": 10,
         "accord": {
-          "nominal": 4.672,
-          "real": 2.172,
+          "nominal": 4.666,
+          "real": 2.166,
           "worldReal": 1.677,
-          "debtTerm": 0.495,
+          "debtTerm": 0.489,
           "inflation": 2.5,
           "clamp": 0
         },
@@ -194,10 +194,10 @@
       {
         "year": 20,
         "accord": {
-          "nominal": 4.71,
-          "real": 2.21,
+          "nominal": 4.693,
+          "real": 2.193,
           "worldReal": 1.342,
-          "debtTerm": 0.868,
+          "debtTerm": 0.851,
           "inflation": 2.5,
           "clamp": 0
         },
@@ -213,10 +213,10 @@
       {
         "year": 30,
         "accord": {
-          "nominal": 4.379,
-          "real": 1.879,
+          "nominal": 4.345,
+          "real": 1.845,
           "worldReal": 0.786,
-          "debtTerm": 1.092,
+          "debtTerm": 1.059,
           "inflation": 2.5,
           "clamp": 0
         },
@@ -232,10 +232,10 @@
       {
         "year": 35,
         "accord": {
-          "nominal": 4.28,
-          "real": 1.78,
+          "nominal": 4.235,
+          "real": 1.735,
           "worldReal": 0.66,
-          "debtTerm": 1.12,
+          "debtTerm": 1.075,
           "inflation": 2.5,
           "clamp": 0
         },
@@ -272,10 +272,10 @@
       {
         "year": 5,
         "accord": {
-          "nominal": 3.819,
-          "real": 1.319,
+          "nominal": 3.818,
+          "real": 1.318,
           "worldReal": 1.07,
-          "debtTerm": 0.249,
+          "debtTerm": 0.248,
           "inflation": 2.5,
           "clamp": 0
         },
@@ -291,10 +291,10 @@
       {
         "year": 10,
         "accord": {
-          "nominal": 3.992,
-          "real": 1.492,
+          "nominal": 3.987,
+          "real": 1.487,
           "worldReal": 1.07,
-          "debtTerm": 0.422,
+          "debtTerm": 0.417,
           "inflation": 2.5,
           "clamp": 0
         },
@@ -310,10 +310,10 @@
       {
         "year": 20,
         "accord": {
-          "nominal": 4.224,
-          "real": 1.724,
+          "nominal": 4.208,
+          "real": 1.708,
           "worldReal": 1.07,
-          "debtTerm": 0.654,
+          "debtTerm": 0.638,
           "inflation": 2.5,
           "clamp": 0
         },
@@ -329,10 +329,10 @@
       {
         "year": 30,
         "accord": {
-          "nominal": 4.407,
-          "real": 1.907,
+          "nominal": 4.378,
+          "real": 1.878,
           "worldReal": 1.07,
-          "debtTerm": 0.837,
+          "debtTerm": 0.808,
           "inflation": 2.5,
           "clamp": 0
         },
@@ -348,10 +348,10 @@
       {
         "year": 35,
         "accord": {
-          "nominal": 4.475,
-          "real": 1.975,
+          "nominal": 4.44,
+          "real": 1.94,
           "worldReal": 1.07,
-          "debtTerm": 0.905,
+          "debtTerm": 0.87,
           "inflation": 2.5,
           "clamp": 0
         },
@@ -488,32 +488,32 @@
       {
         "year": 5,
         "currentLaw": 1.2039,
-        "accord": 1.1832
+        "accord": 1.1837
       },
       {
         "year": 10,
         "currentLaw": 1.159,
-        "accord": 1.139
+        "accord": 1.1394
       },
       {
         "year": 20,
         "currentLaw": 1.1054,
-        "accord": 1.0868
+        "accord": 1.0883
       },
       {
         "year": 30,
         "currentLaw": 1.0729,
-        "accord": 1.0778
+        "accord": 1.0816
       },
       {
         "year": 35,
         "currentLaw": 1.0538,
-        "accord": 1.0838
+        "accord": 1.0888
       },
       {
         "year": 50,
         "currentLaw": 0.8965,
-        "accord": 1.1088
+        "accord": 1.1193
       }
     ],
     "A": [
@@ -525,32 +525,32 @@
       {
         "year": 5,
         "currentLaw": 1.22,
-        "accord": 1.1988
+        "accord": 1.199
       },
       {
         "year": 10,
         "currentLaw": 1.2128,
-        "accord": 1.1922
+        "accord": 1.1924
       },
       {
         "year": 20,
         "currentLaw": 1.1861,
-        "accord": 1.1677
+        "accord": 1.1699
       },
       {
         "year": 30,
         "currentLaw": 1.1415,
-        "accord": 1.1451
+        "accord": 1.1489
       },
       {
         "year": 35,
         "currentLaw": 1.1081,
-        "accord": 1.1335
+        "accord": 1.1379
       },
       {
         "year": 50,
         "currentLaw": 0.9398,
-        "accord": 1.1262
+        "accord": 1.1343
       }
     ]
   },
@@ -575,8 +575,8 @@
         "nfcEquityPctGdp": 190.9,
         "totalEquityPctGdp": 261,
         "totalEquityVsCurrentLawPct": 11,
-        "privateShareOfValuePct": 66.9,
-        "privateHoldersVsCurrentLawPct": -25.8
+        "privateShareOfValuePct": 67.1,
+        "privateHoldersVsCurrentLawPct": -25.5
       },
       "z1": {
         "nfcEquityPctGdp": 168.9,
@@ -602,8 +602,8 @@
         "nfcEquityPctGdp": 183.2,
         "totalEquityPctGdp": 252,
         "totalEquityVsCurrentLawPct": 7.1,
-        "privateShareOfValuePct": 66.7,
-        "privateHoldersVsCurrentLawPct": -28.5
+        "privateShareOfValuePct": 67.1,
+        "privateHoldersVsCurrentLawPct": -28.2
       },
       "z1": {
         "nfcEquityPctGdp": 168.9,
@@ -630,7 +630,7 @@
         "totalEquityPctGdp": 273.9,
         "totalEquityVsCurrentLawPct": 16.4,
         "privateShareOfValuePct": 67.1,
-        "privateHoldersVsCurrentLawPct": -21.9
+        "privateHoldersVsCurrentLawPct": -21.8
       },
       "z1": {
         "nfcEquityPctGdp": 168.9,
@@ -656,8 +656,8 @@
         "nfcEquityPctGdp": 190.9,
         "totalEquityPctGdp": 261,
         "totalEquityVsCurrentLawPct": 11,
-        "privateShareOfValuePct": 66.4,
-        "privateHoldersVsCurrentLawPct": -26.3
+        "privateShareOfValuePct": 66.9,
+        "privateHoldersVsCurrentLawPct": -25.7
       },
       "z1": {
         "nfcEquityPctGdp": 168.9,
@@ -673,9 +673,9 @@
     {
       "year": 1,
       "accord": {
-        "q": 2.4071,
-        "equityPctGdp": 251.331,
-        "payoutYieldPct": 3.624
+        "q": 2.436,
+        "equityPctGdp": 254.617,
+        "payoutYieldPct": 3.568
       },
       "currentLaw": {
         "q": 2.2134,
@@ -686,9 +686,9 @@
     {
       "year": 2,
       "accord": {
-        "q": 2.3441,
-        "equityPctGdp": 242.132,
-        "payoutYieldPct": 3.79
+        "q": 2.3966,
+        "equityPctGdp": 248.094,
+        "payoutYieldPct": 3.681
       },
       "currentLaw": {
         "q": 2.1752,
@@ -699,94 +699,94 @@
     {
       "year": 5,
       "accord": {
-        "q": 2.2278,
-        "equityPctGdp": 221.853,
-        "payoutYieldPct": 4.323
+        "q": 2.304,
+        "equityPctGdp": 229.927,
+        "payoutYieldPct": 4.137
       },
       "currentLaw": {
-        "q": 2.1262,
-        "equityPctGdp": 216.715,
-        "payoutYieldPct": 4.039
+        "q": 2.105,
+        "equityPctGdp": 213.872,
+        "payoutYieldPct": 4.093
       }
     },
     {
       "year": 10,
       "accord": {
-        "q": 2.2485,
-        "equityPctGdp": 218.416,
-        "payoutYieldPct": 4.44
+        "q": 2.3334,
+        "equityPctGdp": 226.688,
+        "payoutYieldPct": 4.23
       },
       "currentLaw": {
-        "q": 2.2061,
-        "equityPctGdp": 219.441,
-        "payoutYieldPct": 4.065
+        "q": 2.1588,
+        "equityPctGdp": 213.323,
+        "payoutYieldPct": 4.181
       }
     },
     {
       "year": 20,
       "accord": {
-        "q": 2.2712,
-        "equityPctGdp": 212.56,
-        "payoutYieldPct": 4.686
+        "q": 2.3985,
+        "equityPctGdp": 225.891,
+        "payoutYieldPct": 4.351
       },
       "currentLaw": {
-        "q": 2.2555,
-        "equityPctGdp": 215.926,
-        "payoutYieldPct": 4.23
+        "q": 2.2463,
+        "equityPctGdp": 214.792,
+        "payoutYieldPct": 4.252
       }
     },
     {
       "year": 30,
       "accord": {
-        "q": 2.2601,
-        "equityPctGdp": 210.027,
-        "payoutYieldPct": 4.736
+        "q": 2.4189,
+        "equityPctGdp": 227.948,
+        "payoutYieldPct": 4.307
       },
       "currentLaw": {
-        "q": 2.258,
-        "equityPctGdp": 209.484,
-        "payoutYieldPct": 4.494
+        "q": 2.3008,
+        "equityPctGdp": 214.613,
+        "payoutYieldPct": 4.387
       }
     },
     {
       "year": 35,
       "accord": {
-        "q": 2.2331,
-        "equityPctGdp": 208.111,
-        "payoutYieldPct": 4.742
+        "q": 2.395,
+        "equityPctGdp": 227.024,
+        "payoutYieldPct": 4.288
       },
       "currentLaw": {
-        "q": 2.2391,
-        "equityPctGdp": 203.018,
-        "payoutYieldPct": 4.747
+        "q": 2.3008,
+        "equityPctGdp": 210.257,
+        "payoutYieldPct": 4.584
       }
     },
     {
       "year": 50,
       "accord": {
-        "q": 2.2224,
-        "equityPctGdp": 214.246,
-        "payoutYieldPct": 4.258
+        "q": 2.3466,
+        "equityPctGdp": 230.798,
+        "payoutYieldPct": 3.885
       },
       "currentLaw": {
-        "q": 2.2949,
-        "equityPctGdp": 175.97,
-        "payoutYieldPct": 6.275
+        "q": 2.4088,
+        "equityPctGdp": 187.208,
+        "payoutYieldPct": 5.898
       }
     }
   ],
   "holdings": [
     {
       "year": 1,
-      "treasuryTranche": 0.305,
-      "citizenUnits": 0.167,
-      "workerTrust": 3.013,
-      "privateUnits": 0.053,
-      "totalEquityValue": 80.292,
+      "treasuryTranche": 0.379,
+      "citizenUnits": 0.208,
+      "workerTrust": 3.053,
+      "privateUnits": 0.066,
+      "totalEquityValue": 81.341,
       "pctGdp": {
-        "tranche": 1,
-        "citizen": 0.5,
-        "worker": 9.4
+        "tranche": 1.2,
+        "citizen": 0.7,
+        "worker": 9.6
       },
       "coreOff": {
         "treasuryTranche": 0.494,
@@ -796,15 +796,15 @@
     },
     {
       "year": 10,
-      "treasuryTranche": 3.864,
-      "citizenUnits": 3.068,
-      "workerTrust": 21.004,
-      "privateUnits": 0.692,
-      "totalEquityValue": 111.941,
+      "treasuryTranche": 4.333,
+      "citizenUnits": 3.193,
+      "workerTrust": 21.185,
+      "privateUnits": 0.809,
+      "totalEquityValue": 116.17,
       "pctGdp": {
-        "tranche": 7.5,
-        "citizen": 6,
-        "worker": 41
+        "tranche": 8.5,
+        "citizen": 6.2,
+        "worker": 41.3
       },
       "coreOff": {
         "treasuryTranche": 8.869,
@@ -814,15 +814,15 @@
     },
     {
       "year": 30,
-      "treasuryTranche": 25.895,
-      "citizenUnits": 33.209,
-      "workerTrust": 58.508,
-      "privateUnits": 0,
-      "totalEquityValue": 311.815,
+      "treasuryTranche": 29.238,
+      "citizenUnits": 34.034,
+      "workerTrust": 61.821,
+      "privateUnits": 0.115,
+      "totalEquityValue": 338.969,
       "pctGdp": {
-        "tranche": 17.4,
-        "citizen": 22.4,
-        "worker": 39.4
+        "tranche": 19.7,
+        "citizen": 22.9,
+        "worker": 41.6
       },
       "coreOff": {
         "treasuryTranche": 59.172,
@@ -832,15 +832,15 @@
     },
     {
       "year": 35,
-      "treasuryTranche": 32.84,
-      "citizenUnits": 51.724,
-      "workerTrust": 75.431,
+      "treasuryTranche": 37.609,
+      "citizenUnits": 51.915,
+      "workerTrust": 80.15,
       "privateUnits": 0,
-      "totalEquityValue": 402.006,
+      "totalEquityValue": 439.501,
       "pctGdp": {
-        "tranche": 17,
+        "tranche": 19.4,
         "citizen": 26.8,
-        "worker": 39
+        "worker": 41.4
       },
       "coreOff": {
         "treasuryTranche": 79.595,
@@ -866,7 +866,7 @@
           "year": 1,
           "accord": {
             "debtToGdp": 102,
-            "realNationalIncomePerCap": 89773,
+            "realNationalIncomePerCap": 89776,
             "ratePct": 3.27
           },
           "currentLaw": {
@@ -878,8 +878,8 @@
         {
           "year": 10,
           "accord": {
-            "debtToGdp": 126.3,
-            "realNationalIncomePerCap": 99938,
+            "debtToGdp": 126,
+            "realNationalIncomePerCap": 99932,
             "ratePct": 4.67
           },
           "currentLaw": {
@@ -891,9 +891,9 @@
         {
           "year": 30,
           "accord": {
-            "debtToGdp": 154.6,
-            "realNationalIncomePerCap": 130369,
-            "ratePct": 4.38
+            "debtToGdp": 152.8,
+            "realNationalIncomePerCap": 130613,
+            "ratePct": 4.35
           },
           "currentLaw": {
             "debtToGdp": 168.4,
@@ -904,9 +904,9 @@
         {
           "year": 35,
           "accord": {
-            "debtToGdp": 155.3,
-            "realNationalIncomePerCap": 139297,
-            "ratePct": 4.28
+            "debtToGdp": 152.9,
+            "realNationalIncomePerCap": 139654,
+            "ratePct": 4.24
           },
           "currentLaw": {
             "debtToGdp": 185,
@@ -933,7 +933,7 @@
           "year": 1,
           "accord": {
             "debtToGdp": 102,
-            "realNationalIncomePerCap": 89773,
+            "realNationalIncomePerCap": 89776,
             "ratePct": 3.27
           },
           "currentLaw": {
@@ -945,8 +945,8 @@
         {
           "year": 10,
           "accord": {
-            "debtToGdp": 125.5,
-            "realNationalIncomePerCap": 100077,
+            "debtToGdp": 125.1,
+            "realNationalIncomePerCap": 100065,
             "ratePct": 4.58
           },
           "currentLaw": {
@@ -958,9 +958,9 @@
         {
           "year": 30,
           "accord": {
-            "debtToGdp": 153.6,
-            "realNationalIncomePerCap": 130222,
-            "ratePct": 4.51
+            "debtToGdp": 152.2,
+            "realNationalIncomePerCap": 130399,
+            "ratePct": 4.5
           },
           "currentLaw": {
             "debtToGdp": 169.1,
@@ -971,9 +971,9 @@
         {
           "year": 35,
           "accord": {
-            "debtToGdp": 156.4,
-            "realNationalIncomePerCap": 138708,
-            "ratePct": 4.48
+            "debtToGdp": 154.5,
+            "realNationalIncomePerCap": 138951,
+            "ratePct": 4.47
           },
           "currentLaw": {
             "debtToGdp": 185.8,
@@ -992,7 +992,7 @@
       "equityPremiumPct": 4.01,
       "convergence": {
         "passes": 10,
-        "lastPassMaxDebtChangePts": 0.09999999999999432,
+        "lastPassMaxDebtChangePts": 0,
         "equityPremium": 0.0401
       },
       "rows": [
@@ -1000,7 +1000,7 @@
           "year": 1,
           "accord": {
             "debtToGdp": 102,
-            "realNationalIncomePerCap": 89773,
+            "realNationalIncomePerCap": 89776,
             "ratePct": 3.27
           },
           "currentLaw": {
@@ -1012,9 +1012,9 @@
         {
           "year": 10,
           "accord": {
-            "debtToGdp": 127.4,
+            "debtToGdp": 127.1,
             "realNationalIncomePerCap": 99699,
-            "ratePct": 4.78
+            "ratePct": 4.77
           },
           "currentLaw": {
             "debtToGdp": 116.6,
@@ -1025,9 +1025,9 @@
         {
           "year": 30,
           "accord": {
-            "debtToGdp": 160.2,
-            "realNationalIncomePerCap": 129417,
-            "ratePct": 4.4
+            "debtToGdp": 157.8,
+            "realNationalIncomePerCap": 129784,
+            "ratePct": 4.33
           },
           "currentLaw": {
             "debtToGdp": 167.4,
@@ -1038,9 +1038,9 @@
         {
           "year": 35,
           "accord": {
-            "debtToGdp": 160.8,
-            "realNationalIncomePerCap": 138403,
-            "ratePct": 4.25
+            "debtToGdp": 157.3,
+            "realNationalIncomePerCap": 138996,
+            "ratePct": 4.15
           },
           "currentLaw": {
             "debtToGdp": 183.7,
@@ -1067,7 +1067,7 @@
           "year": 1,
           "accord": {
             "debtToGdp": 102,
-            "realNationalIncomePerCap": 89773,
+            "realNationalIncomePerCap": 89776,
             "ratePct": 3.27
           },
           "currentLaw": {
@@ -1079,8 +1079,8 @@
         {
           "year": 10,
           "accord": {
-            "debtToGdp": 126.5,
-            "realNationalIncomePerCap": 99894,
+            "debtToGdp": 126.1,
+            "realNationalIncomePerCap": 99886,
             "ratePct": 4.67
           },
           "currentLaw": {
@@ -1092,9 +1092,9 @@
         {
           "year": 30,
           "accord": {
-            "debtToGdp": 155.5,
-            "realNationalIncomePerCap": 130134,
-            "ratePct": 4.4
+            "debtToGdp": 153.8,
+            "realNationalIncomePerCap": 130365,
+            "ratePct": 4.36
           },
           "currentLaw": {
             "debtToGdp": 168.4,
@@ -1105,9 +1105,9 @@
         {
           "year": 35,
           "accord": {
-            "debtToGdp": 156.5,
-            "realNationalIncomePerCap": 139006,
-            "ratePct": 4.3
+            "debtToGdp": 154.2,
+            "realNationalIncomePerCap": 139348,
+            "ratePct": 4.26
           },
           "currentLaw": {
             "debtToGdp": 185,
@@ -1134,7 +1134,7 @@
           "year": 1,
           "accord": {
             "debtToGdp": 102,
-            "realNationalIncomePerCap": 89773,
+            "realNationalIncomePerCap": 89775,
             "ratePct": 3.27
           },
           "currentLaw": {
@@ -1146,9 +1146,9 @@
         {
           "year": 10,
           "accord": {
-            "debtToGdp": 126.2,
-            "realNationalIncomePerCap": 99985,
-            "ratePct": 4.67
+            "debtToGdp": 125.8,
+            "realNationalIncomePerCap": 99981,
+            "ratePct": 4.66
           },
           "currentLaw": {
             "debtToGdp": 116.8,
@@ -1159,9 +1159,9 @@
         {
           "year": 30,
           "accord": {
-            "debtToGdp": 153.7,
-            "realNationalIncomePerCap": 130584,
-            "ratePct": 4.36
+            "debtToGdp": 151.9,
+            "realNationalIncomePerCap": 130838,
+            "ratePct": 4.33
           },
           "currentLaw": {
             "debtToGdp": 168.4,
@@ -1172,9 +1172,9 @@
         {
           "year": 35,
           "accord": {
-            "debtToGdp": 154.2,
-            "realNationalIncomePerCap": 139563,
-            "ratePct": 4.26
+            "debtToGdp": 151.7,
+            "realNationalIncomePerCap": 139930,
+            "ratePct": 4.21
           },
           "currentLaw": {
             "debtToGdp": 185,
@@ -1201,7 +1201,7 @@
           "year": 1,
           "accord": {
             "debtToGdp": 102.2,
-            "realNationalIncomePerCap": 89773,
+            "realNationalIncomePerCap": 89775,
             "ratePct": 3.57
           },
           "currentLaw": {
@@ -1213,8 +1213,8 @@
         {
           "year": 10,
           "accord": {
-            "debtToGdp": 121.9,
-            "realNationalIncomePerCap": 100205,
+            "debtToGdp": 121.6,
+            "realNationalIncomePerCap": 100199,
             "ratePct": 3.99
           },
           "currentLaw": {
@@ -1226,9 +1226,9 @@
         {
           "year": 30,
           "accord": {
-            "debtToGdp": 142,
-            "realNationalIncomePerCap": 130664,
-            "ratePct": 4.41
+            "debtToGdp": 140.5,
+            "realNationalIncomePerCap": 130886,
+            "ratePct": 4.38
           },
           "currentLaw": {
             "debtToGdp": 153.7,
@@ -1239,9 +1239,9 @@
         {
           "year": 35,
           "accord": {
-            "debtToGdp": 145,
-            "realNationalIncomePerCap": 139281,
-            "ratePct": 4.48
+            "debtToGdp": 143.2,
+            "realNationalIncomePerCap": 139576,
+            "ratePct": 4.44
           },
           "currentLaw": {
             "debtToGdp": 170.7,
@@ -1266,7 +1266,7 @@
           "year": 1,
           "accord": {
             "debtToGdp": 102,
-            "realNationalIncomePerCap": 89774,
+            "realNationalIncomePerCap": 89776,
             "ratePct": 3.27
           },
           "currentLaw": {
@@ -1278,8 +1278,8 @@
         {
           "year": 10,
           "accord": {
-            "debtToGdp": 126.2,
-            "realNationalIncomePerCap": 99936,
+            "debtToGdp": 126,
+            "realNationalIncomePerCap": 99931,
             "ratePct": 4.67
           },
           "currentLaw": {
@@ -1291,9 +1291,9 @@
         {
           "year": 30,
           "accord": {
-            "debtToGdp": 153.6,
-            "realNationalIncomePerCap": 130529,
-            "ratePct": 4.36
+            "debtToGdp": 152.6,
+            "realNationalIncomePerCap": 130642,
+            "ratePct": 4.34
           },
           "currentLaw": {
             "debtToGdp": 168.4,
@@ -1304,9 +1304,9 @@
         {
           "year": 35,
           "accord": {
-            "debtToGdp": 154.1,
-            "realNationalIncomePerCap": 139512,
-            "ratePct": 4.26
+            "debtToGdp": 152.7,
+            "realNationalIncomePerCap": 139690,
+            "ratePct": 4.23
           },
           "currentLaw": {
             "debtToGdp": 185,
@@ -1331,7 +1331,7 @@
           "year": 1,
           "accord": {
             "debtToGdp": 102,
-            "realNationalIncomePerCap": 89772,
+            "realNationalIncomePerCap": 89775,
             "ratePct": 3.27
           },
           "currentLaw": {
@@ -1343,9 +1343,9 @@
         {
           "year": 10,
           "accord": {
-            "debtToGdp": 126.5,
-            "realNationalIncomePerCap": 99941,
-            "ratePct": 4.68
+            "debtToGdp": 126,
+            "realNationalIncomePerCap": 99934,
+            "ratePct": 4.67
           },
           "currentLaw": {
             "debtToGdp": 116.8,
@@ -1356,9 +1356,9 @@
         {
           "year": 30,
           "accord": {
-            "debtToGdp": 155.8,
-            "realNationalIncomePerCap": 130159,
-            "ratePct": 4.4
+            "debtToGdp": 153,
+            "realNationalIncomePerCap": 130573,
+            "ratePct": 4.35
           },
           "currentLaw": {
             "debtToGdp": 168.4,
@@ -1369,9 +1369,9 @@
         {
           "year": 35,
           "accord": {
-            "debtToGdp": 156.8,
-            "realNationalIncomePerCap": 139013,
-            "ratePct": 4.31
+            "debtToGdp": 153.1,
+            "realNationalIncomePerCap": 139604,
+            "ratePct": 4.24
           },
           "currentLaw": {
             "debtToGdp": 185,
@@ -1388,7 +1388,7 @@
       "equityPremiumPct": 4.01,
       "convergence": {
         "passes": 10,
-        "lastPassMaxDebtChangePts": 0,
+        "lastPassMaxDebtChangePts": 0.09999999999999432,
         "equityPremium": 0.0401
       },
       "rows": [
@@ -1408,8 +1408,8 @@
         {
           "year": 10,
           "accord": {
-            "debtToGdp": 125.8,
-            "realNationalIncomePerCap": 99923,
+            "debtToGdp": 125.9,
+            "realNationalIncomePerCap": 99918,
             "ratePct": 4.66
           },
           "currentLaw": {
@@ -1421,9 +1421,9 @@
         {
           "year": 30,
           "accord": {
-            "debtToGdp": 151.3,
-            "realNationalIncomePerCap": 130887,
-            "ratePct": 4.32
+            "debtToGdp": 151.8,
+            "realNationalIncomePerCap": 130762,
+            "ratePct": 4.33
           },
           "currentLaw": {
             "debtToGdp": 168.4,
@@ -1434,9 +1434,9 @@
         {
           "year": 35,
           "accord": {
-            "debtToGdp": 150.9,
-            "realNationalIncomePerCap": 140019,
-            "ratePct": 4.2
+            "debtToGdp": 151.4,
+            "realNationalIncomePerCap": 139879,
+            "ratePct": 4.21
           },
           "currentLaw": {
             "debtToGdp": 185,
@@ -1449,39 +1449,39 @@
   },
   "year35Debt": {
     "B": {
-      "accord": 155.3,
+      "accord": 152.9,
       "currentLaw": 185
     },
     "B_s1": {
-      "accord": 156.4,
+      "accord": 154.5,
       "currentLaw": 185.8
     },
     "B_s3": {
-      "accord": 160.8,
+      "accord": 157.3,
       "currentLaw": 183.7
     },
     "B_erpLow": {
-      "accord": 156.5,
-      "currentLaw": 185
-    },
-    "B_erpHigh": {
       "accord": 154.2,
       "currentLaw": 185
     },
+    "B_erpHigh": {
+      "accord": 151.7,
+      "currentLaw": 185
+    },
     "A": {
-      "accord": 145,
+      "accord": 143.2,
       "currentLaw": 170.7
     },
     "B_q065": {
-      "accord": 154.1,
+      "accord": 152.7,
       "currentLaw": 185
     },
     "B_q15": {
-      "accord": 156.8,
+      "accord": 153.1,
       "currentLaw": 185
     },
     "B_qPermanent": {
-      "accord": 150.9,
+      "accord": 151.4,
       "currentLaw": 185
     }
   },
@@ -1518,8 +1518,8 @@
       "accord": {
         "ceilingFirstYear": null,
         "ceilingYearsBound": 0,
-        "floorFirstYear": 64,
-        "floorYearsBound": 12
+        "floorFirstYear": 63,
+        "floorYearsBound": 13
       },
       "currentLaw": {
         "ceilingFirstYear": 56,
@@ -1619,7 +1619,7 @@
         "year": 1,
         "accord": {
           "nflPctGdp": 72.599,
-          "borrowingPctGdp": 3.593
+          "borrowingPctGdp": 3.599
         },
         "currentLaw": {
           "nflPctGdp": 72.599,
@@ -1629,8 +1629,8 @@
       {
         "year": 5,
         "accord": {
-          "nflPctGdp": 73.044,
-          "borrowingPctGdp": 3.696
+          "nflPctGdp": 73.063,
+          "borrowingPctGdp": 3.668
         },
         "currentLaw": {
           "nflPctGdp": 68.585,
@@ -1640,8 +1640,8 @@
       {
         "year": 10,
         "accord": {
-          "nflPctGdp": 74.798,
-          "borrowingPctGdp": 4.387
+          "nflPctGdp": 74.716,
+          "borrowingPctGdp": 4.369
         },
         "currentLaw": {
           "nflPctGdp": 63.565,
@@ -1651,8 +1651,8 @@
       {
         "year": 20,
         "accord": {
-          "nflPctGdp": 80.028,
-          "borrowingPctGdp": 4.774
+          "nflPctGdp": 79.862,
+          "borrowingPctGdp": 4.773
         },
         "currentLaw": {
           "nflPctGdp": 62.534,
@@ -1662,8 +1662,8 @@
       {
         "year": 30,
         "accord": {
-          "nflPctGdp": 85.682,
-          "borrowingPctGdp": 4.83
+          "nflPctGdp": 85.371,
+          "borrowingPctGdp": 4.796
         },
         "currentLaw": {
           "nflPctGdp": 67.64,
@@ -1673,8 +1673,8 @@
       {
         "year": 35,
         "accord": {
-          "nflPctGdp": 87.549,
-          "borrowingPctGdp": 4.692
+          "nflPctGdp": 87.103,
+          "borrowingPctGdp": 4.655
         },
         "currentLaw": {
           "nflPctGdp": 71.488,
@@ -1684,8 +1684,8 @@
       {
         "year": 50,
         "accord": {
-          "nflPctGdp": 84.847,
-          "borrowingPctGdp": 4.5
+          "nflPctGdp": 84.025,
+          "borrowingPctGdp": 4.452
         },
         "currentLaw": {
           "nflPctGdp": 92.432,
@@ -1695,8 +1695,8 @@
       {
         "year": 75,
         "accord": {
-          "nflPctGdp": 92.897,
-          "borrowingPctGdp": 5.927
+          "nflPctGdp": 93.04,
+          "borrowingPctGdp": 5.834
         },
         "currentLaw": {
           "nflPctGdp": 377.272,
@@ -1709,7 +1709,7 @@
         "year": 1,
         "accord": {
           "nflPctGdp": 72.599,
-          "borrowingPctGdp": 3.533
+          "borrowingPctGdp": 3.519
         },
         "currentLaw": {
           "nflPctGdp": 72.599,
@@ -1719,8 +1719,8 @@
       {
         "year": 5,
         "accord": {
-          "nflPctGdp": 73.95,
-          "borrowingPctGdp": 4.207
+          "nflPctGdp": 73.93,
+          "borrowingPctGdp": 4.183
         },
         "currentLaw": {
           "nflPctGdp": 69.596,
@@ -1730,8 +1730,8 @@
       {
         "year": 10,
         "accord": {
-          "nflPctGdp": 76.964,
-          "borrowingPctGdp": 4.485
+          "nflPctGdp": 76.886,
+          "borrowingPctGdp": 4.482
         },
         "currentLaw": {
           "nflPctGdp": 65.88,
@@ -1741,8 +1741,8 @@
       {
         "year": 20,
         "accord": {
-          "nflPctGdp": 79.543,
-          "borrowingPctGdp": 4.335
+          "nflPctGdp": 79.467,
+          "borrowingPctGdp": 4.329
         },
         "currentLaw": {
           "nflPctGdp": 61.795,
@@ -1752,8 +1752,8 @@
       {
         "year": 30,
         "accord": {
-          "nflPctGdp": 81.139,
-          "borrowingPctGdp": 4.245
+          "nflPctGdp": 80.899,
+          "borrowingPctGdp": 4.21
         },
         "currentLaw": {
           "nflPctGdp": 61.801,
@@ -1763,8 +1763,8 @@
       {
         "year": 35,
         "accord": {
-          "nflPctGdp": 81.727,
-          "borrowingPctGdp": 4.254
+          "nflPctGdp": 81.359,
+          "borrowingPctGdp": 4.217
         },
         "currentLaw": {
           "nflPctGdp": 63.76,
@@ -1774,8 +1774,8 @@
       {
         "year": 50,
         "accord": {
-          "nflPctGdp": 80.495,
-          "borrowingPctGdp": 4.346
+          "nflPctGdp": 79.804,
+          "borrowingPctGdp": 4.302
         },
         "currentLaw": {
           "nflPctGdp": 83.431,
@@ -1785,8 +1785,8 @@
       {
         "year": 75,
         "accord": {
-          "nflPctGdp": 89.701,
-          "borrowingPctGdp": 6.449
+          "nflPctGdp": 89.884,
+          "borrowingPctGdp": 6.363
         },
         "currentLaw": {
           "nflPctGdp": 358.215,
@@ -1801,7 +1801,7 @@
         "year": 1,
         "accordDebt": 102,
         "accord": {
-          "primaryBalancePctGdp": -4.456,
+          "primaryBalancePctGdp": -4.462,
           "ratePct": 3.267,
           "nominalGrowthPct": 5.226
         },
@@ -1814,11 +1814,11 @@
       },
       {
         "year": 2,
-        "accordDebt": 105.7,
+        "accordDebt": 105.6,
         "accord": {
-          "primaryBalancePctGdp": -5.342,
+          "primaryBalancePctGdp": -5.296,
           "ratePct": 3.54,
-          "nominalGrowthPct": 5.236
+          "nominalGrowthPct": 5.238
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.34,
@@ -1831,9 +1831,9 @@
         "year": 3,
         "accordDebt": 108.8,
         "accord": {
-          "primaryBalancePctGdp": -4.571,
-          "ratePct": 3.824,
-          "nominalGrowthPct": 5.224
+          "primaryBalancePctGdp": -4.528,
+          "ratePct": 3.823,
+          "nominalGrowthPct": 5.229
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.13,
@@ -1844,11 +1844,11 @@
       },
       {
         "year": 5,
-        "accordDebt": 115.3,
+        "accordDebt": 115.1,
         "accord": {
-          "primaryBalancePctGdp": -3.984,
-          "ratePct": 4.373,
-          "nominalGrowthPct": 5.126
+          "primaryBalancePctGdp": -3.95,
+          "ratePct": 4.37,
+          "nominalGrowthPct": 5.122
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.057,
@@ -1859,11 +1859,11 @@
       },
       {
         "year": 10,
-        "accordDebt": 126.3,
+        "accordDebt": 126,
         "accord": {
-          "primaryBalancePctGdp": -3.241,
-          "ratePct": 4.672,
-          "nominalGrowthPct": 5.562
+          "primaryBalancePctGdp": -3.202,
+          "ratePct": 4.666,
+          "nominalGrowthPct": 5.561
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.083,
@@ -1874,11 +1874,11 @@
       },
       {
         "year": 15,
-        "accordDebt": 136.1,
+        "accordDebt": 135.5,
         "accord": {
-          "primaryBalancePctGdp": -2.726,
-          "ratePct": 4.744,
-          "nominalGrowthPct": 5.502
+          "primaryBalancePctGdp": -2.68,
+          "ratePct": 4.733,
+          "nominalGrowthPct": 5.506
         },
         "currentLaw": {
           "primaryBalancePctGdp": -1.971,
@@ -1889,11 +1889,11 @@
       },
       {
         "year": 20,
-        "accordDebt": 144.2,
+        "accordDebt": 143.3,
         "accord": {
-          "primaryBalancePctGdp": -2.507,
-          "ratePct": 4.71,
-          "nominalGrowthPct": 5.481
+          "primaryBalancePctGdp": -2.454,
+          "ratePct": 4.693,
+          "nominalGrowthPct": 5.494
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.009,
@@ -1904,11 +1904,11 @@
       },
       {
         "year": 25,
-        "accordDebt": 150.6,
+        "accordDebt": 149.3,
         "accord": {
-          "primaryBalancePctGdp": -2.282,
-          "ratePct": 4.586,
-          "nominalGrowthPct": 5.422
+          "primaryBalancePctGdp": -2.244,
+          "ratePct": 4.561,
+          "nominalGrowthPct": 5.433
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.104,
@@ -1919,11 +1919,11 @@
       },
       {
         "year": 30,
-        "accordDebt": 154.6,
+        "accordDebt": 152.8,
         "accord": {
-          "primaryBalancePctGdp": -2.011,
-          "ratePct": 4.379,
-          "nominalGrowthPct": 5.373
+          "primaryBalancePctGdp": -1.976,
+          "ratePct": 4.345,
+          "nominalGrowthPct": 5.386
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.188,
@@ -1934,11 +1934,11 @@
       },
       {
         "year": 35,
-        "accordDebt": 155.3,
+        "accordDebt": 152.9,
         "accord": {
-          "primaryBalancePctGdp": -1.612,
-          "ratePct": 4.28,
-          "nominalGrowthPct": 5.45
+          "primaryBalancePctGdp": -1.523,
+          "ratePct": 4.235,
+          "nominalGrowthPct": 5.464
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.204,
@@ -1953,7 +1953,7 @@
         "year": 1,
         "accordDebt": 102.2,
         "accord": {
-          "primaryBalancePctGdp": -4.425,
+          "primaryBalancePctGdp": -4.424,
           "ratePct": 3.57,
           "nominalGrowthPct": 5.226
         },
@@ -1968,9 +1968,9 @@
         "year": 2,
         "accordDebt": 106,
         "accord": {
-          "primaryBalancePctGdp": -5.289,
+          "primaryBalancePctGdp": -5.278,
           "ratePct": 3.627,
-          "nominalGrowthPct": 5.222
+          "nominalGrowthPct": 5.219
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.34,
@@ -1981,11 +1981,11 @@
       },
       {
         "year": 3,
-        "accordDebt": 109,
+        "accordDebt": 108.9,
         "accord": {
-          "primaryBalancePctGdp": -4.509,
+          "primaryBalancePctGdp": -4.487,
           "ratePct": 3.702,
-          "nominalGrowthPct": 5.214
+          "nominalGrowthPct": 5.215
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.13,
@@ -1996,11 +1996,11 @@
       },
       {
         "year": 5,
-        "accordDebt": 114.4,
+        "accordDebt": 114.3,
         "accord": {
-          "primaryBalancePctGdp": -3.938,
-          "ratePct": 3.819,
-          "nominalGrowthPct": 5.12
+          "primaryBalancePctGdp": -3.907,
+          "ratePct": 3.818,
+          "nominalGrowthPct": 5.115
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.057,
@@ -2011,11 +2011,11 @@
       },
       {
         "year": 10,
-        "accordDebt": 121.9,
+        "accordDebt": 121.6,
         "accord": {
-          "primaryBalancePctGdp": -3.215,
-          "ratePct": 3.992,
-          "nominalGrowthPct": 5.565
+          "primaryBalancePctGdp": -3.172,
+          "ratePct": 3.987,
+          "nominalGrowthPct": 5.569
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.083,
@@ -2026,11 +2026,11 @@
       },
       {
         "year": 15,
-        "accordDebt": 127.9,
+        "accordDebt": 127.3,
         "accord": {
-          "primaryBalancePctGdp": -2.721,
-          "ratePct": 4.119,
-          "nominalGrowthPct": 5.508
+          "primaryBalancePctGdp": -2.66,
+          "ratePct": 4.108,
+          "nominalGrowthPct": 5.517
         },
         "currentLaw": {
           "primaryBalancePctGdp": -1.971,
@@ -2041,11 +2041,11 @@
       },
       {
         "year": 20,
-        "accordDebt": 133.1,
+        "accordDebt": 132.2,
         "accord": {
-          "primaryBalancePctGdp": -2.532,
-          "ratePct": 4.224,
-          "nominalGrowthPct": 5.483
+          "primaryBalancePctGdp": -2.495,
+          "ratePct": 4.208,
+          "nominalGrowthPct": 5.495
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.009,
@@ -2056,11 +2056,11 @@
       },
       {
         "year": 25,
-        "accordDebt": 137.7,
+        "accordDebt": 136.5,
         "accord": {
-          "primaryBalancePctGdp": -2.335,
-          "ratePct": 4.318,
-          "nominalGrowthPct": 5.412
+          "primaryBalancePctGdp": -2.295,
+          "ratePct": 4.295,
+          "nominalGrowthPct": 5.418
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.104,
@@ -2071,11 +2071,11 @@
       },
       {
         "year": 30,
-        "accordDebt": 142,
+        "accordDebt": 140.5,
         "accord": {
-          "primaryBalancePctGdp": -2.082,
-          "ratePct": 4.407,
-          "nominalGrowthPct": 5.344
+          "primaryBalancePctGdp": -2.062,
+          "ratePct": 4.378,
+          "nominalGrowthPct": 5.352
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.188,
@@ -2086,11 +2086,11 @@
       },
       {
         "year": 35,
-        "accordDebt": 145,
+        "accordDebt": 143.2,
         "accord": {
-          "primaryBalancePctGdp": -1.622,
-          "ratePct": 4.475,
-          "nominalGrowthPct": 5.397
+          "primaryBalancePctGdp": -1.588,
+          "ratePct": 4.44,
+          "nominalGrowthPct": 5.406
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.204,
@@ -2111,14 +2111,14 @@
         "accord": {
           "addedResidents": 4092000,
           "addedResidentsShareOfPopPct": 1.18,
-          "allResidents": 89773,
+          "allResidents": 89776,
           "year0PopAndDescendants": {
-            "boundA": 90268,
-            "boundB": 89894
+            "boundA": 90271,
+            "boundB": 89897
           },
           "addedResidentsPerPerson": {
             "boundA": 48341,
-            "boundB": 79640
+            "boundB": 79642
           }
         }
       },
@@ -2130,14 +2130,14 @@
         "accord": {
           "addedResidents": 43970608,
           "addedResidentsShareOfPopPct": 11.02,
-          "allResidents": 99938,
+          "allResidents": 99932,
           "year0PopAndDescendants": {
-            "boundA": 104953,
-            "boundB": 100655
+            "boundA": 104947,
+            "boundB": 100649
           },
           "addedResidentsPerPerson": {
-            "boundA": 59465,
-            "boundB": 94156
+            "boundA": 59460,
+            "boundB": 94151
           }
         }
       },
@@ -2149,14 +2149,14 @@
         "accord": {
           "addedResidents": 155002021,
           "addedResidentsShareOfPopPct": 28.74,
-          "allResidents": 130369,
+          "allResidents": 130613,
           "year0PopAndDescendants": {
-            "boundA": 149484,
-            "boundB": 131308
+            "boundA": 149773,
+            "boundB": 131554
           },
           "addedResidentsPerPerson": {
-            "boundA": 82965,
-            "boundB": 128039
+            "boundA": 83099,
+            "boundB": 128280
           }
         }
       },
@@ -2168,14 +2168,14 @@
         "accord": {
           "addedResidents": 188338776,
           "addedResidentsShareOfPopPct": 32.45,
-          "allResidents": 139297,
+          "allResidents": 139654,
           "year0PopAndDescendants": {
-            "boundA": 163427,
-            "boundB": 140301
+            "boundA": 163863,
+            "boundB": 140661
           },
           "addedResidentsPerPerson": {
-            "boundA": 89054,
-            "boundB": 137206
+            "boundA": 89250,
+            "boundB": 137559
           }
         }
       }
@@ -2189,14 +2189,14 @@
         "accord": {
           "addedResidents": 4092000,
           "addedResidentsShareOfPopPct": 1.18,
-          "allResidents": 89773,
+          "allResidents": 89775,
           "year0PopAndDescendants": {
-            "boundA": 90268,
-            "boundB": 89894
+            "boundA": 90271,
+            "boundB": 89897
           },
           "addedResidentsPerPerson": {
             "boundA": 48341,
-            "boundB": 79640
+            "boundB": 79642
           }
         }
       },
@@ -2208,14 +2208,14 @@
         "accord": {
           "addedResidents": 43970608,
           "addedResidentsShareOfPopPct": 11.02,
-          "allResidents": 100205,
+          "allResidents": 100199,
           "year0PopAndDescendants": {
-            "boundA": 105255,
-            "boundB": 100921
+            "boundA": 105248,
+            "boundB": 100915
           },
           "addedResidentsPerPerson": {
-            "boundA": 59450,
-            "boundB": 94424
+            "boundA": 59442,
+            "boundB": 94419
           }
         }
       },
@@ -2227,14 +2227,14 @@
         "accord": {
           "addedResidents": 155002021,
           "addedResidentsShareOfPopPct": 28.74,
-          "allResidents": 130664,
+          "allResidents": 130886,
           "year0PopAndDescendants": {
-            "boundA": 149934,
-            "boundB": 131602
+            "boundA": 150195,
+            "boundB": 131826
           },
           "addedResidentsPerPerson": {
-            "boundA": 82878,
-            "boundB": 128337
+            "boundA": 83003,
+            "boundB": 128556
           }
         }
       },
@@ -2246,14 +2246,14 @@
         "accord": {
           "addedResidents": 188338776,
           "addedResidentsShareOfPopPct": 32.45,
-          "allResidents": 139281,
+          "allResidents": 139576,
           "year0PopAndDescendants": {
-            "boundA": 163536,
-            "boundB": 140282
+            "boundA": 163894,
+            "boundB": 140579
           },
           "addedResidentsPerPerson": {
-            "boundA": 88779,
-            "boundB": 137196
+            "boundA": 88944,
+            "boundB": 137487
           }
         }
       }
@@ -2274,23 +2274,23 @@
       },
       {
         "year": 10,
-        "totalLogPts": -3.4,
+        "totalLogPts": -3.41,
         "populationComposition": -1.09,
-        "hours": -1.51,
-        "capitalPerWorker": -0.77,
+        "hours": -1.53,
+        "capitalPerWorker": -0.76,
         "productivityChannels": 0.31,
-        "netIncomePaidAbroad": -0.34,
+        "netIncomePaidAbroad": -0.33,
         "cycle": 0,
-        "residual": 0
+        "residual": -0.01
       },
       {
         "year": 35,
-        "totalLogPts": -0.2,
+        "totalLogPts": 0.05,
         "populationComposition": -1.1,
-        "hours": -1.29,
-        "capitalPerWorker": 1.74,
+        "hours": -1.32,
+        "capitalPerWorker": 1.99,
         "productivityChannels": 0.43,
-        "netIncomePaidAbroad": 0.01,
+        "netIncomePaidAbroad": 0.04,
         "cycle": 0,
         "residual": 0.01
       }
@@ -2309,25 +2309,25 @@
       },
       {
         "year": 10,
-        "totalLogPts": -3.35,
+        "totalLogPts": -3.36,
         "populationComposition": -1.09,
-        "hours": -1.55,
-        "capitalPerWorker": -0.76,
+        "hours": -1.57,
+        "capitalPerWorker": -0.75,
         "productivityChannels": 0.31,
-        "netIncomePaidAbroad": -0.26,
+        "netIncomePaidAbroad": -0.25,
         "cycle": 0,
-        "residual": 0
+        "residual": -0.01
       },
       {
         "year": 35,
-        "totalLogPts": -0.7,
+        "totalLogPts": -0.49,
         "populationComposition": -1.1,
-        "hours": -1.31,
-        "capitalPerWorker": 1.45,
+        "hours": -1.33,
+        "capitalPerWorker": 1.66,
         "productivityChannels": 0.43,
-        "netIncomePaidAbroad": -0.19,
+        "netIncomePaidAbroad": -0.16,
         "cycle": 0,
-        "residual": 0.02
+        "residual": 0.01
       }
     ]
   },
@@ -2813,11 +2813,11 @@
           "privateSavingPctGdp": 9.736,
           "privateSavingOffsetPctGdp": 0.844,
           "addedBorrowingPctGdp": 1.667,
-          "federalSavingPctGdp": -7.515,
-          "businessNetInvestmentPctGdp": 2.526,
-          "domesticInvestmentPctGdp": 5.814,
-          "borrowingFromAbroadPctGdp": 3.593,
-          "netForeignLiabilitiesPctGdpEnd": 72.586
+          "federalSavingPctGdp": -7.514,
+          "businessNetInvestmentPctGdp": 2.533,
+          "domesticInvestmentPctGdp": 5.821,
+          "borrowingFromAbroadPctGdp": 3.599,
+          "netForeignLiabilitiesPctGdpEnd": 72.593
         },
         "currentLaw": {
           "privateSavingPctGdp": 8.803,
@@ -2833,14 +2833,14 @@
       {
         "year": 5,
         "accord": {
-          "privateSavingPctGdp": 10.325,
-          "privateSavingOffsetPctGdp": 1.441,
-          "addedBorrowingPctGdp": 2.846,
-          "federalSavingPctGdp": -8.694,
-          "businessNetInvestmentPctGdp": 2.039,
-          "domesticInvestmentPctGdp": 5.327,
-          "borrowingFromAbroadPctGdp": 3.696,
-          "netForeignLiabilitiesPctGdpEnd": 73.178
+          "privateSavingPctGdp": 10.306,
+          "privateSavingOffsetPctGdp": 1.423,
+          "addedBorrowingPctGdp": 2.81,
+          "federalSavingPctGdp": -8.658,
+          "businessNetInvestmentPctGdp": 2.029,
+          "domesticInvestmentPctGdp": 5.317,
+          "borrowingFromAbroadPctGdp": 3.668,
+          "netForeignLiabilitiesPctGdpEnd": 73.171
         },
         "currentLaw": {
           "privateSavingPctGdp": 9.114,
@@ -2856,14 +2856,14 @@
       {
         "year": 10,
         "accord": {
-          "privateSavingPctGdp": 10.408,
-          "privateSavingOffsetPctGdp": 1.537,
-          "addedBorrowingPctGdp": 3.035,
-          "federalSavingPctGdp": -8.883,
-          "businessNetInvestmentPctGdp": 2.625,
-          "domesticInvestmentPctGdp": 5.912,
-          "borrowingFromAbroadPctGdp": 4.387,
-          "netForeignLiabilitiesPctGdpEnd": 75.244
+          "privateSavingPctGdp": 10.386,
+          "privateSavingOffsetPctGdp": 1.515,
+          "addedBorrowingPctGdp": 2.992,
+          "federalSavingPctGdp": -8.84,
+          "businessNetInvestmentPctGdp": 2.628,
+          "domesticInvestmentPctGdp": 5.915,
+          "borrowingFromAbroadPctGdp": 4.369,
+          "netForeignLiabilitiesPctGdpEnd": 75.148
         },
         "currentLaw": {
           "privateSavingPctGdp": 9.484,
@@ -2879,14 +2879,14 @@
       {
         "year": 20,
         "accord": {
-          "privateSavingPctGdp": 10.485,
-          "privateSavingOffsetPctGdp": 1.628,
-          "addedBorrowingPctGdp": 3.215,
-          "federalSavingPctGdp": -9.063,
-          "businessNetInvestmentPctGdp": 2.909,
-          "domesticInvestmentPctGdp": 6.196,
-          "borrowingFromAbroadPctGdp": 4.774,
-          "netForeignLiabilitiesPctGdpEnd": 80.644
+          "privateSavingPctGdp": 10.44,
+          "privateSavingOffsetPctGdp": 1.583,
+          "addedBorrowingPctGdp": 3.125,
+          "federalSavingPctGdp": -8.973,
+          "businessNetInvestmentPctGdp": 2.953,
+          "domesticInvestmentPctGdp": 6.241,
+          "borrowingFromAbroadPctGdp": 4.773,
+          "netForeignLiabilitiesPctGdpEnd": 80.476
         },
         "currentLaw": {
           "privateSavingPctGdp": 10.043,
@@ -2902,14 +2902,14 @@
       {
         "year": 30,
         "accord": {
-          "privateSavingPctGdp": 10.321,
-          "privateSavingOffsetPctGdp": 1.469,
-          "addedBorrowingPctGdp": 2.902,
-          "federalSavingPctGdp": -8.749,
-          "businessNetInvestmentPctGdp": 3.114,
-          "domesticInvestmentPctGdp": 6.402,
-          "borrowingFromAbroadPctGdp": 4.83,
-          "netForeignLiabilitiesPctGdpEnd": 86.142
+          "privateSavingPctGdp": 10.247,
+          "privateSavingOffsetPctGdp": 1.392,
+          "addedBorrowingPctGdp": 2.75,
+          "federalSavingPctGdp": -8.597,
+          "businessNetInvestmentPctGdp": 3.158,
+          "domesticInvestmentPctGdp": 6.445,
+          "borrowingFromAbroadPctGdp": 4.796,
+          "netForeignLiabilitiesPctGdpEnd": 85.803
         },
         "currentLaw": {
           "privateSavingPctGdp": 10.724,
@@ -2925,14 +2925,14 @@
       {
         "year": 35,
         "accord": {
-          "privateSavingPctGdp": 10.075,
-          "privateSavingOffsetPctGdp": 1.224,
-          "addedBorrowingPctGdp": 2.418,
-          "federalSavingPctGdp": -8.265,
-          "businessNetInvestmentPctGdp": 3.215,
-          "domesticInvestmentPctGdp": 6.502,
-          "borrowingFromAbroadPctGdp": 4.692,
-          "netForeignLiabilitiesPctGdpEnd": 87.716
+          "privateSavingPctGdp": 9.98,
+          "privateSavingOffsetPctGdp": 1.125,
+          "addedBorrowingPctGdp": 2.222,
+          "federalSavingPctGdp": -8.07,
+          "businessNetInvestmentPctGdp": 3.277,
+          "domesticInvestmentPctGdp": 6.564,
+          "borrowingFromAbroadPctGdp": 4.655,
+          "netForeignLiabilitiesPctGdpEnd": 87.245
         },
         "currentLaw": {
           "privateSavingPctGdp": 11.245,
@@ -2950,14 +2950,14 @@
       {
         "year": 1,
         "accord": {
-          "privateSavingPctGdp": 9.863,
-          "privateSavingOffsetPctGdp": 0.972,
-          "addedBorrowingPctGdp": 1.923,
-          "federalSavingPctGdp": -7.771,
-          "businessNetInvestmentPctGdp": 2.48,
-          "domesticInvestmentPctGdp": 5.625,
-          "borrowingFromAbroadPctGdp": 3.533,
-          "netForeignLiabilitiesPctGdpEnd": 72.526
+          "privateSavingPctGdp": 9.86,
+          "privateSavingOffsetPctGdp": 0.968,
+          "addedBorrowingPctGdp": 1.916,
+          "federalSavingPctGdp": -7.763,
+          "businessNetInvestmentPctGdp": 2.469,
+          "domesticInvestmentPctGdp": 5.615,
+          "borrowingFromAbroadPctGdp": 3.519,
+          "netForeignLiabilitiesPctGdpEnd": 72.512
         },
         "currentLaw": {
           "privateSavingPctGdp": 8.948,
@@ -2973,14 +2973,14 @@
       {
         "year": 5,
         "accord": {
-          "privateSavingPctGdp": 10.023,
-          "privateSavingOffsetPctGdp": 1.116,
-          "addedBorrowingPctGdp": 2.21,
-          "federalSavingPctGdp": -8.057,
-          "businessNetInvestmentPctGdp": 3.026,
-          "domesticInvestmentPctGdp": 6.172,
-          "borrowingFromAbroadPctGdp": 4.207,
-          "netForeignLiabilitiesPctGdpEnd": 74.555
+          "privateSavingPctGdp": 10.008,
+          "privateSavingOffsetPctGdp": 1.102,
+          "addedBorrowingPctGdp": 2.181,
+          "federalSavingPctGdp": -8.029,
+          "businessNetInvestmentPctGdp": 3.017,
+          "domesticInvestmentPctGdp": 6.162,
+          "borrowingFromAbroadPctGdp": 4.183,
+          "netForeignLiabilitiesPctGdpEnd": 74.515
         },
         "currentLaw": {
           "privateSavingPctGdp": 8.854,
@@ -2996,14 +2996,14 @@
       {
         "year": 10,
         "accord": {
-          "privateSavingPctGdp": 9.953,
-          "privateSavingOffsetPctGdp": 1.056,
-          "addedBorrowingPctGdp": 2.091,
-          "federalSavingPctGdp": -7.939,
-          "businessNetInvestmentPctGdp": 3.354,
-          "domesticInvestmentPctGdp": 6.499,
-          "borrowingFromAbroadPctGdp": 4.485,
-          "netForeignLiabilitiesPctGdpEnd": 77.392
+          "privateSavingPctGdp": 9.932,
+          "privateSavingOffsetPctGdp": 1.035,
+          "addedBorrowingPctGdp": 2.049,
+          "federalSavingPctGdp": -7.897,
+          "businessNetInvestmentPctGdp": 3.372,
+          "domesticInvestmentPctGdp": 6.517,
+          "borrowingFromAbroadPctGdp": 4.482,
+          "netForeignLiabilitiesPctGdpEnd": 77.312
         },
         "currentLaw": {
           "privateSavingPctGdp": 9.072,
@@ -3019,14 +3019,14 @@
       {
         "year": 20,
         "accord": {
-          "privateSavingPctGdp": 9.977,
-          "privateSavingOffsetPctGdp": 1.087,
-          "addedBorrowingPctGdp": 2.152,
-          "federalSavingPctGdp": -8,
-          "businessNetInvestmentPctGdp": 3.166,
-          "domesticInvestmentPctGdp": 6.311,
-          "borrowingFromAbroadPctGdp": 4.335,
-          "netForeignLiabilitiesPctGdpEnd": 79.743
+          "privateSavingPctGdp": 9.936,
+          "privateSavingOffsetPctGdp": 1.045,
+          "addedBorrowingPctGdp": 2.069,
+          "federalSavingPctGdp": -7.917,
+          "businessNetInvestmentPctGdp": 3.203,
+          "domesticInvestmentPctGdp": 6.348,
+          "borrowingFromAbroadPctGdp": 4.329,
+          "netForeignLiabilitiesPctGdpEnd": 79.656
         },
         "currentLaw": {
           "privateSavingPctGdp": 9.543,
@@ -3042,14 +3042,14 @@
       {
         "year": 30,
         "accord": {
-          "privateSavingPctGdp": 10.112,
-          "privateSavingOffsetPctGdp": 1.231,
-          "addedBorrowingPctGdp": 2.436,
-          "federalSavingPctGdp": -8.284,
-          "businessNetInvestmentPctGdp": 2.928,
-          "domesticInvestmentPctGdp": 6.073,
-          "borrowingFromAbroadPctGdp": 4.245,
-          "netForeignLiabilitiesPctGdpEnd": 81.268
+          "privateSavingPctGdp": 10.051,
+          "privateSavingOffsetPctGdp": 1.168,
+          "addedBorrowingPctGdp": 2.312,
+          "federalSavingPctGdp": -8.16,
+          "businessNetInvestmentPctGdp": 2.956,
+          "domesticInvestmentPctGdp": 6.102,
+          "borrowingFromAbroadPctGdp": 4.21,
+          "netForeignLiabilitiesPctGdpEnd": 81
         },
         "currentLaw": {
           "privateSavingPctGdp": 10.428,
@@ -3065,14 +3065,14 @@
       {
         "year": 35,
         "accord": {
-          "privateSavingPctGdp": 10.035,
-          "privateSavingOffsetPctGdp": 1.158,
-          "addedBorrowingPctGdp": 2.291,
-          "federalSavingPctGdp": -8.139,
-          "businessNetInvestmentPctGdp": 3.005,
-          "domesticInvestmentPctGdp": 6.15,
-          "borrowingFromAbroadPctGdp": 4.254,
-          "netForeignLiabilitiesPctGdpEnd": 81.796
+          "privateSavingPctGdp": 9.961,
+          "privateSavingOffsetPctGdp": 1.081,
+          "addedBorrowingPctGdp": 2.14,
+          "federalSavingPctGdp": -7.988,
+          "businessNetInvestmentPctGdp": 3.045,
+          "domesticInvestmentPctGdp": 6.191,
+          "borrowingFromAbroadPctGdp": 4.217,
+          "netForeignLiabilitiesPctGdpEnd": 81.404
         },
         "currentLaw": {
           "privateSavingPctGdp": 11.047,
@@ -3138,7 +3138,7 @@
         "low": 0.065,
         "high": 0.15
       },
-      "reversionSpeed": 0.15
+      "reversionSpeed": 0.02471138770000003
     }
   },
   "diagnostics": [
@@ -3149,26 +3149,26 @@
       "capitalOutput": 1.2184,
       "clCapitalOutput": 1.2219,
       "tfpIdx": 1.0127,
-      "userCost": 0.148,
+      "userCost": 0.1479,
       "clUserCost": 0.1442,
-      "dilutionWedge": 0.2161,
-      "capitalGapPct": -3.577,
+      "dilutionWedge": 0.2154,
+      "capitalGapPct": -3.539,
       "clCapitalGapPct": 0,
-      "netInvestmentPctGdp": 2.526,
+      "netInvestmentPctGdp": 2.533,
       "clNetInvestmentPctGdp": 2.711,
-      "payoutsPctGdp": 6.778,
+      "payoutsPctGdp": 6.776,
       "clPayoutsPctGdp": 5.75,
-      "equityValue": 80.292,
+      "equityValue": 81.341,
       "clEquityValue": 74.816,
-      "equityValuePctGdp": 251.331,
+      "equityValuePctGdp": 254.617,
       "clEquityValuePctGdp": 234.866,
-      "payoutYieldPct": 3.624,
+      "payoutYieldPct": 3.568,
       "clPayoutYieldPct": 3.409,
-      "equityShareOfEv": 0.8332,
+      "equityShareOfEv": 0.835,
       "equityPremiumPct": 4.01,
-      "tobinQ": 2.4071,
+      "tobinQ": 2.436,
       "clTobinQ": 2.2134,
-      "replacementCostPctGdp": 98.604,
+      "replacementCostPctGdp": 98.61,
       "clReplacementCostPctGdp": 99.029,
       "crowdedCapitalPctK": 0,
       "clCrowdedCapitalPctK": 0,
@@ -3190,16 +3190,16 @@
       },
       "netForeignLiabilitiesPctGdpStart": 72.599,
       "clNetForeignLiabilitiesPctGdpStart": 72.599,
-      "nationalIncome": 31.88,
+      "nationalIncome": 31.881,
       "clNationalIncome": 31.839,
-      "realNationalIncomePerCap": 89773,
+      "realNationalIncomePerCap": 89776,
       "clRealNationalIncomePerCap": 90729,
       "realGdpPerCap": 89960,
       "clRealGdpPerCap": 90774,
       "netIncomeAbroadPctGdp": {
         "other": -2.471,
         "interest": 0.99,
-        "equity": 1.689,
+        "equity": 1.686,
         "liabilitiesAboveYear0": 0
       },
       "clNetIncomeAbroadPctGdp": {
@@ -3216,7 +3216,7 @@
         "clRealGdp": 31077710400000.016,
         "capital": 37973121420491.8,
         "clCapital": 37973121420491.8,
-        "netInv": 807077769993.479,
+        "netInv": 809343604690.9796,
         "clNetInv": 863591847305.061,
         "nominalGdp": 31946529603366.58,
         "clNomGdp": 31854653160000.01,
@@ -3225,18 +3225,25 @@
         "channels": 1.000316693334,
         "pop": 346456000,
         "nativePop": 342364000,
-        "realNationalIncome": 31102449454721.51,
+        "realNationalIncome": 31103264489620.97,
         "clRealNationalIncome": 31062410857320.23,
+        "payouts": 2164611123055.0564,
+        "clPayouts": 1831642556700.0007,
+        "equity": 81341436380311.55,
+        "clEquity": 74815833014999.89,
+        "equityExLand": 82995432897118.73,
+        "passEquity": 11733735179426.564,
+        "clPassEquity": 11705878634999.982,
         "savingFlows": {
-          "privateSaving": 3110236708755.7817,
-          "privateSavingOffset": 269727756179.7033,
-          "addedBorrowing": 532637749170.0303,
-          "publicSaving": -2400769994131.9565,
-          "saving": 709466714623.8252,
-          "businessInvestment": 807077769993.479,
-          "investment": 1857262297218.5288,
-          "borrowing": 1147795582594.7036,
-          "nflEnd": 23188802582594.703
+          "privateSaving": 3110189818076.6846,
+          "privateSavingOffset": 269606430400.8264,
+          "addedBorrowing": 532398164298.6304,
+          "publicSaving": -2400530409260.5566,
+          "saving": 709659408816.1279,
+          "businessInvestment": 809343604690.9796,
+          "investment": 1859528131916.0293,
+          "borrowing": 1149868723099.9014,
+          "nflEnd": 23190875723099.902
         },
         "clSavingFlows": {
           "privateSaving": 2804031508041.1357,
@@ -3249,7 +3256,7 @@
           "borrowing": 904672149744.0002,
           "nflEnd": 22945679149744
         },
-        "debtGdpEnd": 1.019799460309635,
+        "debtGdpEnd": 1.0198601973126729,
         "clDebtGdpEnd": 1.0035566042741364,
         "rate": 0.032670000000000005,
         "clRate": 0.032670000000000005,
@@ -3276,11 +3283,11 @@
           "privateSavingPctGdp": 9.736,
           "privateSavingOffsetPctGdp": 0.844,
           "addedBorrowingPctGdp": 1.667,
-          "federalSavingPctGdp": -7.515,
-          "businessNetInvestmentPctGdp": 2.526,
-          "domesticInvestmentPctGdp": 5.814,
-          "borrowingFromAbroadPctGdp": 3.593,
-          "netForeignLiabilitiesPctGdpEnd": 72.586
+          "federalSavingPctGdp": -7.514,
+          "businessNetInvestmentPctGdp": 2.533,
+          "domesticInvestmentPctGdp": 5.821,
+          "borrowingFromAbroadPctGdp": 3.599,
+          "netForeignLiabilitiesPctGdpEnd": 72.593
         },
         "currentLaw": {
           "privateSavingPctGdp": 8.803,
@@ -3295,7 +3302,7 @@
       },
       "debtDynamics": {
         "accord": {
-          "primaryBalancePctGdp": -4.456,
+          "primaryBalancePctGdp": -4.462,
           "ratePct": 3.267,
           "nominalGrowthPct": 5.226
         },
@@ -3305,46 +3312,46 @@
           "nominalGrowthPct": 4.923
         }
       },
-      "amcfOwnershipPct": 0.7,
+      "amcfOwnershipPct": 0.8,
       "workerOwnershipPct": 3.8,
-      "growthTax": 0.657,
+      "growthTax": 0.816,
       "growthTaxCoreOff": 1.053
     },
     {
       "year": 5,
-      "capital": 46.26,
+      "capital": 46.284,
       "clCapital": 45.821,
-      "capitalOutput": 1.1832,
+      "capitalOutput": 1.1837,
       "clCapitalOutput": 1.2039,
       "tfpIdx": 1.0607,
-      "userCost": 0.156,
+      "userCost": 0.1559,
       "clUserCost": 0.1551,
-      "dilutionWedge": 0.1152,
-      "capitalGapPct": -9.051,
+      "dilutionWedge": 0.1144,
+      "capitalGapPct": -9.039,
       "clCapitalGapPct": -8.95,
-      "netInvestmentPctGdp": 2.039,
+      "netInvestmentPctGdp": 2.029,
       "clNetInvestmentPctGdp": 1.078,
       "payoutsPctGdp": 7.085,
       "clPayoutsPctGdp": 6.285,
-      "equityValue": 86.741,
-      "clEquityValue": 82.484,
-      "equityValuePctGdp": 221.853,
-      "clEquityValuePctGdp": 216.715,
-      "payoutYieldPct": 4.323,
-      "clPayoutYieldPct": 4.039,
-      "equityShareOfEv": 0.82,
+      "equityValue": 89.903,
+      "clEquityValue": 81.402,
+      "equityValuePctGdp": 229.927,
+      "clEquityValuePctGdp": 213.872,
+      "payoutYieldPct": 4.137,
+      "clPayoutYieldPct": 4.093,
+      "equityShareOfEv": 0.8252,
       "equityPremiumPct": 4.01,
-      "tobinQ": 2.2278,
-      "clTobinQ": 2.1262,
-      "replacementCostPctGdp": 95.428,
+      "tobinQ": 2.304,
+      "clTobinQ": 2.105,
+      "replacementCostPctGdp": 95.464,
       "clReplacementCostPctGdp": 96.308,
-      "crowdedCapitalPctK": 1.531,
+      "crowdedCapitalPctK": 1.518,
       "clCrowdedCapitalPctK": -0.014,
       "rate": {
-        "nominal": 4.373,
-        "real": 1.873,
+        "nominal": 4.37,
+        "real": 1.87,
         "worldReal": 1.618,
-        "debtTerm": 0.255,
+        "debtTerm": 0.252,
         "inflation": 2.5,
         "clamp": 0
       },
@@ -3356,18 +3363,18 @@
         "inflation": 2.5,
         "clamp": 0
       },
-      "netForeignLiabilitiesPctGdpStart": 73.044,
+      "netForeignLiabilitiesPctGdpStart": 73.063,
       "clNetForeignLiabilitiesPctGdpStart": 68.585,
-      "nationalIncome": 38.982,
+      "nationalIncome": 38.983,
       "clNationalIncome": 37.986,
-      "realNationalIncomePerCap": 93372,
+      "realNationalIncomePerCap": 93375,
       "clRealNationalIncomePerCap": 96512,
-      "realGdpPerCap": 93651,
+      "realGdpPerCap": 93657,
       "clRealGdpPerCap": 96703,
       "netIncomeAbroadPctGdp": {
         "other": -2.471,
-        "interest": 1.325,
-        "equity": 1.425,
+        "interest": 1.324,
+        "equity": 1.428,
         "liabilitiesAboveYear0": 0.019
       },
       "clNetIncomeAbroadPctGdp": {
@@ -3378,33 +3385,40 @@
       },
       "clRealGdpGrowthPct": 1.783,
       "levels": {
-        "yPot": 34557136607680.65,
+        "yPot": 34559178977249.586,
         "clYPot": 33640497215543.582,
-        "realGdp": 34557136607680.645,
+        "realGdp": 34559178977249.586,
         "clRealGdp": 33640497215543.582,
-        "capital": 40886909768374.48,
+        "capital": 40908567903493.49,
         "clCapital": 40499005023604.055,
-        "netInv": 797308555815.1194,
+        "netInv": 793460254745.2667,
         "clNetInv": 410478390563.8779,
-        "nominalGdp": 39098228171913.14,
+        "nominalGdp": 39100538925617.2,
         "clNomGdp": 38061134835390.195,
         "laborPeople": 366029120.1226427,
-        "hours": 0.9825824113494638,
+        "hours": 0.9823915831666492,
         "channels": 1.0019043778257963,
         "pop": 368998062.541183,
         "nativePop": 347874778.6768292,
-        "realNationalIncome": 34454134906384.14,
+        "realNationalIncome": 34455156715200.668,
         "clRealNationalIncome": 33573954316829.742,
+        "payouts": 2770239252534.439,
+        "clPayouts": 2392311293813.197,
+        "equity": 89902613595536.34,
+        "clEquity": 81402209684106.84,
+        "equityExLand": 91728118844945.62,
+        "passEquity": 13077044345355.688,
+        "clPassEquity": 12736400154656.172,
         "savingFlows": {
-          "privateSaving": 4036813017360.6685,
-          "privateSavingOffset": 563544331340.4692,
-          "addedBorrowing": 1112844256201.5586,
-          "publicSaving": -3399185266498.107,
-          "saving": 637627750862.5615,
-          "businessInvestment": 797308555815.1194,
-          "investment": 2082592271381.2295,
-          "borrowing": 1444964520518.668,
-          "nflEnd": 28611361437182.594
+          "privateSaving": 4029834413715.302,
+          "privateSavingOffset": 556462720709.8684,
+          "addedBorrowing": 1098860032997.3706,
+          "publicSaving": -3385336168879.0234,
+          "saving": 644498244836.2783,
+          "businessInvestment": 793460254745.2667,
+          "investment": 2078819932170.6572,
+          "borrowing": 1434321687334.379,
+          "nflEnd": 28610257674880.625
         },
         "clSavingFlows": {
           "privateSaving": 3469054364364.6724,
@@ -3417,13 +3431,13 @@
           "borrowing": 585204662032.1135,
           "nflEnd": 25606505416007.9
         },
-        "debtGdpEnd": 1.1530221901697955,
+        "debtGdpEnd": 1.1513864496350137,
         "clDebtGdpEnd": 1.0648470355504427,
-        "rate": 0.043725384468370564,
+        "rate": 0.043698929556032405,
         "clRate": 0.0422079537897435,
         "rateTerms": {
           "worldReal": 0.016175850000000006,
-          "debtTerm": 0.002549534468370556,
+          "debtTerm": 0.0025230795560323995,
           "inflation": 0.025,
           "clamp": 0
         },
@@ -3436,19 +3450,19 @@
         "clRevGdp": 0.17638,
         "clNoninterestGdp": 0.19695000000000004,
         "clRealGrowth": 0.017830003238041403,
-        "debtGdpStart": 1.1212184888994237,
+        "debtGdpStart": 1.1198957432825158,
         "clDebtGdpStart": 1.0453469549680707
       },
       "saving": {
         "accord": {
-          "privateSavingPctGdp": 10.325,
-          "privateSavingOffsetPctGdp": 1.441,
-          "addedBorrowingPctGdp": 2.846,
-          "federalSavingPctGdp": -8.694,
-          "businessNetInvestmentPctGdp": 2.039,
-          "domesticInvestmentPctGdp": 5.327,
-          "borrowingFromAbroadPctGdp": 3.696,
-          "netForeignLiabilitiesPctGdpEnd": 73.178
+          "privateSavingPctGdp": 10.306,
+          "privateSavingOffsetPctGdp": 1.423,
+          "addedBorrowingPctGdp": 2.81,
+          "federalSavingPctGdp": -8.658,
+          "businessNetInvestmentPctGdp": 2.029,
+          "domesticInvestmentPctGdp": 5.317,
+          "borrowingFromAbroadPctGdp": 3.668,
+          "netForeignLiabilitiesPctGdpEnd": 73.171
         },
         "currentLaw": {
           "privateSavingPctGdp": 9.114,
@@ -3463,9 +3477,9 @@
       },
       "debtDynamics": {
         "accord": {
-          "primaryBalancePctGdp": -3.984,
-          "ratePct": 4.373,
-          "nominalGrowthPct": 5.126
+          "primaryBalancePctGdp": -3.95,
+          "ratePct": 4.37,
+          "nominalGrowthPct": 5.122
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.057,
@@ -3473,46 +3487,46 @@
           "nominalGrowthPct": 4.328
         }
       },
-      "amcfOwnershipPct": 2.8,
-      "workerOwnershipPct": 18.8,
-      "growthTax": 0.654,
+      "amcfOwnershipPct": 3.1,
+      "workerOwnershipPct": 18.2,
+      "growthTax": 0.687,
       "growthTaxCoreOff": 1.473
     },
     {
       "year": 10,
-      "capital": 58.375,
+      "capital": 58.389,
       "clCapital": 54.5,
-      "capitalOutput": 1.139,
+      "capitalOutput": 1.1394,
       "clCapitalOutput": 1.159,
       "tfpIdx": 1.1234,
-      "userCost": 0.1571,
+      "userCost": 0.157,
       "clUserCost": 0.1581,
-      "dilutionWedge": 0.0708,
-      "capitalGapPct": -6.494,
+      "dilutionWedge": 0.0717,
+      "capitalGapPct": -6.481,
       "clCapitalGapPct": -6.569,
-      "netInvestmentPctGdp": 2.625,
+      "netInvestmentPctGdp": 2.628,
       "clNetInvestmentPctGdp": 1.294,
-      "payoutsPctGdp": 7.131,
+      "payoutsPctGdp": 7.128,
       "clPayoutsPctGdp": 6.406,
-      "equityValue": 111.941,
-      "clEquityValue": 103.185,
-      "equityValuePctGdp": 218.416,
-      "clEquityValuePctGdp": 219.441,
-      "payoutYieldPct": 4.44,
-      "clPayoutYieldPct": 4.065,
-      "equityShareOfEv": 0.8225,
+      "equityValue": 116.17,
+      "clEquityValue": 100.308,
+      "equityValuePctGdp": 226.688,
+      "clEquityValuePctGdp": 213.323,
+      "payoutYieldPct": 4.23,
+      "clPayoutYieldPct": 4.181,
+      "equityShareOfEv": 0.8278,
       "equityPremiumPct": 4.01,
-      "tobinQ": 2.2485,
-      "clTobinQ": 2.2061,
-      "replacementCostPctGdp": 92.389,
+      "tobinQ": 2.3334,
+      "clTobinQ": 2.1588,
+      "replacementCostPctGdp": 92.421,
       "clReplacementCostPctGdp": 92.923,
-      "crowdedCapitalPctK": 3.527,
+      "crowdedCapitalPctK": 3.486,
       "clCrowdedCapitalPctK": 0.497,
       "rate": {
-        "nominal": 4.672,
-        "real": 2.172,
+        "nominal": 4.666,
+        "real": 2.166,
         "worldReal": 1.677,
-        "debtTerm": 0.495,
+        "debtTerm": 0.489,
         "inflation": 2.5,
         "clamp": 0
       },
@@ -3524,19 +3538,19 @@
         "inflation": 2.5,
         "clamp": 0
       },
-      "netForeignLiabilitiesPctGdpStart": 74.798,
+      "netForeignLiabilitiesPctGdpStart": 74.716,
       "clNetForeignLiabilitiesPctGdpStart": 63.565,
-      "nationalIncome": 51.026,
+      "nationalIncome": 51.023,
       "clNationalIncome": 46.972,
-      "realNationalIncomePerCap": 99938,
+      "realNationalIncomePerCap": 99932,
       "clRealNationalIncomePerCap": 103397,
-      "realGdpPerCap": 100380,
+      "realGdpPerCap": 100371,
       "clRealGdpPerCap": 103506,
       "netIncomeAbroadPctGdp": {
         "other": -2.471,
-        "interest": 1.416,
-        "equity": 1.398,
-        "liabilitiesAboveYear0": 0.097
+        "interest": 1.414,
+        "equity": 1.4,
+        "liabilitiesAboveYear0": 0.094
       },
       "clNetIncomeAbroadPctGdp": {
         "other": -2.471,
@@ -3546,33 +3560,40 @@
       },
       "clRealGdpGrowthPct": 1.769,
       "levels": {
-        "yPot": 40037438478699.5,
+        "yPot": 40033957505929.5,
         "clYPot": 36733075612218.6,
-        "realGdp": 40037438478699.5,
+        "realGdp": 40033957505929.5,
         "clRealGdp": 36733075612218.6,
-        "capital": 45602103877022.4,
+        "capital": 45613154349723.87,
         "clCapital": 42574929010171.79,
-        "netInv": 1345418325671.6277,
+        "netInv": 1346644647238.6257,
         "clNetInv": 608369601362.3743,
-        "nominalGdp": 51251306185795.72,
+        "nominalGdp": 51246850246354.08,
         "clNomGdp": 47021442351997.16,
         "laborPeople": 394527025.05735147,
-        "hours": 0.9850517853706039,
+        "hours": 0.984791539126071,
         "channels": 1.0030656461748544,
         "pop": 398858765.7441117,
         "nativePop": 354888157.30044836,
-        "realNationalIncome": 39861207123537.64,
+        "realNationalIncome": 39858913777257.125,
         "clRealNationalIncome": 36694425530176.59,
+        "payouts": 3653004149770.991,
+        "clPayouts": 3011964399162.815,
+        "equity": 116170475181719.58,
+        "clEquity": 100307594944480.8,
+        "equityExLand": 118524749810787.78,
+        "passEquity": 17091883866821.822,
+        "clPassEquity": 15694385603558.22,
         "savingFlows": {
-          "privateSaving": 5334092924882.121,
-          "privateSavingOffset": 787701704852.2633,
-          "addedBorrowing": 1555493098049.4932,
-          "publicSaving": -4552507761952.515,
-          "saving": 781585162929.6064,
-          "businessInvestment": 1345418325671.6277,
-          "investment": 3030212556051.01,
-          "borrowing": 2248627393121.4033,
-          "nflEnd": 38563628341733.11
+          "privateSaving": 5322685828732.95,
+          "privateSavingOffset": 776556177535.2148,
+          "addedBorrowing": 1533483762905.2427,
+          "publicSaving": -4530237857530.29,
+          "saving": 792447971202.6602,
+          "businessInvestment": 1346644647238.6257,
+          "investment": 3031292396647.6504,
+          "borrowing": 2238844425444.99,
+          "nflEnd": 38510998782346.93
         },
         "clSavingFlows": {
           "privateSaving": 4459494137475.307,
@@ -3585,13 +3606,13 @@
           "borrowing": 985936756916.5261,
           "nflEnd": 29639289971163.367
         },
-        "debtGdpEnd": 1.263188476280464,
+        "debtGdpEnd": 1.2596903178407794,
         "clDebtGdpEnd": 1.1675657129822472,
-        "rate": 0.04672204782069617,
+        "rate": 0.04666069918202799,
         "clRate": 0.04479539962629549,
         "rateTerms": {
           "worldReal": 0.01677206666666667,
-          "debtTerm": 0.0049499811540295036,
+          "debtTerm": 0.004888632515361316,
           "inflation": 0.025,
           "clamp": 0
         },
@@ -3604,19 +3625,19 @@
         "clRevGdp": 0.17711,
         "clNoninterestGdp": 0.19793999999999998,
         "clRealGrowth": 0.01768833158687655,
-        "debtGdpStart": 1.241240823182371,
+        "debtGdpStart": 1.2381733912489616,
         "clDebtGdpStart": 1.1449084134623368
       },
       "saving": {
         "accord": {
-          "privateSavingPctGdp": 10.408,
-          "privateSavingOffsetPctGdp": 1.537,
-          "addedBorrowingPctGdp": 3.035,
-          "federalSavingPctGdp": -8.883,
-          "businessNetInvestmentPctGdp": 2.625,
-          "domesticInvestmentPctGdp": 5.912,
-          "borrowingFromAbroadPctGdp": 4.387,
-          "netForeignLiabilitiesPctGdpEnd": 75.244
+          "privateSavingPctGdp": 10.386,
+          "privateSavingOffsetPctGdp": 1.515,
+          "addedBorrowingPctGdp": 2.992,
+          "federalSavingPctGdp": -8.84,
+          "businessNetInvestmentPctGdp": 2.628,
+          "domesticInvestmentPctGdp": 5.915,
+          "borrowingFromAbroadPctGdp": 4.369,
+          "netForeignLiabilitiesPctGdpEnd": 75.148
         },
         "currentLaw": {
           "privateSavingPctGdp": 9.484,
@@ -3631,9 +3652,9 @@
       },
       "debtDynamics": {
         "accord": {
-          "primaryBalancePctGdp": -3.241,
-          "ratePct": 4.672,
-          "nominalGrowthPct": 5.562
+          "primaryBalancePctGdp": -3.202,
+          "ratePct": 4.666,
+          "nominalGrowthPct": 5.561
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.083,
@@ -3641,46 +3662,46 @@
           "nominalGrowthPct": 4.313
         }
       },
-      "amcfOwnershipPct": 6.8,
-      "workerOwnershipPct": 18.8,
-      "growthTax": 1.169,
+      "amcfOwnershipPct": 7.2,
+      "workerOwnershipPct": 18.2,
+      "growthTax": 1.231,
       "growthTaxCoreOff": 2.089
     },
     {
       "year": 30,
-      "capital": 160.012,
+      "capital": 160.838,
       "clCapital": 115.196,
-      "capitalOutput": 1.0778,
+      "capitalOutput": 1.0816,
       "clCapitalOutput": 1.0729,
       "tfpIdx": 1.3596,
-      "userCost": 0.1515,
+      "userCost": 0.1511,
       "clUserCost": 0.1596,
-      "dilutionWedge": 0.0205,
-      "capitalGapPct": 0.925,
+      "dilutionWedge": 0.0192,
+      "capitalGapPct": 1.119,
       "clCapitalGapPct": -3.045,
-      "netInvestmentPctGdp": 3.114,
+      "netInvestmentPctGdp": 3.158,
       "clNetInvestmentPctGdp": 1.269,
-      "payoutsPctGdp": 7.286,
+      "payoutsPctGdp": 7.255,
       "clPayoutsPctGdp": 6.76,
-      "equityValue": 311.815,
-      "clEquityValue": 224.926,
-      "equityValuePctGdp": 210.027,
-      "clEquityValuePctGdp": 209.484,
-      "payoutYieldPct": 4.736,
-      "clPayoutYieldPct": 4.494,
-      "equityShareOfEv": 0.824,
+      "equityValue": 338.969,
+      "clEquityValue": 230.433,
+      "equityValuePctGdp": 227.948,
+      "clEquityValuePctGdp": 214.613,
+      "payoutYieldPct": 4.307,
+      "clPayoutYieldPct": 4.387,
+      "equityShareOfEv": 0.835,
       "equityPremiumPct": 4.01,
-      "tobinQ": 2.2601,
-      "clTobinQ": 2.258,
-      "replacementCostPctGdp": 87.924,
+      "tobinQ": 2.4189,
+      "clTobinQ": 2.3008,
+      "replacementCostPctGdp": 88.261,
       "clReplacementCostPctGdp": 86.073,
-      "crowdedCapitalPctK": 10.711,
+      "crowdedCapitalPctK": 10.376,
       "clCrowdedCapitalPctK": 7.553,
       "rate": {
-        "nominal": 4.379,
-        "real": 1.879,
+        "nominal": 4.345,
+        "real": 1.845,
         "worldReal": 0.786,
-        "debtTerm": 1.092,
+        "debtTerm": 1.059,
         "inflation": 2.5,
         "clamp": 0
       },
@@ -3692,19 +3713,19 @@
         "inflation": 2.5,
         "clamp": 0
       },
-      "netForeignLiabilitiesPctGdpStart": 85.682,
+      "netForeignLiabilitiesPctGdpStart": 85.371,
       "clNetForeignLiabilitiesPctGdpStart": 67.64,
-      "nationalIncome": 147.499,
+      "nationalIncome": 147.776,
       "clNationalIncome": 106.924,
-      "realNationalIncomePerCap": 130369,
+      "realNationalIncomePerCap": 130613,
       "clRealNationalIncomePerCap": 132615,
-      "realGdpPerCap": 131222,
+      "realGdpPerCap": 131434,
       "clRealGdpPerCap": 133170,
       "netIncomeAbroadPctGdp": {
         "other": -2.471,
-        "interest": 1.327,
-        "equity": 1.251,
-        "liabilitiesAboveYear0": 0.544
+        "interest": 1.317,
+        "equity": 1.252,
+        "liabilitiesAboveYear0": 0.527
       },
       "clNetIncomeAbroadPctGdp": {
         "other": -2.471,
@@ -3714,33 +3735,40 @@
       },
       "clRealGdpGrowthPct": 1.506,
       "levels": {
-        "yPot": 70779299567189.58,
+        "yPot": 70893793064120.31,
         "clYPot": 51188398947276.96,
-        "realGdp": 70779299567189.56,
+        "realGdp": 70893793064120.3,
         "clRealGdp": 51188398947276.95,
-        "capital": 76284352589447.1,
+        "capital": 76678423054397.52,
         "clCapital": 54919052130455.02,
-        "netInv": 4623772993171.446,
+        "netInv": 4695888117797.217,
         "clNetInv": 1362986538389.682,
-        "nominalGdp": 148464364042254.3,
+        "nominalGdp": 148704521889431.9,
         "clNomGdp": 107371126056912.36,
         "laborPeople": 533511741.096226,
-        "hours": 0.9872636120634274,
+        "hours": 0.9869795128675992,
         "channels": 1.0042873370980683,
         "pop": 539386429.617687,
         "nativePop": 384384408.3885481,
-        "realNationalIncome": 70319007345519.58,
+        "realNationalIncome": 70451024731231.25,
         "clRealNationalIncome": 50975257545199.72,
+        "payouts": 10788973876193.637,
+        "clPayouts": 7258708057007.757,
+        "equity": 338968843551177.6,
+        "clEquity": 230432721376143.2,
+        "equityExLand": 345798697201347.75,
+        "passEquity": 51537517489789.03,
+        "clPassEquity": 36054099262933.97,
         "savingFlows": {
-          "privateSaving": 15323640691687.32,
-          "privateSavingOffset": 2181491374582.5554,
-          "addedBorrowing": 4307842366869.1855,
-          "publicSaving": -12989569901551.81,
-          "saving": 2334070790135.51,
-          "businessInvestment": 4623772993171.446,
-          "investment": 9504271122303.191,
-          "borrowing": 7170200332167.682,
-          "nflEnd": 127890143301454.53
+          "privateSaving": 15237444058831,
+          "privateSavingOffset": 2070621580642.6108,
+          "addedBorrowing": 4088905175044.6504,
+          "publicSaving": -12784676382819.887,
+          "saving": 2452767676011.1133,
+          "businessInvestment": 4695888117797.217,
+          "investment": 9584281002895.54,
+          "borrowing": 7131513326884.426,
+          "nflEnd": 127593294240264.03
         },
         "clSavingFlows": {
           "privateSaving": 11514966480765.223,
@@ -3753,13 +3781,13 @@
           "borrowing": 3582193993847.1035,
           "nflEnd": 73384887678593.23
         },
-        "debtGdpEnd": 1.5455542051015994,
+        "debtGdpEnd": 1.527918683402386,
         "clDebtGdpEnd": 1.6838507584228286,
-        "rate": 0.04378547815009348,
+        "rate": 0.04345001201704361,
         "clRate": 0.04604695850821452,
         "rateTerms": {
           "worldReal": 0.00786056,
-          "debtTerm": 0.010924918150093476,
+          "debtTerm": 0.01058945201704361,
           "inflation": 0.025,
           "clamp": 0
         },
@@ -3772,19 +3800,19 @@
         "clRevGdp": 0.187472,
         "clNoninterestGdp": 0.209352,
         "clRealGrowth": 0.015063002599178255,
-        "debtGdpStart": 1.5399876729855697,
+        "debtGdpStart": 1.5232143663330764,
         "clDebtGdpStart": 1.6530616908916216
       },
       "saving": {
         "accord": {
-          "privateSavingPctGdp": 10.321,
-          "privateSavingOffsetPctGdp": 1.469,
-          "addedBorrowingPctGdp": 2.902,
-          "federalSavingPctGdp": -8.749,
-          "businessNetInvestmentPctGdp": 3.114,
-          "domesticInvestmentPctGdp": 6.402,
-          "borrowingFromAbroadPctGdp": 4.83,
-          "netForeignLiabilitiesPctGdpEnd": 86.142
+          "privateSavingPctGdp": 10.247,
+          "privateSavingOffsetPctGdp": 1.392,
+          "addedBorrowingPctGdp": 2.75,
+          "federalSavingPctGdp": -8.597,
+          "businessNetInvestmentPctGdp": 3.158,
+          "domesticInvestmentPctGdp": 6.445,
+          "borrowingFromAbroadPctGdp": 4.796,
+          "netForeignLiabilitiesPctGdpEnd": 85.803
         },
         "currentLaw": {
           "privateSavingPctGdp": 10.724,
@@ -3799,9 +3827,9 @@
       },
       "debtDynamics": {
         "accord": {
-          "primaryBalancePctGdp": -2.011,
-          "ratePct": 4.379,
-          "nominalGrowthPct": 5.373
+          "primaryBalancePctGdp": -1.976,
+          "ratePct": 4.345,
+          "nominalGrowthPct": 5.386
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.188,
@@ -3809,46 +3837,46 @@
           "nominalGrowthPct": 4.044
         }
       },
-      "amcfOwnershipPct": 17.6,
-      "workerOwnershipPct": 18.8,
-      "growthTax": 2.29,
+      "amcfOwnershipPct": 17.8,
+      "workerOwnershipPct": 18.2,
+      "growthTax": 2.283,
       "growthTaxCoreOff": 4.248
     },
     {
       "year": 35,
-      "capital": 209.356,
+      "capital": 210.783,
       "clCapital": 137.802,
-      "capitalOutput": 1.0838,
+      "capitalOutput": 1.0888,
       "clCapitalOutput": 1.0538,
       "tfpIdx": 1.4168,
-      "userCost": 0.1503,
+      "userCost": 0.1498,
       "clUserCost": 0.1618,
-      "dilutionWedge": 0.0158,
-      "capitalGapPct": 0.597,
+      "dilutionWedge": 0.0141,
+      "capitalGapPct": 0.882,
       "clCapitalGapPct": -5.67,
-      "netInvestmentPctGdp": 3.215,
+      "netInvestmentPctGdp": 3.277,
       "clNetInvestmentPctGdp": 0.974,
-      "payoutsPctGdp": 7.229,
+      "payoutsPctGdp": 7.187,
       "clPayoutsPctGdp": 6.921,
-      "equityValue": 402.006,
-      "clEquityValue": 265.478,
-      "equityValuePctGdp": 208.111,
-      "clEquityValuePctGdp": 203.018,
-      "payoutYieldPct": 4.742,
-      "clPayoutYieldPct": 4.747,
-      "equityShareOfEv": 0.8217,
+      "equityValue": 439.501,
+      "clEquityValue": 274.945,
+      "equityValuePctGdp": 227.024,
+      "clEquityValuePctGdp": 210.257,
+      "payoutYieldPct": 4.288,
+      "clPayoutYieldPct": 4.584,
+      "equityShareOfEv": 0.8334,
       "equityPremiumPct": 4.01,
-      "tobinQ": 2.2331,
-      "clTobinQ": 2.2391,
-      "replacementCostPctGdp": 88.481,
+      "tobinQ": 2.395,
+      "clTobinQ": 2.3008,
+      "replacementCostPctGdp": 88.927,
       "clReplacementCostPctGdp": 84.327,
-      "crowdedCapitalPctK": 11.493,
+      "crowdedCapitalPctK": 11.038,
       "clCrowdedCapitalPctK": 10.705,
       "rate": {
-        "nominal": 4.28,
-        "real": 1.78,
+        "nominal": 4.235,
+        "real": 1.735,
         "worldReal": 0.66,
-        "debtTerm": 1.12,
+        "debtTerm": 1.075,
         "inflation": 2.5,
         "clamp": 0
       },
@@ -3860,19 +3888,19 @@
         "inflation": 2.5,
         "clamp": 0
       },
-      "netForeignLiabilitiesPctGdpStart": 87.549,
+      "netForeignLiabilitiesPctGdpStart": 87.103,
       "clNetForeignLiabilitiesPctGdpStart": 71.488,
-      "nationalIncome": 191.892,
+      "nationalIncome": 192.385,
       "clNationalIncome": 129.894,
-      "realNationalIncomePerCap": 139297,
+      "realNationalIncomePerCap": 139654,
       "clRealNationalIncomePerCap": 139578,
-      "realGdpPerCap": 140223,
+      "realGdpPerCap": 140531,
       "clRealGdpPerCap": 140516,
       "netIncomeAbroadPctGdp": {
         "other": -2.471,
-        "interest": 1.297,
-        "equity": 1.228,
-        "liabilitiesAboveYear0": 0.607
+        "interest": 1.284,
+        "equity": 1.229,
+        "liabilitiesAboveYear0": 0.582
       },
       "clNetIncomeAbroadPctGdp": {
         "other": -2.471,
@@ -3882,33 +3910,40 @@
       },
       "clRealGdpGrowthPct": 1.484,
       "levels": {
-        "yPot": 81395820344839.42,
+        "yPot": 81574291558560.27,
         "clYPot": 55100994398217.99,
-        "realGdp": 81395820344839.44,
+        "realGdp": 81574291558560.28,
         "clRealGdp": 55100994398218,
-        "capital": 88216711206332.95,
+        "capital": 88817835860218.48,
         "clCapital": 58065948945169.45,
-        "netInv": 6209619781197.131,
+        "netInv": 6344314309394.887,
         "clNetInv": 1274039478404.6963,
-        "nominalGdp": 193168982966488.66,
+        "nominalGdp": 193592531776454.5,
         "clNomGdp": 130765965663257.61,
         "laborPeople": 574146665.5464346,
-        "hours": 0.9872040494700196,
+        "hours": 0.9869206243473683,
         "channels": 1.0043275120315711,
         "pop": 580472620.504229,
         "nativePop": 392133844.5600882,
-        "realNationalIncome": 80857827875303.95,
+        "realNationalIncome": 81065456550645.88,
         "clRealNationalIncome": 54733367962088.15,
+        "payouts": 13913357755990.143,
+        "clPayouts": 9050403741152.191,
+        "equity": 439501018478677.1,
+        "clEquity": 274945106794422.8,
+        "equityExLand": 448347518273022.1,
+        "passEquity": 67200044382826.66,
+        "clPassEquity": 43018622151508.336,
         "savingFlows": {
-          "privateSaving": 19462717826382.043,
-          "privateSavingOffset": 2365121340889.972,
-          "addedBorrowing": 4670460783747.971,
-          "publicSaving": -15966373369137.84,
-          "saving": 3496344457244.203,
-          "businessInvestment": 6209619781197.131,
-          "investment": 12559701607607.082,
-          "borrowing": 9063357150362.879,
-          "nflEnd": 169440637309777.88
+          "privateSaving": 19319879375491.805,
+          "privateSavingOffset": 2178379270485.1482,
+          "addedBorrowing": 4301696821653.1367,
+          "publicSaving": -15622377204955.21,
+          "saving": 3697502170536.5938,
+          "businessInvestment": 6344314309394.887,
+          "investment": 12708319538824.61,
+          "borrowing": 9010817368288.016,
+          "nflEnd": 168899153784786.06
         },
         "clSavingFlows": {
           "privateSaving": 14704551645811.352,
@@ -3921,13 +3956,13 @@
           "borrowing": 4697901814067.295,
           "nflEnd": 94566603137049.23
         },
-        "debtGdpEnd": 1.5527047478242022,
+        "debtGdpEnd": 1.5287925980962547,
         "clDebtGdpEnd": 1.849690393824818,
-        "rate": 0.04280138742002918,
+        "rate": 0.042352946583454225,
         "clRate": 0.048006090689892,
         "rateTerms": {
           "worldReal": 0.006599800000000005,
-          "debtTerm": 0.011201587420029175,
+          "debtTerm": 0.01075314658345422,
           "inflation": 0.025,
           "clamp": 0
         },
@@ -3940,19 +3975,19 @@
         "clRevGdp": 0.18797999999999998,
         "clNoninterestGdp": 0.21002,
         "clRealGrowth": 0.014840003959652348,
-        "debtGdpStart": 1.5538211364823546,
+        "debtGdpStart": 1.531399094653607,
         "clDebtGdpStart": 1.8140562999754957
       },
       "saving": {
         "accord": {
-          "privateSavingPctGdp": 10.075,
-          "privateSavingOffsetPctGdp": 1.224,
-          "addedBorrowingPctGdp": 2.418,
-          "federalSavingPctGdp": -8.265,
-          "businessNetInvestmentPctGdp": 3.215,
-          "domesticInvestmentPctGdp": 6.502,
-          "borrowingFromAbroadPctGdp": 4.692,
-          "netForeignLiabilitiesPctGdpEnd": 87.716
+          "privateSavingPctGdp": 9.98,
+          "privateSavingOffsetPctGdp": 1.125,
+          "addedBorrowingPctGdp": 2.222,
+          "federalSavingPctGdp": -8.07,
+          "businessNetInvestmentPctGdp": 3.277,
+          "domesticInvestmentPctGdp": 6.564,
+          "borrowingFromAbroadPctGdp": 4.655,
+          "netForeignLiabilitiesPctGdpEnd": 87.245
         },
         "currentLaw": {
           "privateSavingPctGdp": 11.245,
@@ -3967,9 +4002,9 @@
       },
       "debtDynamics": {
         "accord": {
-          "primaryBalancePctGdp": -1.612,
-          "ratePct": 4.28,
-          "nominalGrowthPct": 5.45
+          "primaryBalancePctGdp": -1.523,
+          "ratePct": 4.235,
+          "nominalGrowthPct": 5.464
         },
         "currentLaw": {
           "primaryBalancePctGdp": -2.204,
@@ -3977,9 +4012,9 @@
           "nominalGrowthPct": 4.021
         }
       },
-      "amcfOwnershipPct": 18.4,
-      "workerOwnershipPct": 18.8,
-      "growthTax": 2.607,
+      "amcfOwnershipPct": 18.7,
+      "workerOwnershipPct": 18.2,
+      "growthTax": 2.857,
       "growthTaxCoreOff": 5.454
     }
   ]
