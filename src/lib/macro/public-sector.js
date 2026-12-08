@@ -80,17 +80,24 @@ export const NHC_STRUCTURE_COST_0 = (423.4e9 + 116.2e9) / 1.63e6;
 // Land as a share of NHC development cost: 12.5%, midpoint of Canonical 9.2's "approximately 10-15%",
 // which the Canonical does not source [U]. Land cost is paid in cash at completion.
 export const NHC_LAND_SHARE_OF_COST = 0.125;
-// Theory-session call 2026-12-07: the NHC's rent should be the market rent for newly built units
-// (Census Survey of Market Absorption median asking rent, latest full year). Not built: SOMA tables
-// after 2017 are published only through the Census API, which requires a registered key, and the
-// interactive table creator; the latest static annual table is 2016 completions. The stock-average
-// rent below stays until a key or a manual download is provided.
 // Market rent per occupied rental home, Year 0: BEA rental of tenant-occupied nonfarm housing 2025
 // $703.254B (FRED DTRSRC1A027NBEA) over 46.157M renter-occupied homes, 2025:Q3 (Census HVS, FRED
-// ERNTOCCUSQ176N) = $15,236 a year [D]. Current law: real rent per home grows with real GDP over the
-// current-law housing stock (tenant rent a constant share of GDP) [U]. NHC rents are at market
-// (Canonical 9.5): current law's rent times the housing module's rent gap.
+// ERNTOCCUSQ176N) = $15,236 a year, the stock average [D]. Current law: real rent per home grows with
+// real GDP over the current-law housing stock (tenant rent a constant share of GDP) [U].
 export const RENT_PER_RENTAL_HOME_0 = 703.254e9 / 46.157e6;
+// The NHC rents newly built homes, so its rent is the market rent for new units (theory-session call
+// 2026-12-07, Claude's interpretation; Brayden may reverse): the stock average times the ratio of new
+// to stock rent. Ratio 1.877 [D, provisional, year mismatch]: Census Survey of Market Absorption,
+// 2017 Annual Absorption Report (apartments completed in 2016), Table 2, median asking rent $1,480 a
+// month for privately financed, nonsubsidized, unfurnished apartments in 5+ unit buildings [S], over
+// the 2016 stock average $788.4 a month (BEA tenant rent 2016 $411.05B, FRED DTRSRC1A027NBEA, over
+// 43.449M renter-occupied homes, the 2016 quarterly mean of FRED ERNTOCCUSQ176N) [D]. The ratio is
+// for 2016 and is applied to the 2025 stock average; later SOMA years are published only through the
+// Census API. Held for every NHC rental home in every year: no ageing discount as homes get older [U].
+// NHC rents are at market (Canonical 9.5): new-unit rent times the housing module's rent gap.
+export const SOMA_2016_MEDIAN_ASKING_MONTHLY = 1480;
+export const STOCK_2016_AVERAGE_MONTHLY = 411.05e9 / ((43_047 + 44_045 + 43_451 + 43_251) / 4 * 1e3) / 12;
+export const NEW_TO_STOCK_RENT_RATIO = SOMA_2016_MEDIAN_ASKING_MONTHLY / STOCK_2016_AVERAGE_MONTHLY;
 // Rental vacancy, 2025:Q3: 7.1% (Census HVS, FRED RRVRUSQ156N) [S].
 export const RENTAL_VACANCY = 0.071;
 // Operating costs as a share of rent collected: 36.62%, the Census/HUD Rental Housing Finance Survey
@@ -145,7 +152,7 @@ function nhcAccounts(p, y, H) {
     const built = h.nhc, devCost = cost / (1 - NHC_LAND_SHARE_OF_COST), landCost = devCost - cost;
     // Rents on the rental homes standing at the start of the year.
     const clRealRent = RENT_PER_RENTAL_HOME_0 * (r.clNomGdp / r.clPriceLevel / p.startingGdp) / (h.clStock / HOUSING_STOCK_0);
-    const rentPerHome = clRealRent * (1 + h.rentGap) * r.priceLevel;
+    const rentPerHome = clRealRent * NEW_TO_STOCK_RENT_RATIO * (1 + h.rentGap) * r.priceLevel;
     const rents = prevStock * (1 - own) * (1 - RENTAL_VACANCY) * rentPerHome;
     const opex = NHC_OPEX_SHARE * rents;
     const depreciation = structures * reval * NHC_DEPRECIATION;

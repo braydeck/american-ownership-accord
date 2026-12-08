@@ -12,6 +12,9 @@
 //   - Census/HUD Rental Housing Finance Survey 2024 public-use file (rhfspuf2024.csv, V1.0): the
 //     columns scripts/measures/rhfs-opex.py uses are kept (rhfs2024_opex_columns.csv); the full
 //     file's SHA-256 is recorded.
+//   - Census Survey of Market Absorption, 2017 annual report, Table 2 (ann17t2.xlsx): median asking
+//     rent of unfurnished apartments completed in 2016, United States ($1,480). Later SOMA years are
+//     published only through the Census API.
 // No randomness. Needs the system `unzip`.
 // Run: node scripts/measures/fetch-perimeter-sources.mjs
 import { writeFileSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
@@ -74,6 +77,11 @@ const subset = [RHFS_COLS.join(','), ...rr.map(r => idx.map(i => r[i]).join(',')
 writeFileSync(join(DIR, 'rhfs2024_opex_columns.csv'), subset);
 log.files['rhfs2024_opex_columns.csv'] = { url: RHFS_URL, label: 'Rental Housing Finance Survey 2024 PUF V1.0, columns used by scripts/measures/rhfs-opex.py',
   fullFileBytes: rhfs.length, fullFileSha256: sha(rhfs), bytes: subset.length, sha256: sha(Buffer.from(subset)) };
+const SOMA_URL = 'https://www2.census.gov/programs-surveys/soma/tables/2017/2017-annual-absorptions/ann17t2.xlsx';
+const soma = await get(SOMA_URL);
+writeFileSync(join(DIR, 'soma2017_ann17t2.xlsx'), soma);
+log.files['soma2017_ann17t2.xlsx'] = { url: SOMA_URL, label: 'Census SOMA 2017 report, Table 2: asking rent of unfurnished apartments completed in 2016 (median asking rent, United States)',
+  bytes: soma.length, sha256: sha(soma) };
 writeFileSync(join(DIR, 'sources.json'), JSON.stringify(log, null, 2));
 
 // ── Values quoted in src/lib/macro/public-sector.js ──
@@ -94,4 +102,6 @@ console.log(JSON.stringify({
   stateLocalIncome2025: { interestReceived: slInc['FU216130101.A'], interestPaid: slInc['FU216130095.A'] },
   tenantRent2025: fredLast('DTRSRC1A027NBEA', '2025-01-01'), renterUnits2025Q3: fredLast('ERNTOCCUSQ176N', '2025-07-01'),
   rentalVacancy2025Q3: fredLast('RRVRUSQ156N', '2025-07-01'),
+  tenantRent2016: fredLast('DTRSRC1A027NBEA', '2016-01-01'),
+  renterUnits2016: ['01', '04', '07', '10'].map(m => fredLast('ERNTOCCUSQ176N', `2016-${m}-01`)),
 }, null, 2));
