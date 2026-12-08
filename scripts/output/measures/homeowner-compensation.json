@@ -1,0 +1,225 @@
+{
+ "generated": "scripts/measures/household-report.mjs (sizing overlay)",
+ "note": "Measured overlay only; not fed back into the fiscal engine. Real Year-0 dollars at the engine price level.",
+ "year1HomeLandLoss": {
+  "totalT": 10.67,
+  "byGroup": {
+   "bottom50": {
+    "lossPerHousehold": 19711,
+    "lossPerOwnerHousehold": 51537,
+    "ownerHouseholdsM": 25.88,
+    "householdsM": 67.66,
+    "shareOfLoss": 0.125
+   },
+   "p50p80": {
+    "lossPerHousehold": 93059,
+    "lossPerOwnerHousehold": 102492,
+    "ownerHouseholdsM": 36.86,
+    "householdsM": 40.6,
+    "shareOfLoss": 0.3542
+   },
+   "p80p99": {
+    "lossPerHousehold": 188962,
+    "lossPerOwnerHousehold": 197005,
+    "ownerHouseholdsM": 24.66,
+    "householdsM": 25.71,
+    "shareOfLoss": 0.4555
+   },
+   "top1": {
+    "lossPerHousehold": 514135,
+    "lossPerOwnerHousehold": 530027,
+    "ownerHouseholdsM": 1.31,
+    "householdsM": 1.35,
+    "shareOfLoss": 0.0652
+   }
+  }
+ },
+ "year1RealGdpT": 31.17,
+ "compensation": {
+  "cap25K": {
+   "costT": 2.13,
+   "costPctOfYear1Gdp": 6.83,
+   "shareByGroup": {
+    "bottom50": 0.2644,
+    "p50p80": 0.4312,
+    "p80p99": 0.2891,
+    "top1": 0.0154
+   },
+   "perHouseholdByGroup": {
+    "bottom50": 8317,
+    "p50p80": 22609,
+    "p80p99": 23936,
+    "top1": 24249
+   },
+   "year1NetWorthGap": {
+    "bottom50": {
+     "without": -19553,
+     "with": -10871
+    },
+    "p50p80": {
+     "without": -98484,
+     "with": -76413
+    },
+    "p80p99": {
+     "without": -256840,
+     "with": -233016
+    },
+    "top1": {
+     "without": -2670059,
+     "with": -2645810
+    }
+   },
+   "year1MedianGap": {
+    "without": -54234,
+    "with": -33294
+   },
+   "p50p80FirstYearAtOrAboveThereafter": 17,
+   "p50p80GapByYear": {
+    "1": -76413,
+    "5": -82001,
+    "10": -43999,
+    "15": -12005,
+    "20": 32495
+   }
+  },
+  "cap50K": {
+   "costT": 4.02,
+   "costPctOfYear1Gdp": 12.91,
+   "shareByGroup": {
+    "bottom50": 0.2354,
+    "p50p80": 0.4454,
+    "p80p99": 0.3029,
+    "top1": 0.0163
+   },
+   "perHouseholdByGroup": {
+    "bottom50": 14000,
+    "p50p80": 44157,
+    "p80p99": 47404,
+    "top1": 48494
+   },
+   "year1NetWorthGap": {
+    "bottom50": {
+     "without": -19553,
+     "with": -4879
+    },
+    "p50p80": {
+     "without": -98484,
+     "with": -55310
+    },
+    "p80p99": {
+     "without": -256840,
+     "with": -209657
+    },
+    "top1": {
+     "without": -2670059,
+     "with": -2621565
+    }
+   },
+   "year1MedianGap": {
+    "without": -54234,
+    "with": -14289
+   },
+   "p50p80FirstYearAtOrAboveThereafter": 13,
+   "p50p80GapByYear": {
+    "1": -55310,
+    "5": -59410,
+    "10": -18834,
+    "15": 16014,
+    "20": 63775
+   }
+  },
+  "cap100K": {
+   "costT": 6.72,
+   "costPctOfYear1Gdp": 21.56,
+   "shareByGroup": {
+    "bottom50": 0.1872,
+    "p50p80": 0.4475,
+    "p80p99": 0.3459,
+    "top1": 0.0195
+   },
+   "perHouseholdByGroup": {
+    "bottom50": 18581,
+    "p50p80": 74049,
+    "p80p99": 90364,
+    "top1": 96802
+   },
+   "year1NetWorthGap": {
+    "bottom50": {
+     "without": -19553,
+     "with": 195
+    },
+    "p50p80": {
+     "without": -98484,
+     "with": -25965
+    },
+    "p80p99": {
+     "without": -256840,
+     "with": -167132
+    },
+    "top1": {
+     "without": -2670059,
+     "with": -2573257
+    }
+   },
+   "year1MedianGap": {
+    "without": -54234,
+    "with": -3540
+   },
+   "p50p80FirstYearAtOrAboveThereafter": 8,
+   "p50p80GapByYear": {
+    "1": -25965,
+    "5": -28235,
+    "10": 15967,
+    "15": 54770,
+    "20": 106777
+   }
+  },
+  "uncapped": {
+   "costT": 10.67,
+   "costPctOfYear1Gdp": 34.22,
+   "shareByGroup": {
+    "bottom50": 0.125,
+    "p50p80": 0.3542,
+    "p80p99": 0.4555,
+    "top1": 0.0652
+   },
+   "perHouseholdByGroup": {
+    "bottom50": 19711,
+    "p50p80": 93059,
+    "p80p99": 188962,
+    "top1": 514135
+   },
+   "year1NetWorthGap": {
+    "bottom50": {
+     "without": -19553,
+     "with": 1444
+    },
+    "p50p80": {
+     "without": -98484,
+     "with": -5874
+    },
+    "p80p99": {
+     "without": -256840,
+     "with": -70516
+    },
+    "top1": {
+     "without": -2670059,
+     "with": -2156648
+    }
+   },
+   "year1MedianGap": {
+    "without": -54234,
+    "with": 154
+   },
+   "p50p80FirstYearAtOrAboveThereafter": 6,
+   "p50p80GapByYear": {
+    "1": -5874,
+    "5": -7284,
+    "10": 38770,
+    "15": 80441,
+    "20": 135308
+   }
+  }
+ },
+ "method": "Loss = Accord Year-1 home land component (owner-occupied land-value loss by SCF home value net of the land-tax credit), SCF households benchmarked to DFA plus BILL and ELON. Incidence groups by current-law Year-1 net worth. Compensation min(cap, loss) paid in Year 1, held at the core real Treasury rate (Accord path). Gaps re-rank households on each path."
+}

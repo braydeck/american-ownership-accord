@@ -3,7 +3,8 @@
 // residents. Both paths from the same macro-core run (params.macroCoreOn true), deterministic central
 // case, Years 1, 5, 10, 20, 30, 35. Real dollars at the engine's price level, which has no VAT or FAT
 // pass-through (a producer price level, cost-of-living.js); Year 0 = FY2025.
-// Writes scripts/output/measures/household-report.json.
+// Writes scripts/output/measures/household-report.json and the homeowner-compensation sizing
+// overlay, scripts/output/measures/homeowner-compensation.json (measured only, not fed back).
 //
 // Provenance (fetched 2026-12-07; extraction in scripts/measures/household-sources.py):
 //   Fed Distributional Financial Accounts, 2025:Q3 (net worth by wealth group, household counts).
@@ -711,6 +712,56 @@ const decompNw3035 = (() => {
       equityPrice: { 30: r4(core(30).price.A), 35: r4(core(35).price.A) }, gdpPerPerson: { 30: r4(core(30).g.A), 35: r4(core(35).g.A) } } };
 })();
 
+// ── Sizing overlay: compensating owner-occupiers for the home land-value loss ─────
+// Measured only; nothing here feeds the fiscal engine or changes defaults. Loss per household: the
+// Accord's Year-1 home land component (section 4: owner-occupied land-value loss by home value, net
+// of the land-tax credit; current law 0), SCF households plus BILL and ELON (persona home layer).
+// Groups for incidence: households ranked by current-law Year-1 net worth. Compensation: one-time
+// lump sum in Year 1 equal to the loss, capped per household; held as an asset earning the core's
+// real Treasury rate (Accord path) from Year 2. Net worth gaps re-rank both paths as section 4 does.
+// Writes scripts/output/measures/homeowner-compensation.json.
+const compOverlay = (() => {
+  const GROUPS_W = [['bottom50', 0, 0.5], ['p50p80', 0.5, 0.8], ['p80p99', 0.8, 0.99], ['top1', 0.99, 1]];
+  const hh = [...scf.map(x => ({ w: x.wgt, owner: x.houses > 0, loss: Math.max(0, -nwParts(x, 1, true).homeLand), cl: Object.values(nwParts(x, 1, false)).reduce((a, b) => a + b, 0),
+      acc: y => Object.values(nwParts(x, y, true)).reduce((a, b) => a + b, 0), clAt: y => Object.values(nwParts(x, y, false)).reduce((a, b) => a + b, 0) })),
+    ...synth.map(s => ({ w: s.households, owner: true, loss: Math.max(0, -H.getNW(s.k, 1, ALL, fx).home), cl: H.getNW(s.k, 1, H.BASE_ONLY, fx).total,
+      acc: y => H.getNW(s.k, y, ALL, fx).total, clAt: y => H.getNW(s.k, y, H.BASE_ONLY, fx).total }))];
+  // Current-law Year-1 wealth group of each household (fractional at the edges).
+  const byCl = [...hh].sort((a, b) => a.cl - b.cl), Wt = byCl.reduce((t, h) => t + h.w, 0);
+  let cw = 0;
+  for (const h of byCl) { const lo = cw / Wt; cw += h.w; const hi = cw / Wt; h.frac = Object.fromEntries(GROUPS_W.map(([g, a, b]) => [g, Math.max(0, Math.min(hi, b) - Math.max(lo, a)) * Wt / h.w])); }
+  const sumG = (g, f) => hh.reduce((t, h) => t + h.w * h.frac[g] * f(h), 0);
+  const lossTotal = hh.reduce((t, h) => t + h.w * h.loss, 0);
+  const loss = { totalT: r2(lossTotal / 1e12), byGroup: Object.fromEntries(GROUPS_W.map(([g]) => [g, {
+    lossPerHousehold: r0(sumG(g, h => h.loss) / sumG(g, () => 1)), lossPerOwnerHousehold: r0(sumG(g, h => h.loss) / Math.max(1, sumG(g, h => h.owner ? 1 : 0))),
+    ownerHouseholdsM: r2(sumG(g, h => h.owner ? 1 : 0) / 1e6), householdsM: r2(sumG(g, () => 1) / 1e6), shareOfLoss: r4(sumG(g, h => h.loss) / lossTotal) }])) };
+  const gdp1 = lv(1).realGdp;
+  const growth = [1, 1]; for (let y = 2; y <= 35; y++) growth[y] = growth[y - 1] * (1 + core(y).realRate.A);
+  const statsWith = (y, comp) => {
+    const ac = nwStats(hh.map(h => ({ w: h.w, v: h.acc(y) + comp(h) * growth[y] }))), cl = nwStats(hh.map(h => ({ w: h.w, v: h.clAt(y) })));
+    return { ac, cl };
+  };
+  const clByYear = {};
+  const scenarios = Object.fromEntries([['cap25K', 25e3], ['cap50K', 50e3], ['cap100K', 100e3], ['uncapped', Infinity]].map(([name, cap]) => {
+    const comp = h => Math.min(cap, h.loss);
+    const total = hh.reduce((t, h) => t + h.w * comp(h), 0);
+    const base = statsWith(1, () => 0), with1 = statsWith(1, comp);
+    const gap = (s, g) => r0(s.ac.groupsPerHousehold[g] - s.cl.groupsPerHousehold[g]);
+    let first = null; const p5080 = {};
+    for (let y = 1; y <= 35; y++) { const s = statsWith(y, comp); p5080[y] = s.ac.groupsPerHousehold.p50p80 - s.cl.groupsPerHousehold.p50p80; }
+    for (let y = 1; y <= 35; y++) if (Object.keys(p5080).map(Number).filter(t => t >= y).every(t => p5080[t] >= 0)) { first = y; break; }
+    return [name, { costT: r2(total / 1e12), costPctOfYear1Gdp: r2(total / gdp1 * 100),
+      shareByGroup: Object.fromEntries(GROUPS_W.map(([g]) => [g, r4(sumG(g, comp) / total)])),
+      perHouseholdByGroup: Object.fromEntries(GROUPS_W.map(([g]) => [g, r0(sumG(g, comp) / sumG(g, () => 1))])),
+      year1NetWorthGap: Object.fromEntries([...GROUPS_W.map(([g]) => g)].map(g => [g, { without: gap(base, g), with: gap(with1, g) }])),
+      year1MedianGap: { without: r0(base.ac.median - base.cl.median), with: r0(with1.ac.median - with1.cl.median) },
+      p50p80FirstYearAtOrAboveThereafter: first, p50p80GapByYear: Object.fromEntries([1, 5, 10, 15, 20].map(y => [y, r0(p5080[y])])) }];
+  }));
+  return { generated: 'scripts/measures/household-report.mjs (sizing overlay)', note: 'Measured overlay only; not fed back into the fiscal engine. Real Year-0 dollars at the engine price level.',
+    year1HomeLandLoss: loss, year1RealGdpT: r2(gdp1 / 1e12), compensation: scenarios,
+    method: 'Loss = Accord Year-1 home land component (owner-occupied land-value loss by SCF home value net of the land-tax credit), SCF households benchmarked to DFA plus BILL and ELON. Incidence groups by current-law Year-1 net worth. Compensation min(cap, loss) paid in Year 1, held at the core real Treasury rate (Accord path). Gaps re-rank households on each path.' };
+})();
+
 const report = {
   generated: 'scripts/measures/household-report.mjs', params: 'BASE_PARAMS, macroCoreOn true, deterministic central case', years: YEARS,
   deflator: 'engine price level (no VAT/FAT pass-through; producer prices), Year 0 = FY2025 dollars',
@@ -726,6 +777,7 @@ const report = {
 };
 mkdirSync('scripts/output/measures', { recursive: true });
 writeFileSync('scripts/output/measures/household-report.json', JSON.stringify(report, null, 1));
+writeFileSync('scripts/output/measures/homeowner-compensation.json', JSON.stringify(compOverlay, null, 1));
 console.log('wrote scripts/output/measures/household-report.json');
 console.log(JSON.stringify({ wageTest, dina0, dina1: dinaYears[1].reconciliation, topScale }, null, 1));
 await server.close();
