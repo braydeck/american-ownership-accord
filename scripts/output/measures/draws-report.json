@@ -43,17 +43,18 @@
   },
   "fundConservation": {
     "tolerance": 1e-9,
-    "amcfMaxRelErr": 84.34808178513444,
-    "workerMaxRelErr": 1.642819663794524e-13,
-    "amcfYearsOver": 2,
+    "amcfMaxRelErr": 8.445885924364389e-15,
+    "workerMaxRelErr": 1.805346521933091e-15,
+    "amcfYearsOver": 0,
     "workerYearsOver": 0,
-    "kMax": 4473.452140320891,
-    "kMin": -662.2452824432144,
+    "kMax": 75.6282433554489,
+    "kMin": 0.004791885939654144,
     "kMaxAt": {
-      "draw": 413,
-      "year": 73,
-      "marketReturn": 4472.452140320891
+      "draw": 415,
+      "year": 75,
+      "marketReturn": 74.62824335544892
     },
+    "yearsChecked": 59110,
     "note": "relative error |NAV_t - (NAV_{t-1}(1 + market return) + inflows)| / max(1, NAV_t), every finite year of every included draw; k = navBefore / claimsPrev, the AMCF claims rescaling"
   },
   "deterministicUnchanged": {
@@ -286,2673 +287,1241 @@
     "expectedReturn": "deterministic real USD total return = world real rate + equity premium (4.01%), no expected currency change; a draw adds its ex-US deviation (growth-core.js exUsYear)"
   },
   "runs": {
-    "includedThroughYear35": 1000,
-    "completeThroughYear75": 558,
-    "failures": 442,
-    "failuresByYear35": 0,
-    "includedWithFundNavAbove5xGdpByYear35": 0,
+    "draws": 1000,
+    "failuresBeforeCrossing": 170,
+    "failuresAfterOtherPathCrossed": 170,
     "failureList": [
       {
-        "draw": 3,
-        "firstNonFiniteYear": 58,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 6,
-        "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 8,
-        "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
-      },
-      {
-        "draw": 10,
-        "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 12,
-        "firstNonFiniteYear": 63,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 62
-      },
-      {
         "draw": 13,
-        "firstNonFiniteYear": 73,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 72
+        "firstNonFiniteYear": 73,
+        "otherPathCrossYear": 46,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 15,
+        "path": "accord",
         "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 68
-      },
-      {
-        "draw": 20,
-        "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 73
-      },
-      {
-        "draw": 22,
-        "firstNonFiniteYear": 61,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 25,
-        "firstNonFiniteYear": 61,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 26,
-        "firstNonFiniteYear": 62,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 28,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 31,
-        "firstNonFiniteYear": 70,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 68
+        "firstNonFiniteYear": 70,
+        "otherPathCrossYear": 28,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 32,
-        "firstNonFiniteYear": 74,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 73
+        "firstNonFiniteYear": 74,
+        "otherPathCrossYear": 51,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 34,
+        "path": "accord",
         "firstNonFiniteYear": 62,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 58
-      },
-      {
-        "draw": 36,
-        "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 29,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 37,
+        "path": "accord",
         "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 74
-      },
-      {
-        "draw": 45,
-        "firstNonFiniteYear": 59,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 39,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 48,
+        "path": "accord",
         "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 49,
-        "firstNonFiniteYear": 65,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 51,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 52,
-        "firstNonFiniteYear": 60,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 59
+        "firstNonFiniteYear": 60,
+        "otherPathCrossYear": 31,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 53,
+        "path": "accord",
         "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 55,
-        "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 69
+        "otherPathCrossYear": 40,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 57,
-        "firstNonFiniteYear": 62,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 56
+        "firstNonFiniteYear": 62,
+        "otherPathCrossYear": 31,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 60,
-        "firstNonFiniteYear": 72,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 70
+        "firstNonFiniteYear": 72,
+        "otherPathCrossYear": 38,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 62,
+        "path": "accord",
         "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 63,
-        "firstNonFiniteYear": 49,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 39,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 70,
-        "firstNonFiniteYear": 73,
         "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 75,
         "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 72
+        "otherPathCrossYear": 33,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 76,
+        "path": "accord",
         "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 80,
-        "firstNonFiniteYear": 62,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 82,
-        "firstNonFiniteYear": 57,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 86,
-        "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 72
-      },
-      {
-        "draw": 90,
-        "firstNonFiniteYear": 64,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 62
-      },
-      {
-        "draw": 94,
-        "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 27,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 95,
+        "path": "accord",
         "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 69
-      },
-      {
-        "draw": 96,
-        "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 97,
-        "firstNonFiniteYear": 54,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 102,
-        "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 103,
-        "firstNonFiniteYear": 56,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 104,
-        "firstNonFiniteYear": 50,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 31,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 105,
+        "path": "accord",
         "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 74
-      },
-      {
-        "draw": 106,
-        "firstNonFiniteYear": 59,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 58
+        "otherPathCrossYear": 43,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 110,
+        "path": "accord",
         "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 113,
-        "firstNonFiniteYear": 50,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 44,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 114,
+        "path": "accord",
         "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 116,
-        "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 117,
-        "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 47,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 122,
+        "path": "accord",
         "firstNonFiniteYear": 62,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 60
-      },
-      {
-        "draw": 124,
-        "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 73
-      },
-      {
-        "draw": 129,
-        "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 131,
-        "firstNonFiniteYear": 64,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 63
-      },
-      {
-        "draw": 135,
-        "firstNonFiniteYear": 61,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 136,
-        "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 24,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 139,
-        "firstNonFiniteYear": 70,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 67
+        "firstNonFiniteYear": 70,
+        "otherPathCrossYear": 44,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 141,
-        "firstNonFiniteYear": 74,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 73
+        "firstNonFiniteYear": 74,
+        "otherPathCrossYear": 29,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 142,
+        "path": "accord",
         "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 145,
-        "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 40,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 148,
+        "path": "accord",
         "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 69
-      },
-      {
-        "draw": 151,
-        "firstNonFiniteYear": 65,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 25,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 152,
-        "firstNonFiniteYear": 75,
         "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "firstNonFiniteYear": 75,
+        "otherPathCrossYear": 43,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 157,
-        "firstNonFiniteYear": 66,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 60
+        "firstNonFiniteYear": 66,
+        "otherPathCrossYear": 28,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 160,
+        "path": "accord",
         "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 73
-      },
-      {
-        "draw": 162,
-        "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 48,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 163,
+        "path": "accord",
         "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 72
-      },
-      {
-        "draw": 167,
-        "firstNonFiniteYear": 57,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 47,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 168,
+        "path": "accord",
         "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 171,
-        "firstNonFiniteYear": 59,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 175,
-        "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 176,
-        "firstNonFiniteYear": 63,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 62
+        "otherPathCrossYear": 41,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 179,
+        "path": "accord",
         "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 70
-      },
-      {
-        "draw": 182,
-        "firstNonFiniteYear": 57,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 183,
-        "firstNonFiniteYear": 65,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 185,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 186,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 67
-      },
-      {
-        "draw": 190,
-        "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 67
+        "otherPathCrossYear": 43,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 191,
+        "path": "accord",
         "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 68
-      },
-      {
-        "draw": 193,
-        "firstNonFiniteYear": 63,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 194,
-        "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 197,
-        "firstNonFiniteYear": 66,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 48,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 199,
-        "firstNonFiniteYear": 60,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 58
+        "firstNonFiniteYear": 60,
+        "otherPathCrossYear": 26,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 200,
-        "firstNonFiniteYear": 72,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 71
+        "firstNonFiniteYear": 72,
+        "otherPathCrossYear": 45,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 204,
-        "firstNonFiniteYear": 69,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 67
+        "firstNonFiniteYear": 69,
+        "otherPathCrossYear": 30,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 205,
+        "path": "accord",
         "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 68
-      },
-      {
-        "draw": 206,
-        "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 209,
-        "firstNonFiniteYear": 51,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 49,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 212,
+        "path": "accord",
         "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 70
-      },
-      {
-        "draw": 219,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 223,
-        "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 224,
-        "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 68
-      },
-      {
-        "draw": 226,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 228,
-        "firstNonFiniteYear": 63,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 230,
-        "firstNonFiniteYear": 59,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 57
-      },
-      {
-        "draw": 231,
-        "firstNonFiniteYear": 62,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 61
+        "otherPathCrossYear": 29,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 233,
+        "path": "accord",
         "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 66
-      },
-      {
-        "draw": 234,
-        "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 72
-      },
-      {
-        "draw": 237,
-        "firstNonFiniteYear": 66,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 65
-      },
-      {
-        "draw": 241,
-        "firstNonFiniteYear": 58,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 56
+        "otherPathCrossYear": 42,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 244,
+        "path": "accord",
         "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 63
-      },
-      {
-        "draw": 245,
-        "firstNonFiniteYear": 53,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 248,
-        "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 255,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 67
-      },
-      {
-        "draw": 256,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 258,
-        "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 259,
-        "firstNonFiniteYear": 65,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 64
-      },
-      {
-        "draw": 264,
-        "firstNonFiniteYear": 56,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 54
-      },
-      {
-        "draw": 266,
-        "firstNonFiniteYear": 65,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 267,
-        "firstNonFiniteYear": 64,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 63
+        "otherPathCrossYear": 34,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 268,
+        "path": "accord",
         "firstNonFiniteYear": 66,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 65
-      },
-      {
-        "draw": 272,
-        "firstNonFiniteYear": 58,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 57
+        "otherPathCrossYear": 30,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 274,
+        "path": "accord",
         "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 74
-      },
-      {
-        "draw": 277,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 67
-      },
-      {
-        "draw": 278,
-        "firstNonFiniteYear": 51,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 51,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 279,
+        "path": "accord",
         "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 62
-      },
-      {
-        "draw": 280,
-        "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 32,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 281,
+        "path": "accord",
         "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 74
-      },
-      {
-        "draw": 282,
-        "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 284,
-        "firstNonFiniteYear": 66,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 56,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 285,
-        "firstNonFiniteYear": 75,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 74
+        "firstNonFiniteYear": 75,
+        "otherPathCrossYear": 31,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 293,
-        "firstNonFiniteYear": 73,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 72
+        "firstNonFiniteYear": 73,
+        "otherPathCrossYear": 25,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 294,
+        "path": "accord",
         "firstNonFiniteYear": 63,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 62
-      },
-      {
-        "draw": 297,
-        "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 69
-      },
-      {
-        "draw": 298,
-        "firstNonFiniteYear": 55,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 34,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 301,
-        "firstNonFiniteYear": 59,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 52
-      },
-      {
-        "draw": 302,
         "firstNonFiniteYear": 59,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 29,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 304,
+        "path": "accord",
         "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
-      },
-      {
-        "draw": 305,
-        "firstNonFiniteYear": 67,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 306,
-        "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 307,
-        "firstNonFiniteYear": 57,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 308,
-        "firstNonFiniteYear": 60,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 49,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 309,
+        "path": "accord",
         "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 73
-      },
-      {
-        "draw": 310,
-        "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 72
-      },
-      {
-        "draw": 312,
-        "firstNonFiniteYear": 67,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 65
-      },
-      {
-        "draw": 314,
-        "firstNonFiniteYear": 63,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 42,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 315,
+        "path": "accord",
         "firstNonFiniteYear": 55,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 50
-      },
-      {
-        "draw": 316,
-        "firstNonFiniteYear": 51,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 319,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 24,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 322,
+        "path": "accord",
         "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 70
-      },
-      {
-        "draw": 325,
-        "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 68
-      },
-      {
-        "draw": 330,
-        "firstNonFiniteYear": 64,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 61
+        "otherPathCrossYear": 43,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 332,
+        "path": "accord",
         "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 73
-      },
-      {
-        "draw": 335,
-        "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
-      },
-      {
-        "draw": 337,
-        "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 37,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 341,
-        "firstNonFiniteYear": 72,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 70
+        "firstNonFiniteYear": 72,
+        "otherPathCrossYear": 45,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 342,
-        "firstNonFiniteYear": 75,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 74
+        "firstNonFiniteYear": 75,
+        "otherPathCrossYear": 54,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 345,
+        "path": "accord",
         "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 346,
-        "firstNonFiniteYear": 62,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 61
+        "otherPathCrossYear": 47,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 351,
+        "path": "accord",
         "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 355,
-        "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 35,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 356,
+        "path": "accord",
         "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 72
-      },
-      {
-        "draw": 357,
-        "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 68
-      },
-      {
-        "draw": 364,
-        "firstNonFiniteYear": 64,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 365,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 33,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 366,
-        "firstNonFiniteYear": 71,
         "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "firstNonFiniteYear": 71,
+        "otherPathCrossYear": 26,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 369,
+        "path": "accord",
         "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 370,
-        "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 54,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 371,
-        "firstNonFiniteYear": 62,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 61
+        "firstNonFiniteYear": 62,
+        "otherPathCrossYear": 26,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 373,
+        "path": "accord",
         "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 73
-      },
-      {
-        "draw": 374,
-        "firstNonFiniteYear": 61,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 59
+        "otherPathCrossYear": 41,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 377,
-        "firstNonFiniteYear": 74,
         "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "firstNonFiniteYear": 74,
+        "otherPathCrossYear": 35,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 378,
+        "path": "accord",
         "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
-      },
-      {
-        "draw": 379,
-        "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 70
-      },
-      {
-        "draw": 381,
-        "firstNonFiniteYear": 51,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 383,
-        "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 69
+        "otherPathCrossYear": 45,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 392,
+        "path": "accord",
         "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 395,
-        "firstNonFiniteYear": 56,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 397,
-        "firstNonFiniteYear": 59,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 398,
-        "firstNonFiniteYear": 62,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 61
+        "otherPathCrossYear": 47,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 401,
+        "path": "accord",
         "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 404,
-        "firstNonFiniteYear": 57,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 54
+        "otherPathCrossYear": 52,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 405,
+        "path": "accord",
         "firstNonFiniteYear": 67,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 66
-      },
-      {
-        "draw": 408,
-        "firstNonFiniteYear": 65,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 62
-      },
-      {
-        "draw": 409,
-        "firstNonFiniteYear": 61,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 411,
-        "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 72
-      },
-      {
-        "draw": 414,
-        "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 66
-      },
-      {
-        "draw": 421,
-        "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 42,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 428,
-        "firstNonFiniteYear": 74,
         "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "firstNonFiniteYear": 74,
+        "otherPathCrossYear": 36,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 432,
+        "path": "accord",
         "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 69
-      },
-      {
-        "draw": 433,
-        "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 74
-      },
-      {
-        "draw": 435,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 66
-      },
-      {
-        "draw": 438,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 63
+        "otherPathCrossYear": 46,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 439,
-        "firstNonFiniteYear": 71,
         "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "firstNonFiniteYear": 71,
+        "otherPathCrossYear": 47,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 440,
+        "path": "accord",
         "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 441,
-        "firstNonFiniteYear": 64,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 62
-      },
-      {
-        "draw": 447,
-        "firstNonFiniteYear": 56,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 450,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 67
+        "otherPathCrossYear": 36,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 451,
-        "firstNonFiniteYear": 68,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 66
+        "firstNonFiniteYear": 68,
+        "otherPathCrossYear": 42,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 454,
-        "firstNonFiniteYear": 73,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 72
+        "firstNonFiniteYear": 73,
+        "otherPathCrossYear": 42,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 456,
-        "firstNonFiniteYear": 67,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 66
+        "firstNonFiniteYear": 67,
+        "otherPathCrossYear": 40,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 458,
-        "firstNonFiniteYear": 75,
         "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "firstNonFiniteYear": 75,
+        "otherPathCrossYear": 43,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 461,
-        "firstNonFiniteYear": 67,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 66
-      },
-      {
-        "draw": 462,
         "firstNonFiniteYear": 67,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 33,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 463,
-        "firstNonFiniteYear": 74,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 73
-      },
-      {
-        "draw": 464,
         "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 70
+        "otherPathCrossYear": 56,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 466,
+        "path": "accord",
         "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
-      },
-      {
-        "draw": 467,
-        "firstNonFiniteYear": 54,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 468,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 65
-      },
-      {
-        "draw": 470,
-        "firstNonFiniteYear": 61,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 471,
-        "firstNonFiniteYear": 66,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 65
-      },
-      {
-        "draw": 472,
-        "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 73
+        "otherPathCrossYear": 40,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 473,
-        "firstNonFiniteYear": 73,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 71
+        "firstNonFiniteYear": 73,
+        "otherPathCrossYear": 26,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 474,
-        "firstNonFiniteYear": 73,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 72
+        "firstNonFiniteYear": 73,
+        "otherPathCrossYear": 28,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 475,
+        "path": "accord",
         "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 477,
-        "firstNonFiniteYear": 53,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 478,
-        "firstNonFiniteYear": 55,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 479,
-        "firstNonFiniteYear": 57,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 43,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 481,
-        "firstNonFiniteYear": 71,
         "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "firstNonFiniteYear": 71,
+        "otherPathCrossYear": 45,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 482,
+        "path": "accord",
         "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 74
-      },
-      {
-        "draw": 484,
-        "firstNonFiniteYear": 58,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 55
-      },
-      {
-        "draw": 485,
-        "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 66
+        "otherPathCrossYear": 49,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 486,
-        "firstNonFiniteYear": 71,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 70
+        "firstNonFiniteYear": 71,
+        "otherPathCrossYear": 41,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 487,
+        "path": "accord",
         "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 489,
-        "firstNonFiniteYear": 66,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 494,
-        "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 72
+        "otherPathCrossYear": 39,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 495,
-        "firstNonFiniteYear": 71,
         "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "firstNonFiniteYear": 71,
+        "otherPathCrossYear": 49,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 496,
-        "firstNonFiniteYear": 73,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 72
+        "firstNonFiniteYear": 73,
+        "otherPathCrossYear": 48,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 497,
-        "firstNonFiniteYear": 74,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 73
+        "firstNonFiniteYear": 74,
+        "otherPathCrossYear": 30,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 498,
+        "path": "accord",
         "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 74
-      },
-      {
-        "draw": 499,
-        "firstNonFiniteYear": 54,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 53
-      },
-      {
-        "draw": 506,
-        "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 69
-      },
-      {
-        "draw": 509,
-        "firstNonFiniteYear": 64,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 39,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 510,
-        "firstNonFiniteYear": 74,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 72
+        "firstNonFiniteYear": 74,
+        "otherPathCrossYear": 31,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 512,
+        "path": "accord",
         "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 74
-      },
-      {
-        "draw": 514,
-        "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 31,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 515,
-        "firstNonFiniteYear": 75,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 74
+        "firstNonFiniteYear": 75,
+        "otherPathCrossYear": 55,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 517,
+        "path": "accord",
         "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 67
-      },
-      {
-        "draw": 521,
-        "firstNonFiniteYear": 67,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 523,
-        "firstNonFiniteYear": 63,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 61
-      },
-      {
-        "draw": 524,
-        "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 525,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 67
+        "otherPathCrossYear": 29,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 529,
+        "path": "accord",
         "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 74
-      },
-      {
-        "draw": 531,
-        "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 70
+        "otherPathCrossYear": 52,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 533,
-        "firstNonFiniteYear": 62,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 59
-      },
-      {
-        "draw": 534,
         "firstNonFiniteYear": 62,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 29,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 536,
+        "path": "accord",
         "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 68
-      },
-      {
-        "draw": 539,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 66
-      },
-      {
-        "draw": 541,
-        "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 545,
-        "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 62
+        "otherPathCrossYear": 45,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 551,
-        "firstNonFiniteYear": 72,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 71
+        "firstNonFiniteYear": 72,
+        "otherPathCrossYear": 43,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 553,
-        "firstNonFiniteYear": 71,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 70
+        "firstNonFiniteYear": 71,
+        "otherPathCrossYear": 31,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 554,
+        "path": "accord",
         "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
-      },
-      {
-        "draw": 556,
-        "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 558,
-        "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 69
+        "otherPathCrossYear": 25,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 559,
-        "firstNonFiniteYear": 72,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 69
+        "firstNonFiniteYear": 72,
+        "otherPathCrossYear": 46,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 562,
+        "path": "accord",
         "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 70
-      },
-      {
-        "draw": 564,
-        "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 566,
-        "firstNonFiniteYear": 65,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 38,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 569,
+        "path": "accord",
         "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 56
-      },
-      {
-        "draw": 570,
-        "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 571,
-        "firstNonFiniteYear": 61,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 573,
-        "firstNonFiniteYear": 55,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 574,
-        "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 578,
-        "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 30,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 579,
+        "path": "accord",
         "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 580,
-        "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 70
-      },
-      {
-        "draw": 581,
-        "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
+        "otherPathCrossYear": 32,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 584,
+        "path": "accord",
         "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 72
-      },
-      {
-        "draw": 586,
-        "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 588,
-        "firstNonFiniteYear": 67,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 54,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 589,
+        "path": "accord",
         "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 67
-      },
-      {
-        "draw": 592,
-        "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 68
-      },
-      {
-        "draw": 597,
-        "firstNonFiniteYear": 63,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 599,
-        "firstNonFiniteYear": 59,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 600,
-        "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 70
+        "otherPathCrossYear": 43,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 603,
+        "path": "accord",
         "firstNonFiniteYear": 64,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 608,
-        "firstNonFiniteYear": 59,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 610,
-        "firstNonFiniteYear": 58,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 42,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 612,
-        "firstNonFiniteYear": 74,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 72
+        "firstNonFiniteYear": 74,
+        "otherPathCrossYear": 28,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 613,
+        "path": "accord",
         "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 68
-      },
-      {
-        "draw": 614,
-        "firstNonFiniteYear": 55,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 616,
-        "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 617,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 619,
-        "firstNonFiniteYear": 66,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 65
-      },
-      {
-        "draw": 620,
-        "firstNonFiniteYear": 66,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 48,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 621,
+        "path": "accord",
         "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 73
-      },
-      {
-        "draw": 622,
-        "firstNonFiniteYear": 48,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 623,
-        "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 67
-      },
-      {
-        "draw": 624,
-        "firstNonFiniteYear": 51,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 45,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 625,
-        "firstNonFiniteYear": 71,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 68
+        "firstNonFiniteYear": 71,
+        "otherPathCrossYear": 45,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 627,
+        "path": "accord",
         "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 629,
-        "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 69
+        "otherPathCrossYear": 52,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 633,
+        "path": "accord",
         "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 70
-      },
-      {
-        "draw": 634,
-        "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 636,
-        "firstNonFiniteYear": 57,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 638,
-        "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 68
-      },
-      {
-        "draw": 639,
-        "firstNonFiniteYear": 54,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 30,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 643,
-        "firstNonFiniteYear": 74,
         "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "firstNonFiniteYear": 74,
+        "otherPathCrossYear": 51,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 645,
+        "path": "accord",
         "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 72
-      },
-      {
-        "draw": 646,
-        "firstNonFiniteYear": 56,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 647,
-        "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 69
-      },
-      {
-        "draw": 648,
-        "firstNonFiniteYear": 59,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 57
+        "otherPathCrossYear": 42,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 649,
+        "path": "accord",
         "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 650,
-        "firstNonFiniteYear": 67,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 66
+        "otherPathCrossYear": 42,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 652,
+        "path": "accord",
         "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 72
-      },
-      {
-        "draw": 653,
-        "firstNonFiniteYear": 55,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 654,
-        "firstNonFiniteYear": 57,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 655,
-        "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 46,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 658,
+        "path": "accord",
         "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 73
-      },
-      {
-        "draw": 661,
-        "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 36,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 662,
-        "firstNonFiniteYear": 70,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 69
+        "firstNonFiniteYear": 70,
+        "otherPathCrossYear": 47,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 663,
-        "firstNonFiniteYear": 74,
         "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "firstNonFiniteYear": 74,
+        "otherPathCrossYear": 42,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 665,
+        "path": "accord",
         "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 668,
-        "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 49,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 670,
+        "path": "accord",
         "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 671,
-        "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 41,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 673,
+        "path": "accord",
         "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 67
-      },
-      {
-        "draw": 681,
-        "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 683,
-        "firstNonFiniteYear": 66,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 63
-      },
-      {
-        "draw": 684,
-        "firstNonFiniteYear": 64,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 63
-      },
-      {
-        "draw": 685,
-        "firstNonFiniteYear": 53,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 686,
-        "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 66
+        "otherPathCrossYear": 30,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 688,
+        "path": "accord",
         "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 74
-      },
-      {
-        "draw": 689,
-        "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 70
-      },
-      {
-        "draw": 692,
-        "firstNonFiniteYear": 63,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 61
+        "otherPathCrossYear": 48,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 695,
-        "firstNonFiniteYear": 74,
         "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "firstNonFiniteYear": 74,
+        "otherPathCrossYear": 50,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 696,
-        "firstNonFiniteYear": 74,
         "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "firstNonFiniteYear": 74,
+        "otherPathCrossYear": 29,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 699,
+        "path": "accord",
         "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 70
-      },
-      {
-        "draw": 700,
-        "firstNonFiniteYear": 61,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 59
-      },
-      {
-        "draw": 707,
-        "firstNonFiniteYear": 62,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 708,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 710,
-        "firstNonFiniteYear": 67,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 44,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 713,
+        "path": "accord",
         "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 70
-      },
-      {
-        "draw": 720,
-        "firstNonFiniteYear": 66,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 45,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 721,
-        "firstNonFiniteYear": 74,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 73
+        "firstNonFiniteYear": 74,
+        "otherPathCrossYear": 50,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 722,
+        "path": "accord",
         "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
-      },
-      {
-        "draw": 726,
-        "firstNonFiniteYear": 56,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 51,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 730,
-        "firstNonFiniteYear": 74,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 73
+        "firstNonFiniteYear": 74,
+        "otherPathCrossYear": 49,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 732,
-        "firstNonFiniteYear": 72,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 71
+        "firstNonFiniteYear": 72,
+        "otherPathCrossYear": 26,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 733,
-        "firstNonFiniteYear": 74,
         "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "firstNonFiniteYear": 74,
+        "otherPathCrossYear": 26,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 734,
-        "firstNonFiniteYear": 68,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 66
+        "firstNonFiniteYear": 68,
+        "otherPathCrossYear": 28,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 739,
+        "path": "accord",
         "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
-      },
-      {
-        "draw": 740,
-        "firstNonFiniteYear": 60,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 25,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 742,
+        "path": "accord",
         "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 72
-      },
-      {
-        "draw": 744,
-        "firstNonFiniteYear": 67,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 39,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 747,
-        "firstNonFiniteYear": 70,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 69
+        "firstNonFiniteYear": 70,
+        "otherPathCrossYear": 30,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 748,
+        "path": "accord",
         "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 73
-      },
-      {
-        "draw": 749,
-        "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 752,
-        "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 70
-      },
-      {
-        "draw": 753,
-        "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 26,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 754,
+        "path": "accord",
         "firstNonFiniteYear": 64,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 63
-      },
-      {
-        "draw": 758,
-        "firstNonFiniteYear": 64,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 761,
-        "firstNonFiniteYear": 63,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 61
-      },
-      {
-        "draw": 762,
-        "firstNonFiniteYear": 59,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 57
+        "otherPathCrossYear": 31,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 763,
-        "firstNonFiniteYear": 66,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 64
-      },
-      {
-        "draw": 764,
         "firstNonFiniteYear": 66,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 29,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 767,
+        "path": "accord",
         "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 770,
-        "firstNonFiniteYear": 62,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 774,
-        "firstNonFiniteYear": 64,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 775,
-        "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 64
-      },
-      {
-        "draw": 776,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 67
-      },
-      {
-        "draw": 778,
-        "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
-      },
-      {
-        "draw": 779,
-        "firstNonFiniteYear": 53,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 38,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 780,
-        "firstNonFiniteYear": 74,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 73
+        "firstNonFiniteYear": 74,
+        "otherPathCrossYear": 40,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 783,
+        "path": "accord",
         "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 67
-      },
-      {
-        "draw": 786,
-        "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
-      },
-      {
-        "draw": 792,
-        "firstNonFiniteYear": 52,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 799,
-        "firstNonFiniteYear": 67,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 61
+        "otherPathCrossYear": 45,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 802,
+        "path": "accord",
         "firstNonFiniteYear": 64,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 62
-      },
-      {
-        "draw": 803,
-        "firstNonFiniteYear": 65,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 30,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 804,
+        "path": "accord",
         "firstNonFiniteYear": 62,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 60
-      },
-      {
-        "draw": 806,
-        "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 32,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 811,
+        "path": "accord",
         "firstNonFiniteYear": 63,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 62
-      },
-      {
-        "draw": 814,
-        "firstNonFiniteYear": 51,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 818,
-        "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 68
-      },
-      {
-        "draw": 819,
-        "firstNonFiniteYear": 60,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 59
-      },
-      {
-        "draw": 822,
-        "firstNonFiniteYear": 54,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 25,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 823,
+        "path": "accord",
         "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 66
-      },
-      {
-        "draw": 826,
-        "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 832,
-        "firstNonFiniteYear": 67,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 66
+        "otherPathCrossYear": 40,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 836,
+        "path": "accord",
         "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 65
-      },
-      {
-        "draw": 837,
-        "firstNonFiniteYear": 61,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 60
-      },
-      {
-        "draw": 840,
-        "firstNonFiniteYear": 58,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 841,
-        "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 66
+        "otherPathCrossYear": 31,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 843,
-        "firstNonFiniteYear": 73,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 72
+        "firstNonFiniteYear": 73,
+        "otherPathCrossYear": 43,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 845,
+        "path": "accord",
         "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 72
-      },
-      {
-        "draw": 847,
-        "firstNonFiniteYear": 58,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 38,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 851,
+        "path": "accord",
         "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
-      },
-      {
-        "draw": 853,
-        "firstNonFiniteYear": 62,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 61
-      },
-      {
-        "draw": 855,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 65
-      },
-      {
-        "draw": 857,
-        "firstNonFiniteYear": 53,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 35,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 861,
+        "path": "accord",
         "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 862,
-        "firstNonFiniteYear": 58,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 863,
-        "firstNonFiniteYear": 55,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 867,
-        "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 50,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 871,
+        "path": "accord",
         "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
-      },
-      {
-        "draw": 873,
-        "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 51,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 875,
+        "path": "accord",
         "firstNonFiniteYear": 63,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 60
-      },
-      {
-        "draw": 876,
-        "firstNonFiniteYear": 64,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 37,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 878,
-        "firstNonFiniteYear": 75,
         "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "firstNonFiniteYear": 75,
+        "otherPathCrossYear": 57,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 881,
+        "path": "accord",
         "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 59
-      },
-      {
-        "draw": 882,
-        "firstNonFiniteYear": 62,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 33,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 885,
+        "path": "accord",
         "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
-      },
-      {
-        "draw": 887,
-        "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 889,
-        "firstNonFiniteYear": 59,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 47,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 891,
+        "path": "accord",
         "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
-      },
-      {
-        "draw": 892,
-        "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 73
-      },
-      {
-        "draw": 894,
-        "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 67
-      },
-      {
-        "draw": 896,
-        "firstNonFiniteYear": 60,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 897,
-        "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 34,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 900,
-        "firstNonFiniteYear": 75,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 74
+        "firstNonFiniteYear": 75,
+        "otherPathCrossYear": 25,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 902,
+        "path": "accord",
         "firstNonFiniteYear": 66,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 64
-      },
-      {
-        "draw": 908,
-        "firstNonFiniteYear": 52,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 45,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 911,
-        "firstNonFiniteYear": 74,
         "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "firstNonFiniteYear": 74,
+        "otherPathCrossYear": 49,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 913,
+        "path": "accord",
         "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 915,
-        "firstNonFiniteYear": 60,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 920,
-        "firstNonFiniteYear": 65,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 63
-      },
-      {
-        "draw": 921,
-        "firstNonFiniteYear": 65,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 63
-      },
-      {
-        "draw": 923,
-        "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 51,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 924,
+        "path": "accord",
         "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 68
-      },
-      {
-        "draw": 926,
-        "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 69
+        "otherPathCrossYear": 33,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 927,
+        "path": "accord",
         "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 929,
-        "firstNonFiniteYear": 57,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 932,
-        "firstNonFiniteYear": 63,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 936,
-        "firstNonFiniteYear": 61,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 945,
-        "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 74
-      },
-      {
-        "draw": 946,
-        "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 40,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 947,
+        "path": "accord",
         "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
-      },
-      {
-        "draw": 949,
-        "firstNonFiniteYear": 68,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 952,
-        "firstNonFiniteYear": 63,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 61
-      },
-      {
-        "draw": 953,
-        "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 955,
-        "firstNonFiniteYear": 74,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 956,
-        "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
+        "otherPathCrossYear": 21,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 957,
+        "path": "accord",
         "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 68
-      },
-      {
-        "draw": 959,
-        "firstNonFiniteYear": 51,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 963,
-        "firstNonFiniteYear": 71,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 69
+        "otherPathCrossYear": 34,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 965,
-        "firstNonFiniteYear": 69,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 67
+        "firstNonFiniteYear": 69,
+        "otherPathCrossYear": 40,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 968,
+        "path": "accord",
         "firstNonFiniteYear": 72,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 970,
-        "firstNonFiniteYear": 65,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 971,
-        "firstNonFiniteYear": 67,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 66
+        "otherPathCrossYear": 49,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 972,
-        "firstNonFiniteYear": 72,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 71
+        "firstNonFiniteYear": 72,
+        "otherPathCrossYear": 27,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 973,
+        "path": "accord",
         "firstNonFiniteYear": 73,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 71
-      },
-      {
-        "draw": 976,
-        "firstNonFiniteYear": 59,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 35,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 979,
+        "path": "accord",
         "firstNonFiniteYear": 75,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 74
-      },
-      {
-        "draw": 980,
-        "firstNonFiniteYear": 69,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 68
-      },
-      {
-        "draw": 984,
-        "firstNonFiniteYear": 65,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 986,
-        "firstNonFiniteYear": 64,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 987,
-        "firstNonFiniteYear": 53,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 989,
-        "firstNonFiniteYear": 70,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
-      },
-      {
-        "draw": 992,
-        "firstNonFiniteYear": 61,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 38,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 996,
-        "firstNonFiniteYear": 67,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 65
+        "firstNonFiniteYear": 67,
+        "otherPathCrossYear": 34,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 997,
-        "firstNonFiniteYear": 64,
         "path": "accord",
-        "yearFundNavAbove5xGdp": 63
+        "firstNonFiniteYear": 64,
+        "otherPathCrossYear": 40,
+        "otherPathCrossedFirst": true
       },
       {
         "draw": 998,
+        "path": "accord",
         "firstNonFiniteYear": 60,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": 59
-      },
-      {
-        "draw": 999,
-        "firstNonFiniteYear": 64,
-        "path": "accord",
-        "yearFundNavAbove5xGdp": null
+        "otherPathCrossYear": 26,
+        "otherPathCrossedFirst": true
       }
     ],
-    "note": "a failed draw is one whose run turns non-finite; statistics are over Years 1-35 of draws finite through Year 35, and 75-year counts over draws that complete all 75 years"
+    "nonFiniteAfterCrossing": {
+      "A": 272,
+      "C": 0
+    },
+    "note": "every draw is included; each path is measured up to the year before it crosses the market-access threshold; a failure is a path that turns non-finite before crossing"
+  },
+  "marketAccessThreshold": {
+    "pctGdp": 259.03,
+    "year": 1946,
+    "source": "Bank of England, A millennium of macroeconomic data for the UK, sheet A1. Headline series, UK public sector debt as a % of nominal GDP",
+    "version": "3.1 (the workbook carries a sheet named \"Corrections to V3.1\")",
+    "measure": "measure 1",
+    "tag": "[S] figure (Bank of England millennium dataset, UK public sector debt at par, 1946 peak); [U] its use as the line past which a path is treated as having lost market access; gross public debt at par, a broader concept than debt held by the public",
+    "crossingShares": {
+      "accord": {
+        "byYear20": 0.039,
+        "byYear35": 0.248,
+        "byYear50": 0.315,
+        "byYear75": 0.332
+      },
+      "currentLaw": {
+        "byYear20": 0.007,
+        "byYear35": 0.303,
+        "byYear50": 0.556,
+        "byYear75": 0.895
+      },
+      "eitherPath": {
+        "byYear20": 0.039,
+        "byYear35": 0.346,
+        "byYear50": 0.564,
+        "byYear75": 0.897
+      }
+    }
   },
   "inversion": {
     "noSolution": {
       "resolution": "the bound is applied for that year (nominal rate at 0%; nonfinancial equity at 1% of replacement cost), so current law misses the drawn value that year",
       "rateFloorCurrentLaw": {
         "drawYears": 211,
-        "shareOfDrawYears": 0.006,
+        "shareOfMeasuredDrawYears": 0.0065,
         "draws": 205,
         "historicalYears": [
           [
@@ -2996,7 +1565,7 @@
     "currentLawMomentsDeviationsFromCentral": {
       "sd.realGdpGrowth": {
         "history": 0.023,
-        "model": 0.0228,
+        "model": 0.023,
         "drawsP5": 0.0193,
         "drawsMedian": 0.0227,
         "drawsP95": 0.0259,
@@ -3006,7 +1575,7 @@
       },
       "lag1.realGdpGrowth": {
         "history": 0.1577,
-        "model": 0.1217,
+        "model": 0.1207,
         "drawsP5": -0.04,
         "drawsMedian": 0.1133,
         "drawsP95": 0.2979,
@@ -3026,7 +1595,7 @@
       },
       "lag1.realRateFederal": {
         "history": 0.8234,
-        "model": 0.7093,
+        "model": 0.7033,
         "drawsP5": 0.4335,
         "drawsMedian": 0.7136,
         "drawsP95": 0.8491,
@@ -3037,7 +1606,7 @@
       "sd.realEquityReturn": {
         "history": 0.1692,
         "historyZ1": 0.1672,
-        "model": 0.2666,
+        "model": 0.2728,
         "drawsP5": 0.1506,
         "drawsMedian": 0.1677,
         "drawsP95": 0.1848,
@@ -3048,7 +1617,7 @@
       "lag1.realEquityReturn": {
         "history": -0.0551,
         "historyZ1": -0.0452,
-        "model": 0.3443,
+        "model": 0.3512,
         "drawsP5": -0.2024,
         "drawsMedian": -0.0573,
         "drawsP95": 0.0776,
@@ -3058,7 +1627,7 @@
       },
       "sd.inflation": {
         "history": 0.0221,
-        "model": 0.0218,
+        "model": 0.0221,
         "drawsP5": 0.0127,
         "drawsMedian": 0.0216,
         "drawsP95": 0.0264,
@@ -3068,7 +1637,7 @@
       },
       "lag1.inflation": {
         "history": 0.7758,
-        "model": 0.6741,
+        "model": 0.6744,
         "drawsP5": 0.2956,
         "drawsMedian": 0.6705,
         "drawsP95": 0.8361,
@@ -3078,7 +1647,7 @@
       },
       "corr.realGdpGrowth x realRateFederal": {
         "history": 0.09,
-        "model": 0.0874,
+        "model": 0.0896,
         "drawsP5": -0.0726,
         "drawsMedian": 0.1016,
         "drawsP95": 0.261,
@@ -3089,7 +1658,7 @@
       "corr.realGdpGrowth x realEquityReturn": {
         "history": -0.0018,
         "historyZ1": -0.0112,
-        "model": -0.0715,
+        "model": -0.0728,
         "drawsP5": -0.1522,
         "drawsMedian": 0.0024,
         "drawsP95": 0.1512,
@@ -3099,7 +1668,7 @@
       },
       "corr.realGdpGrowth x inflation": {
         "history": -0.0849,
-        "model": -0.081,
+        "model": -0.0928,
         "drawsP5": -0.3609,
         "drawsMedian": -0.0813,
         "drawsP95": 0.2545,
@@ -3110,7 +1679,7 @@
       "corr.realRateFederal x realEquityReturn": {
         "history": 0.1323,
         "historyZ1": 0.188,
-        "model": 0.0321,
+        "model": 0.0322,
         "drawsP5": -0.0088,
         "drawsMedian": 0.1393,
         "drawsP95": 0.269,
@@ -3120,7 +1689,7 @@
       },
       "corr.realRateFederal x inflation": {
         "history": -0.4445,
-        "model": -0.4402,
+        "model": -0.4429,
         "drawsP5": -0.6928,
         "drawsMedian": -0.4876,
         "drawsP95": -0.257,
@@ -3131,7 +1700,7 @@
       "corr.realEquityReturn x inflation": {
         "history": -0.274,
         "historyZ1": -0.2823,
-        "model": -0.0856,
+        "model": -0.0843,
         "drawsP5": -0.3946,
         "drawsMedian": -0.2765,
         "drawsP95": -0.1388,
@@ -3143,151 +1712,151 @@
     "currentLawMomentsLevels": {
       "sd.realGdpGrowth": {
         "history": 0.023,
-        "model": 0.0229,
-        "drawsP5": 0.0173,
-        "drawsMedian": 0.0228,
-        "drawsP95": 0.0274,
-        "historyPercentileAmongDraws": 0.52,
+        "model": 0.023,
+        "drawsP5": 0.0164,
+        "drawsMedian": 0.0229,
+        "drawsP95": 0.0275,
+        "historyPercentileAmongDraws": 0.516,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "lag1.realGdpGrowth": {
         "history": 0.1577,
-        "model": 0.1258,
-        "drawsP5": -0.1362,
-        "drawsMedian": 0.1024,
-        "drawsP95": 0.4117,
-        "historyPercentileAmongDraws": 0.629,
+        "model": 0.1227,
+        "drawsP5": -0.1553,
+        "drawsMedian": 0.1107,
+        "drawsP95": 0.4321,
+        "historyPercentileAmongDraws": 0.615,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "sd.realRateFederal": {
         "history": 0.0244,
         "model": 0.0243,
-        "drawsP5": 0.0136,
-        "drawsMedian": 0.0217,
-        "drawsP95": 0.0303,
-        "historyPercentileAmongDraws": 0.673,
+        "drawsP5": 0.0123,
+        "drawsMedian": 0.0215,
+        "drawsP95": 0.0305,
+        "historyPercentileAmongDraws": 0.674,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "lag1.realRateFederal": {
         "history": 0.8234,
-        "model": 0.7081,
-        "drawsP5": 0.2523,
-        "drawsMedian": 0.6807,
+        "model": 0.6994,
+        "drawsP5": 0.2422,
+        "drawsMedian": 0.6731,
         "drawsP95": 0.8992,
-        "historyPercentileAmongDraws": 0.807,
+        "historyPercentileAmongDraws": 0.815,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "sd.realEquityReturn": {
         "history": 0.1692,
         "historyZ1": 0.1672,
-        "model": 0.2669,
-        "drawsP5": 0.111,
-        "drawsMedian": 0.1479,
-        "drawsP95": 0.2431,
-        "historyPercentileAmongDraws": 0.725,
+        "model": 0.2731,
+        "drawsP5": 0.109,
+        "drawsMedian": 0.1488,
+        "drawsP95": 0.2447,
+        "historyPercentileAmongDraws": 0.714,
         "historyWithinP5P95": true,
         "modelWithinP5P95": false
       },
       "lag1.realEquityReturn": {
         "history": -0.0551,
         "historyZ1": -0.0452,
-        "model": 0.3453,
-        "drawsP5": -0.2952,
-        "drawsMedian": -0.0807,
-        "drawsP95": 0.1571,
+        "model": 0.3522,
+        "drawsP5": -0.3045,
+        "drawsMedian": -0.0874,
+        "drawsP95": 0.1559,
         "historyPercentileAmongDraws": 0.576,
         "historyWithinP5P95": true,
         "modelWithinP5P95": false
       },
       "sd.inflation": {
         "history": 0.0221,
-        "model": 0.0218,
-        "drawsP5": 0.0085,
-        "drawsMedian": 0.0206,
-        "drawsP95": 0.0277,
-        "historyPercentileAmongDraws": 0.587,
+        "model": 0.0221,
+        "drawsP5": 0.008,
+        "drawsMedian": 0.0205,
+        "drawsP95": 0.0278,
+        "historyPercentileAmongDraws": 0.573,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "lag1.inflation": {
         "history": 0.7758,
-        "model": 0.6741,
+        "model": 0.6744,
         "drawsP5": 0.1592,
         "drawsMedian": 0.6157,
-        "drawsP95": 0.864,
-        "historyPercentileAmongDraws": 0.797,
+        "drawsP95": 0.8625,
+        "historyPercentileAmongDraws": 0.8,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "corr.realGdpGrowth x realRateFederal": {
         "history": 0.09,
-        "model": 0.0758,
-        "drawsP5": -0.1874,
-        "drawsMedian": 0.112,
-        "drawsP95": 0.3592,
-        "historyPercentileAmongDraws": 0.449,
+        "model": 0.0797,
+        "drawsP5": -0.2081,
+        "drawsMedian": 0.1145,
+        "drawsP95": 0.3737,
+        "historyPercentileAmongDraws": 0.445,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "corr.realGdpGrowth x realEquityReturn": {
         "history": -0.0018,
         "historyZ1": -0.0112,
-        "model": -0.0762,
-        "drawsP5": -0.3009,
-        "drawsMedian": -0.1097,
-        "drawsP95": 0.1078,
-        "historyPercentileAmongDraws": 0.798,
+        "model": -0.0777,
+        "drawsP5": -0.3076,
+        "drawsMedian": -0.1107,
+        "drawsP95": 0.1342,
+        "historyPercentileAmongDraws": 0.794,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "corr.realGdpGrowth x inflation": {
         "history": -0.0849,
-        "model": -0.0796,
-        "drawsP5": -0.4531,
-        "drawsMedian": -0.0567,
-        "drawsP95": 0.3684,
-        "historyPercentileAmongDraws": 0.47,
+        "model": -0.0928,
+        "drawsP5": -0.4658,
+        "drawsMedian": -0.0678,
+        "drawsP95": 0.3996,
+        "historyPercentileAmongDraws": 0.49,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "corr.realRateFederal x realEquityReturn": {
         "history": 0.1323,
         "historyZ1": 0.188,
-        "model": 0.0393,
-        "drawsP5": -0.1951,
-        "drawsMedian": 0.0444,
-        "drawsP95": 0.35,
-        "historyPercentileAmongDraws": 0.719,
+        "model": 0.0398,
+        "drawsP5": -0.233,
+        "drawsMedian": 0.052,
+        "drawsP95": 0.3623,
+        "historyPercentileAmongDraws": 0.693,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "corr.realRateFederal x inflation": {
         "history": -0.4445,
-        "model": -0.4369,
-        "drawsP5": -0.8176,
-        "drawsMedian": -0.5473,
-        "drawsP95": -0.0127,
-        "historyPercentileAmongDraws": 0.664,
+        "model": -0.4384,
+        "drawsP5": -0.8465,
+        "drawsMedian": -0.5524,
+        "drawsP95": 0.0252,
+        "historyPercentileAmongDraws": 0.663,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "corr.realEquityReturn x inflation": {
         "history": -0.274,
         "historyZ1": -0.2823,
-        "model": -0.0854,
-        "drawsP5": -0.4329,
-        "drawsMedian": -0.2288,
-        "drawsP95": -0.0152,
-        "historyPercentileAmongDraws": 0.342,
+        "model": -0.084,
+        "drawsP5": -0.4396,
+        "drawsMedian": -0.2318,
+        "drawsP95": -0.0137,
+        "historyPercentileAmongDraws": 0.364,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       }
     },
-    "note": "history = 1950-2025 statistic; model = current law pooled over Years 1-35 of the included draws; deviations table: drawsP5/P95 = spread of the statistic across the draws' own 75-year paths (sampling error of a 75-year history); levels table: spread of the model's 35-year statistics; deviations are from the deterministic central path (the inversion targets), levels include the central path"
+    "note": "history = 1950-2025 statistic; model = current law pooled over its measured years within 1-35; deviations table: drawsP5/P95 = spread of the statistic across the draws' own 75-year paths (sampling error of a 75-year history); levels table: spread of the model's 35-year statistics; deviations are from the deterministic central path (the inversion targets), levels include the central path"
   },
   "mapping": {
     "realGdpGrowth": {
@@ -3295,18 +1864,18 @@
       "historyMean1950_2025": 0.0318,
       "years": "1-35",
       "accord": {
-        "pooledSd": 0.0234,
-        "meanWithinDrawSd": 0.0228,
-        "sdOfDeviationFromDeterministic": 0.0234,
+        "pooledSd": 0.0232,
+        "meanWithinDrawSd": 0.0225,
+        "sdOfDeviationFromDeterministic": 0.0232,
         "deterministicPathSd": 0.0181,
-        "pooledMean": 0.0281
+        "pooledMean": 0.0288
       },
       "currentLaw": {
-        "pooledSd": 0.0229,
-        "meanWithinDrawSd": 0.0226,
-        "sdOfDeviationFromDeterministic": 0.0228,
+        "pooledSd": 0.023,
+        "meanWithinDrawSd": 0.0225,
+        "sdOfDeviationFromDeterministic": 0.023,
         "deterministicPathSd": 0.0018,
-        "pooledMean": 0.0172
+        "pooledMean": 0.0175
       }
     },
     "realEquityReturn": {
@@ -3314,18 +1883,18 @@
       "historyMean1950_2025": 0.0959,
       "definition": "nonfinancial corporate equity, (V_t + payouts_t) / V_{t-1} deflated by the year's inflation, Years 2-35",
       "accord": {
-        "pooledSd": 0.2801,
-        "meanWithinDrawSd": 0.1718,
-        "sdOfDeviationFromDeterministic": 0.2796,
+        "pooledSd": 0.2849,
+        "meanWithinDrawSd": 0.1723,
+        "sdOfDeviationFromDeterministic": 0.2844,
         "deterministicPathSd": 0.0157,
-        "pooledMean": 0.0993
+        "pooledMean": 0.0975
       },
       "currentLaw": {
-        "pooledSd": 0.2695,
-        "meanWithinDrawSd": 0.1732,
-        "sdOfDeviationFromDeterministic": 0.2693,
+        "pooledSd": 0.2761,
+        "meanWithinDrawSd": 0.1737,
+        "sdOfDeviationFromDeterministic": 0.2758,
         "deterministicPathSd": 0.0219,
-        "pooledMean": 0.0878
+        "pooledMean": 0.0879
       },
       "drawsWithEquityAtFloor": {
         "note": "nonfinancial equity at its floor of 1% of replacement cost in some year",
@@ -3333,29 +1902,29 @@
           "accord": 0.005,
           "currentLaw": 0.004
         },
-        "years1_75_completeDraws": {
-          "accord": 0.1308,
-          "currentLaw": 0.0161
+        "years1_75": {
+          "accord": 0.054,
+          "currentLaw": 0.011
         }
       }
     },
     "rateFloor": {
       "floorNominal": 0,
       "ceiling": "none",
-      "shareOfDrawYearsBinding_years1_35": {
-        "accord": 0.0079,
-        "currentLaw": 0.006
+      "shareOfMeasuredDrawYearsBinding_years1_35": {
+        "accord": 0.0084,
+        "currentLaw": 0.0065
       },
       "shareOfDrawsBindingAnyYear": {
         "years1_35": {
-          "accord": 0.218,
+          "accord": 0.214,
           "currentLaw": 0.205,
-          "eitherPath": 0.294
+          "eitherPath": 0.29
         },
-        "years1_75_completeDraws": {
-          "accord": 0.6219,
-          "currentLaw": 0.2849,
-          "eitherPath": 0.6918
+        "years1_75": {
+          "accord": 0.495,
+          "currentLaw": 0.205,
+          "eitherPath": 0.543
         }
       }
     }
@@ -3367,14 +1936,20 @@
         "p10": 90.47,
         "p50": 127.26,
         "p90": 166.9,
-        "meanOfDraws": 128.49,
+        "p95": 171.65,
+        "crossedShare": 0,
+        "meanOfUncrossed": 128.49,
+        "nUncrossed": 1000,
         "deterministic": 125.97
       },
       "year35": {
         "p10": 42.78,
         "p50": 167.02,
-        "p90": 356.96,
-        "meanOfDraws": 203.02,
+        "p90": "crossed",
+        "p95": "crossed",
+        "crossedShare": 0.248,
+        "meanOfUncrossed": 129.33,
+        "nUncrossed": 752,
         "deterministic": 152.88
       }
     },
@@ -3383,22 +1958,328 @@
         "p10": 86.85,
         "p50": 117.24,
         "p90": 152.11,
-        "meanOfDraws": 119.11,
+        "p95": 156.6,
+        "crossedShare": 0,
+        "meanOfUncrossed": 119.11,
+        "nUncrossed": 1000,
         "deterministic": 116.76
       },
       "year35": {
         "p10": 71.72,
         "p50": 195.91,
-        "p90": 338.91,
-        "meanOfDraws": 202.3,
+        "p90": "crossed",
+        "p95": "crossed",
+        "crossedShare": 0.303,
+        "meanOfUncrossed": 148.17,
+        "nUncrossed": 697,
         "deterministic": 184.97
       }
     },
-    "accordBelowCurrentLawYear35Share": 0.729,
-    "diagnosticYear35BelowYear25Share": {
-      "accord": 0.431,
-      "currentLaw": 0.249
+    "tail": {
+      "censored": {
+        "accord": {
+          "p90": "crossed",
+          "p95": "crossed"
+        },
+        "currentLaw": {
+          "p90": "crossed",
+          "p95": "crossed"
+        }
+      },
+      "engineValuesYear35": {
+        "n": 1000,
+        "accord": {
+          "p90": 356.96,
+          "p95": 511.98
+        },
+        "currentLaw": {
+          "p90": 338.91,
+          "p95": 384.84
+        },
+        "accordAboveCurrentLawBy20PointsShare": 0.181
+      },
+      "note": "censored: the threshold rule (crossed paths unmeasured); engineValuesYear35: the engine debt ratio at Year 35, including paths already past the threshold"
+    },
+    "year35AccordAgainstCurrentLaw": {
+      "accordBelow": 0.66,
+      "accordAbove": 0.135,
+      "bothCrossedAccordLater": 0.032,
+      "bothCrossedAccordEarlier": 0.148,
+      "bothCrossedSameYear": 0.025,
+      "note": "a path that has crossed by Year 35 counts as above one that has not; when both have crossed, the earlier crossing counts as higher"
+    },
+    "diagnosticYear35BelowYear25": {
+      "accord": 0.5545,
+      "currentLaw": 0.3486,
+      "nAccord": 752,
+      "nCurrentLaw": 697
     }
   },
-  "runSeconds": 59.901
+  "diagnosis": {
+    "groups": {
+      "accordCrossesByYear75": {
+        "n": 332,
+        "drawn": {
+          "cumSpReal1_10": {
+            "mean": 0.9044,
+            "n": 332
+          },
+          "cumSpReal1_20": {
+            "mean": 3.381,
+            "n": 332
+          },
+          "cumValuationInnovation1_10": {
+            "mean": -0.1604,
+            "n": 332
+          },
+          "cumValuationInnovation1_20": {
+            "mean": -0.147,
+            "n": 332
+          },
+          "meanGrowth1_20": {
+            "mean": 0.0264,
+            "n": 332
+          },
+          "meanRealRate1_20": {
+            "mean": 0.0163,
+            "n": 332
+          },
+          "meanInflation1_20": {
+            "mean": 0.0321,
+            "n": 332
+          },
+          "cumExUsReal1_20": {
+            "mean": 2.6659,
+            "n": 332
+          },
+          "meanGrowth1_10": {
+            "mean": 0.0254,
+            "n": 332
+          },
+          "meanRealRate1_10": {
+            "mean": 0.0169,
+            "n": 332
+          }
+        },
+        "accordGrowthTaxPctGdpMinusDeterministic": {
+          "year5": {
+            "mean": 0.2433,
+            "n": 332
+          },
+          "year10": {
+            "mean": 0.7305,
+            "n": 332
+          },
+          "year20": {
+            "mean": 0.3371,
+            "n": 293
+          }
+        },
+        "accordEquityExcisePctGdpMinusDeterministic": {
+          "year5": {
+            "mean": -0.8301,
+            "n": 332
+          },
+          "year10": {
+            "mean": -0.0458,
+            "n": 332
+          },
+          "year20": {
+            "mean": -0.0125,
+            "n": 293
+          }
+        },
+        "accordMinusCurrentLawDebtPoints": {
+          "year10": {
+            "mean": 13.8587,
+            "n": 332
+          },
+          "year20": {
+            "mean": 17.8897,
+            "n": 293
+          }
+        }
+      },
+      "accordDoesNotCross": {
+        "n": 668,
+        "drawn": {
+          "cumSpReal1_10": {
+            "mean": 1.797,
+            "n": 668
+          },
+          "cumSpReal1_20": {
+            "mean": 5.8771,
+            "n": 668
+          },
+          "cumValuationInnovation1_10": {
+            "mean": 0.0871,
+            "n": 668
+          },
+          "cumValuationInnovation1_20": {
+            "mean": 0.0528,
+            "n": 668
+          },
+          "meanGrowth1_20": {
+            "mean": 0.0343,
+            "n": 668
+          },
+          "meanRealRate1_20": {
+            "mean": 0.0153,
+            "n": 668
+          },
+          "meanInflation1_20": {
+            "mean": 0.0319,
+            "n": 668
+          },
+          "cumExUsReal1_20": {
+            "mean": 5.6974,
+            "n": 668
+          },
+          "meanGrowth1_10": {
+            "mean": 0.0348,
+            "n": 668
+          },
+          "meanRealRate1_10": {
+            "mean": 0.0154,
+            "n": 668
+          }
+        },
+        "accordGrowthTaxPctGdpMinusDeterministic": {
+          "year5": {
+            "mean": 1.4027,
+            "n": 668
+          },
+          "year10": {
+            "mean": 1.6927,
+            "n": 668
+          },
+          "year20": {
+            "mean": 0.4455,
+            "n": 668
+          }
+        },
+        "accordEquityExcisePctGdpMinusDeterministic": {
+          "year5": {
+            "mean": 0.9989,
+            "n": 668
+          },
+          "year10": {
+            "mean": 0.1017,
+            "n": 668
+          },
+          "year20": {
+            "mean": 0.1136,
+            "n": 668
+          }
+        },
+        "accordMinusCurrentLawDebtPoints": {
+          "year10": {
+            "mean": 7.1563,
+            "n": 668
+          },
+          "year20": {
+            "mean": -2.8745,
+            "n": 668
+          }
+        }
+      }
+    },
+    "separation": {
+      "cumSpReal1_10": {
+        "diffInMeans": -0.8926,
+        "standardizedDiff": -0.7982,
+        "auc": 0.269,
+        "separation": 0.4621
+      },
+      "cumSpReal1_20": {
+        "diffInMeans": -2.4961,
+        "standardizedDiff": -0.627,
+        "auc": 0.3169,
+        "separation": 0.3663
+      },
+      "cumValuationInnovation1_10": {
+        "diffInMeans": -0.2475,
+        "standardizedDiff": -0.6894,
+        "auc": 0.316,
+        "separation": 0.368
+      },
+      "cumValuationInnovation1_20": {
+        "diffInMeans": -0.1998,
+        "standardizedDiff": -0.3791,
+        "auc": 0.3961,
+        "separation": 0.2077
+      },
+      "meanGrowth1_20": {
+        "diffInMeans": -0.0079,
+        "standardizedDiff": -1.7668,
+        "auc": 0.0984,
+        "separation": 0.8031
+      },
+      "meanRealRate1_20": {
+        "diffInMeans": 0.001,
+        "standardizedDiff": 0.0758,
+        "auc": 0.5377,
+        "separation": 0.0754
+      },
+      "meanInflation1_20": {
+        "diffInMeans": 0.0002,
+        "standardizedDiff": 0.0174,
+        "auc": 0.4677,
+        "separation": 0.0647
+      },
+      "cumExUsReal1_20": {
+        "diffInMeans": -3.0315,
+        "standardizedDiff": -0.5606,
+        "auc": 0.2675,
+        "separation": 0.465
+      },
+      "meanGrowth1_10": {
+        "diffInMeans": -0.0094,
+        "standardizedDiff": -1.4048,
+        "auc": 0.164,
+        "separation": 0.672
+      },
+      "meanRealRate1_10": {
+        "diffInMeans": 0.0015,
+        "standardizedDiff": 0.0896,
+        "auc": 0.5454,
+        "separation": 0.0908
+      }
+    },
+    "bestSeparatingDrawnVariable": "meanGrowth1_20",
+    "logit": {
+      "n": 1000,
+      "crossed": 332,
+      "note": "coefficients per one SD of each drawn variable (standardized), log-odds of the Accord crossing by Year 75",
+      "coefficients": {
+        "constant": {
+          "b": -1.3706,
+          "se": 0.1177,
+          "z": -11.64
+        },
+        "cumValuationInnovation1_20": {
+          "b": -0.4683,
+          "se": 0.1371,
+          "z": -3.42
+        },
+        "meanGrowth1_20": {
+          "b": -2.5363,
+          "se": 0.1727,
+          "z": -14.69
+        },
+        "meanRealRate1_20": {
+          "b": 0.267,
+          "se": 0.0975,
+          "z": 2.74
+        },
+        "meanInflation1_20": {
+          "b": 0.145,
+          "se": 0.129,
+          "z": 1.12
+        }
+      }
+    },
+    "note": "drawn variables are levels (1950-2025 mean + drawn deviation); cumulative returns compound Years 1-n; cumValuationInnovation sums the drawn Z.1 ln-q innovations; revenue gaps are the draw minus the deterministic run in % of GDP (both paid in shares), Accord measured years only; debt gap in points of GDP where both paths are measured"
+  },
+  "runSeconds": 65.665
 }
