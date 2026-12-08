@@ -51,7 +51,7 @@ const detNullDraw = F.runFiscalSimulation({ ...P, macroShockDraw: null }, HORIZO
 // ── Draw checks ──
 const idxA = S.generateShockIndices(), idxB = S.generateShockIndices(), idxC = S.shockIndices();
 const reproducible = hashIdx(idxA) === hashIdx(idxB) && hashIdx(idxA) === hashIdx(idxC);
-const KEYS = S.SHOCK_SERIES, SHORT = { realGdpGrowth: 'g', realRateFederal: 'r', realEquityReturn: 'e', inflation: 'pi' };
+const KEYS = S.DRAWN_SERIES, SHORT = { realGdpGrowth: 'g', realRateFederal: 'r', realEquityReturn: 'e', inflation: 'pi', valuationInnovation: 'v' };
 const paths = Array.from({ length: S.SHOCK_DRAWS }, (_, d) => S.shockPath(d));
 const pooled = Object.fromEntries(KEYS.map(k => [k, paths.flatMap(p => p[SHORT[k]])]));
 const hist = Object.fromEntries(KEYS.map(k => [k, H.SHOCK_HISTORY[k].map(v => v - S.HISTORY_MEANS[k])]));
@@ -60,7 +60,7 @@ const lag1Draws = k => { const x = [], y = []; for (const p of paths) for (let t
 const seriesCheck = Object.fromEntries(KEYS.map(k => [k, {
   historyMean1950_2025: r4(S.HISTORY_MEANS[k]), historyDemeanedMean: r4(mean(hist[k])), drawMean: r4(mean(pooled[k])),
   historySd: r4(sd(hist[k])), drawSd: r4(sd(pooled[k])), historyLag1: r4(lag1(hist[k])), drawLag1: r4(lag1Draws(k)),
-  blockLength: { b: r2(S.BLOCK_LENGTHS[k].b), bUncapped: r2(S.BLOCK_LENGTHS[k].bUncapped), bandwidthM: S.BLOCK_LENGTHS[k].M, mHat: S.BLOCK_LENGTHS[k].mHat, cap: S.BLOCK_LENGTHS[k].bMax },
+  blockLength: !S.BLOCK_LENGTHS[k] ? { note: 'drawn with the block years of the other four', ownPolitisWhite: r2(S.politisWhiteBlockLength(H.SHOCK_HISTORY[k]).b) } : { b: r2(S.BLOCK_LENGTHS[k].b), bUncapped: r2(S.BLOCK_LENGTHS[k].bUncapped), bandwidthM: S.BLOCK_LENGTHS[k].M, mHat: S.BLOCK_LENGTHS[k].mHat, cap: S.BLOCK_LENGTHS[k].bMax },
 }]));
 const pairs = [];
 for (let i = 0; i < KEYS.length; i++) for (let j = i + 1; j < KEYS.length; j++)
@@ -87,13 +87,14 @@ const momentsOf = ser => {
   return m;
 };
 const histMoments = momentsOf(H.SHOCK_HISTORY);
+const histMomentsZ1 = momentsOf({ ...H.SHOCK_HISTORY, realEquityReturn: H.Z1_EQUITY_CHECK.realReturn });
 
 const acc = { debt: { A: Object.fromEntries(YRS.map(y => [y, []])), C: Object.fromEntries(YRS.map(y => [y, []])) },
   g: { A: [], C: [] }, gDev: { A: [], C: [] }, gWithinSd: { A: [], C: [] }, eq: { A: [], C: [] }, eqDev: { A: [], C: [] }, eqWithinSd: { A: [], C: [] },
   floorYears: { A: 0, C: 0 }, floorDraws: { y35: { A: 0, C: 0, either: 0 }, y75: { A: 0, C: 0, either: 0 } },
   accordBelowCl35: 0, y35BelowY25: { A: 0, C: 0 }, equityFloor: { y35: { A: 0, C: 0 }, y75: { A: 0, C: 0 } },
-  inv: { rateFloorCL: [], equityFloorCL: [] }, perPathDev: [], perPathLevel: [], pooledDev: Object.fromEntries(MOMENT_NAMES.map(k => [k, []])),
-  pooledLevel: Object.fromEntries(MOMENT_NAMES.map(k => [k, []])), maxTargetMiss: { g: 0, r: 0, e: 0 }, failures: [], ok: 0, complete75: 0, fundNavAbove5xGdpByYear35: 0 };
+  inv: { rateFloorCL: [] }, fund: { amcfMaxRelErr: 0, workerMaxRelErr: 0, amcfYearsOver: 0, workerYearsOver: 0, kMax: -Infinity, kMin: Infinity, kMaxAt: null, capTopUpShareOfNavMax: 0 }, perPathDev: [], perPathLevel: [], pooledDev: Object.fromEntries(MOMENT_NAMES.map(k => [k, []])),
+  pooledLevel: Object.fromEntries(MOMENT_NAMES.map(k => [k, []])), maxTargetMiss: { g: 0, r: 0 }, failures: [], ok: 0, complete75: 0, fundNavAbove5xGdpByYear35: 0 };
 const runTwice = () => F.runFiscalSimulation({ ...P, __macroExp: exp, __macroCentral: central, macroShockDraw: 0 }, HORIZON).rows;
 const sameDrawRunTwiceIdentical = JSON.stringify(runTwice()) === JSON.stringify(runTwice());
 const t0 = Date.now();
@@ -109,6 +110,16 @@ for (let d = 0; d < N; d++) {
   if (res.rows.slice(0, W).some(r => r.fundNav / r.nominalGdp > 5)) acc.fundNavAbove5xGdpByYear35++;
   const sh = res.macroState.shock, dp = S.shockPath(d), L = res.rows.map(r => r.macro.levels).slice(0, W);
   const trim = a => a.slice(0, W);
+  // Fund conservation (fiscal-engine.js): every finite year of the draw.
+  const fc = res.macroState.fundCheck, lastYear = bad >= 0 ? bad : HORIZON;
+  for (let t = 1; t <= lastYear; t++) {
+    const f = fc[t], rel = x => Math.abs(x.navEnd - x.predicted) / Math.max(1, Math.abs(x.navEnd));
+    const ea = rel(f.amcf), ew = rel(f.worker), F_ = acc.fund;
+    F_.amcfMaxRelErr = Math.max(F_.amcfMaxRelErr, ea); F_.workerMaxRelErr = Math.max(F_.workerMaxRelErr, ew);
+    if (ea > 1e-9) F_.amcfYearsOver++; if (ew > 1e-9) F_.workerYearsOver++;
+    if (t > 1) { if (f.amcf.k > F_.kMax) { F_.kMax = f.amcf.k; F_.kMaxAt = { draw: d, year: t, marketReturn: f.amcf.marketReturn }; } F_.kMin = Math.min(F_.kMin, f.amcf.k); }
+    if (f.worker.navEnd > 0) F_.capTopUpShareOfNavMax = Math.max(F_.capTopUpShareOfNavMax, f.worker.capTopUp / f.worker.navEnd);
+  }
   for (const y of YRS) { acc.debt.A[y].push(L[y - 1].debtGdpEnd * 100); acc.debt.C[y].push(L[y - 1].clDebtGdpEnd * 100); }
   if (L[34].debtGdpEnd < L[34].clDebtGdpEnd) acc.accordBelowCl35++;
   if (L[34].debtGdpEnd < L[24].debtGdpEnd) acc.y35BelowY25.A++;
@@ -144,8 +155,6 @@ for (let d = 0; d < N; d++) {
     dev.realEquityReturn.push(clEq[t - 1] - central.clEquityReturn[t]);
     if (sh.inv.rateFloorCL[t]) acc.inv.rateFloorCL.push({ draw: d, year: t, historicalYear: dp.years[t - 1] });
     else acc.maxTargetMiss.r = Math.max(acc.maxTargetMiss.r, Math.abs(dev.realRateFederal[t - 1] - dp.r[t - 1]));
-    if (sh.inv.equityFloorCL[t]) acc.inv.equityFloorCL.push({ draw: d, year: t, historicalYear: dp.years[t - 1] });
-    else acc.maxTargetMiss.e = Math.max(acc.maxTargetMiss.e, Math.abs(dev.realEquityReturn[t - 1] - dp.e[t - 1]));
     acc.maxTargetMiss.g = Math.max(acc.maxTargetMiss.g, Math.abs(dev.realGdpGrowth[t - 1] - dp.g[t - 1]));
   }
   const lvl = { realGdpGrowth: clG, realRateFederal: clReal, realEquityReturn: clEq, inflation: infl };
@@ -164,7 +173,7 @@ const momentTable = (perPath, pooledSer) => {
   return Object.fromEntries(Object.keys(histMoments).map(k => {
     const v = perPath.map(m => m[k]).filter(Number.isFinite), hv = histMoments[k];
     const p5 = pctl(v, 0.05), p95 = pctl(v, 0.95);
-    return [k, { history: r4(hv), model: r4(pooledM[k]), drawsP5: r4(p5), drawsMedian: r4(pctl(v, 0.5)), drawsP95: r4(p95),
+    return [k, { history: r4(hv), ...(k.includes('realEquityReturn') ? { historyZ1: r4(histMomentsZ1[k]) } : {}), model: r4(pooledM[k]), drawsP5: r4(p5), drawsMedian: r4(pctl(v, 0.5)), drawsP95: r4(p95),
       historyPercentileAmongDraws: r4(v.filter(x => x < hv).length / v.length), historyWithinP5P95: hv >= p5 && hv <= p95,
       modelWithinP5P95: pooledM[k] >= p5 && pooledM[k] <= p95 }];
   }));
@@ -187,7 +196,9 @@ const report = {
   draws: { count: N, years: HORIZON, seed: S.SHOCK_SEED, prng: 'src/lib/prng.js makeRng (LCG)', method: 'stationary bootstrap (Politis and Romano 1994), joint years for all four series, series demeaned to 1950-2025 means',
     blockLengthMethod: 'Politis and White (2004) automatic selection with the Patton, Politis and White (2009) correction, per series (matches the Python arch package optimal_block_length to 6 decimals); joint mean block length = the largest of the four [U: combining rule]',
     jointMeanBlockLength: r2(S.BLOCK_LENGTH), indicesSha256: hashIdx(idxC), reproducibleFromSeed: reproducible, sameDrawRunTwiceIdentical },
-  mappingMethod: 'inversion: each year current law solves the TFP level, rate shock and q innovation that reproduce the drawn growth, real-rate and real-equity-return deviations from the central path; the Accord takes the same structural shocks; inflation enters directly. Stochastic rate bounds: floor 0% nominal, no ceiling.',
+  mappingMethod: 'growth and rate by inversion: each year current law solves the TFP level and rate shock that reproduce the drawn growth and real-rate deviations from the central path, and the Accord takes the same structural shocks; valuation: the drawn Z.1 AR(1) innovation is added to ln q on both paths; inflation enters directly. Stochastic rate bounds: floor 0% nominal, no ceiling.',
+  qAr1: { estimate1950_2025: H.Q_AR1, check1951_2025: H.Q_AR1_1951, reversionSpeed: r4(1 - H.Q_AR1.rho) },
+  fundConservation: { tolerance: 1e-9, ...acc.fund, note: 'relative error |NAV_t - (NAV_{t-1}(1 + market return) + inflows)| / max(1, NAV_t), every finite year of every included draw; k = navBefore / claimsPrev, the AMCF claims rescaling; capTopUp = worker-trust top-up at the 21% cap for new firms, booked as an inflow' },
   deterministicUnchanged: { shockFreeFinalRunMatchesDefault: same(det, detFromExp), nullDrawMatchesDefault: same(det, detNullDraw),
     note: 'scripts/measures/check-core-on.mjs compares every row field to the stored core-on snapshot; scripts/measures/check-switch-off.mjs covers the core off' },
   drawCheck: { series: seriesCheck, correlations: pairs },
@@ -196,8 +207,8 @@ const report = {
     note: 'a failed draw is one whose run turns non-finite; statistics are over Years 1-35 of draws finite through Year 35, and 75-year counts over draws that complete all 75 years' },
   inversion: {
     noSolution: { resolution: 'the bound is applied for that year (nominal rate at 0%; nonfinancial equity at 1% of replacement cost), so current law misses the drawn value that year',
-      rateFloorCurrentLaw: summarizeInv(acc.inv.rateFloorCL), equityFloorCurrentLaw: summarizeInv(acc.inv.equityFloorCL) },
-    maxAbsMissWhereSolved: { realGdpGrowth: acc.maxTargetMiss.g, realRateFederal: acc.maxTargetMiss.r, realEquityReturn: acc.maxTargetMiss.e },
+      rateFloorCurrentLaw: summarizeInv(acc.inv.rateFloorCL) },
+    maxAbsMissWhereSolved: { realGdpGrowth: acc.maxTargetMiss.g, realRateFederal: acc.maxTargetMiss.r },
     currentLawMomentsDeviationsFromCentral: devTable,
     currentLawMomentsLevels: levelTable,
     note: 'history = 1950-2025 statistic; model = current law pooled over Years 1-35 of the included draws; deviations table: drawsP5/P95 = spread of the statistic across the draws\' own 75-year paths (sampling error of a 75-year history); levels table: spread of the model\'s 35-year statistics; deviations are from the deterministic central path (the inversion targets), levels include the central path',

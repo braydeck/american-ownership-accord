@@ -38,25 +38,22 @@
 // FOREIGN_EQUITY_SHARE of after-tax corporate profits, diluted by the public fund and worker
 // trusts) plus this year's Treasury rate on net foreign liabilities above their Year-0 ratio to GDP
 // [U: marginal liabilities earn the US rate].
-// Shocks (piece 4, params.macroShockDraw; shocks.js). The draws are outcomes for current law
-// (theory-session call, Claude's interpretation, 2026-12-07; replaces the additive mapping). Each
-// year, structural shocks are solved on the current-law path so that its outcomes deviate from the
-// deterministic central path (p.__macroCentral, driver.js) by the drawn deviations:
+// Shocks (piece 4, params.macroShockDraw; shocks.js; theory-session calls, Claude's interpretation,
+// 2026-12-07). The growth and rate draws are outcomes for current law: each year current law solves
+// the structural shocks that make its outcomes deviate from the deterministic central path
+// (p.__macroCentral, driver.js) by the drawn deviations, and the Accord takes the same shocks:
 //   TFP level z: current-law real GDP growth = central growth + drawn growth deviation, with capital
 //     predetermined in the year (closed form: z = target GDP / (TFP K^alpha L^(1-alpha))).
 //   rate shock: current law's real Treasury rate = central real rate before the engine's clamps
 //     + drawn rate deviation (closed form: shock = target - world real rate - current law's debt
 //     term). Stochastic bounds: floor 0% nominal, no ceiling (interest-rate.js).
-//   q innovation: current law's real nonfinancial equity total return, (V_t + payouts_t) / V_{t-1}
-//     deflated by the year's inflation, = central return + drawn equity deviation (closed form for
-//     V_t, then q, then the innovation to the q shock state, which reverts at q's speed).
-//   inflation: the drawn deviation is added to the engine's inflation path (yearInflation).
-// The same structural shocks (z, rate shock, q innovation) then apply to the Accord in that year.
-// Draw-years with no solution are those where the target needs a negative nominal rate (the floor
-// binds) or nonfinancial equity below its floor of 1% of replacement cost; the bound is applied and
-// the year is recorded in M.shock.inv. After the draw ends (Year SHOCK_YEARS) the TFP level holds and
-// the other shocks are zero. Expectations (payouts, rates, ownership shares, the TFP calibration)
-// come from the deterministic passes: the draws are not foreseen.
+// Valuation: the drawn Z.1 valuation innovation (the residual of the AR(1) on ln q that sets q's
+// reversion speed) is added to ln q's shock state on both paths, with no inversion (valuesYear).
+// Inflation: the drawn deviation is added to the engine's inflation path (yearInflation).
+// Draw-years where the rate target needs a negative nominal rate are held at the floor and recorded
+// in M.shock.inv. After the draw ends (Year SHOCK_YEARS) the TFP level holds and the other shocks are
+// zero. Expectations (payouts, rates, ownership shares, the TFP calibration) come from the
+// deterministic passes: the draws are not foreseen.
 import * as I from '@/lib/macro/inputs';
 import { closureRate, userCost, worldRealRate } from '@/lib/macro/interest-rate';
 import { qDriver, repealIncrease, privateShareOfValue } from '@/lib/macro/valuation';
@@ -115,12 +112,12 @@ export function initMacro(p, exp) {
     eqShock: 0,
     out: { K: [K0], D: [0], Dnr: [0], rReal: [r0], s: [0], V: [], EV: [], q: [], nfp: [], ni: [], nfl: [n0], Vn: [], Pl: [], VnFloor: [] } });
   // Shock draw: drawn deviations, the central path, and the structural shocks solved each year
-  // (z TFP level with z[0] = 1, sr rate shock, eta q innovation).
+  // (z TFP level with z[0] = 1, sr rate shock).
   let shock = null;
   if (p.macroShockDraw != null) {
     if (!p.__macroCentral) throw new Error('macroShockDraw needs the central path (p.__macroCentral, driver.js)');
-    shock = { ...shockPath(p.macroShockDraw), index: p.macroShockDraw, central: p.__macroCentral, z: [1], sr: [], eta: [],
-      inv: { rateFloorCL: [], rateFloorAccord: [], equityFloorCL: [] }, clYPrev: Y0 };
+    shock = { ...shockPath(p.macroShockDraw), index: p.macroShockDraw, central: p.__macroCentral, z: [1], sr: [],
+      inv: { rateFloorCL: [], rateFloorAccord: [] }, clYPrev: Y0 };
   }
   // o: other domestic investment net of other saving, share of GDP (set in savingYear).
   return { p, exp, Y0, L0, K0, K1, A0, tfp, yTarget, nfcEq0, finEq0, passEq0, erp, r0, n0, d0: p.startingDebt / Y0,
@@ -138,7 +135,7 @@ export function shockAt(M, yr) {
   const s = M.shock;
   if (!s) return null;
   const i = yr - 1, ok = i >= 0 && i < s.g.length;
-  return { g: ok ? s.g[i] : 0, real: ok ? s.r[i] : 0, equity: ok ? s.e[i] : 0, inflation: ok ? s.pi[i] : 0, inDraw: ok };
+  return { g: ok ? s.g[i] : 0, real: ok ? s.r[i] : 0, valuation: ok ? s.v[i] : 0, inflation: ok ? s.pi[i] : 0, inDraw: ok };
 }
 // Inflation in year yr: the engine's path plus the draw's deviation.
 export const yearInflation = (M, yr) => M.shock ? M.p.inflationRate + shockAt(M, yr).inflation : M.p.inflationRate;
@@ -241,24 +238,9 @@ export function valuesYear(M, key, yr, c, lvtFactor = 1) {
   S.beta = (1 - theta) * S.beta + Math.log(x / S.xPrev); S.xPrev = x;
   if ((p.macroQRepealPath ?? 'decay') === 'decay') S.b *= 1 - theta;
   const rc = M.rc0 * c.Knext / M.K1 * c.priceLevel;
-  if (M.shock) {
-    // Current law solves the year's q innovation from its target equity return; the Accord takes it.
-    const sh = M.shock, d = shockAt(M, yr);
-    if (key === 'C') {
-      let state = (1 - theta) * S.eqShock;
-      if (d.inDraw) {
-        const ce = sh.central.clEquityReturn[yr], o = S.out;
-        let vTarget = (1 + ce + d.equity) * (c.priceLevel / o.Pl[yr - 1]) * o.Vn[yr - 1] - c.payouts;
-        if (vTarget < 0.01 * rc) { sh.inv.equityFloorCL[yr] = true; vTarget = 0.01 * rc; }
-        state = Math.log((vTarget + c.nfcDebt) / rc / M.q0) - S.beta - S.b;
-      }
-      sh.eta[yr] = state - (1 - theta) * S.eqShock;
-      S.eqShock = state;
-    } else {
-      if (sh.eta[yr] == null) throw new Error('current law must solve the q innovation first');
-      S.eqShock = (1 - theta) * S.eqShock + sh.eta[yr];
-    }
-  }
+  // Shock draw: the year's Z.1 valuation innovation enters ln q directly on both paths and decays
+  // at q's reversion speed (the AR(1) it came from).
+  if (M.shock) S.eqShock = (1 - theta) * S.eqShock + shockAt(M, yr).valuation;
   const q = M.shock ? M.q0 * Math.exp(S.beta + S.b + S.eqShock) : M.q0 * Math.exp(S.beta + S.b);
   const qNr = M.shock ? M.q0 * Math.exp(S.beta + S.eqShock) : M.q0 * Math.exp(S.beta);
   const vN = Math.max(0.01 * rc, q * rc - c.nfcDebt), vNr = Math.max(0.01 * rc, qNr * rc - c.nfcDebt);
