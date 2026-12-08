@@ -47,6 +47,26 @@ const EXUS_FILES = {
   'divfundRest.xls': { url: 'https://pages.stern.nyu.edu/~adamodar/pc/datasets/divfundRest.xls',
     label: 'Damodaran, Dividend fundamentals by industry, Australia, NZ and Canada, updated 2026-01-05' },
 };
+// `--market-access` fetches the Bank of England's "A millennium of macroeconomic data for the UK"
+// (version 3.1) for the market-access threshold used by scripts/measures/run-draws.mjs: the highest
+// UK public debt over GDP on record. The 27 MB workbook is not committed (.gitignore);
+// scripts/measures/market-access.py extracts the series it uses. Log: data/market-access-sources.json.
+// Run: node scripts/measures/fetch-sources.mjs --market-access
+const BOE_MILLENNIUM = { name: 'boe-millennium-v3.1.xlsx', url: 'https://www.bankofengland.co.uk/-/media/boe/files/statistics/research-datasets/a-millennium-of-macroeconomic-data-for-the-uk.xlsx',
+  label: 'Bank of England, A millennium of macroeconomic data for the UK, version 3.1, sheet "A1. Headline series", UK public sector debt as a % of nominal GDP, measures 1 and 2' };
+if (process.argv.includes('--market-access')) {
+  mkdirSync('scripts/measures/data', { recursive: true });
+  const fetched = new Date().toISOString().slice(0, 10);
+  const res = await fetch(BOE_MILLENNIUM.url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+  if (!res.ok) throw new Error(`${BOE_MILLENNIUM.name}: HTTP ${res.status}`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  writeFileSync(`scripts/measures/data/${BOE_MILLENNIUM.name}`, buf);
+  const log = { fetched, files: { [BOE_MILLENNIUM.name]: { url: BOE_MILLENNIUM.url, label: BOE_MILLENNIUM.label, bytes: buf.length, sha256: createHash('sha256').update(buf).digest('hex') } } };
+  writeFileSync('scripts/measures/data/market-access-sources.json', JSON.stringify(log, null, 2));
+  console.log(JSON.stringify(log, null, 2));
+  process.exit(0);
+}
+
 if (process.argv.includes('--exus')) {
   mkdirSync('scripts/measures/data', { recursive: true });
   const fetched = new Date().toISOString().slice(0, 10), log = { fetched, files: {} };
