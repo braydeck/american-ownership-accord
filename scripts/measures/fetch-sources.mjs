@@ -4,7 +4,50 @@
 // date printed. Underlying publishers: BEA Fixed Assets and NIPA, Federal Reserve Z.1, BEA
 // international accounts, Penn World Table 10.01. No randomness.
 // Run: node scripts/measures/fetch-sources.mjs
+//
+// `--shocks` fetches only the sources for the shock history (BUILD-BRIEF piece 4,
+// src/lib/macro/shocks.js) and leaves the files above untouched: FRED real GDP and GDP price
+// indexes, OMB Historical Tables 3.1 (net interest) and 7.1 (debt held by the public) from the
+// FY2027 Budget, and Damodaran's historical returns (histretSP.xls). Each download's URL, date,
+// size and SHA-256 go to data/shock-sources.json. scripts/measures/shock-history.py parses them.
+// Run: node scripts/measures/fetch-sources.mjs --shocks
 import { writeFileSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+const SHOCK_FRED = {
+  GDPCA: 'BEA NIPA 1.1.6: real GDP, annual (chained $B)',
+  A191RD3A086NBEA: 'BEA NIPA 1.1.9: GDP implicit price deflator, annual (2017=100)',
+  GDPDEF: 'BEA NIPA 1.1.9: GDP implicit price deflator, quarterly, seasonally adjusted (2017=100)',
+};
+const SHOCK_FILES = {
+  'hist03z1_fy2027.xlsx': { url: 'https://www.whitehouse.gov/wp-content/uploads/2026/04/hist03z1_fy2027.xlsx',
+    label: 'OMB, Budget of the U.S. Government FY2027, Historical Tables, Table 3.1: outlays by superfunction and function (net interest), $M, fiscal years 1940-2031' },
+  'hist07z1_fy2027.xlsx': { url: 'https://www.whitehouse.gov/wp-content/uploads/2026/04/hist07z1_fy2027.xlsx',
+    label: 'OMB, Budget of the U.S. Government FY2027, Historical Tables, Table 7.1: federal debt at the end of year (held by the public), $M, fiscal years 1940-2031' },
+  'histretSP.xls': { url: 'https://pages.stern.nyu.edu/~adamodar/pc/datasets/histretSP.xls',
+    label: 'Aswath Damodaran (NYU Stern), Historical Returns on Stocks, Bonds and Bills: 1928-2025, sheet "Returns by year", S&P 500 (includes dividends)' },
+};
+
+if (process.argv.includes('--shocks')) {
+  mkdirSync('scripts/measures/data', { recursive: true });
+  const fetched = new Date().toISOString().slice(0, 10), log = { fetched, files: {} };
+  for (const [id, label] of Object.entries(SHOCK_FRED)) {
+    const text = await (await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}`)).text();
+    if (!text.startsWith('observation_date')) throw new Error(`${id}: unexpected response`);
+    writeFileSync(`scripts/measures/data/${id}.csv`, `# ${label}\n# fetched ${fetched} from FRED\n${text}`);
+    log.files[`${id}.csv`] = { url: `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}`, label };
+  }
+  for (const [name, { url, label }] of Object.entries(SHOCK_FILES)) {
+    const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+    if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
+    const buf = Buffer.from(await res.arrayBuffer());
+    writeFileSync(`scripts/measures/data/${name}`, buf);
+    log.files[name] = { url, label, bytes: buf.length, sha256: createHash('sha256').update(buf).digest('hex') };
+  }
+  writeFileSync('scripts/measures/data/shock-sources.json', JSON.stringify(log, null, 2));
+  console.log(JSON.stringify(log, null, 2));
+  process.exit(0);
+}
 
 const SERIES = {
   K1NTOTL1ES000: 'BEA FAT 4.1: current-cost net stock, private nonresidential fixed assets ($M, year-end)',

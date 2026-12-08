@@ -9,6 +9,9 @@ import * as I from '@/lib/macro/inputs';
 import { cboEcon, CBO_DEBT_PUBLIC } from '@/lib/cbo-baseline';
 
 export const RATE_FLOOR = 0.005, RATE_CEILING = 0.10; // the engine's clamps (MAX_INTEREST_RATE)
+// Stochastic runs (a shock draw): floor at 0% nominal, no ceiling (theory-session call, Claude's
+// interpretation, 2026-12-07). Deterministic runs keep the engine's clamps.
+export const STOCHASTIC_RATE_FLOOR = 0;
 const DELTA = I.DEPRECIATION_RATE, PSI_N = I.NFC_CAPITAL_SHARE, PSI_GT = I.GROWTH_TAX_CAPITAL_SHARE, PHI_E = I.EQUITY_FINANCED_SHARE;
 
 // User cost of capital: depreciation plus the owners' real return over the share they keep, for
@@ -50,8 +53,17 @@ export function worldRealRate(p, yr) {
 }
 
 // debtGdp, debtGdp0: federal debt held by the public over GDP at the start of the year and at Year 0.
-export function closureRate(p, yr, debtGdp, debtGdp0) {
+// shock (growth-core.js corporateYear; null without a draw): { real: the structural rate shock, added
+// to the world real rate; inflation: the drawn inflation deviation, added to the engine's inflation }.
+export function closureRate(p, yr, debtGdp, debtGdp0, shock = null) {
   const world = worldRealRate(p, yr), debtTerm = debtRateSlope(p) * (debtGdp - debtGdp0);
+  if (shock) {
+    const infl = p.inflationRate + shock.inflation;
+    const unclampedS = world + shock.real + debtTerm + infl;
+    const nominalS = Math.max(STOCHASTIC_RATE_FLOOR, unclampedS);
+    return { nominal: nominalS, real: nominalS - infl,
+      terms: { worldReal: world, worldRealShock: shock.real, debtTerm, inflation: infl, clamp: nominalS - unclampedS } };
+  }
   const unclamped = world + debtTerm + p.inflationRate;
   const nominal = Math.min(RATE_CEILING, Math.max(RATE_FLOOR, unclamped));
   return { nominal, real: nominal - p.inflationRate,

@@ -5,6 +5,7 @@
 // scripts/measures/data/ (summary.json holds the statistics quoted below). Tags:
 //   [S] sourced (publisher, table, series id), [D] derived (arithmetic shown), [U] unsourced.
 // No randomness anywhere in the core.
+import { Q_AR1 } from '@/lib/macro/shock-history';
 
 // ── Production ──
 // Capital's output elasticity: 1 minus the engine's labor output share (LABOR_OUTPUT_SHARE 0.65 in
@@ -87,9 +88,13 @@ export const NFC_TOBIN_Q_2015_2025 = 2.214;
 // q moves with Hayashi's (1982, Econometrica 50(1)) steady-state marginal q excluding the federal tax,
 // x = (1 - state tax) x marginal product of capital / (required return + depreciation), relative to
 // its Year-0 value, and its deviation decays toward the path's Year-0 level at this speed each year.
-// Set equal to the capital adjustment speed, since q's deviation reflects the capital gap that
-// investment closes at that speed [U].
-export const Q_REVERSION_SPEED = CAPITAL_ADJUSTMENT_SPEED;
+// Speed = 1 - rho, rho from an AR(1) with a constant on ln q, Fed Z.1 nonfinancial-corporate Tobin's
+// q at year-end (the q0 construction), OLS 1950-2025: rho = 0.9753 (SE 0.0334), constant 0.0238 (SE
+// 0.0147), residual SD 0.120, n = 76; 1951-2025: rho 0.9762 (SE 0.0342) (scripts/measures/shock-history.py,
+// src/lib/macro/shock-history.js Q_AR1) [D]. The 95% interval for rho includes 1. Theory-session call
+// (Claude's interpretation, 2026-12-07; Brayden may reverse): replaces the [U] 0.15, which was set equal
+// to the capital adjustment speed. The decay of the repeal gain (valuation.js) uses the same speed.
+export const Q_REVERSION_SPEED = 1 - Q_AR1.rho;
 // Corporate tax repeal raises q at enactment: 10%, cases 6.5% and 15% (ruled 4.9) [S, as ruled].
 // The increase reverts toward the pre-enactment level at Q_REVERSION_SPEED (valuation.js).
 // Pass-throughs pay no corporate tax and get no increase.
