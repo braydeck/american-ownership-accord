@@ -19,6 +19,27 @@ scripts/measures/data/; URLs, dates and SHA-256 in data/shock-sources.json):
   - Real equity total return, calendar year: Damodaran, histretSP.xls, sheet "Returns by year",
     column "S&P 500 (includes dividends)", deflated by the GDP deflator: (1 + R) / (1 + inflation) - 1.
     Damodaran's own real return (CPI-deflated, sheet "Nominal vs Real Data") is kept as a check.
+  - Ex-US real equity total return in USD (the AMCF diversified pool, a developed ex-US equity index;
+    downloaded by `fetch-sources.mjs --exus`, log in data/exus-sources.json), deflated by the US GDP
+    deflator:
+      1950-2020: Jorda-Schularick-Taylor Macrohistory Database Release 6 (JSTdatasetR6.xlsx): eq_tr
+        (local-currency equity total return) converted to USD with xrusd (local currency per USD),
+        (1 + eq_tr_t) x xrusd_{t-1} / xrusd_t - 1, weighted by each country's prior-year nominal GDP in
+        USD (gdp x the unit in the GDP headings of JST_documentationR6.pdf / xrusd). The 15 non-US
+        countries with eq_tr: AUS BEL CHE DEU DNK ESP FIN FRA GBR ITA JPN NLD NOR PRT SWE. JST R6 has
+        no eq_tr for Canada or Ireland in 1950-2020, so neither is in the index. Germany is left out of
+        the 1950 weights only: JST's DEU xrusd falls from 6.05 (1949) to 4.20 (1950), which does not
+        match the official 1949 devaluation path (3.33 to 4.20 DM per USD), so it is treated as a
+        data artifact (it would add 32 points of FX gain to Germany's 1950 return).
+      2021-2025: Kenneth French Data Library, Developed ex US 3 Factors (Developed_ex_US_3_Factors_CSV.zip),
+        "Annual Factors: January-December", market return = Mkt-RF + RF (USD, %).
+    The 1991-2020 overlap of the French and JST nominal returns is reported as a check.
+  - Ex-US dividend yield (the deterministic cash yield on the pool): Damodaran, Dividend fundamentals
+    by industry, January 2026 (updated 2026-01-05), divfundEurope.xls, divfundJapan.xls, divfundRest.xls
+    (Australia, NZ and Canada), sheet "Indusry/Industry Averages", total-market row ("Grand Total" in
+    Europe, "Total Market" elsewhere), columns "Total Dividends (US $ millions)" and "Market Cap
+    (US $ millions)": yield = sum of dividends / sum of market caps, which weights each region's
+    "Dividend Yield" by its market cap.
 Writes scripts/measures/data/shock-history.csv and src/lib/macro/shock-history.js (generated; do not
 edit by hand). No randomness. Needs openpyxl and xlrd.
 Run: python3 scripts/measures/shock-history.py
@@ -27,6 +48,9 @@ import csv
 import math
 import json
 import statistics
+
+import io
+import zipfile
 
 import openpyxl
 import xlrd
@@ -145,12 +169,86 @@ for r in rows:
     r["valuationInnovation"] = AR["residuals"][t]
     r["z1RealEquityReturn"] = (eq_q4[t] + div[t] - iss[t]) / eq_q4[t - 1] / (1 + r["inflation"]) - 1
 
+# Ex-US equity (see the docstring). JST GDP units from the documentation's GDP headings.
+JST_GDP_UNIT = {**{k: 1e6 for k in "AUS BEL FIN IRL NLD NOR PRT ESP SWE CHE".split()},
+                **{k: 1e9 for k in "CAN DNK FRA DEU ITA GBR".split()}, "JPN": 1e12}
+jws = openpyxl.load_workbook(D + "JSTdatasetR6.xlsx", read_only=True, data_only=True).active
+jrows = list(jws.iter_rows(values_only=True))
+jc = {h: i for i, h in enumerate(jrows[0])}
+jst = {}
+for r in jrows[1:]:
+    if r[jc["iso"]] != "USA":
+        jst[(r[jc["iso"]], int(r[jc["year"]]))] = {k: r[jc[k]] for k in ("eq_tr", "xrusd", "gdp")}
+jst_isos = sorted({k[0] for k in jst})
+num = lambda v: isinstance(v, (int, float))
+
+
+def jst_usd_return(t):
+    parts = []
+    for c in jst_isos:
+        a, b = jst.get((c, t - 1)), jst.get((c, t))
+        if c == "DEU" and t == 1950:
+            continue  # xrusd data artifact, see the docstring
+        if a and b and all(num(x) for x in (b["eq_tr"], a["xrusd"], b["xrusd"], a["gdp"])):
+            parts.append((c, (1 + b["eq_tr"]) * a["xrusd"] / b["xrusd"] - 1, a["gdp"] * JST_GDP_UNIT[c] / a["xrusd"]))
+    w = sum(p[2] for p in parts)
+    return sum(p[1] * p[2] for p in parts) / w, [p[0] for p in parts]
+
+
+with zipfile.ZipFile(D + "Developed_ex_US_3_Factors_CSV.zip") as z:
+    ftxt = z.read(z.namelist()[0]).decode("latin-1").splitlines()
+fstart = next(i for i, l in enumerate(ftxt) if "Annual Factors" in l)
+fhdr = [h.strip() for h in ftxt[fstart + 1].split(",")]
+assert fhdr[1:] == ["Mkt-RF", "SMB", "HML", "RF"], "French file layout changed"
+french = {}
+for l in ftxt[fstart + 2:]:
+    f = [x.strip() for x in l.split(",")]
+    if len(f) < 5 or not f[0].isdigit():
+        break
+    french[int(f[0])] = (float(f[1]) + float(f[4])) / 100
+french_built = next((l.strip() for l in ftxt[:3] if "created" in l), "")
+
+jst_nom, jst_cty = {}, {}
+for t in range(1950, 2021):
+    jst_nom[t], jst_cty[t] = jst_usd_return(t)
+for r in rows:
+    t = r["year"]
+    nom_x = jst_nom[t] if t <= 2020 else french[t]
+    r["exUsNominalEquityReturnUsd"] = nom_x
+    r["exUsRealEquityReturn"] = (1 + nom_x) / (1 + r["inflation"]) - 1
+overlap = list(range(1991, 2021))
+corr = lambda a, b: statistics.correlation(a, b)
+exus_check = {
+    "overlap": [overlap[0], overlap[-1]],
+    "corrNominal": corr([jst_nom[t] for t in overlap], [french[t] for t in overlap]),
+    "meanJst": statistics.mean(jst_nom[t] for t in overlap), "meanFrench": statistics.mean(french[t] for t in overlap),
+    "sdJst": statistics.stdev(jst_nom[t] for t in overlap), "sdFrench": statistics.stdev(french[t] for t in overlap),
+    "countriesPerYear": [min(len(v) for v in jst_cty.values()), max(len(v) for v in jst_cty.values())],
+    "frenchFile": french_built,
+}
+
+
+def damodaran_total(name):
+    b = xlrd.open_workbook(D + name)
+    sh = next(b.sheet_by_name(n) for n in b.sheet_names() if "Averages" in n)
+    hr = next(i for i in range(sh.nrows) if sh.cell_value(i, 0) == "Industry Name")
+    cols = [str(sh.cell_value(hr, j)) for j in range(sh.ncols)]
+    di, ci = cols.index("Total Dividends (US $ millions)"), cols.index("Market Cap (US $ millions)")
+    tr = next(i for i in range(hr + 1, sh.nrows) if str(sh.cell_value(i, 0)).strip() in ("Grand Total", "Total Market"))
+    upd = sh.cell_value(0, 1)
+    return {"dividends": sh.cell_value(tr, di), "marketCap": sh.cell_value(tr, ci), "row": str(sh.cell_value(tr, 0)).strip(),
+            "updated": xlrd.xldate.xldate_as_datetime(upd, b.datemode).date().isoformat() if isinstance(upd, float) else str(upd)}
+
+
+div_regions = {k: damodaran_total(f"divfund{k}.xls") for k in ("Europe", "Japan", "Rest")}
+EXUS_YIELD = sum(v["dividends"] for v in div_regions.values()) / sum(v["marketCap"] for v in div_regions.values())
+
 with open(D + "shock-history.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
     w.writeheader()
     w.writerows(rows)
 
-KEYS = ["realGdpGrowth", "realRateFederal", "realEquityReturn", "inflation", "valuationInnovation"]
+KEYS = ["realGdpGrowth", "realRateFederal", "realEquityReturn", "inflation", "valuationInnovation", "exUsRealEquityReturn"]
 js = [
     "// GENERATED by scripts/measures/shock-history.py from the files in scripts/measures/data/ (sources,",
     "// URLs and SHA-256 in data/shock-sources.json). Do not edit by hand. US calendar years 1950-2025:",
@@ -162,7 +260,11 @@ js = [
     "//   inflation: BEA GDP implicit price deflator (FRED A191RD3A086NBEA) [S]",
     "//   valuationInnovation: residual of an AR(1) with a constant on ln q, Fed Z.1 nonfinancial-corporate Tobin's q",
     "//     at year-end (market value of equities plus debt securities and loans over replacement cost), OLS 1950-2025 [D]",
+    "//   exUsRealEquityReturn: developed ex-US equity total return in USD, deflated by the US GDP deflator: JST",
+    "//     Macrohistory R6 eq_tr in USD (xrusd), prior-year USD-GDP weights, 15 countries, 1950-2020 (Germany out of",
+    "//     the 1950 weights); French Developed ex US Mkt-RF + RF, 2021-2025 [S/D]",
     "// Z1_EQUITY_CHECK: Z.1 q and the Z.1-implied real total return on nonfinancial equity, validation only [D].",
+    "// EXUS_DIVIDEND_YIELD: Damodaran January 2026 divfund Europe/Japan/Rest, total dividends over market cap [S/D].",
     "export const SHOCK_HISTORY_YEARS = [" + ", ".join(str(r["year"]) for r in rows) + "];",
     "export const SHOCK_HISTORY = {",
 ]
@@ -176,6 +278,8 @@ js.append("export const Z1_EQUITY_CHECK = {")
 js.append("  tobinQ: [" + ", ".join(repr(round(r["tobinQ"], 10)) for r in rows) + "],")
 js.append("  realReturn: [" + ", ".join(repr(round(r["z1RealEquityReturn"], 10)) for r in rows) + "],")
 js.append("};")
+js.append("export const EXUS_DIVIDEND_YIELD = " + repr(round(EXUS_YIELD, 10)) + ";")
+js.append("export const EXUS_CHECK = " + json.dumps({k: (round(v, 10) if isinstance(v, float) else v) for k, v in exus_check.items()}) + ";")
 with open("src/lib/macro/shock-history.js", "w") as f:
     f.write("\n".join(js) + "\n")
 
@@ -187,4 +291,8 @@ summary["tobinQ"] = {"first": q_years[0], "mean1950_2025": statistics.mean(tobin
 z1 = [r["z1RealEquityReturn"] for r in rows]
 summary["z1RealEquityReturn"] = {"mean": statistics.mean(z1), "sd": statistics.stdev(z1)}
 summary["years"] = [rows[0]["year"], rows[-1]["year"]]
+summary["exUs"] = {**exus_check, "dividendYield": EXUS_YIELD, "regions": div_regions,
+    "corrWithSp": corr([r["exUsRealEquityReturn"] for r in rows], [r["realEquityReturn"] for r in rows]),
+    "corrWithValuationInnovation": corr([r["exUsRealEquityReturn"] for r in rows], [r["valuationInnovation"] for r in rows]),
+    "lag1": corr([r["exUsRealEquityReturn"] for r in rows][1:], [r["exUsRealEquityReturn"] for r in rows][:-1])}
 print(json.dumps(summary, indent=2))

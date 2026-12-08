@@ -28,6 +28,60 @@ const SHOCK_FILES = {
     label: 'Aswath Damodaran (NYU Stern), Historical Returns on Stocks, Bonds and Bills: 1928-2025, sheet "Returns by year", S&P 500 (includes dividends)' },
 };
 
+// `--exus` fetches the ex-US equity sources for the AMCF diversified pool (a developed ex-US equity
+// index): the Jorda-Schularick-Taylor Macrohistory Database Release 6 and its documentation (GDP
+// units), Kenneth French's Developed ex US 3 Factors file, and Damodaran's January 2026 regional
+// dividend files (Europe, Japan, Australia/NZ/Canada). Log: data/exus-sources.json.
+// Run: node scripts/measures/fetch-sources.mjs --exus
+const EXUS_FILES = {
+  'JSTdatasetR6.xlsx': { url: 'https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx',
+    label: 'Jorda, Schularick and Taylor, Macrohistory Database, Release 6 (1870-2020): eq_tr, xrusd, gdp' },
+  'JST_documentationR6.pdf': { url: 'https://www.macrohistory.net/app/download/9834516169/JST_documentationR6.pdf',
+    label: 'JST Macrohistory Database R6 documentation: per-country GDP units (section headings "GDP (...)")' },
+  'Developed_ex_US_3_Factors_CSV.zip': { url: 'https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Developed_ex_US_3_Factors_CSV.zip',
+    label: 'Kenneth R. French Data Library, Developed ex US 3 Factors, annual Mkt-RF and RF (USD, %)' },
+  'divfundEurope.xls': { url: 'https://pages.stern.nyu.edu/~adamodar/pc/datasets/divfundEurope.xls',
+    label: 'Damodaran, Dividend fundamentals by industry, Europe, updated 2026-01-05' },
+  'divfundJapan.xls': { url: 'https://pages.stern.nyu.edu/~adamodar/pc/datasets/divfundJapan.xls',
+    label: 'Damodaran, Dividend fundamentals by industry, Japan, updated 2026-01-05' },
+  'divfundRest.xls': { url: 'https://pages.stern.nyu.edu/~adamodar/pc/datasets/divfundRest.xls',
+    label: 'Damodaran, Dividend fundamentals by industry, Australia, NZ and Canada, updated 2026-01-05' },
+};
+// `--market-access` fetches the Bank of England's "A millennium of macroeconomic data for the UK"
+// (version 3.1) for the market-access threshold used by scripts/measures/run-draws.mjs: the highest
+// UK public debt over GDP on record. The 27 MB workbook is not committed (.gitignore);
+// scripts/measures/market-access.py extracts the series it uses. Log: data/market-access-sources.json.
+// Run: node scripts/measures/fetch-sources.mjs --market-access
+const BOE_MILLENNIUM = { name: 'boe-millennium-v3.1.xlsx', url: 'https://www.bankofengland.co.uk/-/media/boe/files/statistics/research-datasets/a-millennium-of-macroeconomic-data-for-the-uk.xlsx',
+  label: 'Bank of England, A millennium of macroeconomic data for the UK, version 3.1, sheet "A1. Headline series", UK public sector debt as a % of nominal GDP, measures 1 and 2' };
+if (process.argv.includes('--market-access')) {
+  mkdirSync('scripts/measures/data', { recursive: true });
+  const fetched = new Date().toISOString().slice(0, 10);
+  const res = await fetch(BOE_MILLENNIUM.url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+  if (!res.ok) throw new Error(`${BOE_MILLENNIUM.name}: HTTP ${res.status}`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  writeFileSync(`scripts/measures/data/${BOE_MILLENNIUM.name}`, buf);
+  const log = { fetched, files: { [BOE_MILLENNIUM.name]: { url: BOE_MILLENNIUM.url, label: BOE_MILLENNIUM.label, bytes: buf.length, sha256: createHash('sha256').update(buf).digest('hex') } } };
+  writeFileSync('scripts/measures/data/market-access-sources.json', JSON.stringify(log, null, 2));
+  console.log(JSON.stringify(log, null, 2));
+  process.exit(0);
+}
+
+if (process.argv.includes('--exus')) {
+  mkdirSync('scripts/measures/data', { recursive: true });
+  const fetched = new Date().toISOString().slice(0, 10), log = { fetched, files: {} };
+  for (const [name, { url, label }] of Object.entries(EXUS_FILES)) {
+    const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+    if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
+    const buf = Buffer.from(await res.arrayBuffer());
+    writeFileSync(`scripts/measures/data/${name}`, buf);
+    log.files[name] = { url, label, bytes: buf.length, sha256: createHash('sha256').update(buf).digest('hex') };
+  }
+  writeFileSync('scripts/measures/data/exus-sources.json', JSON.stringify(log, null, 2));
+  console.log(JSON.stringify(log, null, 2));
+  process.exit(0);
+}
+
 if (process.argv.includes('--shocks')) {
   mkdirSync('scripts/measures/data', { recursive: true });
   const fetched = new Date().toISOString().slice(0, 10), log = { fetched, files: {} };

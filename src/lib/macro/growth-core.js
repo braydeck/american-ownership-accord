@@ -39,23 +39,25 @@
 // trusts) plus this year's Treasury rate on net foreign liabilities above their Year-0 ratio to GDP
 // [U: marginal liabilities earn the US rate].
 // Shocks (piece 4, params.macroShockDraw; shocks.js; theory-session calls, Claude's interpretation,
-// 2026-12-07). The growth and rate draws are outcomes for current law: each year current law solves
-// the structural shocks that make its outcomes deviate from the deterministic central path
-// (p.__macroCentral, driver.js) by the drawn deviations, and the Accord takes the same shocks:
+// 2026-12-07; Brayden may reverse). Given the same draw, the two paths are independent:
 //   TFP level z: current-law real GDP growth = central growth + drawn growth deviation, with capital
-//     predetermined in the year (closed form: z = target GDP / (TFP K^alpha L^(1-alpha))).
-//   rate shock: current law's real Treasury rate = central real rate before the engine's clamps
-//     + drawn rate deviation (closed form: shock = target - world real rate - current law's debt
-//     term). Stochastic bounds: floor 0% nominal, no ceiling (interest-rate.js).
-// Valuation: the drawn Z.1 valuation innovation (the residual of the AR(1) on ln q that sets q's
-// reversion speed) is added to ln q's shock state on both paths, with no inversion (valuesYear).
+//     predetermined in the year (closed form: z = target GDP / (TFP K^alpha L^(1-alpha))); the Accord
+//     takes the same z.
+//   rate: each path's real Treasury rate = world real rate + the drawn real-rate deviation (the same
+//     on both paths) + 2 bp x (the path's own debt/GDP - Year-0 debt/GDP). Stochastic bounds: floor 0%
+//     nominal, no ceiling (interest-rate.js).
+// Valuation: q = q from the driver on the path's central inputs, its rate input moved only by the
+// path's own debt-driven rate deviation from its central path, times exp(x), x_t = rho x_{t-1} + e_t,
+// e_t the drawn Z.1 valuation innovation (the residual of the AR(1) on ln q that sets rho), the same x
+// on both paths (valuesYear).
 // Inflation: the drawn deviation is added to the engine's inflation path (yearInflation).
-// Draw-years where the rate target needs a negative nominal rate are held at the floor and recorded
-// in M.shock.inv. After the draw ends (Year SHOCK_YEARS) the TFP level holds and the other shocks are
+// Draw-years where a path's rate falls below the floor are held there and recorded in M.shock.inv.
+// After the draw ends (Year SHOCK_YEARS) the TFP level holds and the other shocks are
 // zero. Expectations (payouts, rates, ownership shares, the TFP calibration) come from the
 // deterministic passes: the draws are not foreseen.
 import * as I from '@/lib/macro/inputs';
 import { closureRate, userCost, worldRealRate } from '@/lib/macro/interest-rate';
+import { EXUS_DIVIDEND_YIELD } from '@/lib/macro/shock-history';
 import { qDriver, repealIncrease, privateShareOfValue } from '@/lib/macro/valuation';
 import { cboEcon } from '@/lib/cbo-baseline';
 import { shockPath } from '@/lib/macro/shocks';
@@ -110,13 +112,12 @@ export function initMacro(p, exp) {
   const path = b => ({ K: K1, Lprev: L0, debtPrev: debt0, rRealPrev: r0, sPrev: 0, nfl: n0 * Y0, yPrevNom: Y0,
     beta: 0, xPrev: x0, b, excessDebt: 0,
     eqShock: 0,
-    out: { K: [K0], D: [0], Dnr: [0], rReal: [r0], s: [0], V: [], EV: [], q: [], nfp: [], ni: [], nfl: [n0], Vn: [], Pl: [], VnFloor: [] } });
-  // Shock draw: drawn deviations, the central path, and the structural shocks solved each year
-  // (z TFP level with z[0] = 1, sr rate shock).
+    out: { K: [K0], D: [0], Dnr: [0], rReal: [r0], s: [0], V: [], EV: [], q: [], nfp: [], ni: [], nfl: [n0], Vn: [], Pl: [], VnFloor: [], mpk: [], rE: [] } });
+  // Shock draw: drawn deviations, the central path, and the TFP level solved each year (z, z[0] = 1).
   let shock = null;
   if (p.macroShockDraw != null) {
     if (!p.__macroCentral) throw new Error('macroShockDraw needs the central path (p.__macroCentral, driver.js)');
-    shock = { ...shockPath(p.macroShockDraw), index: p.macroShockDraw, central: p.__macroCentral, z: [1], sr: [],
+    shock = { ...shockPath(p.macroShockDraw), index: p.macroShockDraw, central: p.__macroCentral, z: [1],
       inv: { rateFloorCL: [], rateFloorAccord: [] }, clYPrev: Y0 };
   }
   // o: other domestic investment net of other saving, share of GDP (set in savingYear).
@@ -135,10 +136,20 @@ export function shockAt(M, yr) {
   const s = M.shock;
   if (!s) return null;
   const i = yr - 1, ok = i >= 0 && i < s.g.length;
-  return { g: ok ? s.g[i] : 0, real: ok ? s.r[i] : 0, valuation: ok ? s.v[i] : 0, inflation: ok ? s.pi[i] : 0, inDraw: ok };
+  return { g: ok ? s.g[i] : 0, real: ok ? s.r[i] : 0, valuation: ok ? s.v[i] : 0, inflation: ok ? s.pi[i] : 0, exUs: ok ? s.x[i] : 0, inDraw: ok };
 }
 // Inflation in year yr: the engine's path plus the draw's deviation.
 export const yearInflation = (M, yr) => M.shock ? M.p.inflationRate + shockAt(M, yr).inflation : M.p.inflationRate;
+// AMCF diversified pool, a developed ex-US equity index (theory-session call pending Brayden's ruling
+// on the Canonical's passive mandate). Expected real USD total return: the world real rate plus the
+// equity premium, with no expected currency change; a draw adds its ex-US return deviation (JST /
+// French history, shock-history.js). Cash yield: Damodaran's January 2026 developed ex-US dividend
+// yield (EXUS_DIVIDEND_YIELD); the rest of the total return is price change.
+export function exUsYear(M, yr) {
+  const real = worldRealRate(M.p, yr) + M.erp + (M.shock ? shockAt(M, yr).exUs : 0);
+  const nominal = (1 + real) * (1 + yearInflation(M, yr)) - 1;
+  return { nominal, yield: EXUS_DIVIDEND_YIELD, priceReturn: nominal - EXUS_DIVIDEND_YIELD };
+}
 
 // Current-law potential output in year yr (real, Year-0 dollars).
 // With a draw, this is where the year's TFP level is solved (called before outputAccord).
@@ -171,16 +182,12 @@ export function corporateYear(M, key, yr, q) {
   const debtGdp = q.federalDebt / S.yPrevNom;
   let rate;
   if (M.shock) {
-    // Current law solves the year's rate shock; the Accord takes the same one.
-    const s = M.shock, d = shockAt(M, yr), infl = yearInflation(M, yr);
-    if (key === 'C') {
-      const target = d.inDraw ? s.central.clRealRateRef[yr] + d.real : null;
-      const base = closureRate(p, yr, debtGdp, M.d0, { real: 0, inflation: d.inflation });
-      s.sr[yr] = target == null ? 0 : target - base.terms.worldReal - base.terms.debtTerm;
-      if (target != null && target + infl < 0) s.inv.rateFloorCL[yr] = true;
-    } else if (s.sr[yr] == null) throw new Error('current law must solve the rate shock first');
-    rate = closureRate(p, yr, debtGdp, M.d0, { real: s.sr[yr], inflation: d.inflation });
-    if (key === 'A' && rate.terms.clamp > 0) s.inv.rateFloorAccord[yr] = true;
+    // Each path: world real rate + the drawn real-rate deviation (the same on both paths) + the path's
+    // own debt effect, so the two paths are independent given the draw. Theory-session call; Brayden
+    // may reverse.
+    const s = M.shock, d = shockAt(M, yr);
+    rate = closureRate(p, yr, debtGdp, M.d0, { real: d.real, inflation: d.inflation });
+    if (rate.terms.clamp > 0) s.inv[key === 'C' ? 'rateFloorCL' : 'rateFloorAccord'][yr] = true;
   } else rate = closureRate(p, yr, debtGdp, M.d0);
   S.rateNow = { ...rate, debtGdp };
   const rE = rate.real + M.erp;
@@ -234,7 +241,15 @@ export function savingYear(M, key, yr, { nominalGdp, nationalIncome, publicSavin
 // (valuation.js). c: this year's corporateYear result.
 export function valuesYear(M, key, yr, c, lvtFactor = 1) {
   const S = M[key], p = M.p, theta = p.macroQReversion ?? I.Q_REVERSION_SPEED;
-  const x = qDriver(c.mpk, c.rE);
+  // Shock draw: the drawn valuation innovation already contains q's response to rates and growth, so
+  // the driver is evaluated on the path's central inputs plus only its own debt-driven rate deviation
+  // from its central path (the debt effect on its debt minus its central debt). Nothing references the
+  // other path. Theory-session call; Brayden may reverse.
+  let x;
+  if (M.shock) {
+    const cen = M.shock.central, own = key === 'A' ? cen.accordQ : cen.clQ;
+    x = qDriver(own.mpk[yr], own.rE[yr] + (S.rateNow.terms.debtTerm - own.debtTerm[yr]));
+  } else x = qDriver(c.mpk, c.rE);
   S.beta = (1 - theta) * S.beta + Math.log(x / S.xPrev); S.xPrev = x;
   if ((p.macroQRepealPath ?? 'decay') === 'decay') S.b *= 1 - theta;
   const rc = M.rc0 * c.Knext / M.K1 * c.priceLevel;
@@ -248,7 +263,7 @@ export function valuesYear(M, key, yr, c, lvtFactor = 1) {
   const equity = nfc + fin + pass;
   const ev = equity + c.nfcDebt;
   S.out.V[yr] = equity; S.out.EV[yr] = ev; S.out.q[yr] = q; S.out.Vn[yr] = nfc; S.out.Pl[yr] = c.priceLevel;
-  S.out.VnFloor[yr] = q * rc - c.nfcDebt < 0.01 * rc;
+  S.out.VnFloor[yr] = q * rc - c.nfcDebt < 0.01 * rc; S.out.mpk[yr] = c.mpk; S.out.rE[yr] = c.rE;
   return { nfc, fin, pass, equity, ev, q, x, replacementCost: rc, yield: c.payouts / vN, lam: equity / ev };
 }
 
