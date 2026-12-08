@@ -26,6 +26,7 @@ import { HOUSING_DEFAULTS, stepHousing, initialHousingState, CL_COMPLETIONS_0 } 
 import { cboFiscalShares, CBO_REV_MIX_2026 } from '@/lib/cbo-baseline';
 import { initMacro, outputCL, outputAccord, corporateYear, valuesYear, valuesYear0, rateYear, savingYear, nationalIncomeYear, recordShare } from '@/lib/macro/growth-core';
 import { runWithMacroCore } from '@/lib/macro/driver';
+import { householdCoreSeries } from '@/lib/macro/household-core';
 import { FEDERAL_CORP_TAX_RATE, GROWTH_TAX_CAPITAL_SHARE } from '@/lib/macro/inputs';
 import { HEALTH_DEFAULTS, healthExemptFor, healthFiscalYear, medicareGdp, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler } from '@/lib/health';
 
@@ -942,8 +943,10 @@ function runFiscalSimulation(p, horizon = 35) {
     const workerProfitShare = workerDividends * p.workerProfitShare;
     const workerUnitAccrual = workerDividends - workerProfitShare;
     prevWageSupplement = workerDividends / (COMP_GDP * nominalGdp);
-    wefPrice *= (1 + nomGrowth - e);
-    wefUnits = wefUnits * (1 + nomGrowth - e) + workerUnitAccrual;
+    // Macro core: units are priced like the company pools they claim on (value from Tobin's q).
+    const unitGrowth = M ? poolGrowth : nomGrowth;
+    wefPrice *= (1 + unitGrowth - e);
+    wefUnits = wefUnits * (1 + unitGrowth - e) + workerUnitAccrual;
     // Units offered for sale (citizen withdrawals, then Treasury sales) go first to reinvested
     // citizen dividends when citizensBuyFirst is on, then to private buyers up to the cap.
     // Withdrawals the cap leaves unsold are bought by the Treasury tranche; Treasury sales stop.
@@ -1263,7 +1266,11 @@ function runFiscalSimulation(p, horizon = 35) {
           levels: { yPot: macroYa, clYPot: macroYcl, realGdp, clRealGdp, capital: macroCorp.K, clCapital: macroCl.K,
             netInv: macroCorp.netInv, clNetInv: macroCl.netInv, nominalGdp, clNomGdp,
             laborPeople: macroLaborPeople, hours: macroHours, channels: macroChannels, pop, nativePop,
-            realNationalIncome: macroNi.nationalIncome / priceLevel, clRealNationalIncome: macroNiCl.nationalIncome / clPriceLevel },
+            realNationalIncome: macroNi.nationalIncome / priceLevel, clRealNationalIncome: macroNiCl.nationalIncome / clPriceLevel,
+            // Household layer (macro/household-core.js): payouts and equity values, nominal; the
+            // Accord's equity before the corporate land-value loss (the household layer charges it).
+            payouts: macroCorp.payouts, clPayouts: macroCl.payouts, equity: macroVal.equity, clEquity: macroValCl.equity,
+            equityExLand: (macroVal.nfc + macroVal.fin) / (lvtFactor || 1) + macroVal.pass, passEquity: macroVal.pass, clPassEquity: macroValCl.pass },
         },
       };
     }
@@ -1419,11 +1426,15 @@ const RES_LAND_SHARE_OF_VALUE = 0.409;
 // ownership paths for dilution, the revaluation factor, and the revenue lines that are
 // assigned to households by holdings or statute.
 export function householdFiscalSeries(params = BASE_PARAMS, horizon = 35) {
-  const { rows } = runFiscalSimulation(params, horizon);
+  const res = runFiscalSimulation(params, horizon), { rows } = res;
+  // Macro core on: per-year household indices from the core (wages, hours, payouts, equity prices,
+  // unit returns); absent with the core off.
+  const core = res.macroState ? householdCoreSeries(params, res) : null;
+  const withCore = (o, i) => core ? { ...o, core: core[i] } : o;
   const reval = params.revaluationOn ? 1 + params.revaluationPct : 1;
-  return [{ year: 0, grant: 0, fundOwn: 0, workerOwn: 0, reval: 1, nonResLvt: 0, ownerLvtNet: 0, ownerLandLoss: 0, nonResLandLoss: 0, ownerBuildingRelief: 0, rentalBuildingRelief: 0, businessBuildingRelief: 0, deferredShare: 0, lienPerDeferred: 0, stableTax: 0, payrollFix: 0, realization: 0, gdpPerCapIdx: 1, popScale: 1,
-    wefAccrual: 0, profitShare: 0, wefPrice: 1, wefYield: 0, ceocOn: params.ceocOn, pseuMultiple: 0, rentGap: 0 },
-    ...rows.map(r => ({
+  return [withCore({ year: 0, grant: 0, fundOwn: 0, workerOwn: 0, reval: 1, nonResLvt: 0, ownerLvtNet: 0, ownerLandLoss: 0, nonResLandLoss: 0, ownerBuildingRelief: 0, rentalBuildingRelief: 0, businessBuildingRelief: 0, deferredShare: 0, lienPerDeferred: 0, stableTax: 0, payrollFix: 0, realization: 0, gdpPerCapIdx: 1, popScale: 1,
+    wefAccrual: 0, profitShare: 0, wefPrice: 1, wefYield: 0, ceocOn: params.ceocOn, pseuMultiple: 0, rentGap: 0 }, 0),
+    ...rows.map((r, i) => withCore({
       year: r.year,
       grant: r.grantsPerCapita / r.priceLevel,
       fundOwn: r.amcfOwnershipPct / 100,
@@ -1458,5 +1469,5 @@ export function householdFiscalSeries(params = BASE_PARAMS, horizon = 35) {
       rentGap: r.rentVsCurrentLawPct / 100,
       prebateReal: r.prebateRealPerCapita,
       retirement: (r.retirementRev ?? 0) * 1e12 / r.priceLevel,
-    }))];
+    }, i + 1))];
 }

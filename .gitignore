@@ -4,3 +4,8 @@ footer stuff
 docs/
 scripts/output/*.csv
 scripts/output/*.log
+# Raw downloads for scripts/measures/household-sources.py (refetch commands in its header)
+scripts/measures/data/dfa/
+scripts/measures/data/epi/
+scripts/measures/data/bls-ecec/
+scripts/measures/data/wid/
