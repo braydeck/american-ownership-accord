@@ -21,9 +21,10 @@ import { SHOCK_HISTORY, SHOCK_HISTORY_YEARS } from '@/lib/macro/shock-history';
 
 export const SHOCK_DRAWS = 1000, SHOCK_YEARS = 75, SHOCK_SEED = 42;
 // SHOCK_SERIES set the block length; the valuation innovation (residuals of the Z.1 AR(1) on ln q)
-// is drawn with the same block years. The S&P 500 real return is kept for validation.
+// and the ex-US real equity return (the AMCF diversified pool) are drawn with the same block years.
+// The S&P 500 real return is kept for validation.
 export const SHOCK_SERIES = ['realGdpGrowth', 'realRateFederal', 'realEquityReturn', 'inflation'];
-export const DRAWN_SERIES = [...SHOCK_SERIES, 'valuationInnovation'];
+export const DRAWN_SERIES = [...SHOCK_SERIES, 'valuationInnovation', 'exUsRealEquityReturn'];
 
 const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
 export const HISTORY_MEANS = Object.fromEntries(DRAWN_SERIES.map(k => [k, mean(SHOCK_HISTORY[k])]));
@@ -96,5 +97,6 @@ export function shockPath(d) {
   const idx = shockIndices()[d];
   const take = k => Array.from(idx, i => DEMEANED[k][i]);
   return { g: take('realGdpGrowth'), r: take('realRateFederal'), e: take('realEquityReturn'), pi: take('inflation'), v: take('valuationInnovation'),
+    x: take('exUsRealEquityReturn'),
     years: Array.from(idx, i => SHOCK_HISTORY_YEARS[i]) };
 }
