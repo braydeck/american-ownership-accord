@@ -11,7 +11,12 @@
 // -0.093 points at Years 1/10/30/35, current law unchanged); refreshed when the AMCF diversified pool
 // became a developed ex-US equity index and fund cash became its share of US pools' payouts plus the
 // ex-US dividend yield (Accord debt/GDP +0.000/+0.000/+0.059/+0.157 points at Years 1/10/30/35,
-// fiscal goal Year 57 -> 58, current law unchanged). Any other refresh needs a stated reason. `--write` stores the
+// fiscal goal Year 57 -> 58, current law unchanged); refreshed when Worker Equity Fund units began to
+// be priced like the company pools they claim on under the core (commit 29d4d62; wefPriceReal and
+// wefUnits change, 149 values) and seven reporting fields were added to macro.levels (payouts,
+// clPayouts, equity, clEquity, equityExLand, passEquity, clPassEquity; 525 values); debt paths,
+// revenue and milestones unchanged; the 2024 SOMA rent ratio changes no engine value. Any other
+// refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.
 // Run: node scripts/measures/check-core-on.mjs [--write]
