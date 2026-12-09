@@ -453,6 +453,144 @@
    }
   }
  },
+ "homeownerIncidence": {
+  "allOwners": {
+   "householdsM": 88.72,
+   "meanLossPerHousehold": 120211,
+   "lossShareOfNetWorth": {
+    "ofCellTotal": 0.0675,
+    "medianHousehold": 0.1619
+   },
+   "lossShareOfIncome": {
+    "ofCellTotal": 0.6547,
+    "medianHousehold": 0.7758
+   },
+   "shareOwingMoreThanHome": 0.0774
+  },
+  "byHeadAge": {
+   "under35": {
+    "householdsM": 9.45,
+    "meanLossPerHousehold": 84652,
+    "lossShareOfNetWorth": {
+     "ofCellTotal": 0.254,
+     "medianHousehold": 0.3018
+    },
+    "lossShareOfIncome": {
+     "ofCellTotal": 0.6488,
+     "medianHousehold": 0.6418
+    },
+    "shareOwingMoreThanHome": 0.3265
+   },
+   "35to54": {
+    "householdsM": 29.59,
+    "meanLossPerHousehold": 127104,
+    "lossShareOfNetWorth": {
+     "ofCellTotal": 0.0928,
+     "medianHousehold": 0.1932
+    },
+    "lossShareOfIncome": {
+     "ofCellTotal": 0.6213,
+     "medianHousehold": 0.6983
+    },
+    "shareOwingMoreThanHome": 0.0793
+   },
+   "55to64": {
+    "householdsM": 17.13,
+    "meanLossPerHousehold": 132522,
+    "lossShareOfNetWorth": {
+     "ofCellTotal": 0.055,
+     "medianHousehold": 0.1168
+    },
+    "lossShareOfIncome": {
+     "ofCellTotal": 0.5442,
+     "medianHousehold": 0.7089
+    },
+    "shareOwingMoreThanHome": 0.0513
+   },
+   "65plus": {
+    "householdsM": 32.55,
+    "meanLossPerHousehold": 117787,
+    "lossShareOfNetWorth": {
+     "ofCellTotal": 0.0525,
+     "medianHousehold": 0.1196
+    },
+    "lossShareOfIncome": {
+     "ofCellTotal": 0.7935,
+     "medianHousehold": 1.0272
+    },
+    "shareOwingMoreThanHome": 0.017
+   }
+  },
+  "byLoanToValueAfterLoss": {
+   "noMortgage": {
+    "householdsM": 31.85,
+    "meanLossPerHousehold": 100924,
+    "lossShareOfNetWorth": {
+     "ofCellTotal": 0.041,
+     "medianHousehold": 0.1027
+    },
+    "lossShareOfIncome": {
+     "ofCellTotal": 0.5772,
+     "medianHousehold": 0.8003
+    },
+    "shareOwingMoreThanHome": 0
+   },
+   "under60": {
+    "householdsM": 30.58,
+    "meanLossPerHousehold": 147367,
+    "lossShareOfNetWorth": {
+     "ofCellTotal": 0.0736,
+     "medianHousehold": 0.1532
+    },
+    "lossShareOfIncome": {
+     "ofCellTotal": 0.7225,
+     "medianHousehold": 0.8693
+    },
+    "shareOwingMoreThanHome": 0
+   },
+   "60to80": {
+    "householdsM": 10.92,
+    "meanLossPerHousehold": 124210,
+    "lossShareOfNetWorth": {
+     "ofCellTotal": 0.1238,
+     "medianHousehold": 0.2417
+    },
+    "lossShareOfIncome": {
+     "ofCellTotal": 0.6433,
+     "medianHousehold": 0.6961
+    },
+    "shareOwingMoreThanHome": 0
+   },
+   "80to100": {
+    "householdsM": 8.51,
+    "meanLossPerHousehold": 111599,
+    "lossShareOfNetWorth": {
+     "ofCellTotal": 0.1694,
+     "medianHousehold": 0.405
+    },
+    "lossShareOfIncome": {
+     "ofCellTotal": 0.678,
+     "medianHousehold": 0.6983
+    },
+    "shareOwingMoreThanHome": 0
+   },
+   "over100": {
+    "householdsM": 6.86,
+    "meanLossPerHousehold": 93052,
+    "lossShareOfNetWorth": {
+     "ofCellTotal": 0.3668,
+     "medianHousehold": 0.6378
+    },
+    "lossShareOfIncome": {
+     "ofCellTotal": 0.6554,
+     "medianHousehold": 0.6807
+    },
+    "shareOwingMoreThanHome": 1
+   }
+  },
+  "annualLandTaxBill": null,
+  "method": "Year-0 homeowners = SCF households with HOUSES > 0 (BILL and ELON excluded). Loss = Year-1 owner-occupied land-value loss by SCF home value net of the land-tax credit (section 4 home land component, sign flipped; negative = net gain). Net worth = the household's current-law Year-1 net worth; income = SCF income (Year 0). ofCellTotal = cell loss over cell net worth or income; medianHousehold = weighted median of the household ratio among households with a positive denominator. Loan-to-value = SCF MRTHEL (primary-residence mortgage and home-equity debt) over home value after the loss, Accord Year 1; bins [0, 0.6), [0.6, 0.8), [0.8, 1], above 1. annualLandTaxBill null: the household layer has a net land-tax bill only per persona (household-model.js lvtNetBr, owners and renters averaged), none per SCF household, so none is derived here."
+ },
  "gapsByBasisMethod": "Per-household Accord minus current-law net worth gap with compensation min(cap, loss), for bottom50 and p50p80. resorted: each path re-ranked each year (as year1NetWorthGap). fixedHousehold: households kept in their Year-0 net worth group (household-report.json netWorth.fixedGroups), same households on both paths. firstYearAtOrAboveThereafter checks every year 1-35.",
  "method": "Loss = Accord Year-1 home land component (owner-occupied land-value loss by SCF home value net of the land-tax credit), SCF households benchmarked to DFA plus BILL and ELON. Incidence groups by current-law Year-1 net worth. Compensation min(cap, loss) paid in Year 1, held at the core real Treasury rate (Accord path). Gaps re-rank households on each path."
 }

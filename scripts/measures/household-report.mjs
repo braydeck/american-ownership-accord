@@ -849,8 +849,36 @@ const compOverlay = (() => {
       firstYearAtOrAboveThereafter: firstYearThereafter(byYear[g]) }]));
     return [name, { resorted: summary(resorted), fixedHousehold: summary(fixed) }];
   }));
+  // Year-0 homeowners (SCF HOUSES > 0; BILL and ELON left out, no SCF head age, income or mortgage),
+  // Year-1 home land loss net of the land-tax credit (minus the section 4 home land component, signed),
+  // by head age and by loan-to-value after the loss (SCF MRTHEL over the Accord Year-1 home value
+  // net of the loss, both grown as in section 4).
+  const homeownerIncidence = (() => {
+    const c1 = core(1), dr1 = x => drag(x.k, 1);
+    const owners = scf.filter(x => x.houses > 0).map(x => {
+      const pA = nwParts(x, 1, true), loss = -pA.homeLand, home = pA.homeValue + pA.homeLand, mort = Math.max(0, x.mrthel) * c1.g.A * dr1(x);
+      const ltv = mort <= 0 ? null : home > 0 ? mort / home : Infinity;
+      return { w: x.wgt, age: x.age, loss, income: x.income, nwCl: Object.values(nwParts(x, 1, false)).reduce((a, b) => a + b, 0), ltv, under: mort > home };
+    });
+    const median = pts => { const s = pts.filter(p => Number.isFinite(p.v)).sort((a, b) => a.v - b.v), W = s.reduce((t, p) => t + p.w, 0); let cw = 0; for (const p of s) { cw += p.w; if (cw / W >= 0.5) return p.v; } return null; };
+    const cell = hs => {
+      const W = hs.reduce((t, h) => t + h.w, 0), L = hs.reduce((t, h) => t + h.w * h.loss, 0);
+      if (W === 0) return { householdsM: 0 };
+      return { householdsM: r2(W / 1e6), meanLossPerHousehold: r0(L / W),
+        lossShareOfNetWorth: { ofCellTotal: r4(L / hs.reduce((t, h) => t + h.w * h.nwCl, 0)), medianHousehold: r4(median(hs.filter(h => h.nwCl > 0).map(h => ({ w: h.w, v: h.loss / h.nwCl })))) },
+        lossShareOfIncome: { ofCellTotal: r4(L / hs.reduce((t, h) => t + h.w * h.income, 0)), medianHousehold: r4(median(hs.filter(h => h.income > 0).map(h => ({ w: h.w, v: h.loss / h.income })))) },
+        shareOwingMoreThanHome: r4(hs.reduce((t, h) => t + (h.under ? h.w : 0), 0) / W) };
+    };
+    const AGE = [['under35', 0, 35], ['35to54', 35, 55], ['55to64', 55, 65], ['65plus', 65, Infinity]];
+    const LTV = [['noMortgage', h => h.ltv == null], ['under60', h => h.ltv != null && h.ltv < 0.6], ['60to80', h => h.ltv >= 0.6 && h.ltv < 0.8], ['80to100', h => h.ltv >= 0.8 && h.ltv <= 1], ['over100', h => h.ltv > 1]];
+    return { allOwners: cell(owners),
+      byHeadAge: Object.fromEntries(AGE.map(([g, a, b]) => [g, cell(owners.filter(h => h.age >= a && h.age < b))])),
+      byLoanToValueAfterLoss: Object.fromEntries(LTV.map(([g, f]) => [g, cell(owners.filter(f))])),
+      annualLandTaxBill: null,
+      method: 'Year-0 homeowners = SCF households with HOUSES > 0 (BILL and ELON excluded). Loss = Year-1 owner-occupied land-value loss by SCF home value net of the land-tax credit (section 4 home land component, sign flipped; negative = net gain). Net worth = the household\'s current-law Year-1 net worth; income = SCF income (Year 0). ofCellTotal = cell loss over cell net worth or income; medianHousehold = weighted median of the household ratio among households with a positive denominator. Loan-to-value = SCF MRTHEL (primary-residence mortgage and home-equity debt) over home value after the loss, Accord Year 1; bins [0, 0.6), [0.6, 0.8), [0.8, 1], above 1. annualLandTaxBill null: the household layer has a net land-tax bill only per persona (household-model.js lvtNetBr, owners and renters averaged), none per SCF household, so none is derived here.' };
+  })();
   return { generated: 'scripts/measures/household-report.mjs (sizing overlay)', note: 'Measured overlay only; not fed back into the fiscal engine. Real Year-0 dollars at the engine price level.',
-    year1HomeLandLoss: loss, year1RealGdpT: r2(gdp1 / 1e12), compensation: scenarios, gapsByBasis,
+    year1HomeLandLoss: loss, year1RealGdpT: r2(gdp1 / 1e12), compensation: scenarios, gapsByBasis, homeownerIncidence,
     gapsByBasisMethod: 'Per-household Accord minus current-law net worth gap with compensation min(cap, loss), for bottom50 and p50p80. resorted: each path re-ranked each year (as year1NetWorthGap). fixedHousehold: households kept in their Year-0 net worth group (household-report.json netWorth.fixedGroups), same households on both paths. firstYearAtOrAboveThereafter checks every year 1-35.',
     method: 'Loss = Accord Year-1 home land component (owner-occupied land-value loss by SCF home value net of the land-tax credit), SCF households benchmarked to DFA plus BILL and ELON. Incidence groups by current-law Year-1 net worth. Compensation min(cap, loss) paid in Year 1, held at the core real Treasury rate (Accord path). Gaps re-rank households on each path.' };
 })();
