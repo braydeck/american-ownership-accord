@@ -87,17 +87,21 @@ export const NHC_LAND_SHARE_OF_COST = 0.125;
 export const RENT_PER_RENTAL_HOME_0 = 703.254e9 / 46.157e6;
 // The NHC rents newly built homes, so its rent is the market rent for new units (theory-session call
 // 2026-12-07, Claude's interpretation; Brayden may reverse): the stock average times the ratio of new
-// to stock rent. Ratio 1.877 [D, provisional, year mismatch]: Census Survey of Market Absorption,
-// 2017 Annual Absorption Report (apartments completed in 2016), Table 2, median asking rent $1,480 a
-// month for privately financed, nonsubsidized, unfurnished apartments in 5+ unit buildings [S], over
-// the 2016 stock average $788.4 a month (BEA tenant rent 2016 $411.05B, FRED DTRSRC1A027NBEA, over
-// 43.449M renter-occupied homes, the 2016 quarterly mean of FRED ERNTOCCUSQ176N) [D]. The ratio is
-// for 2016 and is applied to the 2025 stock average; later SOMA years are published only through the
-// Census API. Held for every NHC rental home in every year: no ageing discount as homes get older [U].
+// to stock rent. Ratio 1.495 [D, provisional]: Census Survey of Market Absorption via the Census API
+// (timeseries/soma; scripts/measures/fetch-soma.mjs, raw pull in data/perimeter/), apartments completed
+// in 2024, the latest completion year published, annual estimate: median asking rent $1,825 a month
+// (margin of error $36) for privately financed, nonsubsidized, unfurnished apartments in 5+ unit
+// buildings [S], over the 2024 stock average $1,220.5 a month (BEA tenant rent 2024 $662.564B, FRED
+// DTRSRC1A027NBEA, over 45.240M renter-occupied homes, the 2024 quarterly mean of FRED
+// ERNTOCCUSQ176N) [D]. Replaces the 2016 ratio 1.877 (SOMA 2017 report Table 2, $1,480 over $788);
+// the API gives $1,481 for 2016 on the same concept. The 2024 ratio is applied to the 2025 stock
+// average (one-year mismatch). Held for every NHC rental home in every year: no ageing discount as
+// homes get older [U].
 // NHC rents are at market (Canonical 9.5): new-unit rent times the housing module's rent gap.
-export const SOMA_2016_MEDIAN_ASKING_MONTHLY = 1480;
-export const STOCK_2016_AVERAGE_MONTHLY = 411.05e9 / ((43_047 + 44_045 + 43_451 + 43_251) / 4 * 1e3) / 12;
-export const NEW_TO_STOCK_RENT_RATIO = SOMA_2016_MEDIAN_ASKING_MONTHLY / STOCK_2016_AVERAGE_MONTHLY;
+export const SOMA_COMPLETION_YEAR = 2024;
+export const SOMA_MEDIAN_ASKING_MONTHLY = 1825;
+export const STOCK_AVERAGE_MONTHLY_AT_COMPLETION_YEAR = 662.564e9 / ((44_980 + 45_123 + 45_450 + 45_407) / 4 * 1e3) / 12;
+export const NEW_TO_STOCK_RENT_RATIO = SOMA_MEDIAN_ASKING_MONTHLY / STOCK_AVERAGE_MONTHLY_AT_COMPLETION_YEAR;
 // Rental vacancy, 2025:Q3: 7.1% (Census HVS, FRED RRVRUSQ156N) [S].
 export const RENTAL_VACANCY = 0.071;
 // Operating costs as a share of rent collected: 36.62%, the Census/HUD Rental Housing Finance Survey

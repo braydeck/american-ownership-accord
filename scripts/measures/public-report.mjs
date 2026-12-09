@@ -16,7 +16,7 @@
 // percentiles are censored (a crossed path ranks worst and a percentile landing on one reads 'crossed').
 // Provenance: engine inputs in src/lib/fiscal-engine.js and src/lib/macro/; perimeter inputs in
 // src/lib/macro/public-sector.js, sources in scripts/measures/data/perimeter/sources.json (fetched by
-// scripts/measures/fetch-perimeter-sources.mjs). Randomness: the project PRNG (src/lib/prng.js), seed
+// scripts/measures/fetch-perimeter-sources.mjs) and soma-sources.json (scripts/measures/fetch-soma.mjs). Randomness: the project PRNG (src/lib/prng.js), seed
 // 42, inside shocks.js; the same draws feed both paths.
 // Run: node scripts/measures/public-report.mjs
 import { createServer } from 'vite';
@@ -196,7 +196,7 @@ const report = {
     derived: { nhcStructureCost0: Math.round(PS.NHC_STRUCTURE_COST_0), rentPerRentalHome0: Math.round(PS.RENT_PER_RENTAL_HOME_0), baselineShares: D.baselineShares,
       nhcOpexShare: PS.NHC_OPEX_SHARE, nhcOpexSource: 'Census/HUD Rental Housing Finance Survey 2024 PUF, calendar 2023, 811 properties with 5+ units, operating expenses excluding real estate taxes over rent collected (scripts/measures/rhfs-opex.py)',
       nhcNewToStockRentRatio: Math.round(PS.NEW_TO_STOCK_RENT_RATIO * 1e4) / 1e4,
-      nhcNewToStockRentSource: 'provisional (theory-session call, Claude\'s interpretation; Brayden may reverse): Census SOMA 2017 report Table 2 (ann17t2.xlsx), median asking rent of 2016 completions $' + PS.SOMA_2016_MEDIAN_ASKING_MONTHLY + ' a month, over the 2016 stock average $' + Math.round(PS.STOCK_2016_AVERAGE_MONTHLY) + ' a month (BEA tenant-occupied rent, FRED DTRSRC1A027NBEA, over renter-occupied homes, FRED ERNTOCCUSQ176N, 2016 quarterly mean); year mismatch: a 2016 ratio applied to the 2025 stock-average rent, until a current SOMA year is available' },
+      nhcNewToStockRentSource: 'provisional (theory-session call, Claude\'s interpretation; Brayden may reverse): Census SOMA via the Census API (timeseries/soma, scripts/measures/fetch-soma.mjs), median asking rent of unfurnished apartments completed in ' + PS.SOMA_COMPLETION_YEAR + ' (latest completion year published), $' + PS.SOMA_MEDIAN_ASKING_MONTHLY + ' a month, over the ' + PS.SOMA_COMPLETION_YEAR + ' stock average $' + Math.round(PS.STOCK_AVERAGE_MONTHLY_AT_COMPLETION_YEAR) + ' a month (BEA tenant-occupied rent, FRED DTRSRC1A027NBEA, over renter-occupied homes, FRED ERNTOCCUSQ176N, ' + PS.SOMA_COMPLETION_YEAR + ' quarterly mean); year mismatch: a ' + PS.SOMA_COMPLETION_YEAR + ' ratio applied to the 2025 stock-average rent; replaces the 2016 ratio 1.877 (SOMA 2017 report Table 2)' },
     unsourced: { nhcLandShareOfCost: PS.NHC_LAND_SHARE_OF_COST, nhcBondSpread: PS.NHC_BOND_SPREAD },
     unsourcedList: U_LIST,
   },

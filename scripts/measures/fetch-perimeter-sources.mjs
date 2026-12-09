@@ -13,8 +13,8 @@
 //     columns scripts/measures/rhfs-opex.py uses are kept (rhfs2024_opex_columns.csv); the full
 //     file's SHA-256 is recorded.
 //   - Census Survey of Market Absorption, 2017 annual report, Table 2 (ann17t2.xlsx): median asking
-//     rent of unfurnished apartments completed in 2016, United States ($1,480). Later SOMA years are
-//     published only through the Census API.
+//     rent of unfurnished apartments completed in 2016, United States ($1,480). Kept for the record;
+//     the code now uses the latest completion year from the Census API (scripts/measures/fetch-soma.mjs).
 // No randomness. Needs the system `unzip`.
 // Run: node scripts/measures/fetch-perimeter-sources.mjs
 import { writeFileSync, mkdirSync, readFileSync, rmSync } from 'node:fs';

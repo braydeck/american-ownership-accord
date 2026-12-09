@@ -1,0 +1,11 @@
+{
+  "fetched": "2026-12-09",
+  "files": {
+    "soma_api_asking_rent_apartments_annual.json": {
+      "url": "https://api.census.gov/data/timeseries/soma?get=ESTIMATE,MOE,TABLE_STUB_NAME,TABLE_STUB_CODE,UNIQ_ROW_CHAR_CODE,ROW_CHAR_ORD,COL_CHAR_CODE,UNIQ_COL_CHAR_CODE,COL_ABS_CODE,UNIQ_COL_ABS_CODE,NUM_FORMAT_TYPE,COMP_YEAR,COMP_PERIOD_CODE,COST_CAT_PERIOD_CODE&for=us:*&TABLE_TOPIC_CODE=1&UNIT_TYPE_CODE=R&ESTIMATE_TYPE_CODE=A&COMP_QTR=4&COL_CHAR_CODE=9&COL_ABS_CODE=0&key=<CENSUS_API_KEY>",
+      "label": "Census SOMA API: asking rent of apartments completed in each year, annual estimates, United States, furnished and unfurnished, all units completed",
+      "bytes": 32252,
+      "sha256": "47646f7931403f17605d91957839f7fe594cb6eca674c745e3b31bd1d4f6b2ff"
+    }
+  }
+}
