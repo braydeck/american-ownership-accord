@@ -1,0 +1,261 @@
+{
+ "files": {
+  "22in14ar.xls": {
+   "url": "https://www.irs.gov/pub/irs-soi/22in14ar.xls",
+   "sha256": "93811f816933d4ac3250c402f7ddae5989a145b60ce47db413d0f19c71af6617"
+  },
+  "23in14ar.xls": {
+   "url": "https://www.irs.gov/pub/irs-soi/23in14ar.xls",
+   "sha256": "b6c1f87fbb5533417e195f6938538e5de09b6a0825a6a54346bf9363a18d96af"
+  },
+  "Tax-Expenditures-FY2027.pdf": {
+   "url": "https://home.treasury.gov/system/files/131/Tax-Expenditures-FY2027.pdf",
+   "sha256": "21b37baaaed8350ad18f0c1b64ff3ea1cf9052762c0ddb67fabcc30e68e2192c"
+  },
+  "FRB_Z1_csv.zip": {
+   "url": "https://www.federalreserve.gov/releases/z1/data/FRB_Z1_csv.zip",
+   "sha256": "83b8eded0bc7f9b74c0269ef503a863cee88312460fd7eef076284b98fc28c06"
+  }
+ },
+ "soiNetGainShare2022": [
+  0.0071,
+  0.0065,
+  0.0059,
+  0.0059,
+  0.0041,
+  0.0078,
+  0.0099,
+  0.0186,
+  0.0186,
+  0.0513,
+  0.1083,
+  0.1637,
+  0.2333,
+  0.3028,
+  0.4764
+ ],
+ "soiNetGainTotal2022": {
+  "netCapitalGain_B": 1253.8,
+  "agi_B": 14834.0
+ },
+ "soiNetGainShare2023": [
+  -0.0026,
+  0.0038,
+  0.005,
+  0.0035,
+  0.0041,
+  0.0049,
+  0.0075,
+  0.0149,
+  0.0149,
+  0.0378,
+  0.0809,
+  0.1296,
+  0.1809,
+  0.2414,
+  0.3947
+ ],
+ "soiNetGainTotal2023": {
+  "netCapitalGain_B": 946.2,
+  "agi_B": 15286.0
+ },
+ "treasuryTE": {
+  "stepUpAtDeath": {
+   "title": "Step-up basis of capital gains at death",
+   "total": {
+    "byFiscalYear_M": {
+     "2025": 36430,
+     "2026": 40260,
+     "2027": 43520,
+     "2028": 46840,
+     "2029": 50610,
+     "2030": 54250,
+     "2031": 57790,
+     "2032": 61920,
+     "2033": 66900,
+     "2034": 71080,
+     "2035": 76260
+    },
+    "total2026to2035_M": 569430
+   },
+   "corporate": {
+    "byFiscalYear_M": {
+     "2025": 0,
+     "2026": 0,
+     "2027": 0,
+     "2028": 0,
+     "2029": 0,
+     "2030": 0,
+     "2031": 0,
+     "2032": 0,
+     "2033": 0,
+     "2034": 0,
+     "2035": 0
+    },
+    "total2026to2035_M": 0
+   },
+   "individual": {
+    "byFiscalYear_M": {
+     "2025": 36430,
+     "2026": 40260,
+     "2027": 43520,
+     "2028": 46840,
+     "2029": 50610,
+     "2030": 54250,
+     "2031": 57790,
+     "2032": 61920,
+     "2033": 66900,
+     "2034": 71080,
+     "2035": 76260
+    },
+    "total2026to2035_M": 569430
+   }
+  },
+  "carryoverGifts": {
+   "title": "Carryover basis of capital gains on gifts",
+   "total": {
+    "byFiscalYear_M": {
+     "2025": 5310,
+     "2026": 5820,
+     "2027": 6150,
+     "2028": 6010,
+     "2029": 5950,
+     "2030": 6000,
+     "2031": 6170,
+     "2032": 6500,
+     "2033": 6580,
+     "2034": 6550,
+     "2035": 6760
+    },
+    "total2026to2035_M": 62490
+   },
+   "corporate": {
+    "byFiscalYear_M": {
+     "2025": 0,
+     "2026": 0,
+     "2027": 0,
+     "2028": 0,
+     "2029": 0,
+     "2030": 0,
+     "2031": 0,
+     "2032": 0,
+     "2033": 0,
+     "2034": 0,
+     "2035": 0
+    },
+    "total2026to2035_M": 0
+   },
+   "individual": {
+    "byFiscalYear_M": {
+     "2025": 5310,
+     "2026": 5820,
+     "2027": 6150,
+     "2028": 6010,
+     "2029": 5950,
+     "2030": 6000,
+     "2031": 6170,
+     "2032": 6500,
+     "2033": 6580,
+     "2034": 6550,
+     "2035": 6760
+    },
+    "total2026to2035_M": 62490
+   }
+  },
+  "likeKind": {
+   "title": "Deferral of capital gains from like-kind exchanges",
+   "total": {
+    "byFiscalYear_M": {
+     "2025": 11330,
+     "2026": 12720,
+     "2027": 11910,
+     "2028": 9210,
+     "2029": 9820,
+     "2030": 10240,
+     "2031": 10240,
+     "2032": 10250,
+     "2033": 10380,
+     "2034": 10550,
+     "2035": 10760
+    },
+    "total2026to2035_M": 106080
+   },
+   "corporate": {
+    "byFiscalYear_M": {
+     "2025": 180,
+     "2026": 180,
+     "2027": 190,
+     "2028": 200,
+     "2029": 220,
+     "2030": 240,
+     "2031": 240,
+     "2032": 230,
+     "2033": 230,
+     "2034": 240,
+     "2035": 250
+    },
+    "total2026to2035_M": 2220
+   },
+   "individual": {
+    "byFiscalYear_M": {
+     "2025": 11150,
+     "2026": 12540,
+     "2027": 11720,
+     "2028": 9010,
+     "2029": 9600,
+     "2030": 10000,
+     "2031": 10000,
+     "2032": 10020,
+     "2033": 10150,
+     "2034": 10310,
+     "2035": 10510
+    },
+    "total2026to2035_M": 103860
+   }
+  }
+ },
+ "z1SecurityCredit_M": {
+  "marginAtBrokers": {
+   "2024": 141894.0,
+   "2025": 174310.0
+  },
+  "marginLoansBanks": {
+   "2024": 271356.0,
+   "2025": 434850.0
+  }
+ },
+ "scf2025": {
+  "households_M": 134.96,
+  "borrowingAbove5M_perPerson": {
+   "households": 9780,
+   "excessDebt_B": 22.96,
+   "excessCappedAtUnrealizedGains_B": 21.6
+  },
+  "borrowingAbove5M_perHousehold": {
+   "households": 33666,
+   "excessDebt_B": 111.43,
+   "excessCappedAtUnrealizedGains_B": 106.37
+  },
+  "topPt1ByNetWorth_B": {
+   "DEBT": 273.8,
+   "MRTHEL": 130.7,
+   "RESDBT": 55.6,
+   "OTHLOC": 18.9,
+   "ODEBT": 56.3,
+   "KGTOTAL": 9392.0,
+   "KGSTMF": 1611.4,
+   "KGBUS": 6922.4,
+   "TRUSTS": 1262.2,
+   "NETWORTH": 20145.4
+  },
+  "all_B": {
+   "DEBT": 18584.6,
+   "ODEBT": 347.3,
+   "OTHLOC": 139.3,
+   "KGTOTAL": 54083.0,
+   "TRUSTS": 5687.3,
+   "NETWORTH": 166274.9
+  },
+  "url": "https://www.federalreserve.gov/econres/scfindex.htm (SCFP2025 summary extract)"
+ }
+}

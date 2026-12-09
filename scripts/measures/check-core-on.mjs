@@ -15,8 +15,12 @@
 // be priced like the company pools they claim on under the core (commit 29d4d62; wefPriceReal and
 // wefUnits change, 149 values) and seven reporting fields were added to macro.levels (payouts,
 // clPayouts, equity, clEquity, equityExLand, passEquity, clPassEquity; 525 values); debt paths,
-// revenue and milestones unchanged; the 2024 SOMA rent ratio changes no engine value. Any other
-// refresh needs a stated reason. `--write` stores the
+// revenue and milestones unchanged; the 2024 SOMA rent ratio changes no engine value; refreshed for
+// the top-end scoring fixes of 2026-12-09 (the gains share of the top response measured from today's
+// 23.8% gains rate, the inheritance base net of the tax at death, the gains part of the 12.4% on the
+// gains cycle factor) and the new topEnd row block (top-end.js provisions, all off): Accord debt/GDP
+// +0.125/+1.337/+7.943 points at Years 1/10/35, current law unchanged. Any other refresh needs a
+// stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.
 // Run: node scripts/measures/check-core-on.mjs [--write]

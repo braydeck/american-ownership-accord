@@ -4,6 +4,8 @@
 // (US rate) and the income gradient matches Census/Minneapolis Fed 2023 quintiles
 // (bottom ~47%, top ~81%). AGI brackets sit a touch below household-income quintiles at the
 // very bottom (retiree outright-owners lift the household figure). Updated June 2026.
+// `cgShare` (gains share of AGI) is unsourced [U]; IRS SOI Table 1.4 net capital gain shares for tax
+// years 2022 and 2023 are in top-end.js (SOI_NET_GAIN_SHARE, p.cgShareSource).
 export const BRACKETS = [
   { label: '$0-10K',    filers: 25.00e6, agi:   130e9, effCL: 0.000, cgShare: 0.02, jFrac: 0.20, hhSz: 1.4, cRat: 1.20, own: 0.42 },
   { label: '$10-15K',   filers: 10.00e6, agi:   120e9, effCL: 0.010, cgShare: 0.02, jFrac: 0.22, hhSz: 1.6, cRat: 1.00, own: 0.50 },

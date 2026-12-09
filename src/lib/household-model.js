@@ -5,7 +5,8 @@
 // (see use-fiscal-params.js); FISCAL_DEFAULTS is the engine default.
 // Design decisions: docs/engine-spec-2026-10-07.md.
 import { BRACKETS, CARBON_TONS } from '@/lib/brackets';
-import { inheritanceTaxPerFiler } from '@/lib/inheritance';
+import { inheritanceTaxPerFiler, inheritanceNetOfRealization } from '@/lib/inheritance';
+import { realizationGdpFor } from '@/lib/top-end';
 import { RETIREMENT_TAX_SHARE } from '@/lib/retirement';
 import { keptShare as programKept, keptWeighted, personaMix } from '@/lib/program-phase';
 import { lvtNetIncidenceArray, lvtIncidenceByBracket, PREBATE_BASE, PREBATE_REDIRECTED, EXEMPTION_AMOUNT, OWNER_OCC_P0, ownerLandPerHome, OWNER_FAMILIES_BY_BRACKET, BRACKET_INCOME, RENT_INCOME_SHARE } from '@/lib/land';
@@ -348,8 +349,11 @@ function coreWealthGrowth(k, c, path) {
   const ds = dilutableShare(k), sb = smallBizShare(k);
   return (1 - ds - sb) * c.g[path] + ds * c.price[path] + sb * c.passPrice[path];
 }
-// Taxes on gains realized at death and on gifts fall on estates above the $5M exclusion, so
-// they are assigned to the top 1% personas by the same holdings weights.
+// Taxes on gains realized at death and on gifts are assigned to the top 1% personas by the same
+// holdings weights. This payer set dates from the $5M exclusion at death, which was replaced on
+// 2026-12-02 by installments for illiquid family businesses and farms (Canonical 4.4); with no
+// exclusion, estates of every size with gains pay, so the restriction to the top 1% is now an open
+// assumption [U].
 const REALIZATION_PAYERS = ['T1', 'BILL', 'ELON'];
 // Musk is one living person, so no tax on gains at death falls on him inside the 35-year window;
 // his holdings stay in the denominator and his share goes unassigned. T1 and Billionaires are
@@ -679,7 +683,12 @@ const retirementTaxAt = (bi, y, fx) => y < 1 ? 0 : (hhAt(fx, y).retirement ?? 0)
 const BRACKET_BOUNDS = [0, 10e3, 15e3, 25e3, 40e3, 55e3, 75e3, 100e3, 150e3, 200e3, 500e3, 1e6, 2e6, 5e6, 15e6, 1e12];
 const filersBetween = (lo, hi) => BRACKETS.reduce((t, b, i) => { const a = BRACKET_BOUNDS[i], z = BRACKET_BOUNDS[i + 1];
   return t + b.filers * Math.max(0, Math.min(hi, z) - Math.max(lo, a)) / (z - a); }, 0);
-function inheritanceTaxAt(k, y, fx) { return inheritanceTaxPerFiler(fx, DEMOS[k].income, filersBetween) * wageIndex(fx, y); }
+// Under the macro core the base is net of the estate's tax at death (Canonical 4.13; the engine's
+// fix, fiscal-engine.js topFixes), without the at-death interest charge.
+function inheritanceTaxAt(k, y, fx) {
+  const net = fx.macroCoreOn && fx.realizationOn ? inheritanceNetOfRealization(realizationGdpFor(fx)) : 1;
+  return inheritanceTaxPerFiler(fx, DEMOS[k].income, filersBetween) * wageIndex(fx, y) * net;
+}
 
 // ╔═══════════════════════════════════════╗
 // ║  COMPUTATION ENGINE                   ║

@@ -18,6 +18,8 @@
 // sides (Diamond and Saez 2011, n. 3) and Medicare's 3.8% on the current-law side only, since the
 // health contribution replaces it. The income drop is returned as lostIncome; the engine treats part
 // of it as postponed and taxes it later. Below $200K the damping factor scales the tax (etiMid, 0).
+// m_currentLaw is today's ordinary rate for all income unless gainsBaselineCL is set, in which case
+// the gains share of income (cgShare) responds from today's gains rate (20% + 3.8%) instead.
 //
 // Sources: AGI, filer counts, and joint-filer share (jFrac) per bracket from brackets.js
 // (IRS SOI, updated June 2026).
@@ -155,6 +157,16 @@ function clOrdinaryMarginalOne(income, s) {
 export function clMarginalRate(income, jFrac) {
   return jFrac * clOrdinaryMarginalOne(income, CL_SCHED.joint) + (1 - jFrac) * clOrdinaryMarginalOne(income, CL_SCHED.single);
 }
+// Current-law rate on the last dollar of long-term gains, stacked on top of ordinary taxable income:
+// 0 / 15 / 20% at the cg thresholds (2024). The 3.8% NIIT is added on the current-law side of the
+// top response (MEDICARE_CL_TOP), so the top gains baseline is 20% + 3.8% = 23.8% (red-team 3.9).
+function clGainsMarginalOne(income, s) {
+  const ti = income - s.sd;
+  return ti <= s.cg[0] ? 0 : ti <= s.cg[1] ? 0.15 : 0.20;
+}
+export function clGainsMarginalRate(income, jFrac) {
+  return jFrac * clGainsMarginalOne(income, CL_SCHED.joint) + (1 - jFrac) * clGainsMarginalOne(income, CL_SCHED.single);
+}
 
 // Rising schedule: the low rate up to `start`, then a rise to the top rate at `end` following
 // low + (top − low) · t^shape, with t running 0 → 1 in log income, stepped in `steps` brackets.
@@ -245,6 +257,8 @@ export function bracketIncomeTax(b, {
   ssEmployeeDeduct = false, // Germany model (decided 2026-12-03): relief for the worker's 6.2% Social Security contribution below the cap
   ssEmployeeRelief = 'credit', // 'credit': a credit of the schedule's bottom rate x the contribution (decided 2026-12-03); 'deduction': it comes off the income-tax base
   ssBenefitTaxShare = 0,    // Germany model: share of today's untaxed Social Security benefits brought into the income-tax base as retirees with deductible careers replace current retirees
+  gainsBaselineCL = false,  // the gains share (cgShare) of top income responds from the current-law gains rate, the rest from the ordinary rate (red-team 3.9); false: all income from the ordinary rate
+  cgShares = null,          // gains share of AGI by BRACKETS row; null: brackets.js cgShare
 } = {}) {
   const meanAgi = b.agi / b.filers;
   const sd = bracketDeduction(b, exemptSingle, exemptJoint);
@@ -252,6 +266,7 @@ export function bracketIncomeTax(b, {
   const floor = etiTopFloor(sched);
   const pts = POINTS[BRACKETS.indexOf(b)] ?? [meanAgi];
   const bi = BRACKETS.indexOf(b);
+  const cg = cgShares?.[bi] ?? b.cgShare;
   const hx = typeof healthExempt === 'function' ? healthExempt(b) : healthExempt;
   const ssAt = x => (ssUncapOn ? ssAboveCapBase(x, b.jFrac) : 0) + (ssCapitalOn ? ssCapitalBelowCapBase(x, bi, b.jFrac, ssCapitalExempt) : 0);
   const ssContrib = x => ssEmployeeDeduct ? 0.062 * Math.min(WAGE_SHARE[bi] * x, SS_CAP_SNAPSHOT * earnersPerFiler(b.jFrac)) : 0;
@@ -266,11 +281,16 @@ export function bracketIncomeTax(b, {
     const ssU = healthRate > 0 ? UNTAXED_SS_PER_FILER[bi] ?? 0 : 0;
     const healthBase = Math.max(0, agi + ssU - hx);
     const m = accordMarginalRate(agi, sd, sched) + (ssBase > 0 ? SS_RATE : 0) + (healthBase > 0 ? healthRate : 0);
-    const mc = clMarginalRate(agi, b.jFrac);
+    const mcOrd = clMarginalRate(agi, b.jFrac);
     const top = agi > floor;
     const cwC = top ? STATE_TOP_RATE + MEDICARE_CL_TOP : 0;
     const cwA = top ? STATE_TOP_RATE + (medicareFolded ? 0 : MEDICARE_CL_TOP) : 0;
-    const f = Math.pow(Math.max(0.01, 1 - m - cwA) / Math.max(0.05, 1 - mc - cwC), top ? etiTop : etiMid);
+    const respond = mc => Math.pow(Math.max(0.01, 1 - m - cwA) / Math.max(0.05, 1 - mc - cwC), top ? etiTop : etiMid);
+    // With gainsBaselineCL the gains share of income responds from today's gains rate and the rest
+    // from today's ordinary rate; each part shrinks by its own factor.
+    const mcG = gainsBaselineCL ? clGainsMarginalRate(agi, b.jFrac) : mcOrd;
+    const mc = (1 - cg) * mcOrd + cg * mcG;
+    const f = gainsBaselineCL ? (1 - cg) * respond(mcOrd) + cg * respond(mcG) : respond(mcOrd);
     raw += r; mNew += m; mCL += mc;
     if (top) {
       const z = agi * f;
@@ -293,9 +313,10 @@ export function bracketIncomeTax(b, {
 export function incomeTaxRevenue(structure = {}) {
   const byBracket = BRACKETS.map(b => {
     const { sd, eff, bFactor, perFiler, ssPerFiler, healthPerFiler, lostPerFiler, mNew, mCL } = bracketIncomeTax(b, structure);
+    const cg = structure.cgShares?.[BRACKETS.indexOf(b)] ?? b.cgShare;
     return { label: b.label, sd, eff, bFactor, perFiler, mNew, mCL, revenue: perFiler * b.filers,
-             ssRevenue: ssPerFiler * b.filers, healthRevenue: healthPerFiler * b.filers, capGainsRevenue: perFiler * b.filers * b.cgShare,
-             lostIncome: lostPerFiler * b.filers };
+             ssRevenue: ssPerFiler * b.filers, healthRevenue: healthPerFiler * b.filers, capGainsRevenue: perFiler * b.filers * cg,
+             ssCapGainsRevenue: ssPerFiler * b.filers * cg, lostIncome: lostPerFiler * b.filers };
   });
   const total = byBracket.reduce((s, x) => s + x.revenue, 0);
   // Capital gains are ordinary income under the Accord schedule, so they are already inside
@@ -303,9 +324,11 @@ export function incomeTaxRevenue(structure = {}) {
   // its gains share of AGI), split out only so the engine can apply realization cyclicality.
   const capGains = byBracket.reduce((s, x) => s + x.capGainsRevenue, 0);
   const ss = byBracket.reduce((s, x) => s + x.ssRevenue, 0);
+  // The part of the 12.4% contribution levied on gains, the same split as capGains.
+  const ssCapGains = byBracket.reduce((s, x) => s + x.ssCapGainsRevenue, 0);
   const health = byBracket.reduce((s, x) => s + x.healthRevenue, 0);
   const lostIncome = byBracket.reduce((s, x) => s + x.lostIncome, 0);
-  return { total, capGains, ss, health, lostIncome, byBracket, fracOfGdp: total / INCOME_REF_GDP };
+  return { total, capGains, ss, ssCapGains, health, lostIncome, byBracket, fracOfGdp: total / INCOME_REF_GDP };
 }
 
 // ─── FISCAL-ENGINE DROP-IN ───────────────────────────────────────────────────
@@ -317,7 +340,7 @@ export function incomeTaxRevForFiscal({ nominalGdp, ...structure }) {
 
 // Same revenue split into the tax on capital gains and the tax on all other income.
 export function incomeTaxSplitForFiscal({ nominalGdp, ...structure }) {
-  const { total, capGains, ss, health, lostIncome } = incomeTaxRevenue(structure);
+  const { total, capGains, ss, ssCapGains, health, lostIncome } = incomeTaxRevenue(structure);
   const scale = nominalGdp / INCOME_REF_GDP;
-  return { ordinary: (total - capGains) * scale, capGains: capGains * scale, ss: ss * scale, health: health * scale, lostIncome: lostIncome * scale };
+  return { ordinary: (total - capGains) * scale, capGains: capGains * scale, ss: ss * scale, ssCapGains: ssCapGains * scale, health: health * scale, lostIncome: lostIncome * scale };
 }

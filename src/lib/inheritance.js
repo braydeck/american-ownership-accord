@@ -41,6 +41,11 @@ export const ESTATE_GIFT_TAX_GDP = 0.00097;
 // charities): elasticity of the base to the net-of-tax share, 0.15 [U], in the range the estate-tax
 // literature reports (not verified this session). Current law taxes most of these transfers at 0.
 export const TRANSFER_ELASTICITY = 0.15;
+// The estate pays the tax on its unrealized gains first and the heir is taxed on what remains
+// (Canonical 4.13), so the transfer base falls by the tax at death and on gifts. realizationGdp: that
+// tax as a share of GDP; the factor scales inheritanceTax's revenue.
+export const TRANSFER_BASE_GDP = INHERIT_GDP + GIFT_GDP + FOUNDATION_GDP;
+export const inheritanceNetOfRealization = realizationGdp => Math.max(0, 1 - realizationGdp / TRANSFER_BASE_GDP);
 
 function scheduleOf(p) {
   return accordSchedule({ brackets: p.incomeTaxBrackets ?? undefined, lowRate: p.incomeTaxLow, highRate: p.incomeTaxHigh,
@@ -77,4 +82,15 @@ export function inheritanceTaxPerFiler(p, income, filersBetween) {
   const r = rateOn(sched, p, Math.max(0, mid - x / 5) * k, x * k);
   const [lo, hi] = CLASS_BOUNDS[best];
   return UNITS_BY_HEIR_INCOME[best] * x * k * r * Math.pow(1 - r, TRANSFER_ELASTICITY) / Math.max(1, filersBetween(lo * k, hi * k));
+}
+// Inheritance tax dollars a year by heir income class (snapshot dollars), with the class bounds, for
+// allocating the tax by inheritance received (household measures): units receiving x average
+// inheritance x rate after the response (Batchelder 2020, Appendix Table 2) [S/D].
+export function inheritanceTaxByClass(p) {
+  const sched = scheduleOf(p);
+  const k = CPI_2020_TO_2024;
+  return BY_HEIR_INCOME.map(([mid, x], i) => {
+    const r = rateOn(sched, p, Math.max(0, mid - x / 5) * k, x * k);
+    return { lo: CLASS_BOUNDS[i][0] * k, hi: CLASS_BOUNDS[i][1] * k, tax: UNITS_BY_HEIR_INCOME[i] * x * k * r * Math.pow(1 - r, TRANSFER_ELASTICITY) };
+  });
 }

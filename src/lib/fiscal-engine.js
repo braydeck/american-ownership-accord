@@ -10,7 +10,8 @@ import { incomeTaxSplitForFiscal, INCOME_TAX_DEFAULTS, accordSchedule, accordSch
   clMarginalRate, ssAboveCapBase, earnersPerFiler, SS_CAP_SNAPSHOT, SS_RATE, etiTopFloor, bracketPoints } from '@/lib/income-tax';
 import { BRACKETS } from '@/lib/brackets';
 import { AGE_SHARE, AGE_QX, AGE_EX, RMD_DIVISOR } from '@/lib/age-profile';
-import { inheritanceTax, ESTATE_GIFT_TAX_GDP } from '@/lib/inheritance';
+import { inheritanceTax, ESTATE_GIFT_TAX_GDP, inheritanceNetOfRealization } from '@/lib/inheritance';
+import { cgSharesFor, realizationGdpFor, accordTopGainsRate, deathInterestFactor, borrowingTaxYear, exitTaxYear, trustRealizationYear, likeKindYear } from '@/lib/top-end';
 import { keptWeighted, BUDGET_MIX } from '@/lib/program-phase';
 import { retirementYear, EMPLOYER_CREDITED_PAYROLL_SHARE, NONCOVERED_SLG_PAYROLL_GDP, slgCoveredShare } from '@/lib/retirement';
 // Germany-model phase-in (decided 2026-12-03): a beneficiary's share of today's untaxed Social
@@ -166,6 +167,19 @@ const BASE_PARAMS = {
   deferredIncomeShare:    0.50,
   deferredRealizeRate:    0.05,   // share of the postponed balance realized a year (assumption)
   deferredReturn:         0.07,   // nominal growth of the postponed balance (assumption)
+  // Top-end scoring alternatives and provisions (top-end.js; ruled 2026-12-09). Defaults leave the engine unchanged.
+  cgShareSource:          'model', // gains share of AGI by bracket: 'model' (brackets.js, unsourced) | 'soi2022' | 'soi2023' (IRS SOI Table 1.4)
+  realizationBase:        'pwbm',  // tax at death and on gifts: 'pwbm' | 'treasuryStepUp' | 'treasuryStepUpGifts' (Treasury tax expenditures FY2027)
+  interestChargeOn:       false,   // (a) interest at the Treasury rate on tax put off until sale or death (Auerbach 1991)
+  interestChargeRate:     null,    // (a) rate on put-off tax; null: the path's Treasury rate last year (Auerbach 1991 uses the risk-free rate)
+  interestChargePostponedShrink: 0, // (a) share of the postponed flow realized at once instead, as waiting no longer pays (not sourced)
+  interestChargeDeathHoldYears: null, // (a) average holding period of gains taxed at death; null leaves the at-death charge unscored (no source)
+  borrowingTaxOn:         false,   // (b) borrowing above $5M a person is a sale of unrealized gains up to the loan (SCF 2025 base)
+  exitTaxOn:              false,   // (c) §877A mark-to-market at Accord rates
+  exitTaxGainsGdp:        0,       // (c) expatriates' unrealized gains a year, share of GDP (no source; unscored)
+  trustDeemedRealizationOn: false, // (d) trusts realize their gains every 21 years
+  trustUnrealizedGainsGdp: 0,      // (d) unrealized gains held in trusts, share of GDP (no source; unscored)
+  likeKindEndOn:          false,   // (e) like-kind exchanges no longer postpone gains (Treasury tax expenditure line 78)
   ssBackstopOn:           true,   // general revenue tops the OASDI trust funds up to 100% of a year's cost (decided 2026-10-16)   // 12.4% Social Security contribution on all income above the cap, no benefit credit (gaps item 1)
   carbonRate:             0,      // no carbon tax or dividend (decided 2026-11-30); the air pollution fee stays
   stableTaxFrac:          STABLE_RENT_FRAC,
@@ -300,16 +314,13 @@ const PUBLIC_EMPLOYEES = 23e6;
 const BRAKE_THRESHOLD_PCT = 10;   // net interest as % of revenue
 const FISCAL_GOAL_WINDOW = 75;    // years over which the fiscal goal must hold
 const ASSET_CREDIT_PHASE_YEARS = 6; // the rate credit reaches maturing debt over ~6 years
-// Gains realized at death and on gifts: Penn Wharton (2021) scores repealing step-up at
-// +$146B over FY2022-31 at a 39.6% rate (~0.052% of GDP), scaled to the Accord's top rate on
-// gains (top income tax rate plus the 12.4% and health contributions). Ending the exclusion at
-// death and adding gift and charitable realizations would raise it further (not sized).
-const REALIZATION_GDP_AT_396 = 0.00052;
+// Gains realized at death and on gifts (Canonical 4.4): share of GDP from top-end.js
+// realizationGdpFor (p.realizationBase; default Penn Wharton 2021 rescaled to the Accord's top rate on
+// gains; the alternative is Treasury's step-up tax expenditure).
 // Medicare HI payroll taxes, calendar 2024: $396.4B (2025 Medicare Trustees Report, Tables II.B1 and
 // III.B1), about 1.36% of GDP. Repealed when Medicare is folded into the health contribution.
 const HI_PAYROLL_GDP = 0.0136;
-const realizationGdp = p => REALIZATION_GDP_AT_396
-  * (p.incomeTaxHigh + 0.124 + (p.healthSupplementOn ? p.healthContributionRate : 0)) / 0.396;
+const realizationGdp = realizationGdpFor;
 // OASDI trust funds (2026 Trustees Report, intermediate). Cost rate, % of taxable payroll:
 // 15.37 in 2026, 16.2 in 2040 (CRR summary), 20.45 in 2085, 20.02 in 2100. Income rate: 12.91
 // in 2026 to 13.45 in 2100. Reserves start at 151% of 2026 cost. Taxable payroll is 35% of GDP
@@ -660,6 +671,11 @@ function runFiscalSimulation(p, horizon = 35) {
   // diversified pool bought with reinvested citizen dividends.
   let tClaim = 0, cClaim = 0, pClaim = 0, diversified = 0, amcfAssetsPrev = 0;
   const inheritanceGdpShare = p.inheritanceTaxOn ? inheritanceTax(p).gdpShare : 0;
+  // Mechanical top-end scoring fixes (2026-12-09 audit): the gains share of the top response starts
+  // from today's gains rate, and the inheritance base is net of the tax the estate pays at death.
+  // Applied under the macro core only, so the core-off engine (the live site) is unchanged.
+  const topFixes = !!p.macroCoreOn;
+  let deferredTaxOwed = 0; // (a) tax owed on the postponed balance, with the interest charge
   const retState = { balance: 0 };
   let eClaim = 0, advanceBalance = 0, brakeLastYear = true;
   let prevRealGrant = 0, prevGdpPcIdx = 1, scripReserve = 0, lastRealGrant = 0; const endowmentHistory = []; // citizen endowment (citizenEndowmentOn)
@@ -1147,23 +1163,44 @@ function runFiscalSimulation(p, horizon = 35) {
       medicareFolded: p.medicareFolded && p.healthSupplementOn,
       ssEmployeeDeduct: !!p.ssEmployeeDeductOn, ssEmployeeRelief: p.ssEmployeeRelief, ssBenefitTaxShare: p.ssEmployeeDeductOn ? ssBenefitPhase(yr) : 0,
       healthRate: p.healthSupplementOn ? p.healthContributionRate : 0, healthExempt: p.healthExemptFpl > 0 ? b => healthExemptFor(p, b.hhSz) : p.healthContribExempt,
+      gainsBaselineCL: topFixes, cgShares: cgSharesFor(p),
     });
     // Postponed income (3.9): part of the top earners' income drop is held in companies or unsold
     // shares and taxed at sale, on large loans or at death under carryover basis (Canonical 4.1-4.4).
+    // (a) With the interest charge, the tax owed on the balance grows by the tax on the year's growth
+    // and by interest at last year's Treasury rate; the realized share pays its share of it.
+    const deferredRate = accordTopGainsRate(p);
+    const deferredInflow = p.deferredIncomeShare * incomeTaxSplit.lostIncome;
+    const realizedAtOnce = p.interestChargeOn ? p.interestChargePostponedShrink * deferredInflow : 0;
+    const chargeRate = p.interestChargeOn ? (p.interestChargeRate ?? prevEffRate) : 0;
+    deferredTaxOwed = deferredTaxOwed * (1 + chargeRate) + deferredRate * deferredBalance * p.deferredReturn;
     deferredBalance *= 1 + p.deferredReturn;
     const deferredRealized = deferredBalance * p.deferredRealizeRate;
-    deferredBalance += p.deferredIncomeShare * incomeTaxSplit.lostIncome - deferredRealized;
-    const deferredIncomeTax = deferredRealized * (p.incomeTaxHigh + SS_RATE + (p.healthSupplementOn ? p.healthContributionRate : 0)) * el('capGains');
-    // Social Security contribution above the cap (the former "payroll fix"), computed bottom-up.
-    const payrollFix = incomeTaxSplit.ss * el('incomeTax');
+    const deferredTaxDue = p.interestChargeOn ? deferredTaxOwed * p.deferredRealizeRate : deferredRealized * deferredRate;
+    deferredTaxOwed -= deferredTaxOwed * p.deferredRealizeRate;
+    deferredBalance += deferredInflow - realizedAtOnce - deferredRealized;
+    deferredTaxOwed += deferredRate * (deferredInflow - realizedAtOnce);
+    const deferredIncomeTax = (deferredTaxDue + realizedAtOnce * deferredRate) * el('capGains');
+    const interestChargeRev = p.interestChargeOn ? (deferredTaxDue - deferredRealized * deferredRate) * el('capGains') : 0;
+    // Social Security contribution above the cap (the former "payroll fix"), computed bottom-up. The
+    // part levied on gains takes the gains cycle factor.
+    const payrollFix = incomeTaxSplit.ss * el('incomeTax') + incomeTaxSplit.ssCapGains * (el('capGains') - el('incomeTax'));
     const incomeTax = incomeTaxSplit.ordinary * el('incomeTax');
     const capGainsTax = incomeTaxSplit.capGains * el('capGains');
     const payrollTax = nominalGdp * (0.054 - (p.medicareFolded && p.healthSupplementOn ? HI_PAYROLL_GDP : 0)) * el('payroll');
     const otherTax = nominalGdp * (0.010 - (p.inheritanceTaxOn ? ESTATE_GIFT_TAX_GDP : 0));
-    const inheritanceRev = p.inheritanceTaxOn ? nominalGdp * inheritanceGdpShare * el('capGains') : 0;
+    const realizationGdpYr = p.realizationOn ? realizationGdp(p) * deathInterestFactor(p, yr, chargeRate) : 0;
+    const inheritanceRev = p.inheritanceTaxOn ? nominalGdp * inheritanceGdpShare
+      * (topFixes ? inheritanceNetOfRealization(realizationGdpYr) : 1) * el('capGains') : 0;
     const ret = retirementYear(p, yr, retState, nomGrowth);
     const retirementRev = nominalGdp * (ret.employerSS + ret.contribTax + ret.earningsTax - ret.lostWithdrawalTax + ret.slgSS) * el('incomeTax');
-    const realizationRev = p.realizationOn ? nominalGdp * realizationGdp(p) : 0;
+    const realizationRev = nominalGdp * realizationGdpYr;
+    // Provisions (b)-(e), top-end.js; zero unless switched on.
+    const borrowingTaxRev = borrowingTaxYear(p, yr, nominalGdp, nomGrowth) * el('capGains');
+    const exitTaxRev = exitTaxYear(p, nominalGdp) * el('capGains');
+    const trustRealizationRev = trustRealizationYear(p, nominalGdp) * el('capGains');
+    const likeKindRev = likeKindYear(p, nominalGdp) * el('capGains');
+    const topProvisionsRev = borrowingTaxRev + exitTaxRev + trustRealizationRev + likeKindRev;
     const publicOptionRev = p.healthSupplementOn ? 0 : nominalGdp * p.publicOptionRevenue * ramp(yr, 2, 6);
     // Healthcare Supplement. Converted wages and the state clawback are sized on the no-Accord
     // economy, so they sit outside the immigrant revenue adjustment below.
@@ -1181,7 +1218,8 @@ function runFiscalSimulation(p, horizon = 35) {
     const healthClawback = hlth ? hlth.clawback : 0;
     const healthEmployerTransition = hlth ? hlth.employerTransition : 0;
     const grossRev = vatGross + fatRev + lvtCash + carbonRev + stableTaxRev + payrollFix + capGainsTax
-      + incomeTax + payrollTax + otherTax + publicOptionRev + realizationRev + healthContribution + deferredIncomeTax + inheritanceRev + retirementRev;
+      + incomeTax + payrollTax + otherTax + publicOptionRev + realizationRev + healthContribution + deferredIncomeTax + inheritanceRev + retirementRev
+      + topProvisionsRev;
     // Output added by immigrants is taxed at a lower average rate (CBO 2024).
     const immGdpShare = 1 - 1 / immLevel;
     const totalRev = grossRev * (1 - (1 - IMMIGRANT_REVENUE_FACTOR) * immGdpShare)
@@ -1441,6 +1479,9 @@ function runFiscalSimulation(p, horizon = 35) {
       clDeficit: T(clDeficit), clNominalGdp: T(clNomGdp), clGrossDebt: +(clDebt / 1e12).toFixed(1), clDebtToGdp: +(clDebt / clNomGdp * 100).toFixed(1), // end-of-year, like debtToGdp
       clRev: T(clRev), clInterest: T(clInterest), clEffectiveRate: +(clRate * 100).toFixed(2),
       ...macroRow,
+      // Top-end provisions (top-end.js), core on only so the core-off rows keep their fields.
+      ...(M ? { topEnd: { interestCharge: T(interestChargeRev), borrowingTax: T(borrowingTaxRev), exitTax: T(exitTaxRev),
+        trustRealization: T(trustRealizationRev), likeKind: T(likeKindRev), deferredTaxOwed: T(deferredTaxOwed) } } : {}),
     });
   }
 

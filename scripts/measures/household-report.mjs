@@ -32,6 +32,8 @@ const B = await server.ssrLoadModule('/src/lib/brackets.js');
 const MI = await server.ssrLoadModule('/src/lib/macro/inputs.js');
 const CB = await server.ssrLoadModule('/src/lib/cbo-baseline.js');
 const IR = await server.ssrLoadModule('/src/lib/macro/interest-rate.js');
+const TE = await server.ssrLoadModule('/src/lib/top-end.js');
+const IN = await server.ssrLoadModule('/src/lib/inheritance.js');
 const S = JSON.parse(readFileSync('scripts/measures/data/household-sources.json', 'utf8'));
 
 const P = { ...F.BASE_PARAMS, macroCoreOn: true };
@@ -356,6 +358,17 @@ U('U17', 'Current-law Social Security income is the Accord path\'s less the payr
 U('U18', 'State and local taxes and spending other than Medicaid are left out of post-tax income (assumed allocated by the same key, so they net out); state Medicaid spending (current law) and the state clawback payment (Accord) are financed by a tax allocated by consumption.');
 U('U19', 'Federal spending other than health, prebate, childcare, family leave and Social Security is collective consumption allocated by disposable income (PSZ B.5.2 benchmark); this includes cash transfers such as SNAP and SSI.');
 U('U20', 'Income tax receipts are allocated by the persona effective rate at the household\'s income group times SCF income; added residents at the native average rate.');
+// Taxes on gains not yet sold (top-end audit, 2026-12-09): the tax at death and on gifts, the tax on
+// top earners' postponed income, and the top-end provisions (borrowing, exit, trust and like-kind
+// realizations; zero unless switched on) are allocated by holdings of unrealized gains, proxied by
+// SCF equity plus business wealth (EQUITY + BUS; BILL and ELON by the persona's financial and
+// business shares) [U21]. The inheritance tax is allocated by inheritance received: the tax by heir
+// income class (inheritance.js, Batchelder 2020 Appendix Table 2) spread over the SCF households in
+// each class by SCF income, because the SCF summary extract carries no inheritances [U22]. BILL and
+// ELON realize gains at the SOI 2022 $10M-and-over net capital gain share of AGI (0.476, top-end.js)
+// on persona income [D].
+U('U21', 'Unrealized gains, which the tax at death and on postponed income falls on, are in proportion to equity plus business wealth (SCF KGTOTAL would measure them directly but is not in the extract).');
+U('U22', 'Within an heir income class, inheritances are spread evenly over households by weight; class shares are the 2020 TPC distribution held fixed.');
 const NIPA = S.nipaFy2025, M0 = res0.macroState;
 const ADDED_ADULT_SHARE = S.widAdults['2025'] / P.startingPopulation;
 const ADULT_SCALE = S.widAdults['2025'] / (sumW(x => x.adults) + synth.reduce((t, x) => t + 2 * x.households, 0));
@@ -385,12 +398,19 @@ const units = [...scf.map(x => {
     cons: H.consumptionRatio(Math.max(1, x.income)) * Math.max(0, x.income), income: Math.max(0, x.income),
     esiP: u65 * esi, mcaidP: r < 1.38 ? u65 * Math.max(0, 1 - esi - uninsAtFpl(r)) : 0, mktP: r >= 1.38 && r < 4 ? u65 * Math.max(0, 1 - esi - uninsAtFpl(r)) : 0, ltcP: r < 2 ? o65 : 0 };
 }), ...synth.map(s => { const d = D.DEMOS[s.k]; return { k: s.k, w: s.households, adults: 2, persons: 2, kids: 0, u65: 2, o65: 0, wage: 0, bizInc: 0,
-  bus: s.nw * d.bizPct, eq: s.nw * d.finPct, kg: 0, ssret: 0, fix: 0, own: 0, houses: 0, rental: 0, nonHousing: s.nw, cons: H.consumptionRatio(d.income) * d.income, income: d.income,
+  bus: s.nw * d.bizPct, eq: s.nw * d.finPct, kg: d.income * TE.SOI_NET_GAIN_SHARE.soi2022[14], ssret: 0, fix: 0, own: 0, houses: 0, rental: 0, nonHousing: s.nw, cons: H.consumptionRatio(d.income) * d.income, income: d.income,
   esiP: 0, mcaidP: 0, mktP: 0, ltcP: 0, synth: true }; })];
 const meanWage = Object.fromEntries(D.DEMO_KEYS.map(k => { const xs = units.filter(u => u.k === k && !u.synth); const w = xs.reduce((t, u) => t + u.w, 0); return [k, w > 0 ? xs.reduce((t, u) => t + u.w * u.wage, 0) / w : 0]; }));
 const KEY_FIELDS = ['wage', 'bizInc', 'bus', 'eq', 'kg', 'ssret', 'fix', 'own', 'houses', 'rental', 'nonHousing', 'cons', 'income'];
 let topScale = 1;
 const scaleOf = u => (u.top ? topScale : 1);
+// Allocation keys for the taxes on unsold gains and inheritances (U21, U22).
+const topEndRev = r => r.topEnd ? r.topEnd.borrowingTax + r.topEnd.exitTax + r.topEnd.trustRealization + r.topEnd.likeKind : 0;
+const INH_CLASSES = IN.inheritanceTaxByClass(P);
+const inhClassOf = inc => { const i = INH_CLASSES.findIndex(c => inc >= c.lo && inc < c.hi); return i < 0 ? INH_CLASSES.length - 1 : i; };
+const inhW = INH_CLASSES.map(() => 0);
+for (const u of units) { u.inhClass = inhClassOf(u.income); inhW[u.inhClass] += u.w; }
+const inheritKey = u => inhW[u.inhClass] > 0 ? INH_CLASSES[u.inhClass].tax / inhW[u.inhClass] : 0;
 const itCache = {}, wefCache = {};
 const itRate = (k, y, path) => itCache[`${k}${y}${path}`] ??= (() => { const inc = H.incomeAt(k, y, fx), cl = H.clTaxAt(k, y, fx); return Math.max(0, (path === 'A' ? H.taxAt(k, y, fx) + cl : cl) / inc); })();
 
@@ -488,6 +508,7 @@ const dinaYear = (y, path) => {
   // incl. benefit taxation); current law the same less the Accord's additions (payroll fix, employer
   // retirement contributions, Social Security on converted premiums) [U17].
   const itKey = u => u.added ? avgItRate * (comp * addedShare) : itRate(u.k, Math.max(0, y), path) * keyOf(u, 'income');
+  const gainsKey = u => keyOf(u, 'eq') + keyOf(u, 'bus');
   const avgItRate = natives.reduce((t, u) => t + u.w * itRate(u.k, y, path) * keyOf(u, 'income'), 0) / natives.reduce((t, u) => t + u.w * keyOf(u, 'income'), 0);
   const ssContrib = A ? real(row.ssIncome) : real((row.ssIncome - row.payrollFix - row.retirementSS - IT.SS_RATE * row.healthConvertedWages) * clScale);
   const ssBen = real(row.ssCost - row.ssImmigrantSpend);
@@ -507,7 +528,8 @@ const dinaYear = (y, path) => {
   if (A) {
     const items = { consumption: row.vatGross + row.fatRev + row.carbonRev + row.stableTaxRev + row.otherTax, propertyOwner: row.lvtCash * row.lvtOwnerOcc / Math.max(1e-12, row.lvtRev),
       propertyBusiness: row.lvtCash * (1 - row.lvtOwnerOcc / Math.max(1e-12, row.lvtRev)), payroll: row.payrollTax + row.payrollFix + row.retirementSS,
-      capitalGains: row.capGainsTax, income: row.incomeTax + row.realizationRev + row.deferredIncomeTax + row.inheritanceRev + row.retirementRev - row.retirementSS + row.healthContribution + row.publicOptionRev };
+      capitalGains: row.capGainsTax, unrealizedGains: row.realizationRev + row.deferredIncomeTax + topEndRev(row), inheritance: row.inheritanceRev,
+      income: row.incomeTax + row.retirementRev - row.retirementSS + row.healthContribution + row.publicOptionRev };
     // Post-tax taxes exclude Social Security contributions (deducted in pre-tax income, PSZ B.6.3):
     // the payroll item is net of them; the engine's immigrant revenue factor scales the items to
     // total revenue.
@@ -520,6 +542,8 @@ const dinaYear = (y, path) => {
     tAdd('propertyBusiness', real(items.propertyBusiness * f), 'nonHousing', natives);
     tAdd('payroll', real((items.payroll + row.healthEmployerTransition) * f), wagesAll);
     tAdd('capitalGains', real(items.capitalGains * f), 'kg', natives);
+    tAdd('unrealizedGains', real(items.unrealizedGains * f), gainsKey, natives);
+    tAdd('inheritance', real(items.inheritance * f), inheritKey, natives);
     tAdd('income', real(items.income * f + row.healthWageRev), itKey);
     tAdd('stateClawback', real(row.healthClawback), consKey);
     parts.immigrantRevenueFactor = f;
