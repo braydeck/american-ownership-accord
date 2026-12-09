@@ -57,7 +57,7 @@
 // zero. Expectations (payouts, rates, ownership shares, the TFP calibration) come from the
 // deterministic passes: the draws are not foreseen.
 import * as I from '@/lib/macro/inputs';
-import { closureRate, userCost, worldRealRate, debtMaturity, debtRolloverMode, profileRolledComponent, rolloverShare, rolloverComponent, debtRate } from '@/lib/macro/interest-rate';
+import { closureRate, userCost, worldRealRate, debtMaturity, debtRolloverMode, profileRolledComponent, debtProfileCum, rolloverShare, rolloverComponent, debtRate } from '@/lib/macro/interest-rate';
 import { EXUS_DIVIDEND_YIELD } from '@/lib/macro/shock-history';
 import { qDriver, repealIncrease, privateShareOfValue } from '@/lib/macro/valuation';
 import { cboEcon } from '@/lib/cbo-baseline';
@@ -235,7 +235,7 @@ export function corporateYear(M, key, yr, q) {
     } else {
       if (S.rollHist == null) { S.rollHist = []; S.rollInit = comp; }
       S.rollHist.push({ dPrev: prevStock, comp });
-      S.rollL = profileRolledComponent(S.rollHist, q.federalDebt, S.rollInit);
+      S.rollL = profileRolledComponent(S.rollHist, q.federalDebt, S.rollInit, debtProfileCum(p));
     }
     S.debtStockPrev = q.federalDebt;
     debt = debtRate(rate, S.rollL, comp, !!M.shock);

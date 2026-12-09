@@ -36,7 +36,18 @@
 // same response replaces 0.090 for shocked GDP, which touches only shock draws, as does the cut of
 // the TFP link past current law's crossing): Accord debt/GDP +0.063/+1.609/-1.666 points at Years
 // 1/10/35, current law +0.000/-0.017/+0.046; fiscal goal Year 53 -> 52, fiscal crossover 60 -> 58,
-// debt floor 67 -> 65. Any other refresh needs a stated reason. `--write` stores the
+// debt floor 67 -> 65; refreshed for three changes made defaults on 2026-12-09, after --params
+// '{"macroDebtFrnAtReset":false,"macroSsCostResponse":"level","homeownerCreditOn":false}' reproduced the
+// earlier snapshot exactly (38,550 values, 0 differ): (1) floating-rate notes reprice at their weekly
+// reset (inputs.js DEBT_MATURITY_PROFILE, 33.9% within a year; macroDebtFrnAtReset); (2) the Social
+// Security trust fund's cost follows Accord-created GDP by the Social Security part of the horizon
+// response (inputs.js SPENDING_GDP_RESPONSE_SS; macroSsCostResponse); (3) the homeowner credit (card 1,
+// homeowner-credit.js; homeownerCreditOn) pays 60% of owners' land-tax bills from a Year-1 balance and
+// lowers land-tax cash, with the 65+ and underwater deferral now on the bill left after the credit,
+// and adds the homeownerCredit row block; macroDebtTermFloorGdp is added, off by default: Accord
+// debt/GDP +0.6/+5.5/+18.8 points at Years 1/10/35, current law unchanged through Year 35 (+0.8 at
+// Year 75); fiscal goal Year 52 -> 58, fiscal crossover 58 -> 60, debt floor 65 -> 67. Any other
+// refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.
 // Run: node scripts/measures/check-core-on.mjs [--write | --params '{json}']

@@ -1,0 +1,91 @@
+{
+  "fetched": "2026-12-09",
+  "source": "U.S. Census Bureau and HUD, American Housing Survey 2023, national PUF v1.1 (flat CSV)",
+  "url": "https://www2.census.gov/programs-surveys/ahs/2023/AHS%202023%20National%20PUF%20v1.1%20Flat%20CSV.zip",
+  "zip": {
+    "bytes": 141845539,
+    "sha256": "429be06168986d87a9e5f9b2bc2c722ece90726c2e0cdbf7630c444073d6d08a"
+  },
+  "method": "owner households TENURE=1; selling owners HHMOVE=2022 with MVG1STAT=1 and MVG1TEN=1 (previous home owned by the moving household), unreported previous-home items spread within band; buying again = sellers now TENURE=1; weight WEIGHT; SE from REPWEIGHT1-160 (Fay, 4/160); age = householder age at the 2023 interview",
+  "notCaptured": "owners who stop being householders (join another household, enter care) and sellers who buy again after more than a year; 2022 a low-mobility year",
+  "bands": {
+    "under35": {
+      "ageLow": 15,
+      "ageHigh": 34,
+      "saleRate": 0.06205,
+      "saleRateSE": 0.00645,
+      "shareBuyingAgain": 0.5384,
+      "shareBuyingAgainSE": 0.0551,
+      "ownerHouseholdsM": 7.926,
+      "sampleOwners": 2314,
+      "sampleSellers": 125
+    },
+    "35to44": {
+      "ageLow": 35,
+      "ageHigh": 44,
+      "saleRate": 0.04729,
+      "saleRateSE": 0.00437,
+      "shareBuyingAgain": 0.7522,
+      "shareBuyingAgainSE": 0.0351,
+      "ownerHouseholdsM": 14.782,
+      "sampleOwners": 4542,
+      "sampleSellers": 186
+    },
+    "45to54": {
+      "ageLow": 45,
+      "ageHigh": 54,
+      "saleRate": 0.03786,
+      "saleRateSE": 0.00339,
+      "shareBuyingAgain": 0.6473,
+      "shareBuyingAgainSE": 0.0396,
+      "ownerHouseholdsM": 15.288,
+      "sampleOwners": 4868,
+      "sampleSellers": 163
+    },
+    "55to64": {
+      "ageLow": 55,
+      "ageHigh": 64,
+      "saleRate": 0.03203,
+      "saleRateSE": 0.00316,
+      "shareBuyingAgain": 0.7952,
+      "shareBuyingAgainSE": 0.038,
+      "ownerHouseholdsM": 19.517,
+      "sampleOwners": 5946,
+      "sampleSellers": 143
+    },
+    "65to74": {
+      "ageLow": 65,
+      "ageHigh": 74,
+      "saleRate": 0.02539,
+      "saleRateSE": 0.00233,
+      "shareBuyingAgain": 0.7756,
+      "shareBuyingAgainSE": 0.0415,
+      "ownerHouseholdsM": 16.475,
+      "sampleOwners": 5922,
+      "sampleSellers": 132
+    },
+    "75to84": {
+      "ageLow": 75,
+      "ageHigh": 84,
+      "saleRate": 0.02105,
+      "saleRateSE": 0.00311,
+      "shareBuyingAgain": 0.7016,
+      "shareBuyingAgainSE": 0.0644,
+      "ownerHouseholdsM": 9.734,
+      "sampleOwners": 3464,
+      "sampleSellers": 64
+    },
+    "85plus": {
+      "ageLow": 85,
+      "ageHigh": null,
+      "saleRate": 0.02369,
+      "saleRateSE": 0.0054,
+      "shareBuyingAgain": 0.2047,
+      "shareBuyingAgainSE": 0.0859,
+      "ownerHouseholdsM": 3.131,
+      "sampleOwners": 1136,
+      "sampleSellers": 29
+    }
+  },
+  "ownerHouseholdsTotalM": 86.85
+}

@@ -67,9 +67,13 @@ export const debtMaturity = p => p.macroDebtMaturityYears === undefined || p.mac
 // How the stock reprices when the rollover is on: 'profile' (default) along the MSPD maturity profile
 // (I.DEBT_MATURITY_PROFILE); 'average', the earlier single rate of 1/maturity a year.
 export const debtRolloverMode = p => p.macroDebtRollover ?? 'profile';
-// Cumulative share of the stock maturing within n years, F(n); F(0) = 0, F(n >= 30) = 1.
-const PROFILE_CUM = I.DEBT_MATURITY_PROFILE.reduce((a, m) => (a.push(a[a.length - 1] + m), a), [0]);
-const maturedWithin = n => n <= 0 ? 0 : n >= PROFILE_CUM.length - 1 ? 1 : PROFILE_CUM[n];
+// Cumulative share of the stock repricing within n years, F(n); F(0) = 0, F(n >= 30) = 1. Default:
+// FRNs at their weekly reset (I.DEBT_MATURITY_PROFILE); p.macroDebtFrnAtReset = false counts them to
+// maturity (I.DEBT_MATURITY_PROFILE_FRN_TO_MATURITY), the earlier profile.
+const cumulative = prof => prof.reduce((a, m) => (a.push(a[a.length - 1] + m), a), [0]);
+const PROFILE_CUM = { reset: cumulative(I.DEBT_MATURITY_PROFILE), maturity: cumulative(I.DEBT_MATURITY_PROFILE_FRN_TO_MATURITY) };
+export const debtProfileCum = p => PROFILE_CUM[(p?.macroDebtFrnAtReset ?? true) ? 'reset' : 'maturity'];
+const maturedWithin = (n, cum) => n <= 0 ? 0 : n >= cum.length - 1 ? 1 : cum[n];
 // Rolled-over component on the stock under the maturity profile. hist[i] = { dPrev, comp } for the
 // path's year i + 1: the stock before that year's repricing (last year's start-of-year stock) and the
 // component a dollar priced that year carries. init: the component on the stock outstanding at Year 0.
@@ -80,12 +84,12 @@ const maturedWithin = n => n <= 0 ? 0 : n >= PROFILE_CUM.length - 1 ? 1 : PROFIL
 // share last priced j years ago is the share maturing in bucket j + 1); net new borrowing is priced
 // in the year it is issued; when the stock falls faster than it matures (a running minimum), the
 // most recently priced debt is retired first [U].
-export function profileRolledComponent(hist, stock, init) {
+export function profileRolledComponent(hist, stock, init, cum = PROFILE_CUM.reset) {
   const t = hist.length;
   if (!(stock > 0)) return hist[t - 1].comp;
   let later = stock, sum = 0;
   for (let s = t; s >= 1; s--) {
-    const unpriced = Math.min(later, hist[s - 1].dPrev * (1 - maturedWithin(t - s + 1)));
+    const unpriced = Math.min(later, hist[s - 1].dPrev * (1 - maturedWithin(t - s + 1, cum)));
     sum += (later - unpriced) * hist[s - 1].comp;
     later = unpriced;
     if (later <= 0) break;
@@ -118,8 +122,14 @@ export function debtRate(rate, lagged, component, stochastic) {
 // debtGdp, debtGdp0: federal debt held by the public over GDP at the start of the year and at Year 0.
 // shock (growth-core.js corporateYear; null without a draw): { real: the structural rate shock, added
 // to the world real rate; inflation: the drawn inflation deviation, added to the engine's inflation }.
+// p.macroDebtTermFloorGdp: the bottom of the range of debt/GDP over which the slope was estimated;
+// below it the debt term is held at its value there (null, default: linear at every debt level).
+// The range of the 2 bp source (Neveu and Schafer 2024, CBO WP 2024-05) has not been read: cbo.gov
+// refuses scripted requests, so no default is set.
+export const debtTermOf = (p, debtGdp, debtGdp0) =>
+  debtRateSlope(p) * ((typeof p.macroDebtTermFloorGdp === 'number' ? Math.max(debtGdp, p.macroDebtTermFloorGdp) : debtGdp) - debtGdp0);
 export function closureRate(p, yr, debtGdp, debtGdp0, shock = null) {
-  const world = worldRealRate(p, yr), debtTerm = debtRateSlope(p) * (debtGdp - debtGdp0);
+  const world = worldRealRate(p, yr), debtTerm = debtTermOf(p, debtGdp, debtGdp0);
   if (shock) {
     const infl = p.inflationRate + shock.inflation;
     const unclampedS = world + shock.real + debtTerm + infl;

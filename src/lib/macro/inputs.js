@@ -144,14 +144,17 @@ export const DEBT_RATE_BP = { central: 2, low: 1, high: 3 };
 // net new borrowing reprices), kept for comparison. p.macroDebtMaturityYears = 0 turns the rollover off.
 export const DEBT_AVERAGE_MATURITY_YEARS = 5.906;
 // Maturity profile of marketable Treasury debt at 2025-09-30 [S/D]: entry k-1 is the share of the
-// outstanding amount maturing in year bucket (k-1, k] after the record date, k = 1..30 (same MSPD
-// Table III detail and script as above; FRNs to maturity, TIPS at their inflation-adjusted amount).
-// 32.7% matures within 12 months (33.9% with FRNs counted to their weekly reset). The default rollover
+// outstanding amount repricing in year bucket (k-1, k] after the record date, k = 1..30 (same MSPD
+// Table III detail and script as above; TIPS at their inflation-adjusted amount). Floating-rate notes
+// are counted at their weekly reset to the 13-week bill rate, not at maturity, since that is when
+// they reprice: 33.9% reprices within 12 months (32.7% with FRNs counted to maturity,
+// DEBT_MATURITY_PROFILE_FRN_TO_MATURITY, p.macroDebtFrnAtReset = false). The default rollover
 // (p.macroDebtRollover = 'profile'; interest-rate.js profileRolledComponent) holds the stock's
 // remaining-maturity mix at this profile every year, so a lasting change in the debt feedback
-// reaches the rate on the stock by the cumulative share maturing within n years after n years (32.7%
-// in the first, 61.0% by the fourth, 81.8% by the tenth, all by the thirtieth) [U: constant composition].
-export const DEBT_MATURITY_PROFILE = [0.327221, 0.121689, 0.08834, 0.072639, 0.066759, 0.040585, 0.039621, 0.020411, 0.020489, 0.020695, 0.000888, 0.001279, 0.001616, 0.003572, 0.011268, 0.017993, 0.014362, 0.012432, 0.012534, 0.01223, 0.006365, 0.006325, 0.007053, 0.008408, 0.010169, 0.012889, 0.011656, 0.0096, 0.01032, 0.010588];
+// reaches the rate on the stock by the cumulative share repricing within n years after n years
+// (33.9% in the first, 61.0% by the fourth, 81.8% by the tenth, all by the thirtieth) [U: constant composition].
+export const DEBT_MATURITY_PROFILE = [0.339105, 0.109806, 0.08834, 0.072639, 0.066759, 0.040585, 0.039621, 0.020411, 0.020489, 0.020695, 0.000888, 0.001279, 0.001616, 0.003572, 0.011268, 0.017993, 0.014362, 0.012432, 0.012534, 0.01223, 0.006365, 0.006325, 0.007053, 0.008408, 0.010169, 0.012889, 0.011656, 0.0096, 0.01032, 0.010588];
+export const DEBT_MATURITY_PROFILE_FRN_TO_MATURITY = [0.327221, 0.121689, 0.08834, 0.072639, 0.066759, 0.040585, 0.039621, 0.020411, 0.020489, 0.020695, 0.000888, 0.001279, 0.001616, 0.003572, 0.011268, 0.017993, 0.014362, 0.012432, 0.012534, 0.01223, 0.006365, 0.006325, 0.007053, 0.008408, 0.010169, 0.012889, 0.011656, 0.0096, 0.01032, 0.010588];
 // World real rate, case A ('flat'): 1.07% [S/D]. New York Fed, Holston-Laubach-Williams one-sided
 // estimates of r* (current-estimates spreadsheet, final data point 2026Q2, fetched 2026-12-07 by
 // scripts/measures/hlw-rstar.py into scripts/measures/data/hlw_rstar.csv): Canada 1.92% and euro
@@ -228,6 +231,13 @@ export const SPENDING_GDP_RESPONSE = {
   level: [0.0383, 0.0383, 0.0535, 0.0684, 0.083, 0.0972, 0.1111, 0.1247, 0.1379, 0.1507, 0.1632, 0.5335, 0.6057, 0.6776, 0.7491, 0.7597, 0.7698, 0.7796, 0.7889, 0.7977, 0.8061, 0.814, 0.8214, 0.8283, 0.8347, 0.8405, 0.8459, 0.8507, 0.8549, 0.8587, 0.8619, 0.8647, 0.867, 0.8689, 0.8704, 0.8716, 0.8725, 0.8731, 0.8736, 0.874, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742],
   locked: [0.0383, 0.0383, 0.0535, 0.0684, 0.083, 0.0972, 0.1111, 0.1247, 0.1379, 0.1507, 0.1632, 0.2358, 0.308, 0.3799, 0.4514, 0.462, 0.4721, 0.4819, 0.4912, 0.5, 0.5084, 0.5163, 0.5237, 0.5306, 0.537, 0.5428, 0.5482, 0.553, 0.5572, 0.561, 0.5642, 0.567, 0.5693, 0.5712, 0.5727, 0.5739, 0.5748, 0.5754, 0.5759, 0.5763, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765],
 };
+// Social Security's own component of SPENDING_GDP_RESPONSE, by years since the change (same
+// derivation: the PIA follows the AWI of the year a worker turns 60, so a lasting change in the wage
+// level reaches benefits as cohorts turn over; spending-gdp-response.json socialSecurity.e) [S/D/U].
+// Sizes the OASDI trust funds' cost (fiscal-engine.js ssCost) and added residents' benefits, so they
+// follow GDP the way the Social Security part of rigid spending does (p.macroSsCostResponse =
+// 'horizon', default; 'level' restores the earlier one-for-one scaling with the GDP level).
+export const SPENDING_GDP_RESPONSE_SS = [0.0, 0.0, 0.0514, 0.1018, 0.1509, 0.199, 0.2459, 0.2917, 0.3362, 0.3796, 0.4217, 0.4626, 0.5022, 0.5406, 0.5776, 0.6133, 0.6476, 0.6805, 0.7119, 0.7417, 0.77, 0.7967, 0.8217, 0.845, 0.8666, 0.8863, 0.9043, 0.9206, 0.935, 0.9476, 0.9586, 0.9679, 0.9756, 0.982, 0.9871, 0.9911, 0.9942, 0.9964, 0.9981, 0.9992, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0];
 // Market-access threshold, debt held by the public / GDP: 259.03%, the highest UK public debt ratio
 // (1946) in the Bank of England's millennium dataset (v3.1, sheet A1; scripts/measures/market-access.py,
 // data/market-access.json) [S/D]. Reports stop a path when its debt passes it (framework.md section 3);

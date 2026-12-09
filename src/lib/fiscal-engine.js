@@ -28,7 +28,8 @@ import { cboFiscalShares, CBO_REV_MIX_2026 } from '@/lib/cbo-baseline';
 import { initMacro, outputCL, outputAccord, corporateYear, valuesYear, valuesYear0, rateYear, savingYear, nationalIncomeYear, recordShare, yearInflation, exUsYear } from '@/lib/macro/growth-core';
 import { runWithMacroCore } from '@/lib/macro/driver';
 import { householdCoreSeries } from '@/lib/macro/household-core';
-import { FEDERAL_CORP_TAX_RATE, GROWTH_TAX_CAPITAL_SHARE, NONINTEREST_OUTLAY_GDP_ELASTICITY, SPENDING_GDP_RESPONSE, MARKET_ACCESS_DEBT_GDP } from '@/lib/macro/inputs';
+import { creditInit, creditYear } from '@/lib/macro/homeowner-credit';
+import { FEDERAL_CORP_TAX_RATE, GROWTH_TAX_CAPITAL_SHARE, NONINTEREST_OUTLAY_GDP_ELASTICITY, SPENDING_GDP_RESPONSE, SPENDING_GDP_RESPONSE_SS, MARKET_ACCESS_DEBT_GDP } from '@/lib/macro/inputs';
 import { HEALTH_DEFAULTS, healthExemptFor, healthFiscalYear, medicareGdp, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler } from '@/lib/health';
 
 const BASE_PARAMS = {
@@ -144,6 +145,7 @@ const BASE_PARAMS = {
   lvtDeferralOn:          true,          // owner-occupiers 65+ may defer the LVT as a lien, collected at sale or death (decided 2026-12-04)
   lvtLandElasticity:      LAND_GROWTH_ELASTICITY,
   lvtAssessmentBasis:     'capitalized',
+  homeownerCreditOn:      true,          // macro core only: owners at enactment get a credit for their Year-1 land loss, up to $50K, paying 60% of each year's land tax (ruled card 1, 2026-12-09; macro/homeowner-credit.js); false restores no credit
   // Income tax: 6.1% on all income, no exemption; above $47K a smooth rise that passes 6.1% near
   // $76K and reaches 41.78% at $244K (thresholds rise with average wages). The health contribution
   // is folded into this schedule. riseEnd at or below the threshold gives two rates.
@@ -649,6 +651,7 @@ function runFiscalSimulation(p, horizon = 35) {
   let ssTrustFund = null, ssDepletionYear = null, ssBackstopStartYear = null;
   let creditBp = 0; // phased-in borrowing-cost credit, in rate units
   let lienStock = 0, prevEffRate = p.baseInterestRate; // LVT deferral liens (nominal $) and last year's Treasury rate
+  let hCredit = null; // homeowner credit state (macro core only)
 
   // Corporate value. Fundamental values grow with nominal GDP; market value = fundamental ×
   // valuation gap (recession shocks, recovering toward 1). Incumbents and entrants are pools.
@@ -1167,16 +1170,26 @@ function runFiscalSimulation(p, horizon = 35) {
     const bCredit = buildingCreditGdpAt(p, yr);
     const lvtBuildingCredit = bCredit.total * nominalGdp;
     const lvtCreditOwner = bCredit.owner * nominalGdp, lvtCreditRental = bCredit.rental * nominalGdp, lvtCreditBusiness = bCredit.business * nominalGdp;
+    // Homeowner credit (ruled card 1, 2026-12-09; macro/homeowner-credit.js), macro core only: owners
+    // at enactment hold a balance equal to their Year-1 land loss net of the existing credit's gain,
+    // up to $50K, that pays 60% of each year's land tax; 65+ sellers who do not buy again are paid
+    // the rest in cash on the same schedule. Both reduce owner-occupied land-tax receipts.
+    const creditOn = !!M && p.homeownerCreditOn !== false && p.lvtRate > 0;
+    if (creditOn && hCredit == null) { hCredit = creditInit(p, landLossOwner / popScale); hCredit.keepHistory = !M.shock; }
+    const hc = creditOn ? creditYear(hCredit, yr, lvtOwnerOcc / popScale) : null;
+    const creditOnBills = hc ? hc.onBills : 0, creditCash = hc ? hc.cash : 0;
     // Deferral by owners 65+: the deferred tax becomes a lien at last year's Treasury rate; a share of
-    // the liens is collected each year as owners die or sell without replacing the home.
-    const lvtDeferred65 = p.lvtDeferralOn ? lvtOwnerOcc * OWNER65_LAND_SHARE * DEFERRAL_TAKEUP : 0;
-    const lvtDeferredUw = p.lvtUnderwaterReliefOn ? lvtOwnerOcc * underwaterDeferShareAt(p.lvtRate, yr) : 0;
+    // the liens is collected each year as owners die or sell without replacing the home. Only the
+    // bill left after the homeowner credit can be deferred.
+    const lvtDeferrable = lvtOwnerOcc - creditOnBills;
+    const lvtDeferred65 = p.lvtDeferralOn ? lvtDeferrable * OWNER65_LAND_SHARE * DEFERRAL_TAKEUP : 0;
+    const lvtDeferredUw = p.lvtUnderwaterReliefOn ? lvtDeferrable * underwaterDeferShareAt(p.lvtRate, yr) : 0;
     const lvtDeferred = lvtDeferred65 + lvtDeferredUw;
     const lvtUnderwaterCover = p.lvtUnderwaterReliefOn ? underwaterCoverPerLandAt(p.lvtRate, yr) * lvt.ownerP0 * resFactor : 0;
     const lienGrown = lienStock * (1 + prevEffRate);
     const lvtLienCollected = lienGrown * LIEN_EXIT_RATE;
     lienStock = lienGrown - lvtLienCollected + lvtDeferred;
-    const lvtCash = lvtRev - lvtDeferred + lvtLienCollected;
+    const lvtCash = lvtRev - lvtDeferred + lvtLienCollected - creditOnBills - creditCash;
     // NHC ownership-track land payments: 75% of the LVT the parcel would owe. They are NHC revenue,
     // outside the federal budget; NHC land is assumed to come from land outside the LVT base.
     const resLvtPerUnit = (lvtOwnerOcc + rentalShare * resFactor * elLvt) / housing.stock;
@@ -1287,7 +1300,15 @@ function runFiscalSimulation(p, horizon = 35) {
     // native population, so their benefits are an outlay of their own. Each cohort's cost rises to the
     // average resident's over SS_IMMIGRANT_COST_LAG years since arrival; the trust fund uses the same weight.
     const ssImmigrantShare = immigrants > 0 ? (immLevelRaw - 1) * medicareWeighted / (immigrants * 1e6) : 0;
-    const ssImmigrantSpend = interp(SS_COST_RATE, 2025 + yr) * TAXABLE_PAYROLL_GDP * rigidPotential * priceLevel * growthLevel * ssImmigrantShare;
+    // Macro core with the horizon response: Social Security's cost follows Accord-created and shocked
+    // GDP by the Social Security component of the spending response (benefits follow the wage index
+    // at entry, inputs.js SPENDING_GDP_RESPONSE_SS), as the Social Security part of rigid spending
+    // does; 'level' (p.macroSsCostResponse) keeps the earlier one-for-one scaling.
+    const ssHorizon = M && spendingResponseMode(p) === 'horizon' && (p.macroSsCostResponse ?? 'horizon') === 'horizon';
+    const ssScale = !ssHorizon ? rigidPotential * priceLevel * growthLevel
+      : (M.shock ? M.shock.central.trend[yr] * (1 + spendingResponse(M.shock.spendDev.A, yr, SPENDING_GDP_RESPONSE_SS)) * (1 - scarLevel) : potentialBase)
+        * priceLevel * (1 + spendingResponse(accordSpendDev, yr, SPENDING_GDP_RESPONSE_SS));
+    const ssImmigrantSpend = interp(SS_COST_RATE, 2025 + yr) * TAXABLE_PAYROLL_GDP * ssScale * ssImmigrantShare;
     const rampShare = p.prebateIndexHigh == null ? 0
       : Math.min(1, Math.max(0, (p.prebateIndexRampFrom - prevDebtGdp) / (p.prebateIndexRampFrom - p.prebateIndexFloor)));
     const prebateIndexNow = (p.prebateIndex ?? 0) + ((p.prebateIndexHigh ?? 0) - (p.prebateIndex ?? 0)) * rampShare;
@@ -1357,7 +1378,7 @@ function runFiscalSimulation(p, horizon = 35) {
     const fy = 2025 + yr;
     // Benefits follow wages, so the Accord's productivity effects raise cost along with payroll.
     // Extra immigrants pay in now and claim later: each cohort's cost phases in over 45 years.
-    const ssCostGdp = rigidPotential * priceLevel * growthLevel * (1 + ssImmigrantShare);
+    const ssCostGdp = ssScale * (1 + ssImmigrantShare);
     // Converted wages are covered earnings: they pay in now and raise benefits as cohorts retire
     // (benefits rise 0.7 for 1 with covered earnings under the progressive formula; assumption).
     const convPayrollShare = convWages * convertedRates.belowCapShare / (TAXABLE_PAYROLL_GDP * trendNomGdpBase);
@@ -1473,6 +1494,7 @@ function runFiscalSimulation(p, horizon = 35) {
     prevEvTotal = totalEV; prevLam = lam;
 
     const T = v => +(v / 1e12).toFixed(3);
+    const T5 = v => +(v / 1e12).toFixed(5);
     rows.push({
       year: yr,
       nominalGdp: T(nominalGdp), priceLevel: +priceLevel.toFixed(4), population: Math.round(pop),
@@ -1521,6 +1543,10 @@ function runFiscalSimulation(p, horizon = 35) {
       // Top-end provisions (top-end.js), core on only so the core-off rows keep their fields.
       ...(M ? { topEnd: { interestCharge: T(interestChargeRev), borrowingTax: T(borrowingTaxRev), exitTax: T(exitTaxRev),
         trustRealization: T(trustRealizationRev), likeKind: T(likeKindRev), deferredTaxOwed: T(deferredTaxOwed) } } : {}),
+      // Homeowner credit ($T nominal, 5 decimals), core on only.
+      ...(hc ? { homeownerCredit: { onBills: T5(hc.onBills), cash: T5(hc.cash), lapsedSale: T5(hc.lapsedSale), lapsedDeath: T5(hc.lapsedDeath),
+        balance: T5(hc.balance), granted: T5(hCredit.granted), holdersM: +(hc.holders / 1e6).toFixed(4),
+        byPersona: Object.fromEntries(Object.entries(hc.byPersona).map(([k, v]) => [k, T5(v)])) } } : {}),
     });
   }
 
@@ -1552,6 +1578,7 @@ function runFiscalSimulation(p, horizon = 35) {
     debtFreeYear:          rows.find(r => r.grossDebt < 0)?.year ?? null,
     debtFloorYear:         rows.find(r => r.floorSpend > 0)?.year ?? null,
   };
+  if (M && hCredit) M.homeownerCredit = hCredit;
   return M ? { rows, milestones: m, macroState: M } : { rows, milestones: m };
 }
 
@@ -1637,5 +1664,7 @@ export function householdFiscalSeries(params = BASE_PARAMS, horizon = 35) {
       rentGap: r.rentVsCurrentLawPct / 100,
       prebateReal: r.prebateRealPerCapita,
       retirement: (r.retirementRev ?? 0) * 1e12 / r.priceLevel,
+      // Homeowner credit used on bills plus cash payouts, real, by persona (core on only).
+      ...(r.homeownerCredit ? { homeownerCreditReal: Object.fromEntries(Object.entries(r.homeownerCredit.byPersona).map(([k, v]) => [k, v * 1e12 / r.priceLevel])) } : {}),
     }, i + 1))];
 }

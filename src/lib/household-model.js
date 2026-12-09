@@ -107,10 +107,16 @@ const ownerLvtOf = (k, y, fx) => lvtIncidenceByBracket({ rate: fx.lvtRate, exemp
 // Net worth effects of the credit and deferral for persona k in year y (2024 $): the rise in
 // existing home values from the building-tax cut (capitalized share, eroding as new building
 // responds) less the deferral lien outstanding.
-export function landCreditNetWorth(k, y, fx = FISCAL_DEFAULTS) {
+// The rise in existing home values alone, before the deferral lien (the homeowner credit's Year-1
+// balance is the land loss net of this gain; scripts/measures/homeowner-credit-cells.mjs).
+export function landCreditGain(k, y, fx = FISCAL_DEFAULTS) {
   const h = hhAt(fx, y), own = ownOf(k);
   const structure = PERSONA_STRUCTURE_SCALE[k] * STRUCTURE_BY_BRACKET[DEMO_BRACKET[k]] * (h.gdpPerCapIdx ?? 1);
-  const gain = own * structure * OWNER_BUILDING_TAX_RATE * buildingShiftAt(fx, y) / STRUCTURE_DISCOUNT * STRUCTURE_CAP_SHARE * Math.pow(1 - STRUCTURE_CAP_DECAY, Math.max(0, y - 1));
+  return own * structure * OWNER_BUILDING_TAX_RATE * buildingShiftAt(fx, y) / STRUCTURE_DISCOUNT * STRUCTURE_CAP_SHARE * Math.pow(1 - STRUCTURE_CAP_DECAY, Math.max(0, y - 1));
+}
+export function landCreditNetWorth(k, y, fx = FISCAL_DEFAULTS) {
+  const h = hhAt(fx, y), own = ownOf(k);
+  const gain = landCreditGain(k, y, fx);
   const lien = (h.lienPerDeferred ?? 0) > 0 ? own * ownerLvtOf(k, y, fx) * deferredFracOf(k, fx, y) * h.lienPerDeferred : 0;
   return gain - lien;
 }
@@ -134,9 +140,12 @@ export function lvtNetBr(k, y, P, fx = FISCAL_DEFAULTS) {
   if (exemption !== 0) return Math.round(own * li.ownerLvt - (1 - own) * li.renterRelief);
   // Owners 65+ who defer pay later (the lien is in net worth); the credit's building-tax cut comes off.
   const structure = PERSONA_STRUCTURE_SCALE[k] * STRUCTURE_BY_BRACKET[DEMO_BRACKET[k]];
+  // Macro core: the homeowner credit the engine pays the persona's owners (bills and 65+ payouts),
+  // per household of the persona (homeownerCreditReal is absent with the core off).
+  const credit = (hhAt(fx, y).homeownerCreditReal?.[k] ?? 0) / (POP[k] * 133e6);
   return Math.round(own * li.ownerLvt * (1 - deferredFracOf(k, fx, y)) - (1 - own) * li.renterRelief
     - own * ownerBuildingReliefAt(fx, y, structure) - (1 - own) * renterBuildingReliefAt(fx, y, personaRent(k))
-    - businessReliefFor(fx, y, personaConsumption(k), personaWages(k)));
+    - businessReliefFor(fx, y, personaConsumption(k), personaWages(k)) - credit);
 }
 
 // Prebate per person. The slider sets the no-exemption (redirected) level; turning the
