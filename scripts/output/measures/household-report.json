@@ -2053,6 +2053,742 @@
     }
    }
   },
+  "fixedGroups": {
+   "year0": {
+    "bottom50": {
+     "householdsM": 67.66,
+     "mean": 60220,
+     "median": 31981
+    },
+    "p50p80": {
+     "householdsM": 40.6,
+     "mean": 608160,
+     "median": 524396
+    },
+    "p80p99": {
+     "householdsM": 25.71,
+     "mean": 3424664,
+     "median": 2580143
+    },
+    "top1": {
+     "householdsM": 1.35,
+     "mean": 39870422,
+     "median": 20952149
+    }
+   },
+   "years": {
+    "1": {
+     "bottom50": {
+      "accord": {
+       "mean": 42990,
+       "median": 23753
+      },
+      "currentLaw": {
+       "mean": 61251,
+       "median": 32469
+      },
+      "accordMinusCurrentLaw": {
+       "mean": -18261,
+       "median": -8715
+      }
+     },
+     "p50p80": {
+      "accord": {
+       "mean": 519655,
+       "median": 444300
+      },
+      "currentLaw": {
+       "mean": 618577,
+       "median": 531584
+      },
+      "accordMinusCurrentLaw": {
+       "mean": -98922,
+       "median": -87283
+      }
+     },
+     "p80p99": {
+      "accord": {
+       "mean": 3214029,
+       "median": 2385044
+      },
+      "currentLaw": {
+       "mean": 3473346,
+       "median": 2621351
+      },
+      "accordMinusCurrentLaw": {
+       "mean": -259316,
+       "median": -236307
+      }
+     },
+     "top1": {
+      "accord": {
+       "mean": 37635482,
+       "median": 20270033
+      },
+      "currentLaw": {
+       "mean": 40309937,
+       "median": 21138172
+      },
+      "accordMinusCurrentLaw": {
+       "mean": -2674454,
+       "median": -868140
+      }
+     }
+    },
+    "5": {
+     "bottom50": {
+      "accord": {
+       "mean": 60834,
+       "median": 43058
+      },
+      "currentLaw": {
+       "mean": 63569,
+       "median": 33391
+      },
+      "accordMinusCurrentLaw": {
+       "mean": -2735,
+       "median": 9667
+      }
+     },
+     "p50p80": {
+      "accord": {
+       "mean": 537335,
+       "median": 468800
+      },
+      "currentLaw": {
+       "mean": 642064,
+       "median": 552585
+      },
+      "accordMinusCurrentLaw": {
+       "mean": -104729,
+       "median": -83785
+      }
+     },
+     "p80p99": {
+      "accord": {
+       "mean": 2959325,
+       "median": 2269491
+      },
+      "currentLaw": {
+       "mean": 3490883,
+       "median": 2641643
+      },
+      "accordMinusCurrentLaw": {
+       "mean": -531558,
+       "median": -372151
+      }
+     },
+     "top1": {
+      "accord": {
+       "mean": 31245616,
+       "median": 17714978
+      },
+      "currentLaw": {
+       "mean": 39051210,
+       "median": 21274666
+      },
+      "accordMinusCurrentLaw": {
+       "mean": -7805594,
+       "median": -3559688
+      }
+     }
+    },
+    "10": {
+     "bottom50": {
+      "accord": {
+       "mean": 98143,
+       "median": 81549
+      },
+      "currentLaw": {
+       "mean": 67383,
+       "median": 35580
+      },
+      "accordMinusCurrentLaw": {
+       "mean": 30760,
+       "median": 45969
+      }
+     },
+     "p50p80": {
+      "accord": {
+       "mean": 612865,
+       "median": 542076
+      },
+      "currentLaw": {
+       "mean": 680616,
+       "median": 587271
+      },
+      "accordMinusCurrentLaw": {
+       "mean": -67752,
+       "median": -45196
+      }
+     },
+     "p80p99": {
+      "accord": {
+       "mean": 3062410,
+       "median": 2367699
+      },
+      "currentLaw": {
+       "mean": 3654588,
+       "median": 2795271
+      },
+      "accordMinusCurrentLaw": {
+       "mean": -592178,
+       "median": -427573
+      }
+     },
+     "top1": {
+      "accord": {
+       "mean": 29312368,
+       "median": 17902721
+      },
+      "currentLaw": {
+       "mean": 40276226,
+       "median": 21927255
+      },
+      "accordMinusCurrentLaw": {
+       "mean": -10963858,
+       "median": -4024534
+      }
+     }
+    },
+    "20": {
+     "bottom50": {
+      "accord": {
+       "mean": 193557,
+       "median": 183681
+      },
+      "currentLaw": {
+       "mean": 75693,
+       "median": 40166
+      },
+      "accordMinusCurrentLaw": {
+       "mean": 117863,
+       "median": 143514
+      }
+     },
+     "p50p80": {
+      "accord": {
+       "mean": 771342,
+       "median": 704441
+      },
+      "currentLaw": {
+       "mean": 764616,
+       "median": 664153
+      },
+      "accordMinusCurrentLaw": {
+       "mean": 6726,
+       "median": 40287
+      }
+     },
+     "p80p99": {
+      "accord": {
+       "mean": 3232944,
+       "median": 2569384
+      },
+      "currentLaw": {
+       "mean": 4018408,
+       "median": 3113365
+      },
+      "accordMinusCurrentLaw": {
+       "mean": -785464,
+       "median": -543982
+      }
+     },
+     "top1": {
+      "accord": {
+       "mean": 24451008,
+       "median": 17165444
+      },
+      "currentLaw": {
+       "mean": 43119364,
+       "median": 23461017
+      },
+      "accordMinusCurrentLaw": {
+       "mean": -18668356,
+       "median": -6295572
+      }
+     }
+    },
+    "30": {
+     "bottom50": {
+      "accord": {
+       "mean": 332793,
+       "median": 329059
+      },
+      "currentLaw": {
+       "mean": 83935,
+       "median": 45119
+      },
+      "accordMinusCurrentLaw": {
+       "mean": 248858,
+       "median": 283941
+      }
+     },
+     "p50p80": {
+      "accord": {
+       "mean": 992817,
+       "median": 932502
+      },
+      "currentLaw": {
+       "mean": 847930,
+       "median": 743478
+      },
+      "accordMinusCurrentLaw": {
+       "mean": 144887,
+       "median": 189025
+      }
+     },
+     "p80p99": {
+      "accord": {
+       "mean": 3463760,
+       "median": 2838559
+      },
+      "currentLaw": {
+       "mean": 4358650,
+       "median": 3434030
+      },
+      "accordMinusCurrentLaw": {
+       "mean": -894889,
+       "median": -595472
+      }
+     },
+     "top1": {
+      "accord": {
+       "mean": 18357697,
+       "median": 16317394
+      },
+      "currentLaw": {
+       "mean": 45436602,
+       "median": 25410631
+      },
+      "accordMinusCurrentLaw": {
+       "mean": -27078905,
+       "median": -9093237
+      }
+     }
+    },
+    "35": {
+     "bottom50": {
+      "accord": {
+       "mean": 420775,
+       "median": 420494
+      },
+      "currentLaw": {
+       "mean": 87654,
+       "median": 46709
+      },
+      "accordMinusCurrentLaw": {
+       "mean": 333121,
+       "median": 373784
+      }
+     },
+     "p50p80": {
+      "accord": {
+       "mean": 1129445,
+       "median": 1077717
+      },
+      "currentLaw": {
+       "mean": 885543,
+       "median": 780016
+      },
+      "accordMinusCurrentLaw": {
+       "mean": 243902,
+       "median": 297701
+      }
+     },
+     "p80p99": {
+      "accord": {
+       "mean": 3584021,
+       "median": 2973293
+      },
+      "currentLaw": {
+       "mean": 4485720,
+       "median": 3537242
+      },
+      "accordMinusCurrentLaw": {
+       "mean": -901699,
+       "median": -563948
+      }
+     },
+     "top1": {
+      "accord": {
+       "mean": 14336711,
+       "median": 15375157
+      },
+      "currentLaw": {
+       "mean": 45835460,
+       "median": 25759237
+      },
+      "accordMinusCurrentLaw": {
+       "mean": -31498750,
+       "median": -10384080
+      }
+     }
+    }
+   },
+   "catchUp": {
+    "bottom50": {
+     "firstYearAtOrAboveThereafter": 6,
+     "meanGapByYear": {
+      "1": -18261,
+      "2": -16165,
+      "3": -12936,
+      "4": -8478,
+      "5": -2735,
+      "6": 4108,
+      "7": 11077,
+      "8": 17569,
+      "9": 24012,
+      "10": 30760,
+      "11": 37691,
+      "12": 45079,
+      "13": 52835,
+      "14": 60947,
+      "15": 69455,
+      "16": 78320,
+      "17": 87581,
+      "18": 97308,
+      "19": 107413,
+      "20": 117863,
+      "21": 128704,
+      "22": 140049,
+      "23": 151873,
+      "24": 164167,
+      "25": 176955,
+      "26": 190241,
+      "27": 204020,
+      "28": 218405,
+      "29": 233355,
+      "30": 248858,
+      "31": 264975,
+      "32": 281728,
+      "33": 298079,
+      "34": 315233,
+      "35": 333121
+     }
+    },
+    "p50p80": {
+     "firstYearAtOrAboveThereafter": 20,
+     "meanGapByYear": {
+      "1": -98922,
+      "2": -105371,
+      "3": -108838,
+      "4": -108755,
+      "5": -104729,
+      "6": -94788,
+      "7": -84900,
+      "8": -78504,
+      "9": -73332,
+      "10": -67752,
+      "11": -62378,
+      "12": -56656,
+      "13": -50509,
+      "14": -43935,
+      "15": -36716,
+      "16": -29199,
+      "17": -21107,
+      "18": -12379,
+      "19": -3147,
+      "20": 6726,
+      "21": 17149,
+      "22": 28222,
+      "23": 40026,
+      "24": 52580,
+      "25": 65927,
+      "26": 80042,
+      "27": 94871,
+      "28": 110594,
+      "29": 127310,
+      "30": 144887,
+      "31": 163360,
+      "32": 182813,
+      "33": 201987,
+      "34": 222479,
+      "35": 243902
+     }
+    }
+   },
+   "ownerRenter": {
+    "bottom50": {
+     "owners": {
+      "householdsM": 25.88,
+      "meanGap": {
+       "1": -50621,
+       "5": -33296,
+       "10": 3875
+      }
+     },
+     "renters": {
+      "householdsM": 41.79,
+      "meanGap": {
+       "1": 1779,
+       "5": 16191,
+       "10": 47410
+      }
+     }
+    },
+    "p50p80": {
+     "owners": {
+      "householdsM": 36.86,
+      "meanGap": {
+       "1": -108259,
+       "5": -112048,
+       "10": -74002
+      }
+     },
+     "renters": {
+      "householdsM": 3.74,
+      "meanGap": {
+       "1": -6808,
+       "5": -32519,
+       "10": -6089
+      }
+     }
+    },
+    "p80p99": {
+     "owners": {
+      "householdsM": 24.66,
+      "meanGap": {
+       "1": -266563,
+       "5": -535439,
+       "10": -594732
+      }
+     },
+     "renters": {
+      "householdsM": 1.05,
+      "meanGap": {
+       "1": -89072,
+       "5": -440367,
+       "10": -532169
+      }
+     }
+    },
+    "top1": {
+     "owners": {
+      "householdsM": 1.31,
+      "meanGap": {
+       "1": -2738021,
+       "5": -7943620,
+       "10": -11167415
+      }
+     },
+     "renters": {
+      "householdsM": 0.04,
+      "meanGap": {
+       "1": -617941,
+       "5": -3340206,
+       "10": -4378389
+      }
+     }
+    }
+   },
+   "method": "Households keep the net worth group of their Year-0 rank (SCF 2025 benchmarked to DFA 2025:Q3, plus BILL and ELON; edge households split in proportion); mean and median per household of the same households on each path; owners = SCF HOUSES > 0 at Year 0 (BILL and ELON owners). Static cross-section (U14)."
+  },
+  "transitions": {
+   "years": {
+    "1": {
+     "accord": {
+      "bottom50": {
+       "bottom50": 0.9737,
+       "p50p80": 0.0263,
+       "p80p99": 0,
+       "top1": 0
+      },
+      "p50p80": {
+       "bottom50": 0.0439,
+       "p50p80": 0.9377,
+       "p80p99": 0.0185,
+       "top1": 0
+      },
+      "p80p99": {
+       "bottom50": 0,
+       "p50p80": 0.0291,
+       "p80p99": 0.97,
+       "top1": 0.0008
+      },
+      "top1": {
+       "bottom50": 0,
+       "p50p80": 0,
+       "p80p99": 0.0153,
+       "top1": 0.9847
+      }
+     },
+     "currentLaw": {
+      "bottom50": {
+       "bottom50": 1,
+       "p50p80": 0,
+       "p80p99": 0,
+       "top1": 0
+      },
+      "p50p80": {
+       "bottom50": 0.0001,
+       "p50p80": 0.9989,
+       "p80p99": 0.001,
+       "top1": 0
+      },
+      "p80p99": {
+       "bottom50": 0,
+       "p50p80": 0.0016,
+       "p80p99": 0.9983,
+       "top1": 0.0001
+      },
+      "top1": {
+       "bottom50": 0,
+       "p50p80": 0,
+       "p80p99": 0.0017,
+       "top1": 0.9983
+      }
+     }
+    },
+    "5": {
+     "accord": {
+      "bottom50": {
+       "bottom50": 0.977,
+       "p50p80": 0.023,
+       "p80p99": 0,
+       "top1": 0
+      },
+      "p50p80": {
+       "bottom50": 0.0383,
+       "p50p80": 0.9429,
+       "p80p99": 0.0188,
+       "top1": 0
+      },
+      "p80p99": {
+       "bottom50": 0,
+       "p50p80": 0.0297,
+       "p80p99": 0.9677,
+       "top1": 0.0026
+      },
+      "top1": {
+       "bottom50": 0,
+       "p50p80": 0,
+       "p80p99": 0.0489,
+       "top1": 0.9511
+      }
+     },
+     "currentLaw": {
+      "bottom50": {
+       "bottom50": 0.996,
+       "p50p80": 0.004,
+       "p80p99": 0,
+       "top1": 0
+      },
+      "p50p80": {
+       "bottom50": 0.0066,
+       "p50p80": 0.9857,
+       "p80p99": 0.0078,
+       "top1": 0
+      },
+      "p80p99": {
+       "bottom50": 0,
+       "p50p80": 0.0122,
+       "p80p99": 0.9868,
+       "top1": 0.0009
+      },
+      "top1": {
+       "bottom50": 0,
+       "p50p80": 0,
+       "p80p99": 0.018,
+       "top1": 0.982
+      }
+     }
+    },
+    "10": {
+     "accord": {
+      "bottom50": {
+       "bottom50": 0.9755,
+       "p50p80": 0.0245,
+       "p80p99": 0,
+       "top1": 0
+      },
+      "p50p80": {
+       "bottom50": 0.0409,
+       "p50p80": 0.9305,
+       "p80p99": 0.0286,
+       "top1": 0
+      },
+      "p80p99": {
+       "bottom50": 0,
+       "p50p80": 0.0452,
+       "p80p99": 0.9515,
+       "top1": 0.0033
+      },
+      "top1": {
+       "bottom50": 0,
+       "p50p80": 0,
+       "p80p99": 0.0629,
+       "top1": 0.9371
+      }
+     },
+     "currentLaw": {
+      "bottom50": {
+       "bottom50": 0.9944,
+       "p50p80": 0.0056,
+       "p80p99": 0,
+       "top1": 0
+      },
+      "p50p80": {
+       "bottom50": 0.0093,
+       "p50p80": 0.9788,
+       "p80p99": 0.0119,
+       "top1": 0
+      },
+      "p80p99": {
+       "bottom50": 0,
+       "p50p80": 0.0188,
+       "p80p99": 0.9798,
+       "top1": 0.0014
+      },
+      "top1": {
+       "bottom50": 0,
+       "p50p80": 0,
+       "p80p99": 0.0257,
+       "top1": 0.9743
+      }
+     }
+    }
+   },
+   "year1BottomHalfComposition": {
+    "accord": {
+     "bottom50": {
+      "owners": 0.3723,
+      "renters": 0.6013
+     },
+     "p50p80": {
+      "owners": 0.0263,
+      "renters": 0
+     },
+     "p80p99": {
+      "owners": 0,
+      "renters": 0
+     },
+     "top1": {
+      "owners": 0,
+      "renters": 0
+     }
+    },
+    "currentLaw": {
+     "bottom50": {
+      "owners": 0.3825,
+      "renters": 0.6175
+     },
+     "p50p80": {
+      "owners": 0,
+      "renters": 0
+     },
+     "p80p99": {
+      "owners": 0,
+      "renters": 0
+     },
+     "top1": {
+      "owners": 0,
+      "renters": 0
+     }
+    }
+   },
+   "method": "Rows: Year-0 net worth group; columns: the group the same households fall in on that path in Year N (re-ranked each path each year); weighted shares, rows sum to 1. Composition: share of each path's Year-1 bottom half by Year-0 group and Year-0 owner status (SCF HOUSES > 0)."
+  },
   "addedResidentsPerPerson": {
    "1": {
     "perResident": 616,

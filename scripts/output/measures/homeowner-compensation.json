@@ -221,5 +221,238 @@
    }
   }
  },
+ "gapsByBasis": {
+  "none": {
+   "resorted": {
+    "bottom50": {
+     "gapByYear": {
+      "1": -19553,
+      "5": -4004,
+      "10": 28838,
+      "15": 65320,
+      "20": 109739
+     },
+     "firstYearAtOrAboveThereafter": 6
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -98484,
+      "5": -105633,
+      "10": -70380,
+      "15": -41350,
+      "20": -179
+     },
+     "firstYearAtOrAboveThereafter": 21
+    }
+   },
+   "fixedHousehold": {
+    "bottom50": {
+     "gapByYear": {
+      "1": -18261,
+      "5": -2735,
+      "10": 30760,
+      "15": 69455,
+      "20": 117863
+     },
+     "firstYearAtOrAboveThereafter": 6
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -98922,
+      "5": -104729,
+      "10": -67752,
+      "15": -36716,
+      "20": 6726
+     },
+     "firstYearAtOrAboveThereafter": 20
+    }
+   }
+  },
+  "cap25K": {
+   "resorted": {
+    "bottom50": {
+     "gapByYear": {
+      "1": -10871,
+      "5": 5024,
+      "10": 38697,
+      "15": 76370,
+      "20": 122110
+     },
+     "firstYearAtOrAboveThereafter": 5
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -76413,
+      "5": -82001,
+      "10": -43999,
+      "15": -12005,
+      "20": 32495
+     },
+     "firstYearAtOrAboveThereafter": 17
+    }
+   },
+   "fixedHousehold": {
+    "bottom50": {
+     "gapByYear": {
+      "1": -9944,
+      "5": 6078,
+      "10": 40518,
+      "15": 80350,
+      "20": 130020
+     },
+     "firstYearAtOrAboveThereafter": 4
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -76313,
+      "5": -80774,
+      "10": -41226,
+      "15": -7098,
+      "20": 39772
+     },
+     "firstYearAtOrAboveThereafter": 16
+    }
+   }
+  },
+  "cap50K": {
+   "resorted": {
+    "bottom50": {
+     "gapByYear": {
+      "1": -4879,
+      "5": 11200,
+      "10": 45437,
+      "15": 83932,
+      "20": 130567
+     },
+     "firstYearAtOrAboveThereafter": 3
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -55310,
+      "5": -59410,
+      "10": -18834,
+      "15": 16014,
+      "20": 63775
+     },
+     "firstYearAtOrAboveThereafter": 13
+    }
+   },
+   "fixedHousehold": {
+    "bottom50": {
+     "gapByYear": {
+      "1": -4261,
+      "5": 12099,
+      "10": 47186,
+      "15": 87795,
+      "20": 138326
+     },
+     "firstYearAtOrAboveThereafter": 3
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -54767,
+      "5": -57944,
+      "10": -15947,
+      "15": 21128,
+      "20": 71265
+     },
+     "firstYearAtOrAboveThereafter": 13
+    }
+   }
+  },
+  "cap100K": {
+   "resorted": {
+    "bottom50": {
+     "gapByYear": {
+      "1": 195,
+      "5": 16443,
+      "10": 51034,
+      "15": 90249,
+      "20": 137874
+     },
+     "firstYearAtOrAboveThereafter": 1
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -25965,
+      "5": -28235,
+      "10": 15967,
+      "15": 54770,
+      "20": 106777
+     },
+     "firstYearAtOrAboveThereafter": 8
+    }
+   },
+   "fixedHousehold": {
+    "bottom50": {
+     "gapByYear": {
+      "1": 320,
+      "5": 16953,
+      "10": 52560,
+      "15": 93796,
+      "20": 145022
+     },
+     "firstYearAtOrAboveThereafter": 1
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -24863,
+      "5": -26259,
+      "10": 19138,
+      "15": 60302,
+      "20": 114974
+     },
+     "firstYearAtOrAboveThereafter": 8
+    }
+   }
+  },
+  "uncapped": {
+   "resorted": {
+    "bottom50": {
+     "gapByYear": {
+      "1": 1444,
+      "5": 17829,
+      "10": 52707,
+      "15": 92416,
+      "20": 140691
+     },
+     "firstYearAtOrAboveThereafter": 1
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -5874,
+      "5": -7284,
+      "10": 38770,
+      "15": 80441,
+      "20": 135308
+     },
+     "firstYearAtOrAboveThereafter": 6
+    }
+   },
+   "fixedHousehold": {
+    "bottom50": {
+     "gapByYear": {
+      "1": 1449,
+      "5": 18149,
+      "10": 53885,
+      "15": 95276,
+      "20": 146673
+     },
+     "firstYearAtOrAboveThereafter": 1
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -5802,
+      "5": -6064,
+      "10": 41501,
+      "15": 85271,
+      "20": 142834
+     },
+     "firstYearAtOrAboveThereafter": 6
+    }
+   }
+  }
+ },
+ "gapsByBasisMethod": "Per-household Accord minus current-law net worth gap with compensation min(cap, loss), for bottom50 and p50p80. resorted: each path re-ranked each year (as year1NetWorthGap). fixedHousehold: households kept in their Year-0 net worth group (household-report.json netWorth.fixedGroups), same households on both paths. firstYearAtOrAboveThereafter checks every year 1-35.",
  "method": "Loss = Accord Year-1 home land component (owner-occupied land-value loss by SCF home value net of the land-tax credit), SCF households benchmarked to DFA plus BILL and ELON. Incidence groups by current-law Year-1 net worth. Compensation min(cap, loss) paid in Year 1, held at the core real Treasury rate (Accord path). Gaps re-rank households on each path."
 }

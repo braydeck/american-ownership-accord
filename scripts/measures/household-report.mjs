@@ -1,7 +1,9 @@
 // Household measures (framework.md section 2.1-2.2; BUILD-BRIEF piece 7): wage test, income by group
 // (reconciliation only, see `dina.status`), net consumption-tax position, household net worth, added
-// residents. Both paths from the same macro-core run (params.macroCoreOn true), deterministic central
-// case, Years 1, 5, 10, 20, 30, 35. Real dollars at the engine's price level, which has no VAT or FAT
+// residents. Net worth is reported re-sorted (groups re-ranked on each path each year) and for fixed
+// households (Year-0 groups followed on both paths, with movement between groups). Both paths from
+// the same macro-core run (params.macroCoreOn true), deterministic central case, Years 1, 5, 10, 20,
+// 30, 35. Real dollars at the engine's price level, which has no VAT or FAT
 // pass-through (a producer price level, cost-of-living.js); Year 0 = FY2025.
 // Writes scripts/output/measures/household-report.json and the homeowner-compensation sizing
 // overlay, scripts/output/measures/homeowner-compensation.json (measured only, not fed back).
@@ -219,7 +221,9 @@ const nwStats = (pts, totalPop) => {
   return { median: r0(median), mean: r0(V / Wt), gini: r4(1 - 2 * area), bottomHalfShare: r4(g.bottom50.v / V),
     groupsPerHousehold: Object.fromEntries(Object.entries(g).map(([k, x]) => [k, r0(x.v / x.w)])), totalT: r2(V / 1e12) };
 };
-const nwYear = y => {
+// Per-household points, SCF households then BILL and ELON, in one fixed order on every path and year.
+const nwPointsCache = {};
+const nwPoints = y => (nwPointsCache[y] ??= (() => {
   const c = core(y), h = fx.hh[y];
   const own = 1 - h.fundOwn - h.workerOwn;
   const cl = [], ac = [];
@@ -232,10 +236,78 @@ const nwYear = y => {
     cl.push({ w: sy.households, v: H.getNW(sy.k, y, H.BASE_ONLY, fx).total });
     ac.push({ w: sy.households, v: H.getNW(sy.k, y, ALL, fx).total });
   }
-  return { accord: nwStats(ac), currentLaw: nwStats(cl) };
-};
-const nw0 = (() => { const pts = scf.map(x => ({ w: x.wgt, v: x.nw })).concat(synth.map(s => ({ w: s.households, v: s.nw }))); return nwStats(pts); })();
+  return { ac, cl };
+})());
+const nwYear = y => { const { ac, cl } = nwPoints(y); return { accord: nwStats(ac), currentLaw: nwStats(cl) }; };
+const nw0Points = scf.map(x => ({ w: x.wgt, v: x.nw })).concat(synth.map(s => ({ w: s.households, v: s.nw })));
+const nw0 = nwStats(nw0Points);
 const netWorthYears = Object.fromEntries(YEARS.map(y => [y, nwYear(y)]));
+
+// Fixed-household view (framework 2.1, Brayden 2026-12-09): each household keeps the net worth group
+// of its Year-0 rank (same weights and edges as nwStats; a household straddling an edge is split
+// between the two groups in proportion), and both paths are compared on those same households.
+// Owner status at Year 0: SCF HOUSES > 0; BILL and ELON count as owners (persona homePct > 0) [D].
+// The SCF households are a static cross-section, no aging, births or deaths (U14).
+const NW_EDGES = { bottom50: [0, 0.5], p50p80: [0.5, 0.8], p80p99: [0.8, 0.99], top1: [0.99, 1] };
+const NW_GROUPS = Object.keys(NW_EDGES);
+const groupFracs = pts => {
+  const idx = pts.map((_, i) => i).sort((a, b) => pts[a].v - pts[b].v), Wt = pts.reduce((t, p) => t + p.w, 0);
+  const out = new Array(pts.length); let cw = 0;
+  for (const i of idx) {
+    const lo = cw / Wt; cw += pts[i].w; const hi = cw / Wt;
+    out[i] = Object.fromEntries(NW_GROUPS.map(g => { const [a, b] = NW_EDGES[g]; return [g, Math.max(0, Math.min(hi, b) - Math.max(lo, a)) * Wt / pts[i].w]; }));
+  }
+  return out;
+};
+const wMeanMedian = (vals, wts) => {
+  const idx = vals.map((_, i) => i).filter(i => wts[i] > 0).sort((a, b) => vals[a] - vals[b]);
+  const Wt = idx.reduce((t, i) => t + wts[i], 0); let cw = 0, sv = 0, median = null;
+  for (const i of idx) { cw += wts[i]; sv += wts[i] * vals[i]; if (median == null && cw / Wt >= 0.5) median = vals[i]; }
+  return { mean: sv / Wt, median };
+};
+const firstYearThereafter = gapByYear => allYears.find(y => allYears.filter(t => t >= y).every(t => gapByYear[t] >= 0)) ?? null;
+const isOwner = [...scf.map(x => x.houses > 0), ...synth.map(() => true)];
+const frac0 = groupFracs(nw0Points);
+const fixedGroups = (() => {
+  const w = nw0Points.map(p => p.w), wIn = g => w.map((wi, i) => wi * frac0[i][g]);
+  const gw = Object.fromEntries(NW_GROUPS.map(g => [g, wIn(g)]));
+  const at = (y, g) => {
+    const { ac, cl } = nwPoints(y), a = wMeanMedian(ac.map(p => p.v), gw[g]), c = wMeanMedian(cl.map(p => p.v), gw[g]);
+    return { a, c };
+  };
+  const year0 = Object.fromEntries(NW_GROUPS.map(g => { const s = wMeanMedian(nw0Points.map(p => p.v), gw[g]);
+    return [g, { householdsM: r2(gw[g].reduce((t, v) => t + v, 0) / 1e6), mean: r0(s.mean), median: r0(s.median) }]; }));
+  const years = Object.fromEntries(YEARS.map(y => [y, Object.fromEntries(NW_GROUPS.map(g => { const { a, c } = at(y, g);
+    return [g, { accord: { mean: r0(a.mean), median: r0(a.median) }, currentLaw: { mean: r0(c.mean), median: r0(c.median) },
+      accordMinusCurrentLaw: { mean: r0(a.mean - c.mean), median: r0(a.median - c.median) } }]; }))]));
+  const catchUp = Object.fromEntries(['bottom50', 'p50p80'].map(g => {
+    const gap = Object.fromEntries(allYears.map(y => { const { a, c } = at(y, g); return [y, a.mean - c.mean]; }));
+    return [g, { firstYearAtOrAboveThereafter: firstYearThereafter(gap), meanGapByYear: Object.fromEntries(allYears.map(y => [y, r0(gap[y])])) }];
+  }));
+  const meanGap = (y, wts) => { const { ac, cl } = nwPoints(y); let s = 0, t = 0; wts.forEach((wi, i) => { s += wi * (ac[i].v - cl[i].v); t += wi; }); return s / t; };
+  const ownerRenter = Object.fromEntries(NW_GROUPS.map(g => [g, Object.fromEntries([['owners', true], ['renters', false]].map(([name, o]) => {
+    const wts = gw[g].map((v, i) => isOwner[i] === o ? v : 0), n = wts.reduce((t, v) => t + v, 0);
+    return [name, { householdsM: r2(n / 1e6), meanGap: Object.fromEntries([1, 5, 10].map(y => [y, n > 0 ? r0(meanGap(y, wts)) : null])) }];
+  }))]));
+  return { year0, years, catchUp, ownerRenter,
+    method: 'Households keep the net worth group of their Year-0 rank (SCF 2025 benchmarked to DFA 2025:Q3, plus BILL and ELON; edge households split in proportion); mean and median per household of the same households on each path; owners = SCF HOUSES > 0 at Year 0 (BILL and ELON owners). Static cross-section (U14).' };
+})();
+// Movement between groups: weighted share of each Year-0 group's households in each Year-N group,
+// Year-N groups re-ranked on that path (as in `years`); rows sum to 1.
+const transitions = (() => {
+  const w = nw0Points.map(p => p.w);
+  const matrix = pts => { const fN = groupFracs(pts);
+    return Object.fromEntries(NW_GROUPS.map(g0 => { const row = Object.fromEntries(NW_GROUPS.map(gN => [gN, 0])); let t = 0;
+      w.forEach((wi, i) => { const f = wi * frac0[i][g0]; t += f; for (const gN of NW_GROUPS) row[gN] += f * fN[i][gN]; });
+      return [g0, Object.fromEntries(NW_GROUPS.map(gN => [gN, r4(row[gN] / t)]))]; })); };
+  const years = Object.fromEntries([1, 5, 10].map(y => [y, { accord: matrix(nwPoints(y).ac), currentLaw: matrix(nwPoints(y).cl) }]));
+  const composition = pts => { const fN = groupFracs(pts); let t = 0;
+    const out = Object.fromEntries(NW_GROUPS.map(g => [g, { owners: 0, renters: 0 }]));
+    w.forEach((wi, i) => { const f = wi * fN[i].bottom50; t += f; for (const g of NW_GROUPS) out[g][isOwner[i] ? 'owners' : 'renters'] += f * frac0[i][g]; });
+    return Object.fromEntries(NW_GROUPS.map(g => [g, { owners: r4(out[g].owners / t), renters: r4(out[g].renters / t) }])); };
+  return { years, year1BottomHalfComposition: { accord: composition(nwPoints(1).ac), currentLaw: composition(nwPoints(1).cl) },
+    method: 'Rows: Year-0 net worth group; columns: the group the same households fall in on that path in Year N (re-ranked each path each year); weighted shares, rows sum to 1. Composition: share of each path\'s Year-1 bottom half by Year-0 group and Year-0 owner status (SCF HOUSES > 0).' };
+})();
 // Added residents (Accord only): citizen units (grant per person each year, less the engine's
 // aggregate withdrawal share, growing at the unit return) and Worker Equity Fund units (the year's
 // units per resident, U1), per added resident; no other saving and no wealth on arrival [U7].
@@ -757,8 +829,29 @@ const compOverlay = (() => {
       year1MedianGap: { without: r0(base.ac.median - base.cl.median), with: r0(with1.ac.median - with1.cl.median) },
       p50p80FirstYearAtOrAboveThereafter: first, p50p80GapByYear: Object.fromEntries([1, 5, 10, 15, 20].map(y => [y, r0(p5080[y])])) }];
   }));
+  // Both bases, every cap including none: re-sorted (each path re-ranked each year, as above) and
+  // fixed-household (Year-0 net worth groups, section 4 fixedGroups).
+  const accY = [], clY = [];
+  for (let y = 1; y <= 35; y++) { accY[y] = hh.map(h => h.acc(y)); clY[y] = hh.map(h => h.clAt(y)); }
+  const f0 = groupFracs(nw0Points);
+  const gapsByBasis = Object.fromEntries([['none', 0], ['cap25K', 25e3], ['cap50K', 50e3], ['cap100K', 100e3], ['uncapped', Infinity]].map(([name, cap]) => {
+    const comp = hh.map(h => Math.min(cap, h.loss));
+    const resorted = { bottom50: {}, p50p80: {} }, fixed = { bottom50: {}, p50p80: {} };
+    for (let y = 1; y <= 35; y++) {
+      const ac = nwStats(hh.map((h, i) => ({ w: h.w, v: accY[y][i] + comp[i] * growth[y] }))), cl = nwStats(hh.map((h, i) => ({ w: h.w, v: clY[y][i] })));
+      for (const g of ['bottom50', 'p50p80']) {
+        resorted[g][y] = ac.groupsPerHousehold[g] - cl.groupsPerHousehold[g];
+        let s = 0, t = 0; hh.forEach((h, i) => { const f = h.w * f0[i][g]; s += f * (accY[y][i] + comp[i] * growth[y] - clY[y][i]); t += f; });
+        fixed[g][y] = s / t;
+      }
+    }
+    const summary = byYear => Object.fromEntries(['bottom50', 'p50p80'].map(g => [g, { gapByYear: Object.fromEntries([1, 5, 10, 15, 20].map(y => [y, r0(byYear[g][y])])),
+      firstYearAtOrAboveThereafter: firstYearThereafter(byYear[g]) }]));
+    return [name, { resorted: summary(resorted), fixedHousehold: summary(fixed) }];
+  }));
   return { generated: 'scripts/measures/household-report.mjs (sizing overlay)', note: 'Measured overlay only; not fed back into the fiscal engine. Real Year-0 dollars at the engine price level.',
-    year1HomeLandLoss: loss, year1RealGdpT: r2(gdp1 / 1e12), compensation: scenarios,
+    year1HomeLandLoss: loss, year1RealGdpT: r2(gdp1 / 1e12), compensation: scenarios, gapsByBasis,
+    gapsByBasisMethod: 'Per-household Accord minus current-law net worth gap with compensation min(cap, loss), for bottom50 and p50p80. resorted: each path re-ranked each year (as year1NetWorthGap). fixedHousehold: households kept in their Year-0 net worth group (household-report.json netWorth.fixedGroups), same households on both paths. firstYearAtOrAboveThereafter checks every year 1-35.',
     method: 'Loss = Accord Year-1 home land component (owner-occupied land-value loss by SCF home value net of the land-tax credit), SCF households benchmarked to DFA plus BILL and ELON. Incidence groups by current-law Year-1 net worth. Compensation min(cap, loss) paid in Year 1, held at the core real Treasury rate (Accord path). Gaps re-rank households on each path.' };
 })();
 
@@ -768,7 +861,7 @@ const report = {
   wageTest: { result: wageTest, allYears: wageTestAllYears, firstYearAtOrAboveThereafter: firstYearAtOrAbove, groups: wageGroups, addedResidents: wageAdded,
     note: 'Total compensation per hour moves with the core marginal product of labor per native hour; the index is common to every group.' },
   consumptionTax,
-  netWorth: { year0: nw0, years: netWorthYears, addedResidentsPerPerson: addedNW,
+  netWorth: { year0: nw0, years: netWorthYears, fixedGroups, transitions, addedResidentsPerPerson: addedNW,
     method: 'SCF 2025 households benchmarked to DFA 2025:Q3 wealth-group counts and net worth; Gini by the Lorenz trapezoid on household-level points, negatives kept; median = weighted 50th percentile household.' },
   dina: { year0: dina0, widPretaxShares2025: S.widPretax['2025'], widTopPt1Share2025: S.widTopPt1['2025'], topPt1KeyScale: r4(topScale), years: dinaYears,
     method: 'Piketty-Saez-Zucman (2018) items and incidence (appendix sections in household-report.mjs); equal-split adults; national income net of depreciation; national income deflator; theory calls 2026-12-07 (Claude interpretation, Brayden may reverse). preTax is the PSZ market-price series (comparable with WID); preTaxFactorCost leaves out sales and excise taxes (incl. VAT and FAT) and is deflated by the producer price level, the headline for the ownership pillars (framework 2.2). State and local taxes and spending other than Medicaid are outside post-tax income (U18; accepted 2026-12-07 for now).' },
