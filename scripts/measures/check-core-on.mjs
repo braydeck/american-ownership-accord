@@ -46,7 +46,13 @@
 // lowers land-tax cash, with the 65+ and underwater deferral now on the bill left after the credit,
 // and adds the homeownerCredit row block; macroDebtTermFloorGdp is added, off by default: Accord
 // debt/GDP +0.6/+5.5/+18.8 points at Years 1/10/35, current law unchanged through Year 35 (+0.8 at
-// Year 75); fiscal goal Year 52 -> 58, fiscal crossover 58 -> 60, debt floor 65 -> 67. Any other
+// Year 75); fiscal goal Year 52 -> 58, fiscal crossover 58 -> 60, debt floor 65 -> 67. Not refreshed
+// for the changes of 2026-12-09 (second pass), which leave the snapshot unchanged (39,900 values, 0
+// differ): the debt term held at its value below 7.3% of GDP, the lowest debt in the 2 bp estimate's
+// sample (Neveu and Schafer 2024, CBO WP 2024-05, Figure 3; macroDebtTermFloorGdp, null restores the
+// linear term), which the deterministic run never reaches; the homeowner-credit targeting variants
+// (homeownerCreditTarget, default 'all' as ruled); the perimeter hook's market rate and the credit's
+// present value (reporting only). Any other
 // refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.

@@ -146,6 +146,7 @@ const BASE_PARAMS = {
   lvtLandElasticity:      LAND_GROWTH_ELASTICITY,
   lvtAssessmentBasis:     'capitalized',
   homeownerCreditOn:      true,          // macro core only: owners at enactment get a credit for their Year-1 land loss, up to $50K, paying 60% of each year's land tax (ruled card 1, 2026-12-09; macro/homeowner-credit.js); false restores no credit
+  homeownerCreditTarget:  'all',         // macro core only: who gets the credit; 'all' as ruled; sizing variants 'bottom80', 'phaseP80P90', 'nwCap' (macro/homeowner-credit.js)
   // Income tax: 6.1% on all income, no exemption; above $47K a smooth rise that passes 6.1% near
   // $76K and reaches 41.78% at $244K (thresholds rise with average wages). The health contribution
   // is folded into this schedule. riseEnd at or below the threshold gives two rates.
@@ -249,6 +250,7 @@ const BASE_PARAMS = {
   macroQRepealPath:       'decay',   // 'decay': the increase is part of q's deviation and reverts toward the pre-enactment level; 'permanent': q reverts toward the Accord's post-enactment level
   macroDeficitCrowding:   null,      // direct crowding of the capital target per dollar of cumulated added borrowing; null: DEFICIT_CROWDING
   macroDebtRateBp:        null,      // bp of Treasury rate per point of debt/GDP above Year 0; null: DEBT_RATE_BP.central (2)
+  macroDebtTermFloorGdp:  undefined, // debt/GDP below which the debt term is held at its value there; undefined: the 2 bp estimate's lowest sample debt, 7.3% (inputs.js DEBT_RATE_SAMPLE_GDP); null restores the linear term
   macroEquityTarget:      'avg2015_2025', // Year-0 Z.1 nonfinancial equity: 2015-2025 average or 'q3_2025'
   macroShockDraw:         null,      // shock draw index 0-999 (src/lib/macro/shocks.js, BUILD-BRIEF piece 4), applied to both paths; null: the deterministic run. Needs macroCoreOn
 };
@@ -1480,7 +1482,7 @@ function runFiscalSimulation(p, horizon = 35) {
     // only: the unrounded flows the perimeter books. Read-only; nothing in the engine uses it.
     if (M) (M.perimeter ??= [])[yr] = {
       nominalGdp, clNomGdp, priceLevel, clPriceLevel, inflation: inflNow, trendNomGdpBase,
-      rate: effectiveRate, clRate, debtStart, debtEnd: debt, interest, clDebtStart: clDebt - clDeficit, clDebtEnd: clDebt, clInterest,
+      rate: effectiveRate, rateMarket: macroRate.nominal, clRate, debtStart, debtEnd: debt, interest, clDebtStart: clDebt - clDeficit, clDebtEnd: clDebt, clInterest,
       treasuryTranche: tClaim, citizenReserve: scripReserve, lvtLienGrown: lienGrown, lvtLienEnd: lienStock,
       lvtBackfill, lvtBuildingCredit, lvtUnderwaterCover, zoningSpend, nhcLandPayments,
       healthOn: !!hlth, healthClawback,

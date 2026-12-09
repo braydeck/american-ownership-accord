@@ -8,7 +8,8 @@
 //   3. public-sector net financial worth (IMF GFSM 2014: financial assets less liabilities) over
 //      GDP for the perimeter federal + state and local + NHC + NTC + the AMCF's Treasury tranche and
 //      citizen reserve at market value (citizen units held by people, private units and the worker
-//      trusts are outside), net worth
+//      trusts are outside), with the outstanding homeowner credit a federal liability at present
+//      value (homeowner-credit.js creditLiability), net worth
 //      including the NHC's and NTC's nonfinancial assets, and the consolidated market-access debt
 //      (debt held by the public plus NHC and NTC bonds);
 //   4. real net interest of the consolidated perimeter over GDP.
@@ -21,6 +22,7 @@
 // (sources.json: URLs, dates, SHA-256). No randomness.
 import { HEALTH_GDP_2024, clHealthIndex } from '@/lib/health';
 import { HOUSING_STOCK_0 } from '@/lib/housing';
+import { creditLiability } from '@/lib/macro/homeowner-credit';
 
 // ── Year-0 general-government balance sheets: Fed Z.1 (release of 2026-09-10), 2025:Q3, the end of
 // FY2025 (Year 0), $M ──
@@ -216,6 +218,12 @@ export function publicPerimeter(res, p) {
   if (NTC_BUILD_PATH) throw new Error('NTC build path given but not implemented: the Canonical sizes none');
   const years = [];
   let slBalance = 0, prevLien = 0;
+  // Homeowner credit outstanding (card 1; 2026-12-09): a federal liability at the present value of
+  // the payments still to come on the balances (credit on bills and cash to 65+ sellers, net of
+  // expected lapses), discounted at the Accord's market Treasury rate, the value the household report
+  // counts in owners' net worth (homeowner-credit.js creditLiability; the run's own later years).
+  const hcs = res.macroState.homeownerCredit;
+  const creditOwed = hcs ? creditLiability(hcs, y.map(v => v?.rateMarket)) : null;
   for (let t = 1; t <= H; t++) {
     const r = y[t];
     // ── State and local flows the Accord moves, by flow: federal side, state-local side ──
@@ -254,8 +262,9 @@ export function publicPerimeter(res, p) {
       // AMCF units not yet granted (the citizen reserve) stay public until they reach households
       // (GFSM 2014 ownership rule; theory-session call 2026-12-07, Brayden may reverse), at NAV.
       citizenReserve: r.citizenReserve,
+      homeownerCredit: creditOwed ? creditOwed[t] : 0,
     };
-    fedA.netFinancialWorth = fedA.otherFinancialAssets + fedA.treasuryTranche + fedA.citizenReserve + fedA.lvtLiens - fedA.debtHeldByPublic - fedA.otherLiabilities;
+    fedA.netFinancialWorth = fedA.otherFinancialAssets + fedA.treasuryTranche + fedA.citizenReserve + fedA.lvtLiens - fedA.debtHeldByPublic - fedA.otherLiabilities - fedA.homeownerCredit;
     const slA = { baselineNfw: b.stateLocalNfw * r.nominalGdp, accordBalance: slBalance };
     slA.netFinancialWorth = slA.baselineNfw + slA.accordBalance;
     const N = nhc[t], T = ntc[t];
@@ -299,5 +308,5 @@ export function publicPerimeter(res, p) {
       stateLocalFlows: flows,
     });
   }
-  return { years, baselineShares: b };
+  return { years, baselineShares: b, creditOwed0: creditOwed ? creditOwed[0] : null };
 }

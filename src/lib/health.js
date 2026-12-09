@@ -401,6 +401,14 @@ export function healthFiscalYear({ yr, p, trendNomGdp, immigrantsUnder65 }) {
     netOutlays: fundSpend - existingFederal + immigrantSpend - medicareSavings - paymentSavings - adminSavings + medicareTerms - maSavings,
     convertedWages, employerTransition, clawback, perEnrollee,
     employerCL, capFactor: cap,
+    // Reporting only (household-report.mjs, health at the common value): the Fund's care that
+    // current-law coverage does not provide, after the cap and before the payment-level and
+    // administrative savings: cost sharing the Fund absorbs under 65 (with its induced use) and the
+    // induced use of the covered package, split into long-term care and the rest; the 65+ cost
+    // sharing inside medicareTerms.
+    extrasUnder65: ((g.esiTotal + g.nongroup + g.medicaid * (1 - H.medicaidLtcShare)) * induced + absorbed * (1 + induced)) * cl * capped,
+    extrasLongTermCare: g.medicaid * H.medicaidLtcShare * induced * cl * capped,
+    medicareOopAbsorbed: p.healthMedicareTermsOn ? g.medicare65Oop * costShareAbsorbed(p) * medicareGdp(fy) / medicareGdp(2024) * trendNomGdp * capped : 0,
   };
 }
 

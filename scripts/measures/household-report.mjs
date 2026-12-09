@@ -218,25 +218,35 @@ const meanHouses = Object.fromEntries(D.DEMO_KEYS.map(k => { const xs = scf.filt
 const meanIncome = Object.fromEntries(D.DEMO_KEYS.map(k => { const xs = scf.filter(x => x.k === k); const w = xs.reduce((t, x) => t + x.wgt, 0); return [k, w > 0 ? xs.reduce((t, x) => t + x.wgt * Math.max(0, x.income), 0) / w : 0]; }));
 const incRatio = x => meanIncome[x.k] > 0 ? Math.max(0, x.income) / meanIncome[x.k] : 1;
 // Homeowner credit (ruled card 1, 2026-12-09; engine src/lib/macro/homeowner-credit.js). The unused
-// balance counts as an asset of the owner household: its cell's present value of the unused credit
-// at the end of the year, at the Accord's market Treasury rate (homeowner-credit.js creditValues),
-// scaled by the household's own Year-1 balance over the cell's, real at the engine price level. SCF
-// owner households only (BILL and ELON are outside the credit's cells, U23).
-U('U23', 'Homeowner credit: BILL and ELON (799 households) get no credit; within a credit cell (head age band, couple, home value bin, persona) the unused balance is valued in proportion to the household\'s own Year-1 balance; a holder\'s chance of a later lapse is not taken off the present value.');
+// balance counts as an asset of the owner household: its cell's present value at the end of the year
+// of the payments still to come (credit on bills and cash to 65+ sellers), at the Accord's market
+// Treasury rate (homeowner-credit.js creditValues), scaled by the household's own Year-1 balance over
+// the cell's, real at the engine price level. The cell's later payments follow its expected path,
+// so the value takes off the chance of a lapse at a sale without a purchase or at a death without a
+// spouse (AHS 2023 and CDC 2023 rates, data/owner-mobility.json) and counts the cash paid to sellers
+// 65 and over. The same present value, summed, is the public liability (public-sector.js). SCF owner
+// households only (BILL and ELON are outside the credit's cells, U23). Under a targeted variant
+// (params.homeownerCreditTarget) each household's balance follows its own Year-0 net worth
+// (homeowner-credit.js householdGrant) and its sub-cell (creditSubKey).
+U('U23', 'Homeowner credit: BILL and ELON (799 households) get no credit; within a credit cell (head age band, couple, home value bin, persona, and under a targeted variant the eligibility sub-cell) the unused balance is valued in proportion to the household\'s own Year-1 balance.');
 const HCS = res0.macroState.homeownerCredit ?? null;
-const creditPv = HCS ? HC.creditValues(HCS, [null, ...rows.map((_, i) => HCS.hist[i + 1].billPerTheta)], [null, ...rows.map(r => r.macro.levels.rateMarket)], rows.length) : null;
+const creditPv = HCS ? HC.creditValues(HCS, [null, ...rows.map(r => r.macro.levels.rateMarket)]) : null;
+const CREDIT_LINES = HC.CREDIT_CELLS.targeting.wealthLines;
 {
   const cellIndex = HCS ? new Map(HCS.cells.map((c, i) => [c.key, i])) : null;
   for (const x of scf) {
     x.creditCell = -1; x.creditB0 = 0;
     if (!HCS || !(x.houses > 0)) continue;
-    const i = cellIndex.get(HC.creditCellKey(x.age, x.adults, x.houses, x.k)), c = HCS.cells[i];
+    const key = HC.creditCellKey(x.age, x.adults, x.houses, x.k) + (HCS.target === 'all' ? '' : `#${HC.creditSubKey(HCS.target, x.nw, CREDIT_LINES)}`);
+    const i = cellIndex.get(key), c = HCS.cells[i];
     if (i == null) throw new Error('owner household outside the credit cells: rerun scripts/measures/homeowner-credit-cells.mjs');
-    x.creditCell = i; x.creditB0 = Math.max(0, Math.min(HCS.cap, x.houses / HOUSES_TOTAL * c.k * HCS.lossPerTheta));
+    x.creditCell = i; x.creditB0 = HC.householdGrant(P, HCS.target, x.houses / HOUSES_TOTAL * c.k * HCS.lossPerTheta, x.nw, CREDIT_LINES, HCS.cap);
   }
 }
-const creditValueOf = (x, y) => creditPv && x.creditCell >= 0 && y >= 1 && HCS.cells[x.creditCell].b0 > 0
-  ? creditPv[y][x.creditCell] * x.creditB0 / HCS.cells[x.creditCell].b0 / rows[y - 1].priceLevel : 0;
+const creditShareOf = x => x.creditCell >= 0 && HCS.cells[x.creditCell].b0 > 0 ? x.creditB0 / HCS.cells[x.creditCell].b0 : 0;
+const creditValueOf = (x, y) => creditPv && y >= 1 && x.creditCell >= 0 ? creditPv[y][x.creditCell] * creditShareOf(x) / rows[y - 1].priceLevel : 0;
+// Credit paid to the household in year y (bills and cash; nominal $).
+const creditPaidOf = (x, y) => HCS && x.creditCell >= 0 ? HCS.hist[y].paid[x.creditCell] * creditShareOf(x) : 0;
 // Personas that pay the reform out of their portfolio (household-model.js portfolioPaid: wealth over
 // 10x income; T10, T1) have the saved-tax-change layer scaled by net worth instead (theory call
 // 2026-12-07, Claude's interpretation).
@@ -411,7 +421,7 @@ U('U20', 'Income tax receipts are allocated by the persona effective rate at the
 // on persona income [D].
 U('U21', 'Unrealized gains, which the tax at death and on postponed income falls on, are in proportion to equity plus business wealth (SCF KGTOTAL would measure them directly but is not in the extract).');
 U('U22', 'Within an heir income class, inheritances are spread evenly over households by weight; class shares are the 2020 TPC distribution held fixed.');
-U('U24', 'Health coverage at the common value (Accord post-tax income): people uninsured under current law at current law\'s cost of the package for a newly insured person (health.js newCoverage, 0.85 of an insured person\'s use); added residents at current law\'s mean per insured person under 65; nongroup coverage at the full nongroup premium shared over marketplace and other non-employer insured people above 138% of poverty; out-of-pocket cost sharing the Fund absorbs and induced use are not valued.');
+U('U24', 'Health coverage at the common value (Accord post-tax income): people uninsured under current law at current law\'s cost of the package for a newly insured person (health.js newCoverage, 0.85 of an insured person\'s use); added residents at current law\'s mean per insured person under 65; nongroup coverage at the full nongroup premium shared over marketplace and other non-employer insured people above 138% of poverty; the Fund\'s care that current-law coverage lacks (cost sharing it absorbs, induced use) at the Fund\'s cost, spread evenly per person under 65 (natives and added residents), per Medicaid long-term-care person and per person 65+.');
 const NIPA = S.nipaFy2025, M0 = res0.macroState;
 const ADDED_ADULT_SHARE = S.widAdults['2025'] / P.startingPopulation;
 const ADULT_SCALE = S.widAdults['2025'] / (sumW(x => x.adults) + synth.reduce((t, x) => t + 2 * x.households, 0));
@@ -598,7 +608,7 @@ const dinaYear = (y, path) => {
     tAdd('payroll', Math.max(0, real(row.clRev * MIX.payroll) - ssContrib), wagesAll);
     tAdd('corporate', real(row.clRev * MIX.corporate), 'nonHousing', natives);
     tAdd('other', real(row.clRev * MIX.other), consKey);
-    tAdd('stateMedicaid', real(HL.HEALTH_GDP_2024.medicaidState * HL.clHealthIndex(y) * trend * clScale / 1e12), consKey);
+    tAdd('stateMedicaid', real(HL.HEALTH_GDP_2024.medicaidState * HL.clHealthIndex(y) * trend * (L.clNomGdp / L.clRealGdp) / (L.nominalGdp / L.realGdp) / 1e12), consKey);
   }
   // In-kind health (PSZ B.5.1, lump sum by coverage type). Current law: at cost per enrollee, the
   // part enrollees do not pay themselves (employer premiums in compensation, Medicaid, marketplace
@@ -608,54 +618,101 @@ const dinaYear = (y, path) => {
   // nongroup coverage at its full premium, Medicare at net outlays plus the premiums the Fund takes
   // over, long-term care at Medicaid's share), so delivering the same care for less shows as a gain
   // through lower taxes; people uninsured under current law at its cost of the package for a newly
-  // insured person, added residents at current law's mean per insured person under 65 (U24).
+  // insured person, added residents at current law's mean per insured person under 65 (U24); care the
+  // Fund provides that current-law coverage lacks at the Fund's cost (2026-12-09).
   // Enrollees pay no premiums under the Accord, so the full value is counted there. The at-cost
   // Accord valuation (the Fund's spending by coverage) is kept beside it as postTaxAtCost. The budget
   // identity (primary balance) uses the at-cost amounts, so the common value's excess over cost sits
   // outside national income (reconciliation healthCommonValueAboveCostT).
   const bAdd = (name, amount, f, set, arr) => { const a = alloc('benefit_' + name, amount, f, set); pieces.push({ name: a.label, arr: a, s: 1, stage: 'post' }); for (let i = 0; i < N; i++) { ben[i] += a[i]; arr[i] += a[i]; } };
-  let healthCounted = 0, fedHealthOutlays = 0, coll = 0, healthCommon = 0;
+  let healthCounted = 0, fedHealthOutlays = 0, coll = 0, healthCommon = 0, healthBridge = null;
   const inkindCost = A ? new Float64Array(N) : inkind, commonPieces = [];
   {
-    const medicare = A ? real(row.medicareBaseline - row.healthMedicareSavings - row.healthMaSavings) : real(row.medicareBaseline * clScale);
+    // Current-law health dollars: the engine sizes health on current law's real trend at the
+    // Accord's price level (trend, the Fund's nominal base), so current law's own dollars are
+    // trend x current law's price level over the Accord's (hs), Medicare at CBO's share of that
+    // (health.js medicareGdp), as current law's budget has them (fiscal-engine.js clRigidNom).
+    // (Corrected 2026-12-09: these lines used the ratio of the two paths' nominal GDP, which shrank
+    // current law's health by the Accord's output level, about a third by Year 35.)
+    const PlA = L.nominalGdp / L.realGdp, PlC = L.clNomGdp / L.clRealGdp, hs = PlC / PlA, g = HL.HEALTH_GDP_2024;
+    const medicareCl = HL.medicareGdp(2025 + Math.max(1, y)) * trend * hs / 1e12;
+    const medicare = A ? real(row.medicareBaseline - row.healthMedicareSavings - row.healthMaSavings) : real(medicareCl);
     bAdd('medicare', medicare, 'o65', natives, inkindCost);
     if (A) {
       const fund = real(row.healthFundSpend + row.healthImmigrantSpend - row.healthPaymentSavings - row.healthAdminSavings);
-      const ltcAmt = fund * (hlth.fundSpend - hlth.perEnrollee * HL.HEALTH_2024.under65Pop) / hlth.fundSpend;
+      // The Fund's payment-level and administrative savings per dollar of its gross spending (the
+      // Accord's cost of a dollar of care it buys).
+      const keep = 1 - (row.healthPaymentSavings + row.healthAdminSavings) / (row.healthFundSpend + row.healthImmigrantSpend);
+      // Long-term care is the Medicaid share of the natives' package; added residents' care has none
+      // (health.js perEnrollee). (Corrected 2026-12-09: the share was taken of the Fund including
+      // added residents' care.)
+      const immigrantAtCost = real(row.healthImmigrantSpend) * keep;
+      const ltcAmt = (fund - immigrantAtCost) * (hlth.fundSpend - hlth.perEnrollee * HL.HEALTH_2024.under65Pop) / hlth.fundSpend;
       bAdd('healthFund', fund - ltcAmt, 'u65', all, inkindCost);
       bAdd('healthFundLongTermCare', ltcAmt, 'ltcP', natives, inkindCost);
-      healthCounted = medicare + fund;
+      // Medicare enrollees' premiums and package cost sharing, paid by the Fund (health.js
+      // medicareTerms). (Corrected 2026-12-09: paid in the engine but left out of in-kind health, so
+      // they fell into the primary balance.)
+      const terms = real(hlth.medicareTerms * trend / 1e12);
+      bAdd('healthFundMedicareTerms', terms, 'o65', natives, inkindCost);
+      healthCounted = medicare + fund + terms;
       const existingFederal = real((HL.HEALTH_GDP_2024.medicaidFederal + HL.HEALTH_GDP_2024.nongroupFederal) * HL.clHealthIndex(y) * trend / 1e12);
       fedHealthOutlays = real(row.medicareBaseline + row.healthNetOutlays) + existingFederal;
       bAdd('prebate', real(row.prebateSpend), 'persons', all, cash);
       bAdd('childcareFamilyLeave', real(row.childcareSpend + row.familyLeaveSpend), 'kids', all, cash);
       coll = real(row.totalOutlays - row.interest - row.prebateSpend - row.childcareSpend - row.familyLeaveSpend) - ssBen - fedHealthOutlays;
       // Common value: current law's dollars of each coverage type, real at current law's price
-      // level, given to the same people (keys) on the Accord path.
-      const PlC = L.clNomGdp / L.clRealGdp, realCL = v => v * 1e12 / PlC, ciC = HL.clHealthIndex(y) * trend * clScale / 1e12, g = HL.HEALTH_GDP_2024;
-      const premiums = P.healthMedicareTermsOn ? g.medicare65Premiums * HL.medicareGdp(2025 + y) / HL.medicareGdp(2024) * trend * clScale / 1e12 : 0;
+      // level, given to the same people (keys) on the Accord path. Care the Fund provides that
+      // current-law coverage does not (cost sharing it absorbs under and over 65, and the induced
+      // use of the package) is valued at its cost under the Accord (2026-12-09), for natives and
+      // added residents alike.
+      const realCL = v => v * 1e12 / PlC, ciC = HL.clHealthIndex(y) * trend * hs / 1e12;
+      const premiums = P.healthMedicareTermsOn ? g.medicare65Premiums * HL.medicareGdp(2025 + y) / HL.medicareGdp(2024) * trend * hs / 1e12 : 0;
       const keyTot = f => natives.reduce((t, u) => t + u.w * (typeof f === 'function' ? f(u) : keyOf(u, f)), 0);
       const nongroupKey = u => keyOf(u, 'mktP') + keyOf(u, 'otherP');
       const types = [['commonEmployer', realCL(g.esiTotal * ciC), 'esiP'], ['commonMedicaid', realCL(g.medicaid * ciC) * (1 - LTC), 'mcaidP'],
         ['commonNongroup', realCL(g.nongroup * ciC), nongroupKey], ['commonMedicaidLongTermCare', realCL(g.medicaid * ciC) * LTC, 'ltcP'],
-        ['commonMedicare', realCL(row.medicareBaseline * clScale + premiums), 'o65']];
+        ['commonMedicare', realCL(medicareCl + premiums), 'o65']];
       const insuredU65 = keyTot('esiP') + keyTot('mcaidP') + keyTot(nongroupKey);
       const perInsuredU65 = (types[0][1] + types[1][1] + types[2][1]) / insuredU65;
       const perUninsured = realCL(g.newCoverage * ciC) / (HL.HEALTH_2024.lawfulUninsured * popGrowth);
       for (const [name, amt, key] of types) commonPieces.push(alloc(name, amt, key, natives));
       commonPieces.push(alloc('commonUninsured', perUninsured * keyTot('uninsP'), 'uninsP', natives));
       if (addedUnit) { const a = new Float64Array(N); a[addedUnit.i] = perInsuredU65 * nAdded; a.label = 'commonAddedResidents'; parts.commonAddedResidents = perInsuredU65 * nAdded; commonPieces.push(a); }
+      const extrasU65 = real(hlth.extrasUnder65 * trend / 1e12) * keep, extrasLtc = real(hlth.extrasLongTermCare * trend / 1e12) * keep;
+      const extrasPerU65 = extrasU65 / keyTot('u65'), extras65 = real(hlth.medicareOopAbsorbed * trend / 1e12);
+      commonPieces.push(alloc('commonFundAddedCareUnder65', extrasU65, 'u65', natives), alloc('commonFundAddedCareLongTermCare', extrasLtc, 'ltcP', natives),
+        alloc('commonFundMedicareCostSharing', extras65, 'o65', natives));
+      if (addedUnit) { const a = new Float64Array(N); a[addedUnit.i] = extrasPerU65 * nAdded; a.label = 'commonFundAddedCareAddedResidents'; parts.commonFundAddedCareAddedResidents = extrasPerU65 * nAdded; commonPieces.push(a); }
       for (const a of commonPieces) for (let i = 0; i < N; i++) inkind[i] += a[i];
+      const tot = label => commonPieces.filter(a => a.label === label).reduce((t, a) => t + a.reduce((x, v) => x + v, 0), 0);
       healthCommon = commonPieces.reduce((t, a) => t + a.reduce((x, v) => x + v, 0), 0);
       parts.commonPerInsuredUnder65 = perInsuredU65; parts.commonPerUninsured = perUninsured;
+      // Common value less the Fund at cost, by component (real Year-0 $): Medicare (Accord Medicare
+      // per enrollee follows Accord-created GDP, fiscal-engine.js spendMult; the cap and Medicare
+      // Advantage savings; premiums and cost sharing); under 65 natives' covered package (the growth
+      // cap and the payment and administrative savings; uninsured counted on SCF keys); long-term
+      // care; added residents (current law's cost per insured person times all added residents
+      // against the Fund's spending on them); the Fund's added care (zero by construction).
+      const atU65Natives = (fund - immigrantAtCost) - ltcAmt - extrasU65;
+      const commonU65Natives = tot('commonEmployer') + tot('commonMedicaid') + tot('commonNongroup') + tot('commonUninsured');
+      healthBridge = {
+        medicare65: { common: tot('commonMedicare') + extras65, atCost: medicare + terms },
+        under65NativesPackage: { common: commonU65Natives, atCost: atU65Natives },
+        longTermCare: { common: tot('commonMedicaidLongTermCare') + extrasLtc, atCost: ltcAmt },
+        addedResidents: { common: tot('commonAddedResidents') + tot('commonFundAddedCareAddedResidents'), atCost: immigrantAtCost },
+        fundAddedCare: { common: extrasU65, atCost: extrasU65 },
+        memo: { fundSavingsShareOfGross: 1 - keep, medicareAboveCurrentLawPerEnrolleeCost: real(row.medicareBaseline) - realCL(medicareCl), medicareCapAndAdvantageSavings: real(row.healthMedicareSavings + row.healthMaSavings),
+          medicarePremiumsAndCostSharingAtCost: terms, fundAddedCareMedicareCostSharing: extras65, fundAddedCareLongTermCare: extrasLtc },
+      };
     } else {
-      const ci = HL.clHealthIndex(y) * trend * clScale / 1e12;
-      const mcaid = real(HL.HEALTH_GDP_2024.medicaid * ci), mkt = real(HL.HEALTH_GDP_2024.nongroupFederal * ci);
+      const ci = HL.clHealthIndex(y) * trend * hs / 1e12;
+      const mcaid = real(g.medicaid * ci), mkt = real(g.nongroupFederal * ci);
       bAdd('medicaid', mcaid * (1 - LTC), 'mcaidP', natives, inkind);
       bAdd('medicaidLongTermCare', mcaid * LTC, 'ltcP', natives, inkind);
       bAdd('marketplaceSubsidies', mkt, 'mktP', natives, inkind);
       healthCounted = medicare + mcaid + mkt;
-      fedHealthOutlays = medicare + real(HL.HEALTH_GDP_2024.medicaidFederal * ci) + mkt;
+      fedHealthOutlays = medicare + real(g.medicaidFederal * ci) + mkt;
       coll = real(row.clRev + row.clDeficit - row.clInterest) - ssBen - fedHealthOutlays;
       healthCommon = healthCounted;
     }
@@ -694,7 +751,7 @@ const dinaYear = (y, path) => {
   for (let i = 0; i < N; i++) postAtCost[i] = post[i] + (inkindCost[i] - inkind[i]) / nid;
   // Post-tax items by category use the headline (common value) health pieces on the Accord path.
   if (A) { for (const q of pieces) if (/^benefit_(medicare|healthFund)/.test(q.name)) q.s = 0; for (const a of commonPieces) pieces.push({ name: 'benefit_' + a.label, arr: a, s: 1, stage: 'post' }); }
-  return { all, pre, preFactor, post, postAtCost, nni, nid, cfc, pieces, healthCommonValueAboveCostT: r2((healthCommon - healthCounted) / 1e12), parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, typeof v === 'number' && Math.abs(v) > 1e6 ? r2(v / 1e12) : r4(v)])),
+  return { all, pre, preFactor, post, postAtCost, nni, nid, cfc, pieces, healthCommonValueAboveCostT: r2((healthCommon - healthCounted) / 1e12), healthBridge, parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, typeof v === 'number' && Math.abs(v) > 1e6 ? r2(v / 1e12) : r4(v)])),
     primaryBalanceT: r2(primary / 1e12), engineDeficitT: r2(real(A ? row.deficit - row.interest : row.clDeficit - row.clInterest) / 1e12) };
 };
 // Group statistics per adult, natives (SCF and BILL/ELON), ranked by the concept's own income.
@@ -750,6 +807,9 @@ const dinaYears = Object.fromEntries(YEARS.map(y => {
       postTaxSumT: { accord: r2(a.post.reduce((s, v) => s + v, 0) / 1e12), currentLaw: r2(c.post.reduce((s, v) => s + v, 0) / 1e12) },
       postTaxAtCostSumT: { accord: r2(a.postAtCost.reduce((s, v) => s + v, 0) / 1e12), currentLaw: r2(c.postAtCost.reduce((s, v) => s + v, 0) / 1e12) },
       healthCommonValueAboveCostT: { accord: a.healthCommonValueAboveCostT, currentLaw: c.healthCommonValueAboveCostT },
+      healthCommonValueVsCostByComponentT: a.healthBridge ? Object.fromEntries(Object.entries(a.healthBridge).map(([k, v]) => [k, k === 'memo'
+        ? Object.fromEntries(Object.entries(v).map(([m, x]) => [m, m === 'fundSavingsShareOfGross' ? r4(x) : r2(x / 1e12)]))
+        : { commonValue: r2(v.common / 1e12), fundAtCost: r2(v.atCost / 1e12), commonMinusCost: r2((v.common - v.atCost) / 1e12) }])) : null,
       nationalIncomeDeflatorVsEngine: { accord: r4(a.nid), currentLaw: 1 },
       primaryBalanceAllocatedT: { accord: a.primaryBalanceT, currentLaw: c.primaryBalanceT }, enginePrimaryBalanceT: { accord: -a.engineDeficitT, currentLaw: -c.engineDeficitT } },
     itemsT: { accord: a.parts, currentLaw: c.parts } }];
@@ -983,10 +1043,55 @@ const compOverlay = (() => {
       annualLandTaxBill: null,
       method: 'Year-0 homeowners = SCF households with HOUSES > 0 (BILL and ELON excluded). Loss = Year-1 owner-occupied land-value loss by SCF home value net of the land-tax credit (section 4 home land component, sign flipped; negative = net gain). Net worth = the household\'s current-law Year-1 net worth; income = SCF income (Year 0). ofCellTotal = cell loss over cell net worth or income; medianHousehold = weighted median of the household ratio among households with a positive denominator. Loan-to-value = SCF MRTHEL (primary-residence mortgage and home-equity debt) over home value after the loss, Accord Year 1; bins [0, 0.6), [0.6, 0.8), [0.8, 1], above 1. annualLandTaxBill null: the household layer has a net land-tax bill only per persona (household-model.js lvtNetBr, owners and renters averaged), none per SCF household, so none is derived here.' };
   })();
+  // Who gets the credit (2026-12-09 request): balances granted and the cost by year (credit on bills
+  // plus cash to 65+ sellers, nominal $T) by Year-0 wealth group (households ranked by benchmarked
+  // SCF net worth with BILL and ELON, fractional at the edges) and by head age at Year 0. A
+  // household's yearly cost is its cell's per-household payment times its own balance over the
+  // cell's (as its net worth value). The Year-1 loss after the credit, by head age: the Year-1 home
+  // land loss (section 4 home land component, sign flipped) less the credit's value at enactment
+  // (the Year-1 payment plus the present value at the end of Year 1 of the rest), real Year-0 $.
+  const whoGets = (() => {
+    if (!HCS) return null;
+    const W_EDGES = [['bottom50', 0, 0.5], ['p50p80', 0.5, 0.8], ['p80p90', 0.8, 0.9], ['p90p99', 0.9, 0.99], ['top1', 0.99, 1]];
+    const pts = [...scf.map(x => ({ x, w: x.wgt, nw: x.nw })), ...synth.map(sy => ({ x: null, w: sy.households, nw: sy.nw }))];
+    const srt = [...pts].sort((a, b) => a.nw - b.nw), WT = srt.reduce((t, q) => t + q.w, 0); let cw = 0;
+    for (const q of srt) { const lo = cw / WT; cw += q.w; const hi = cw / WT; q.f = Object.fromEntries(W_EDGES.map(([g, a, b]) => [g, Math.max(0, Math.min(hi, b) - Math.max(lo, a)) * WT / q.w])); }
+    const owners = pts.filter(q => q.x && q.x.houses > 0);
+    const AGE_G = [['under35', 0, 35], ['35to54', 35, 55], ['55to64', 55, 65], ['65plus', 65, Infinity]];
+    const ageOf = x => AGE_G.find(([, a, b]) => x.age >= a && x.age < b)[0];
+    const grantedHh = owners.reduce((t, q) => t + q.w * q.x.creditB0, 0);
+    const byGroup = (wOf, groups) => Object.fromEntries(groups.map(g => {
+      const ws = owners.map(q => q.w * wOf(q, g)), n = ws.reduce((t, v) => t + v, 0), all = pts.reduce((t, q) => t + q.w * (q.f[g] ?? 0), 0);
+      const grant = owners.reduce((t, q, i) => t + ws[i] * q.x.creditB0, 0);
+      const cost = Object.fromEntries(allYears.map(y => [y, r4(owners.reduce((t, q, i) => t + ws[i] * creditPaidOf(q.x, y), 0) / 1e12)]));
+      const costTotal = Object.values(cost).reduce((t, v) => t + v, 0);
+      return [g, { ownerHouseholdsM: r2(n / 1e6), ...(all ? { householdsM: r2(all / 1e6) } : {}), grantedT: r2(grant / 1e12), shareOfGranted: r4(grant / grantedHh),
+        meanPerOwner: n > 0 ? r0(grant / n) : null, ownersWithBalanceM: r2(owners.reduce((t, q, i) => t + (q.x.creditB0 > 0 ? ws[i] : 0), 0) / 1e6),
+        paidThroughYear35T: r2(costTotal), costByYearT: cost }];
+    }));
+    const wealth = byGroup((q, g) => q.f[g], W_EDGES.map(([g]) => g));
+    const age = byGroup((q, g) => ageOf(q.x) === g ? 1 : 0, AGE_G.map(([g]) => g));
+    const engineByYear = Object.fromEntries(allYears.map(y => [y, r4((rows[y - 1].homeownerCredit.onBills + rows[y - 1].homeownerCredit.cash))]));
+    const lossAfter = Object.fromEntries(AGE_G.map(([g]) => {
+      const xs = owners.filter(q => ageOf(q.x) === g), n = xs.reduce((t, q) => t + q.w, 0);
+      const loss = xs.reduce((t, q) => t + q.w * -nwParts(q.x, 1, true).homeLand, 0);
+      const credit = xs.reduce((t, q) => t + q.w * ((creditPaidOf(q.x, 1) / rows[0].priceLevel) + creditValueOf(q.x, 1)), 0);
+      const nwCl = xs.reduce((t, q) => t + q.w * Object.values(nwParts(q.x, 1, false)).reduce((a, b) => a + b, 0), 0);
+      const netPos = xs.filter(q => -nwParts(q.x, 1, true).homeLand - (creditPaidOf(q.x, 1) / rows[0].priceLevel + creditValueOf(q.x, 1)) > 1).reduce((t, q) => t + q.w, 0);
+      return [g, { ownerHouseholdsM: r2(n / 1e6), meanLoss: r0(loss / n), meanCreditValue: r0(credit / n), meanLossAfterCredit: r0((loss - credit) / n),
+        lossAfterCreditShareOfNetWorth: r4((loss - credit) / nwCl), shareStillLosing: r4(netPos / n) }];
+    }));
+    return { unit: 'granted and costs nominal $T (costs: credit on bills plus cash to 65+ sellers, by year); per-owner balances nominal Year-1 $; losses real Year-0 $ at the engine price level',
+      target: HCS.target, wealthLinesYear0: CREDIT_LINES, grantedEngineT: r2(HCS.granted / 1e12), grantedHouseholdsT: r2(grantedHh / 1e12),
+      byYear0Wealth: wealth, byHeadAge: age, engineCostByYearT: engineByYear,
+      year1LossAfterCreditByHeadAge: lossAfter,
+      deterministicDebtPctGdp: { year10: { accord: r2(lv(10).debtGdpEnd * 100), currentLaw: r2(lv(10).clDebtGdpEnd * 100) }, year35: { accord: r2(lv(35).debtGdpEnd * 100), currentLaw: r2(lv(35).clDebtGdpEnd * 100) } },
+      method: 'Year-0 wealth groups: SCF 2025 households benchmarked to DFA 2025:Q3 plus BILL and ELON, ranked by net worth, fractional at the edges; head age = SCF head age at Year 0; a household\'s balance and yearly payments are its cell\'s scaled by its own balance over the cell\'s; loss after credit = Year-1 home land loss (net of the existing land-tax credit) less the Year-1 credit paid and the present value at the end of Year 1 of the rest; shareStillLosing = owners whose loss exceeds the credit\'s value by more than $1' };
+  })();
   return { generated: 'scripts/measures/household-report.mjs (homeowner credit)', note: 'The credit is a default under the macro core (src/lib/macro/homeowner-credit.js); engine values are nominal $T, household values real Year-0 dollars at the engine price level.',
     rule: 'Owners of a primary home at enactment: a personal credit equal to the Year-1 land-tax loss net of the existing land-tax credit, up to $50,000 (Year-1 dollars); pays 60% of each year\'s land-tax bill until used; carries to the next home bought and to a surviving spouse; an owner 65+ who sells and does not buy again is paid the rest in cash at 60% of the last bill a year; otherwise lapses 3 years after a sale with no new purchase, or at death with no spouse.',
     rates: { source: 'scripts/measures/data/owner-mobility.json (AHS 2023) for sales and purchases by age; CDC 2023 life table (src/lib/age-profile.js) for deaths', saleAndPurchaseByAge: HC.OWNER_SALE_BY_AGE.map(([age, sale, again]) => ({ fromAge: age, saleRate: sale, shareBuyingAgain: again })) },
-    year1HomeLandLoss: loss, year1RealGdpT: r2(gdp1 / 1e12), granted, costByYear, lastYearOfUse: lastYear, endShares, creditAssetPerHouseholdByGroup: assetByYear,
+    year1HomeLandLoss: loss, year1RealGdpT: r2(gdp1 / 1e12), granted, costByYear, lastYearOfUse: lastYear, endShares, creditAssetPerHouseholdByGroup: assetByYear, whoGets,
     gapsWithCredit, homeownerIncidence,
     method: 'Loss = Accord Year-1 home land component (owner-occupied land-value loss by SCF home value net of the land-tax credit), SCF households benchmarked to DFA plus BILL and ELON (no credit, U23). Groups by current-law Year-1 net worth. Credit balances from the engine cells (homeowner-credit-cells.json) scaled to each SCF owner household by its home value; gaps as section 4 (resorted: each path re-ranked; fixedHousehold: Year-0 net worth groups), firstYearAtOrAboveThereafter over Years 1-35.' };
 })();

@@ -1,0 +1,23 @@
+{
+  "source": "Neveu and Schafer, CBO Working Paper 2024-05 (pub 60314, December 2024), Figure 3, p. 16 (PDF page 19); sample p. 14; text p. 15",
+  "regressor": "CBO's projected debt held by the public / GDP at a five-year horizon, 83 observations, January 1976 to February 2023 (p. 14)",
+  "slope": "2.0 bp per point of debt/GDP, preferred specification (p. 20, Table 1 text; p. 22)",
+  "axisCalibration": {
+    "pxPerPoint": 7.6,
+    "gridlineRows": [
+      742.5,
+      970.0,
+      1198.5
+    ],
+    "plotBottomPctGdp": 7.17,
+    "plotTopPctGdp": 112.83
+  },
+  "minPctGdp": 7.3,
+  "minNote": "1981 observation; its marker is clipped at the bottom edge of the plot, so the value is the meeting point of the two line segments into it",
+  "lowestDrawnMarkerPctGdp": 9.5,
+  "lowestDrawnMarkerNote": "2001 observation",
+  "maxPctGdp": 107.2,
+  "maxNote": "highest marker, 2020",
+  "markerDiameterPx": 20,
+  "precision": "about 0.5 point of GDP (marker and line widths at 300 dpi)"
+}

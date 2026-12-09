@@ -46,7 +46,7 @@ const sectorRow = y => {
   const g = y.accord.nominalGdp, f = y.accord.federal, s = y.accord.stateLocal, n = y.accord.nhc, gc = y.currentLaw.nominalGdp, fc = y.currentLaw.federal;
   return {
     accord: { federal: { debtHeldByPublic: pct(f.debtHeldByPublic / g), otherLiabilities: pct(f.otherLiabilities / g), otherFinancialAssets: pct(f.otherFinancialAssets / g),
-      treasuryTranche: pct(f.treasuryTranche / g), citizenReserve: pct(f.citizenReserve / g), lvtLiens: pct(f.lvtLiens / g), netFinancialWorth: pct(f.netFinancialWorth / g) },
+      treasuryTranche: pct(f.treasuryTranche / g), citizenReserve: pct(f.citizenReserve / g), lvtLiens: pct(f.lvtLiens / g), homeownerCreditLiability: pct(f.homeownerCredit / g), netFinancialWorth: pct(f.netFinancialWorth / g) },
       stateLocal: { baseline: pct(s.baselineNfw / g), accordBalance: pct(s.accordBalance / g), netFinancialWorth: pct(s.netFinancialWorth / g) },
       nhc: { netFinancialWorth: pct(n.netFinancialWorth / g), nonfinancialAssets: pct(n.nonfinancialAssets / g) }, ntc: { netFinancialWorth: 0, nonfinancialAssets: 0 },
       memoTreasuriesHeldByNhcPctGdp: pct(y.accord.memo.treasuriesHeldByNhc / g) },
@@ -55,6 +55,12 @@ const sectorRow = y => {
   };
 };
 const deterministic = Object.fromEntries(YRS.map(t => [`year${t}`, { accord: pathRow(at(t), 'accord'), currentLaw: pathRow(at(t), 'currentLaw'), sectorsPctGdp: sectorRow(at(t)) }]));
+
+// Homeowner credit outstanding, booked as a federal liability (present value of the payments still to
+// come, net of expected lapses, at the Accord's market Treasury rate; homeowner-credit.js
+// creditLiability), deterministic, with the change it makes to net financial worth / GDP.
+const creditLiabilityTable = Object.fromEntries([1, 5, 10, 15, 20, 25, 30, 35].map(t => { const f = at(t).accord.federal, g = at(t).accord.nominalGdp;
+  return [`year${t}`, { usdT: tn(f.homeownerCredit), pctGdp: pct(f.homeownerCredit / g), netFinancialWorthPctGdp: pct(at(t).accord.nfwGdp), netFinancialWorthBeforeCreditPctGdp: pct((at(t).accord.netFinancialWorth + f.homeownerCredit) / g) }]; }));
 
 const flowTable = Object.fromEntries([1, 10, 35].map(t => {
   const y = at(t), g = y.accord.nominalGdp;
@@ -183,7 +189,7 @@ const report = {
   provisional: 'The AMCF cash rule is being changed on branch bd-framework-measures; the Treasury tranche and every draw result that depends on AMCF cash or values are provisional.',
   definitions: {
     perimeter: 'federal government, state and local governments, NHC, NTC, and the AMCF Treasury tranche and citizen reserve (units not yet granted) at market value (net asset value under the q-based company values); citizen units held by people, private units and the worker trusts are outside',
-    netFinancialWorth: 'IMF GFSM 2014: financial assets less liabilities, summed over the perimeter (claims inside it cancel in the sum)',
+    netFinancialWorth: 'IMF GFSM 2014: financial assets less liabilities, summed over the perimeter (claims inside it cancel in the sum); federal liabilities include the outstanding homeowner credit at present value (homeownerCreditLiability)',
     netWorth: 'net financial worth plus the NHC\'s and NTC\'s nonfinancial assets (structures and lines at depreciated replacement cost, land); other government nonfinancial assets are not counted',
     marketAccessDebt: 'debt held by the public (engine) plus NHC and NTC bonds; Treasury lending to them is internal (none modeled); Treasuries held by the NHC reserve and fund are shown as a memo, not netted',
     realNetInterest: 'nominal interest paid less received, less inflation times net interest-bearing debt at the start of the year, for each sector, summed; federal = engine interest on debt held by the public',
@@ -201,6 +207,8 @@ const report = {
     unsourcedList: U_LIST,
   },
   deterministic,
+  homeownerCreditLiability: { unit: 'nominal $T and % of Accord GDP, end of year', atEnactmentT: tn(D.creditOwed0 ?? 0), years: creditLiabilityTable,
+    definition: 'present value of the credit payments still to come on outstanding balances (60% of each land-tax bill until used; cash to 65+ sellers who do not buy again), net of expected lapses at a sale without a purchase or a death without a spouse, at the Accord\'s market Treasury rate; the value owners\' net worth counts in household-report.mjs' },
   draws: { count: N, unit: '% of each path\'s GDP',
     marketAccessThreshold: { pctGdp: THR, year: MA.year, source: MA.source, version: MA.version, measure: MA.measure, measuredOn: 'each path\'s debt held by the public / GDP' },
     censoring: 'a path\'s measures stop the year before its debt crosses the threshold (or turns non-finite); censored values rank worst (net financial worth lowest, market-access debt and real net interest highest) and a percentile landing on one reads crossed; citizen reserve and NHC bonds are memo lines over measured paths only',

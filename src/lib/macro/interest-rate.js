@@ -122,12 +122,16 @@ export function debtRate(rate, lagged, component, stochastic) {
 // debtGdp, debtGdp0: federal debt held by the public over GDP at the start of the year and at Year 0.
 // shock (growth-core.js corporateYear; null without a draw): { real: the structural rate shock, added
 // to the world real rate; inflation: the drawn inflation deviation, added to the engine's inflation }.
-// p.macroDebtTermFloorGdp: the bottom of the range of debt/GDP over which the slope was estimated;
-// below it the debt term is held at its value there (null, default: linear at every debt level).
-// The range of the 2 bp source (Neveu and Schafer 2024, CBO WP 2024-05) has not been read: cbo.gov
-// refuses scripted requests, so no default is set.
-export const debtTermOf = (p, debtGdp, debtGdp0) =>
-  debtRateSlope(p) * ((typeof p.macroDebtTermFloorGdp === 'number' ? Math.max(debtGdp, p.macroDebtTermFloorGdp) : debtGdp) - debtGdp0);
+// p.macroDebtTermFloorGdp: below this debt/GDP the debt term is held at its value there. Default
+// (undefined): the lowest projected debt in the 2 bp estimate's sample, 7.3% of GDP (I.DEBT_RATE_SAMPLE_GDP,
+// Neveu and Schafer 2024, CBO WP 2024-05, Figure 3); null or false restores the linear term at every
+// debt level; a number sets the bound.
+export const debtTermFloor = p => p.macroDebtTermFloorGdp === undefined ? I.DEBT_RATE_SAMPLE_GDP.min
+  : typeof p.macroDebtTermFloorGdp === 'number' ? p.macroDebtTermFloorGdp : null;
+export const debtTermOf = (p, debtGdp, debtGdp0) => {
+  const floor = debtTermFloor(p);
+  return debtRateSlope(p) * ((floor != null ? Math.max(debtGdp, floor) : debtGdp) - debtGdp0);
+};
 export function closureRate(p, yr, debtGdp, debtGdp0, shock = null) {
   const world = worldRealRate(p, yr), debtTerm = debtTermOf(p, debtGdp, debtGdp0);
   if (shock) {

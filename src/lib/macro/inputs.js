@@ -136,6 +136,13 @@ export const NET_PRIVATE_SAVING_RATE = 0.0891;
 // (ruled 2026-12-07; Laubach 2009; Neveu and Schafer 2024, 2.0) [S, as ruled]. A reduced form: it
 // includes crowding out and the convenience yield.
 export const DEBT_RATE_BP = { central: 2, low: 1, high: 3 };
+// Range of the regressor behind the 2 bp estimate: CBO's five-year-ahead projected debt held by the
+// public, 83 projections from January 1976 to February 2023 (Neveu and Schafer 2024, CBO WP 2024-05,
+// pub 60314, p. 14), read from its Figure 3 (p. 16): lowest 7.3% of GDP (1981), highest 107.2% (2020)
+// [S/D: scripts/measures/cbo-dsir-range.py, data/cbo-dsir-range.json]. Below the lowest level the
+// debt term is held at its value there (interest-rate.js debtTermOf); above the highest it stays
+// linear (not bounded).
+export const DEBT_RATE_SAMPLE_GDP = { min: 0.073, max: 1.072 };
 // Average maturity of marketable Treasury debt, 5.906 years (70.9 months) at the end of FY2025 [S/D]:
 // outstanding-weighted remaining maturity of every security in the Monthly Statement of the Public
 // Debt, Table III, 2025-09-30 (Fiscal Data API; scripts/measures/debt-maturity.py, result and URLs
