@@ -28,7 +28,7 @@ import { cboFiscalShares, CBO_REV_MIX_2026 } from '@/lib/cbo-baseline';
 import { initMacro, outputCL, outputAccord, corporateYear, valuesYear, valuesYear0, rateYear, savingYear, nationalIncomeYear, recordShare, yearInflation, exUsYear } from '@/lib/macro/growth-core';
 import { runWithMacroCore } from '@/lib/macro/driver';
 import { householdCoreSeries } from '@/lib/macro/household-core';
-import { FEDERAL_CORP_TAX_RATE, GROWTH_TAX_CAPITAL_SHARE, NONINTEREST_OUTLAY_GDP_ELASTICITY } from '@/lib/macro/inputs';
+import { FEDERAL_CORP_TAX_RATE, GROWTH_TAX_CAPITAL_SHARE, NONINTEREST_OUTLAY_GDP_ELASTICITY, SPENDING_GDP_RESPONSE, MARKET_ACCESS_DEBT_GDP } from '@/lib/macro/inputs';
 import { HEALTH_DEFAULTS, healthExemptFor, healthFiscalYear, medicareGdp, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler } from '@/lib/health';
 
 const BASE_PARAMS = {
@@ -600,11 +600,31 @@ const IMMIGRANT_HEALTH_WEIGHT = (() => {
 })();
 const INFRA_CAPITAL_PER_RESIDENT = 47700 * 0.21;
 
-// Real trend that sizes rigid spending in a shock draw: the central path, moved by the elasticity
-// share of the path's shocked trend's deviation from it (p.macroSpendingGdpElasticity; 0 = central).
-function rigidShockedTrend(M, yr, shockedTrend) {
-  const c = M.shock.central.trend[yr], e = M.p.macroSpendingGdpElasticity ?? NONINTEREST_OUTLAY_GDP_ELASTICITY;
-  return e ? c * (1 + e * (shockedTrend / c - 1)) : c;
+// Macro core: rigid spending's response to a lasting change in the GDP level. 'horizon' (default):
+// one response by years since the change for Accord-created and shocked GDP (inputs.js
+// SPENDING_GDP_RESPONSE); 'flat': the earlier constants, p.spendingElasticity for Accord-created GDP
+// and p.macroSpendingGdpElasticity for shocked GDP, at every horizon.
+const spendingResponseMode = p => p.macroSpendingResponse ?? 'horizon';
+const spendingCurve = p => SPENDING_GDP_RESPONSE[p.macroHealthSpendingLongRun ?? 'level'];
+// dev[s]: the level's deviation (level - 1) in year s, dev[0] = 0; each year's change in it moves
+// spending by the response at its age.
+function spendingResponse(dev, t, curve) {
+  let r = 0;
+  for (let s = 1; s <= t; s++) r += curve[Math.min(t - s, curve.length - 1)] * (dev[s] - (dev[s - 1] ?? 0));
+  return r;
+}
+
+// Real trend that sizes rigid spending in a shock draw: the central path, moved by the response to
+// the path's shocked trend's deviation from it (key: 'A' or 'C', the path's deviation history).
+function rigidShockedTrend(M, yr, shockedTrend, key) {
+  const c = M.shock.central.trend[yr];
+  if (spendingResponseMode(M.p) === 'flat') {
+    const e = M.p.macroSpendingGdpElasticity ?? NONINTEREST_OUTLAY_GDP_ELASTICITY;
+    return e ? c * (1 + e * (shockedTrend / c - 1)) : c;
+  }
+  const dev = (M.shock.spendDev ??= { A: [0], C: [0] })[key];
+  dev[yr] = shockedTrend / c - 1;
+  return c * (1 + spendingResponse(dev, yr, spendingCurve(M.p)));
 }
 
 function citizenFloorPerCap(p, priceLevel) {
@@ -695,6 +715,8 @@ function runFiscalSimulation(p, horizon = 35) {
   const scaleAges = (perPerson) => { const avg = ageAvg(); if (avg > 0) for (let i = 0; i < ageBal.length; i++) ageBal[i] *= perPerson / avg; };
   let selfFundingYear = null;
 
+  const accordSpendDev = [0]; // macro core: Accord-created GDP level less 1, by year (spendingResponse)
+
   // Current-law path
   let clDebt = p.startingDebt, clRealGdp = p.startingGdp, clTrend = p.startingGdp, clPriceLevel = 1.0;
 
@@ -759,9 +781,9 @@ function runFiscalSimulation(p, horizon = 35) {
     const nominalGdp = realGdp * priceLevel;
     const trendNomGdpBase = trendBase * priceLevel; // rigid commitments are sized off the trend
     // With a shock draw, rigid spending follows the central (unshocked) real path, moved by the drawn
-    // price level and by the share of the drawn GDP-level change CBO's rules of thumb imply (card 6,
-    // 2026-12-09; inputs.js NONINTEREST_OUTLAY_GDP_ELASTICITY); revenue follows the shocked economy.
-    const rigidTrend = M?.shock ? rigidShockedTrend(M, yr, trendBase) : trendBase;
+    // price level and by the horizon response to the drawn GDP-level changes (card 6, 2026-12-09;
+    // inputs.js SPENDING_GDP_RESPONSE); revenue follows the shocked economy.
+    const rigidTrend = M?.shock ? rigidShockedTrend(M, yr, trendBase, 'A') : trendBase;
     const rigidNomGdp = M?.shock ? rigidTrend * priceLevel : trendNomGdpBase;
     const rigidPotential = M?.shock ? rigidTrend * (1 - scarLevel) : potentialBase;
     const pop = nativePop + immigrants * 1e6;
@@ -1240,11 +1262,16 @@ function runFiscalSimulation(p, horizon = 35) {
     const baselineShare = cbo.noninterest - (p.keepReplacedPrograms ? 0 : dissolvedProgramsFrac(yr) * (1 - programsKeptShare(p, yr))) + p.spendingAdjustment - p.patentBuyoutNet
       - (p.healthSupplementOn ? 0 : p.rateSettingSavings * ramp(yr, 2, 6) + p.drugSavings * Math.min(1, yr / 5));
     // Accord-created GDP raises baseline spending at the elasticity, except GDP from added residents,
-    // whose costs are counted per person below.
-    const baseSpend = baselineShare * rigidNomGdp * (1 + p.spendingElasticity * ((p.spendingElasticityAllGdp ? accordLevel : growthLevel) - 1));
+    // whose costs are counted per person below. Macro core: by the horizon response to each year's
+    // change in the level (spendingResponse; 'flat' keeps the elasticity).
+    const spendLevel = p.spendingElasticityAllGdp ? accordLevel : growthLevel;
+    if (M) accordSpendDev[yr] = spendLevel - 1;
+    const spendMult = M && spendingResponseMode(p) === 'horizon' ? 1 + spendingResponse(accordSpendDev, yr, spendingCurve(p))
+      : 1 + p.spendingElasticity * (spendLevel - 1);
+    const baseSpend = baselineShare * rigidNomGdp * spendMult;
     // Medicare's part of the baseline (CBO net outlays), reported with the Health Fund as one health
     // budget line; the dollars stay in baseSpend, so nothing is counted twice.
-    const medicareBaseline = medicareGdp(2025 + yr) * rigidNomGdp * (1 + p.spendingElasticity * ((p.spendingElasticityAllGdp ? accordLevel : growthLevel) - 1));
+    const medicareBaseline = medicareGdp(2025 + yr) * rigidNomGdp * spendMult;
     let healthEligible = 0, medicareWeighted = 0;
     arrivals.forEach((a, k) => {
       const years = yr - (k + 1);
@@ -1402,9 +1429,10 @@ function runFiscalSimulation(p, horizon = 35) {
     const clStabilizer = clTrendNom * CL_STABILIZER_ELASTICITY * clCycGap;
     // macroClDeficitShockGdp: added current-law noninterest spending, share of trend GDP, for the
     // deficit-offset calibration (scripts/measures/calibrate-crowding.mjs); macro core only.
-    const clRigidNom = M?.shock ? rigidShockedTrend(M, yr, clTrend) * clPriceLevel : clTrendNom;
+    const clRigidNom = M?.shock ? rigidShockedTrend(M, yr, clTrend, 'C') * clPriceLevel : clTrendNom;
     const clDeficit = clRigidNom * cbo.noninterest + clStabilizer + clInterest - clRev + (M && p.macroClDeficitShockGdp ? clTrendNom * p.macroClDeficitShockGdp : 0);
     clDebt += clDeficit;
+    if (M?.shock && M.shock.clCrossedYear == null && !(clDebt / clNomGdp <= MARKET_ACCESS_DEBT_GDP)) M.shock.clCrossedYear = yr;
     // Macro core: this year's domestic saving finances next year's investment. Federal saving is
     // minus the change in debt; net unit-sale proceeds are an asset sale, not saving.
     if (M) {

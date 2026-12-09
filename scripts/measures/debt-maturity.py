@@ -12,7 +12,11 @@ Method: weighted average remaining maturity = sum over securities of outstanding
 date - record date) / total outstanding, every bill, note, bond, TIPS and FRN line with a CUSIP and
 a maturity date (subtotal and total lines left out). FRNs are counted to maturity, not to their
 next rate reset (Treasury's WANRR in the TBAC presentation counts them to the reset); TIPS at their
-inflation-adjusted outstanding amount. Also reported: the share maturing within 12 months.
+inflation-adjusted outstanding amount. Also reported: the share maturing within 12 months, and the
+maturity profile used by the engine (inputs.js DEBT_MATURITY_PROFILE): the share of the counted
+outstanding amount maturing in each year bucket (0,1], (1,2], ..., (29,30] years after the record
+date (a security maturing exactly on a bucket edge falls in the lower bucket). The share within 12
+months with FRNs counted to their weekly reset instead of maturity is reported beside it.
 Treasury publishes the weighted average maturity only as a chart (Treasury Presentation to TBAC,
 Q4 2026 refunding, p. 24, WANRR), so the figure is computed from the MSPD detail.
 
@@ -20,6 +24,7 @@ Run: python3 scripts/measures/debt-maturity.py [--offline]   (--offline reuses t
 No randomness.
 """
 import datetime as dt
+import math
 import json
 import pathlib
 import sys
@@ -42,8 +47,9 @@ def fetch(date):
 
 def maturity(rows, date):
     rd = dt.date.fromisoformat(date)
-    tot = wsum = within1 = 0.0
+    tot = wsum = within1 = frn = 0.0
     by = {}
+    buckets = [0.0] * 31
     for r in rows:
         cusip, mat, amt = r['security_class2_desc'], r['maturity_date'], r['outstanding_amt']
         if mat in (None, 'null') or amt in (None, 'null', '*') or cusip in (None, 'null') or cusip.startswith('Total'):
@@ -55,6 +61,8 @@ def maturity(rows, date):
         tot += a
         wsum += a * yrs
         within1 += a if yrs <= 1 else 0
+        buckets[min(30, max(0, math.ceil(yrs) - 1))] += a
+        frn += a if r['security_class1_desc'] == 'Floating Rate Notes' and yrs > 1 else 0
         by[r['security_class1_desc']] = by.get(r['security_class1_desc'], 0) + a
     total_line = next(float(r['outstanding_amt']) for r in rows if r['security_class1_desc'] == 'Total Marketable')
     return {
@@ -62,6 +70,8 @@ def maturity(rows, date):
         'weightedAverageMaturityYears': round(wsum / tot, 4),
         'weightedAverageMaturityMonths': round(12 * wsum / tot, 2),
         'shareMaturingWithin12Months': round(within1 / tot, 4),
+        'shareWithin12MonthsFrnAtReset': round((within1 + frn) / tot, 4),
+        'maturityProfileShares': [round(b / tot, 6) for b in buckets[:30]] + ([round(buckets[30] / tot, 6)] if buckets[30] else []),
         'outstandingCountedMillions': round(tot, 1),
         'totalMarketableLineMillions': round(total_line, 1),
         'mixShares': {k: round(v / tot, 4) for k, v in by.items()},
@@ -77,11 +87,14 @@ for d in DATES:
     res['url'] = f'{API}?filter=record_date:eq:{d}&page[size]=10000'
     results.append(res)
 summary = {
-    'fetched': dt.date.today().isoformat() if '--offline' not in sys.argv else 'offline rerun',
+    'fetched': dt.date.today().isoformat() if '--offline' not in sys.argv
+    else json.loads((OUT / 'debt-maturity.json').read_text()).get('fetched', 'offline rerun'),
     'source': 'U.S. Treasury, Bureau of the Fiscal Service, Monthly Statement of the Public Debt, Table III (marketable), Fiscal Data API',
     'method': 'outstanding-weighted average remaining maturity of every marketable security line with a CUSIP; FRNs to maturity; TIPS at inflation-adjusted outstanding',
     'used': {'value': results[0]['weightedAverageMaturityYears'], 'recordDate': DATES[0],
-             'note': 'end of FY2025, the engine Year 0; inputs.js DEBT_AVERAGE_MATURITY_YEARS'},
+             'note': 'end of FY2025, the engine Year 0; inputs.js DEBT_AVERAGE_MATURITY_YEARS (the earlier single-rate rollover, kept for comparison)'},
+    'usedProfile': {'shares': results[0]['maturityProfileShares'], 'recordDate': DATES[0],
+                    'note': 'share maturing in year bucket k = (k-1, k] years after 2025-09-30; inputs.js DEBT_MATURITY_PROFILE (the default rollover)'},
     'corroboration': 'Treasury Presentation to TBAC, Q4 2026 refunding (https://home.treasury.gov/system/files/221/TreasuryPresentationToTBACQ42026.pdf), p. 24: WANRR chart, values not printed',
     'results': results,
 }

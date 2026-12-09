@@ -19,8 +19,11 @@
 //     its own debt-projection errors (pub 60664, Figure 5); the same bands rerun with one shock family
 //     active at a time (real GDP growth, the federal real rate, inflation, equity) and with all off,
 //     on the same bootstrap years: the other families' drawn deviations are set to zero;
-//   - card 6 channels: the bands and crossing shares with the rollover of the debt feedback and the
-//     spending response to shocked GDP each off, both off, and the rollover on the whole world rate;
+//   - card 6 channels: the bands, crossing shares and failures with the maturity-profile rollover, the
+//     horizon spending response and the crossing cut each changed, the earlier defaults, all off, and
+//     the rollover on the whole world rate;
+//   - card 6 low-start test: current law's bands from the debt levels at CBO's forecast dates
+//     (scripts/measures/data/cbo-forecast-debt.json) against CBO's 17.7 and 31.3;
 //   - the market-access threshold (scripts/measures/market-access.py, Bank of England millennium
 //     dataset): each path's measures stop when its debt passes it; crossing shares by Years 20, 35,
 //     50 and 75; the Year-35 tail; a paired diagnosis of draws where the Accord crosses by Year 75.
@@ -309,38 +312,73 @@ const familySpread = {
   additivity,
   runSeconds: (Date.now() - tF) / 1000,
 };
-// Card 6 channels (2026-12-09): the rollover of the debt feedback (macroDebtMaturityYears) and rigid
-// spending following shocked GDP (macroSpendingGdpElasticity), both on by default; the same draws with
-// each off, both off, and the rollover applied to the whole world-rate path as well ('all' scope).
-// Each configuration takes its own deterministic expectations and central path.
-const CARD6 = { bothOff: { macroDebtMaturityYears: 0, macroSpendingGdpElasticity: 0 }, rolloverOnly: { macroSpendingGdpElasticity: 0 },
-  spendingOnly: { macroDebtMaturityYears: 0 }, both: null, bothRolloverAllScope: { macroRolloverScope: 'all' } };
+// Card 6 channels (2026-12-09): the rollover of the debt feedback along the MSPD maturity profile
+// (macroDebtRollover 'profile'; 'average' = the earlier 1/5.906 a year; macroDebtMaturityYears 0 =
+// none), the horizon response of rigid spending to GDP (macroSpendingResponse 'horizon'; 'flat' = the
+// earlier 0.5 for Accord-created GDP and 0.090 for shocked GDP; macroHealthSpendingLongRun 'locked'
+// keeps health at its 10-year response) and the cut of the TFP link past current law's crossing
+// (macroClCrossingCut), all on by default; the same draws with each changed, the earlier defaults
+// (f8b9e85) and the pre-card-6 engine. Each configuration takes its own expectations and central path.
+const CARD6 = { both: null,
+  earlierDefaults: { macroDebtRollover: 'average', macroSpendingResponse: 'flat', macroClCrossingCut: false },
+  rolloverAverage: { macroDebtRollover: 'average' }, rolloverOff: { macroDebtMaturityYears: 0 },
+  spendingFlat: { macroSpendingResponse: 'flat' }, spendingHealthLocked: { macroHealthSpendingLongRun: 'locked' },
+  crossingCutOff: { macroClCrossingCut: false },
+  bothOff: { macroDebtMaturityYears: 0, macroSpendingResponse: 'flat', macroSpendingGdpElasticity: 0, macroClCrossingCut: false },
+  bothRolloverAllScope: { macroRolloverScope: 'all' } };
 const tC = Date.now();
-const card6 = {};
-for (const [name, over] of Object.entries(CARD6)) {
-  let debt = acc.debt, crossA = acc.cross.A, crossC = acc.cross.C, detRowsC = det.rows;
-  if (over) {
-    const Pc = { ...P, ...over }, expC = Dr.macroExpectations(Pc, HORIZON, F.runFiscalSimulation).exp;
-    const centralC = Dr.macroCentral(Pc, HORIZON, F.runFiscalSimulation, expC);
-    detRowsC = F.runFiscalSimulation({ ...Pc, __macroExp: expC }, HORIZON).rows;
-    debt = { A: Object.fromEntries(BAND_YEARS.map(y => [y, []])), C: Object.fromEntries(BAND_YEARS.map(y => [y, []])) };
-    crossA = []; crossC = [];
-    for (let d = 0; d < N; d++) {
-      const LV = F.runFiscalSimulation({ ...Pc, __macroExp: expC, __macroCentral: centralC, macroShockDraw: d }, HORIZON).rows.map(r => r.macro.levels);
-      for (const [k, key, cr] of [['A', 'debtGdpEnd', crossA], ['C', 'clDebtGdpEnd', crossC]]) {
-        const c = firstYear(LV, l => Number.isFinite(l[key]) && l[key] * 100 > THR), nf = firstYear(LV, l => !Number.isFinite(l[key]));
-        const stopK = nf != null && (c == null || nf <= c) ? nf : c ?? HORIZON + 1;
-        cr.push(c != null && (nf == null || c < nf) ? c : null);
-        for (const y of BAND_YEARS) debt[k][y].push(y < stopK ? LV[y - 1][key] * 100 : Infinity);
-      }
+// Debt bands and crossings for one configuration over the N draws (failure = non-finite before crossing).
+const drawBands = (Pc, years) => {
+  const expC = Dr.macroExpectations(Pc, HORIZON, F.runFiscalSimulation).exp;
+  const centralC = Dr.macroCentral(Pc, HORIZON, F.runFiscalSimulation, expC);
+  const detRowsC = F.runFiscalSimulation({ ...Pc, __macroExp: expC }, HORIZON).rows;
+  const debt = { A: Object.fromEntries(years.map(y => [y, []])), C: Object.fromEntries(years.map(y => [y, []])) };
+  const cr = { A: [], C: [] }, failures = { A: 0, C: 0 };
+  for (let d = 0; d < N; d++) {
+    const LV = F.runFiscalSimulation({ ...Pc, __macroExp: expC, __macroCentral: centralC, macroShockDraw: d }, HORIZON).rows.map(r => r.macro.levels);
+    for (const [k, key] of [['A', 'debtGdpEnd'], ['C', 'clDebtGdpEnd']]) {
+      const c = firstYear(LV, l => Number.isFinite(l[key]) && l[key] * 100 > THR), nf = firstYear(LV, l => !Number.isFinite(l[key]));
+      const fail = nf != null && (c == null || nf <= c), stopK = fail ? nf : c ?? HORIZON + 1;
+      if (fail) failures[k]++;
+      cr[k].push(c != null && (nf == null || c < nf) ? c : null);
+      for (const y of years) debt[k][y].push(y < stopK ? LV[y - 1][key] * 100 : Infinity);
     }
   }
-  const crossBy = (a, y) => share(a.filter(c => c != null && c <= y).length);
-  card6[name] = { params: over ?? 'defaults', bands: bandTable(debt),
-    crossedShare: { accord: { byYear20: crossBy(crossA, 20), byYear35: crossBy(crossA, 35) }, currentLaw: { byYear20: crossBy(crossC, 20), byYear35: crossBy(crossC, 35) } },
-    deterministicDebtPctGdp: Object.fromEntries([1, 10, 35].map(y => [`year${y}`, { accord: r2(100 * detRowsC[y - 1].macro.levels.debtGdpEnd), currentLaw: r2(100 * detRowsC[y - 1].macro.levels.clDebtGdpEnd) }])) };
+  return { debt, cross: cr, failures, detRows: detRowsC };
+};
+const crossBy = (a, y) => share(a.filter(c => c != null && c <= y).length);
+const card6 = {};
+for (const [name, over] of Object.entries(CARD6)) {
+  const r = over ? drawBands({ ...P, ...over }, BAND_YEARS)
+    : { debt: acc.debt, cross: acc.cross, failures: { A: acc.failures.filter(f => f.path === 'accord').length, C: acc.failures.filter(f => f.path === 'currentLaw').length }, detRows: det.rows };
+  card6[name] = { params: over ?? 'defaults', bands: bandTable(r.debt),
+    crossedShare: { accord: { byYear20: crossBy(r.cross.A, 20), byYear35: crossBy(r.cross.A, 35) }, currentLaw: { byYear20: crossBy(r.cross.C, 20), byYear35: crossBy(r.cross.C, 35) } },
+    failuresBeforeCrossing: { accord: r.failures.A, currentLaw: r.failures.C },
+    deterministicDebtPctGdp: Object.fromEntries([1, 10, 35].map(y => [`year${y}`, { accord: r2(100 * r.detRows[y - 1].macro.levels.debtGdpEnd), currentLaw: r2(100 * r.detRows[y - 1].macro.levels.clDebtGdpEnd) }])) };
 }
-const card6Channels = { note: 'same 1,000 draws (seed 42); both = the default run above; crossing = debt held by the public past the market-access threshold', ...card6, runSeconds: (Date.now() - tC) / 1000 };
+const card6Seconds = (Date.now() - tC) / 1000;
+// Card 6 low-start test: current law's draws from the average debt held by the public at the dates of
+// the CBO projections behind each error window (scripts/measures/cbo-forecast-debt.py: 6th-year errors
+// from projections published 1984-2018, start debt end FY1983-2017; 11th-year from 1996-2013, end
+// FY1995-2012), against today's start (end FY2025). Only the Year-0 debt stock changes; the shocks,
+// world rate path, CBO spending and revenue shares are as in the default run.
+const CFD = JSON.parse(readFileSync('scripts/measures/data/cbo-forecast-debt.json', 'utf8'));
+const tL = Date.now();
+const lowStart = { method: 'current-law two-thirds bands of debt held by the public / GDP (16.67th-83.33rd percentiles) over the same 1,000 draws, with startingDebt set to the window average ratio x startingGdp; each start takes its own expectations and central path',
+  source: CFD.source, timing: CFD.timing, cboSpread: { year6: 17.7, year11: 31.3 } };
+for (const [name, win, ys] of [['startYear6Window', 'year6', [6, 10, 11]], ['startYear11Window', 'year11', [6, 10, 11]]]) {
+  const ratio = CFD[win].meanStartDebtPctGdp / 100;
+  const r = drawBands({ ...P, startingDebt: ratio * P.startingGdp }, ys);
+  lowStart[name] = { startDebtPctGdp: r2(100 * ratio), startDebtYears: CFD[win].startDebtYears, nProjections: CFD[win].n,
+    currentLaw: Object.fromEntries(ys.map(y => [`year${y}`, bandOf(r.debt.C[y])])),
+    deterministicCurrentLawDebtPctGdp: Object.fromEntries([1, 6, 10, 11].map(y => [`year${y}`, r2(100 * r.detRows[y - 1].macro.levels.clDebtGdpEnd)])) };
+}
+lowStart.today = { startDebtPctGdp: r2(100 * P.startingDebt / P.startingGdp), currentLaw: bandTable(acc.debt).currentLaw };
+lowStart.ratioToCbo = { year6FromYear6WindowStart: r2(lowStart.startYear6Window.currentLaw.year6.twoThirdsWidth / 17.7),
+  year11FromYear11WindowStart: r2(lowStart.startYear11Window.currentLaw.year11.twoThirdsWidth / 31.3),
+  year6FromToday: r2(lowStart.today.currentLaw.year6.twoThirdsWidth / 17.7), year11FromToday: r2(lowStart.today.currentLaw.year11.twoThirdsWidth / 31.3) };
+lowStart.runSeconds = (Date.now() - tL) / 1000;
+const card6Channels = { note: 'same 1,000 draws (seed 42); both = the default run above; crossing = debt held by the public past the market-access threshold', ...card6, runSeconds: card6Seconds };
 const cboBenchmark = { twoThirdsSpreadPctGdp: { budgetYear: 3.8, year6: 17.7, year11: 31.3 },
   measure: 'two-thirds spread of errors in CBO\'s debt projections, % of GDP: the range left after removing the sixth of errors furthest above the median and the sixth furthest below; budget year 1985-2023, 6th year 1989-2023, 11th year 2006-2023',
   source: 'CBO, An Evaluation of CBO\'s Projections of Deficits and Debt From 1984 to 2023 (December 2024, publication 60664), p. 9 and the data file\'s Figure 5 sheet (scripts/measures/data/60664-Data.xlsx, https://www.cbo.gov/publication/60664)',
@@ -403,11 +441,11 @@ const diagnosis = { groups: { accordCrossesByYear75: diagGroup(grp.crossed), acc
 const histG = H.SHOCK_HISTORY.realGdpGrowth, histE = H.SHOCK_HISTORY.realEquityReturn;
 const report = {
   generated: new Date().toISOString().slice(0, 10),
-  params: 'BASE_PARAMS with macroCoreOn: true (site defaults, CBO-consistent world rate, 2 bp debt effect reaching the stock through a 5.906-year rollover, rigid spending at 0.090 of the shocked GDP-level change, top-end core defaults)',
+  params: 'BASE_PARAMS with macroCoreOn: true (site defaults, CBO-consistent world rate, 2 bp debt effect reaching the stock along the MSPD 2025-09-30 maturity profile, rigid spending following Accord-created and shocked GDP by the horizon response of spending-gdp-response.py, the TFP link cut past current law\'s crossing, top-end core defaults)',
   draws: { count: N, years: HORIZON, seed: S.SHOCK_SEED, prng: 'src/lib/prng.js makeRng (LCG)', method: 'stationary bootstrap (Politis and Romano 1994), joint years for all four series, with the valuation innovation and the ex-US real equity return drawn in the same block years, series demeaned to 1950-2025 means',
     blockLengthMethod: 'Politis and White (2004) automatic selection with the Patton, Politis and White (2009) correction, per series (matches the Python arch package optimal_block_length to 6 decimals); joint mean block length = the largest of the four [U: combining rule]',
     jointMeanBlockLength: r2(S.BLOCK_LENGTH), indicesSha256: hashIdx(idxC), reproducibleFromSeed: reproducible, sameDrawRunTwiceIdentical },
-  mappingMethod: 'growth by inversion: each year current law solves the TFP level that reproduces the drawn growth deviation from the central path, and the Accord takes the same TFP level; rate: each path = world real rate + the drawn real-rate deviation (the same on both paths) + 2 bp x (its own debt/GDP - Year-0 debt/GDP); valuation: q = q from the driver on the path central inputs, its rate input moved only by its own debt-driven rate deviation from its central path, times exp(x), x_t = rho x_{t-1} + drawn Z.1 AR(1) innovation, the same x on both paths; nothing references the other path; inflation enters directly. Stochastic rate bounds: floor 0% nominal, no ceiling.',
+  mappingMethod: 'growth by inversion: each year current law solves the TFP level that reproduces the drawn growth deviation from the central path, and the Accord takes the same TFP level; once current law has crossed the market-access threshold, the TFP level and the current-law reference output move with the drawn deviation on the central path instead of current law\'s capital (growth-core.js outputCL); rate: each path = world real rate + the drawn real-rate deviation (the same on both paths) + 2 bp x (its own debt/GDP - Year-0 debt/GDP); valuation: q = q from the driver on the path central inputs, its rate input moved only by its own debt-driven rate deviation from its central path, times exp(x), x_t = rho x_{t-1} + drawn Z.1 AR(1) innovation, the same x on both paths; nothing references the other path; inflation enters directly. Stochastic rate bounds: floor 0% nominal, no ceiling.',
   qAr1: { estimate1950_2025: H.Q_AR1, check1951_2025: H.Q_AR1_1951, reversionSpeed: r4(1 - H.Q_AR1.rho) },
   fundConservation: { tolerance: 1e-9, ...acc.fund, note: 'relative error |NAV_t - (NAV_{t-1}(1 + market return) + inflows)| / max(1, NAV_t), every finite year of every included draw; k = navBefore / claimsPrev, the AMCF claims rescaling' },
   deterministicUnchanged: { shockFreeFinalRunMatchesDefault: same(det, detFromExp), nullDrawMatchesDefault: same(det, detNullDraw),
@@ -451,6 +489,7 @@ const report = {
   diagnosis,
   debtSpreadByShockFamily: familySpread,
   card6Channels,
+  card6LowStartTest: lowStart,
   runSeconds,
 };
 mkdirSync('scripts/output/measures', { recursive: true });

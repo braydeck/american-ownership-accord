@@ -27,17 +27,30 @@
 // share shrunk fully, the borrowing tax, §1031 repeal, the exit tax and the 21-year trust rule (the last
 // two unscored); new fields macro.levels.rateMarket/clRateMarket and macro.rate(.clRate).rolloverLag/
 // debtRateClamp: Accord debt/GDP -0.60/-6.11/-26.17 points at Years 1/10/35, current law
-// +0.00/+0.10/+0.00. Any other refresh needs a stated reason. `--write` stores the
+// +0.00/+0.10/+0.00; refreshed for two card 6 model fixes made defaults on 2026-12-09, after
+// --params '{"macroDebtRollover":"average","macroSpendingResponse":"flat"}' reproduced the earlier
+// snapshot exactly (38,550 values, 0 differ): (1) the debt feedback reaches the stock along the MSPD
+// 2025-09-30 maturity profile (inputs.js DEBT_MATURITY_PROFILE, 32.7% within a year) instead of
+// 1/5.906 a year; (2) Accord-created GDP moves rigid spending by one horizon response (inputs.js
+// SPENDING_GDP_RESPONSE; scripts/measures/spending-gdp-response.py) instead of the flat 0.5 (the
+// same response replaces 0.090 for shocked GDP, which touches only shock draws, as does the cut of
+// the TFP link past current law's crossing): Accord debt/GDP +0.063/+1.609/-1.666 points at Years
+// 1/10/35, current law +0.000/-0.017/+0.046; fiscal goal Year 53 -> 52, fiscal crossover 60 -> 58,
+// debt floor 67 -> 65. Any other refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.
-// Run: node scripts/measures/check-core-on.mjs [--write]
+// Run: node scripts/measures/check-core-on.mjs [--write | --params '{json}']
 import { createServer } from 'vite';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const SNAP = 'scripts/output/measures/core-on-snapshot.json';
 const server = await createServer({ root: process.cwd(), logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
 const F = await server.ssrLoadModule('/src/lib/fiscal-engine.js');
-const { rows, milestones } = F.runFiscalSimulation({ ...F.BASE_PARAMS, macroCoreOn: true }, 75);
+// --params '{json}': overrides merged into the run, to check that earlier settings reproduce the
+// stored snapshot before a refresh (compare only; never combined with --write).
+const pi = process.argv.indexOf('--params'), over = pi > 0 ? JSON.parse(process.argv[pi + 1]) : {};
+if (pi > 0 && process.argv.includes('--write')) throw new Error('--params is for comparison only');
+const { rows, milestones } = F.runFiscalSimulation({ ...F.BASE_PARAMS, macroCoreOn: true, ...over }, 75);
 const flat = (o, pre = '', out = {}) => {
   for (const [k, v] of Object.entries(o)) {
     if (typeof v === 'number' || typeof v === 'boolean') out[pre + k] = v;

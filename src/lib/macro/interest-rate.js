@@ -4,7 +4,7 @@
 // reduced-form debt effect (DEBT_RATE_BP), which already contains crowding out and the convenience
 // yield; foreign borrowing is reported but does not feed back into the rate. Owners require the
 // Treasury real rate plus the equity premium. The engine's Treasury-tranche credit is not applied.
-// All debt reprices each year.
+// The debt feedback reaches the stock of debt as it matures (card 6, profileRolledComponent).
 import * as I from '@/lib/macro/inputs';
 import { cboEcon, CBO_DEBT_PUBLIC } from '@/lib/cbo-baseline';
 
@@ -64,8 +64,36 @@ export function worldDebtAdjustment(p, yr) {
 // false turns the rollover off, so the whole stock reprices each year as before.
 export const debtMaturity = p => p.macroDebtMaturityYears === undefined || p.macroDebtMaturityYears === null
   ? I.DEBT_AVERAGE_MATURITY_YEARS : (p.macroDebtMaturityYears || 0);
+// How the stock reprices when the rollover is on: 'profile' (default) along the MSPD maturity profile
+// (I.DEBT_MATURITY_PROFILE); 'average', the earlier single rate of 1/maturity a year.
+export const debtRolloverMode = p => p.macroDebtRollover ?? 'profile';
+// Cumulative share of the stock maturing within n years, F(n); F(0) = 0, F(n >= 30) = 1.
+const PROFILE_CUM = I.DEBT_MATURITY_PROFILE.reduce((a, m) => (a.push(a[a.length - 1] + m), a), [0]);
+const maturedWithin = n => n <= 0 ? 0 : n >= PROFILE_CUM.length - 1 ? 1 : PROFILE_CUM[n];
+// Rolled-over component on the stock under the maturity profile. hist[i] = { dPrev, comp } for the
+// path's year i + 1: the stock before that year's repricing (last year's start-of-year stock) and the
+// component a dollar priced that year carries. init: the component on the stock outstanding at Year 0.
+// Constant composition: at every date the stock's remaining maturities follow the profile, so of the
+// stock before year s, the share 1 - F(t - s + 1) has not matured by the end of year t. Working back
+// from this year, the amount still carrying year s's component is the stock left unpriced since
+// before s less that left since before s + 1. With a constant stock this is the profile itself (the
+// share last priced j years ago is the share maturing in bucket j + 1); net new borrowing is priced
+// in the year it is issued; when the stock falls faster than it matures (a running minimum), the
+// most recently priced debt is retired first [U].
+export function profileRolledComponent(hist, stock, init) {
+  const t = hist.length;
+  if (!(stock > 0)) return hist[t - 1].comp;
+  let later = stock, sum = 0;
+  for (let s = t; s >= 1; s--) {
+    const unpriced = Math.min(later, hist[s - 1].dPrev * (1 - maturedWithin(t - s + 1)));
+    sum += (later - unpriced) * hist[s - 1].comp;
+    later = unpriced;
+    if (later <= 0) break;
+  }
+  return (sum + later * init) / stock;
+}
 // Share of the start-of-year stock carrying this year's market rate: the 1/maturity of last year's
-// stock that matured, plus net new borrowing.
+// stock that matured, plus net new borrowing ('average' mode).
 export function rolloverShare(stock, prevStock, maturity) {
   if (!(stock > 0)) return 1;
   return Math.min(1, (prevStock / maturity + Math.max(0, stock - prevStock)) / stock);

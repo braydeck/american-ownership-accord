@@ -139,11 +139,19 @@ export const DEBT_RATE_BP = { central: 2, low: 1, high: 3 };
 // Average maturity of marketable Treasury debt, 5.906 years (70.9 months) at the end of FY2025 [S/D]:
 // outstanding-weighted remaining maturity of every security in the Monthly Statement of the Public
 // Debt, Table III, 2025-09-30 (Fiscal Data API; scripts/measures/debt-maturity.py, result and URLs
-// in scripts/measures/data/treasury/debt-maturity.json); 5.73 years at 2026-11-30. Each year 1/5.906
-// of the stock plus net new borrowing reprices (interest-rate.js debtRate; card 6, 2026-12-09). The
-// simple rollover is the card's rule [U: the share maturing within 12 months is 32.7%, against 1/5.906
-// = 16.9%, because bills roll several times a year]. p.macroDebtMaturityYears = 0 turns it off.
+// in scripts/measures/data/treasury/debt-maturity.json); 5.73 years at 2026-11-30. Used only by the
+// earlier single-rate rollover (p.macroDebtRollover = 'average': each year 1/5.906 of the stock plus
+// net new borrowing reprices), kept for comparison. p.macroDebtMaturityYears = 0 turns the rollover off.
 export const DEBT_AVERAGE_MATURITY_YEARS = 5.906;
+// Maturity profile of marketable Treasury debt at 2025-09-30 [S/D]: entry k-1 is the share of the
+// outstanding amount maturing in year bucket (k-1, k] after the record date, k = 1..30 (same MSPD
+// Table III detail and script as above; FRNs to maturity, TIPS at their inflation-adjusted amount).
+// 32.7% matures within 12 months (33.9% with FRNs counted to their weekly reset). The default rollover
+// (p.macroDebtRollover = 'profile'; interest-rate.js profileRolledComponent) holds the stock's
+// remaining-maturity mix at this profile every year, so a lasting change in the debt feedback
+// reaches the rate on the stock by the cumulative share maturing within n years after n years (32.7%
+// in the first, 61.0% by the fourth, 81.8% by the tenth, all by the thirtieth) [U: constant composition].
+export const DEBT_MATURITY_PROFILE = [0.327221, 0.121689, 0.08834, 0.072639, 0.066759, 0.040585, 0.039621, 0.020411, 0.020489, 0.020695, 0.000888, 0.001279, 0.001616, 0.003572, 0.011268, 0.017993, 0.014362, 0.012432, 0.012534, 0.01223, 0.006365, 0.006325, 0.007053, 0.008408, 0.010169, 0.012889, 0.011656, 0.0096, 0.01032, 0.010588];
 // World real rate, case A ('flat'): 1.07% [S/D]. New York Fed, Holston-Laubach-Williams one-sided
 // estimates of r* (current-estimates spreadsheet, final data point 2026Q2, fetched 2026-12-07 by
 // scripts/measures/hlw-rstar.py into scripts/measures/data/hlw_rstar.csv): Canada 1.92% and euro
@@ -199,5 +207,30 @@ export const TWIN_DEFICIT_RANGE = { chinnIto2005: 0.19, withInstitutions: 0.21, 
 // against CBO's 2036 noninterest outlays of $9,373B (19.848% of GDP); revenues -$122B, elasticity
 // 1.12 (scripts/measures/cbo-rules-of-thumb.mjs, data/cbo-rules-of-thumb.json). Over 2027-2036 the
 // noninterest change is 0.083 of the revenue change ($51B of $614B). Measured at CBO's 10-year
-// horizon and held over the draws [U]. p.macroSpendingGdpElasticity = 0 turns it off.
+// horizon. Used only by the earlier flat response (p.macroSpendingResponse = 'flat', held at every
+// horizon of a draw); it anchors SPENDING_GDP_RESPONSE. p.macroSpendingGdpElasticity = 0 turns it off.
 export const NONINTEREST_OUTLAY_GDP_ELASTICITY = 0.090;
+// Rigid noninterest spending's response to a lasting change in the GDP level, by years since the
+// change (entry h; h = 0 the year of the change; the last entry holds after h = 60) [S/D/U]: one
+// response for GDP the Accord creates and GDP a shock draw moves (default, p.macroSpendingResponse =
+// 'horizon'; fiscal-engine.js spendingResponse). Derivation, sources and the [U] readings:
+// scripts/measures/spending-gdp-response.py, data/spending-gdp-response.json. Weights are CBO's 2036
+// noninterest shares (LTBO 2026, pub 62044, Table 4). Social Security: a worker's PIA follows the
+// AWI of the year he turns 60 (Social Security Act sec. 215), so a change reaches benefits as cohorts
+// turn over (life-table survivors, 0 at h = 0-1, half by h = 12, all by h = 40). Discretionary: 0
+// inside CBO's 10-year window (funding grows with inflation), a fixed share of GDP from 2040 in the
+// extended baseline, so 1 from h = 14. Health: the residual that makes the mean of h = 0-9 equal CBO's
+// 0.090 (pub 62257, Tables 1-2) inside the window, 0.114; after it, CBO's extended baseline ties
+// per-enrollee growth to potential GDP per person: 'level' (default) reads that as full pass-through
+// from h = 11, 'locked' keeps the year-10 gap (p.macroHealthSpendingLongRun). Other mandatory: 0.
+// Totals: 0.04 at h = 0, 0.16 at h = 10, 0.81 at h = 20, 0.87 from h = 40 ('locked': 0.58).
+export const SPENDING_GDP_RESPONSE = {
+  level: [0.0383, 0.0383, 0.0535, 0.0684, 0.083, 0.0972, 0.1111, 0.1247, 0.1379, 0.1507, 0.1632, 0.5335, 0.6057, 0.6776, 0.7491, 0.7597, 0.7698, 0.7796, 0.7889, 0.7977, 0.8061, 0.814, 0.8214, 0.8283, 0.8347, 0.8405, 0.8459, 0.8507, 0.8549, 0.8587, 0.8619, 0.8647, 0.867, 0.8689, 0.8704, 0.8716, 0.8725, 0.8731, 0.8736, 0.874, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742, 0.8742],
+  locked: [0.0383, 0.0383, 0.0535, 0.0684, 0.083, 0.0972, 0.1111, 0.1247, 0.1379, 0.1507, 0.1632, 0.2358, 0.308, 0.3799, 0.4514, 0.462, 0.4721, 0.4819, 0.4912, 0.5, 0.5084, 0.5163, 0.5237, 0.5306, 0.537, 0.5428, 0.5482, 0.553, 0.5572, 0.561, 0.5642, 0.567, 0.5693, 0.5712, 0.5727, 0.5739, 0.5748, 0.5754, 0.5759, 0.5763, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765, 0.5765],
+};
+// Market-access threshold, debt held by the public / GDP: 259.03%, the highest UK public debt ratio
+// (1946) in the Bank of England's millennium dataset (v3.1, sheet A1; scripts/measures/market-access.py,
+// data/market-access.json) [S/D]. Reports stop a path when its debt passes it (framework.md section 3);
+// in a shock draw the engine stops reading the TFP shock off current law once its debt has passed it
+// (growth-core.js outputCL).
+export const MARKET_ACCESS_DEBT_GDP = 2.5903;

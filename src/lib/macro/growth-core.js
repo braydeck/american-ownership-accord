@@ -42,7 +42,8 @@
 // 2026-12-07; Brayden may reverse). Given the same draw, the two paths are independent:
 //   TFP level z: current-law real GDP growth = central growth + drawn growth deviation, with capital
 //     predetermined in the year (closed form: z = target GDP / (TFP K^alpha L^(1-alpha))); the Accord
-//     takes the same z.
+//     takes the same z. After current law crosses the market-access threshold, z and the current-law
+//     reference output move with the drawn deviation on the central path (outputCL).
 //   rate: each path's real Treasury rate = world real rate + the drawn real-rate deviation (the same
 //     on both paths) + 2 bp x (the path's own debt/GDP - Year-0 debt/GDP). Stochastic bounds: floor 0%
 //     nominal, no ceiling (interest-rate.js).
@@ -56,7 +57,7 @@
 // zero. Expectations (payouts, rates, ownership shares, the TFP calibration) come from the
 // deterministic passes: the draws are not foreseen.
 import * as I from '@/lib/macro/inputs';
-import { closureRate, userCost, worldRealRate, debtMaturity, rolloverShare, rolloverComponent, debtRate } from '@/lib/macro/interest-rate';
+import { closureRate, userCost, worldRealRate, debtMaturity, debtRolloverMode, profileRolledComponent, rolloverShare, rolloverComponent, debtRate } from '@/lib/macro/interest-rate';
 import { EXUS_DIVIDEND_YIELD } from '@/lib/macro/shock-history';
 import { qDriver, repealIncrease, privateShareOfValue } from '@/lib/macro/valuation';
 import { cboEcon } from '@/lib/cbo-baseline';
@@ -164,13 +165,33 @@ export function exUsYear(M, yr) {
 }
 
 // Current-law potential output in year yr (real, Year-0 dollars).
-// With a draw, this is where the year's TFP level is solved (called before outputAccord).
+// With a draw, this is where the year's TFP level is solved (called before outputAccord). The draw
+// sets current law's real GDP growth to the central growth plus the drawn deviation; the TFP level z
+// that does so on current law's own capital is the growth shock both paths take, and this output is
+// the current-law reference the Accord's level and rigid spending are measured against. Once current
+// law's debt has passed the market-access threshold (s.clCrossedYear, set by the engine at the end of
+// the crossing year), current law is no longer measured and its capital runs down with the debt
+// spiral, so the link stops reading its capital (p.macroClCrossingCut, default on): the reference
+// keeps growing at the central growth plus the drawn deviation from its last value, and z moves as
+// that rule moves current law's central output, z_t = z_{t-1} (1 + g_t c_{t-1} / c_t), c the central
+// output. Both rules are the draw's own definition of current-law growth, applied without current
+// law's capital.
 export function outputCL(M, yr, nativePop) {
   const s = M.shock;
+  const cut = s && s.clCrossedYear != null && yr > s.clCrossedYear && (M.p.macroClCrossingCut ?? true);
   if (s && s.z[yr] == null) {
     const d = shockAt(M, yr), c = s.central.clRealGdp;
-    const factors = tfpDet(M, yr) * Math.pow(M.C.K, ALPHA) * Math.pow(nativePop, 1 - ALPHA);
-    s.z[yr] = d.inDraw ? s.clYPrev * (c[yr] / c[yr - 1] + d.g) / factors : s.z[yr - 1];
+    if (!d.inDraw) s.z[yr] = s.z[yr - 1];
+    else if (cut) s.z[yr] = s.z[yr - 1] * (1 + d.g * c[yr - 1] / c[yr]);
+    else {
+      const factors = tfpDet(M, yr) * Math.pow(M.C.K, ALPHA) * Math.pow(nativePop, 1 - ALPHA);
+      s.z[yr] = s.clYPrev * (c[yr] / c[yr - 1] + d.g) / factors;
+    }
+  }
+  if (cut) {
+    const d = shockAt(M, yr), c = s.central.clRealGdp;
+    s.clYPrev *= c[yr] / c[yr - 1] + d.g;
+    return s.clYPrev;
   }
   const y = tfpAt(M, yr) * Math.pow(M.C.K, ALPHA) * Math.pow(nativePop, 1 - ALPHA);
   if (s) s.clYPrev = y;
@@ -201,14 +222,21 @@ export function corporateYear(M, key, yr, q) {
     rate = closureRate(p, yr, debtGdp, M.d0, { real: d.real, inflation: d.inflation });
     if (rate.terms.clamp > 0) s.inv[key === 'C' ? 'rateFloorCL' : 'rateFloorAccord'][yr] = true;
   } else rate = closureRate(p, yr, debtGdp, M.d0);
-  // Rate on the stock of debt (card 6): the rolled-over component moves toward this year's at the
-  // share of the stock issued or matured this year; without the rollover it is the market rate.
+  // Rate on the stock of debt (card 6): the rolled-over component reaches the stock as it matures,
+  // along the MSPD maturity profile ('profile') or at 1/maturity a year ('average'); without the
+  // rollover it is the market rate.
   const mat = debtMaturity(p);
   let debt = null;
   if (mat > 0) {
-    const comp = rolloverComponent(p, yr, rate.terms);
-    const w = rolloverShare(q.federalDebt, S.debtStockPrev ?? q.federalDebt, mat);
-    S.rollL = S.rollL == null ? comp : (1 - w) * S.rollL + w * comp;
+    const comp = rolloverComponent(p, yr, rate.terms), prevStock = S.debtStockPrev ?? q.federalDebt;
+    if (debtRolloverMode(p) === 'average') {
+      const w = rolloverShare(q.federalDebt, prevStock, mat);
+      S.rollL = S.rollL == null ? comp : (1 - w) * S.rollL + w * comp;
+    } else {
+      if (S.rollHist == null) { S.rollHist = []; S.rollInit = comp; }
+      S.rollHist.push({ dPrev: prevStock, comp });
+      S.rollL = profileRolledComponent(S.rollHist, q.federalDebt, S.rollInit);
+    }
     S.debtStockPrev = q.federalDebt;
     debt = debtRate(rate, S.rollL, comp, !!M.shock);
   }
