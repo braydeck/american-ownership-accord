@@ -1,0 +1,18 @@
+{
+  "fetched": "2026-12-09",
+  "method": "downloaded through a browser; cbo.gov refuses scripted requests, so there is no refetch command: open the publication page and download the data file",
+  "files": {
+    "60664-Data.xlsx": {
+      "url": "https://www.cbo.gov/publication/60664",
+      "label": "CBO, An Evaluation of CBO\u2019s Projections of Deficits and Debt From 1984 to 2023 (December 2024), data underlying the figures; Figure 5 sheet: two-thirds spread of debt-projection errors, budget year 3.8, 6th year 17.7, 11th year 31.3 (% of GDP)",
+      "bytes": 3258222,
+      "sha256": "fcaa556f8656c7242f0e35711b2f2efdf8bf121aeccbf6dbe5f2a3b4cb53617f"
+    },
+    "62044-2026-LTBO.xlsx": {
+      "url": "https://www.cbo.gov/publication/62044",
+      "label": "CBO, The 2026 Long-Term Budget Outlook, supplemental data",
+      "bytes": 121371,
+      "sha256": "5e1dd450cebd869dd3066d3d965351f3778808ce17f261f7a0571e6c21d93e4b"
+    }
+  }
+}

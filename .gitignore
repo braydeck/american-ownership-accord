@@ -10,3 +10,6 @@ scripts/measures/data/epi/
 scripts/measures/data/bls-ecec/
 scripts/measures/data/wid/
 scripts/measures/data/boe-millennium-v3.1.xlsx
+# CBO data files, downloaded through a browser (cbo.gov refuses scripts); URLs and hashes in scripts/measures/data/cbo-sources.json
+scripts/measures/data/60664-Data.xlsx
+scripts/measures/data/62044-2026-LTBO.xlsx

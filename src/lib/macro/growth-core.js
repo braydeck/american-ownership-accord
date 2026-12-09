@@ -119,6 +119,14 @@ export function initMacro(p, exp) {
     if (!p.__macroCentral) throw new Error('macroShockDraw needs the central path (p.__macroCentral, driver.js)');
     shock = { ...shockPath(p.macroShockDraw), index: p.macroShockDraw, central: p.__macroCentral, z: [1],
       inv: { rateFloorCL: [], rateFloorAccord: [] }, clYPrev: Y0 };
+    // Diagnostic only (run-draws.mjs spread by shock family): p.__macroShockFamilies lists the
+    // families kept; the others' drawn deviations are set to zero on the same bootstrap years.
+    if (p.__macroShockFamilies) {
+      const keep = new Set(p.__macroShockFamilies);
+      for (const [fam, keys] of Object.entries(SHOCK_FAMILIES)) {
+        if (!keep.has(fam)) for (const k of keys) shock[k] = shock[k].map(() => 0);
+      }
+    }
   }
   // o: other domestic investment net of other saving, share of GDP (set in savingYear).
   return { p, exp, Y0, L0, K0, K1, A0, tfp, yTarget, nfcEq0, finEq0, passEq0, erp, r0, n0, d0: p.startingDebt / Y0,
@@ -131,6 +139,10 @@ function withYear0(S, v0) { S.out.Vn[0] = v0; S.out.Pl[0] = 1; return S; }
 
 const tfpDet = (M, yr) => M.tfp[Math.min(M.tfp.length - 1, yr)];
 const tfpAt = (M, yr) => M.shock ? tfpDet(M, yr) * M.shock.z[Math.min(M.shock.z.length - 1, yr)] : tfpDet(M, yr);
+// Shock families for the diagnostic split: the drawn series the engine reads (shockAt), grouped.
+// Equity is the US valuation innovation (Z.1 ln q) plus the ex-US pool return; the S&P real return
+// (e) is drawn for validation only and is not read by the engine.
+export const SHOCK_FAMILIES = { realGdpGrowth: ['g'], realRateFederal: ['r'], inflation: ['pi'], equity: ['v', 'x'] };
 // Year yr's drawn deviations (zero after the draw ends), or null without a draw.
 export function shockAt(M, yr) {
   const s = M.shock;

@@ -14,6 +14,11 @@
 //     p10/p50/p90 and mean of the draws against the deterministic run; the share of draws where the
 //     Accord is below current law at Year 35; diagnostic: the share where Year-35 debt is below
 //     Year-25 debt; any draw whose run fails;
+//   - two-thirds bands of debt held by the public / GDP (16.67th to 83.33rd percentiles, CBO's
+//     two-thirds spread) at Years 6, 10 and 11, both paths, beside p10/p50/p90, against CBO's spread of
+//     its own debt-projection errors (pub 60664, Figure 5); the same bands rerun with one shock family
+//     active at a time (real GDP growth, the federal real rate, inflation, equity) and with all off,
+//     on the same bootstrap years: the other families' drawn deviations are set to zero;
 //   - the market-access threshold (scripts/measures/market-access.py, Bank of England millennium
 //     dataset): each path's measures stop when its debt passes it; crossing shares by Years 20, 35,
 //     50 and 75; the Year-35 tail; a paired diagnosis of draws where the Accord crosses by Year 75.
@@ -90,7 +95,7 @@ const equityReturns = (st, from) => { const o = st.out, out = []; for (let t = f
 const detRun = F.runFiscalSimulation({ ...P, __macroExp: exp }, HORIZON);
 const detG = { A: growth(series(detRun, 'realGdp'), P.startingGdp), C: growth(series(detRun, 'clRealGdp'), P.startingGdp) };
 const detEq = { A: equityReturns(detRun.macroState.A, 2), C: equityReturns(detRun.macroState.C, 2) };
-const YRS = [10, 25, 35];
+const YRS = [6, 10, 11, 25, 35];
 // Statistics window: Years 1-W for every draw that is finite through Year W (the measures horizon);
 // 75-year counts use draws that complete all 75 years.
 const W = 35;
@@ -248,6 +253,60 @@ for (const [k, lab, detKey] of [['A', 'accord', 'debtGdpEnd'], ['C', 'currentLaw
     meanOfUncrossed: r2(mean(uncrossed(acc.debt[k][y]))), nUncrossed: uncrossed(acc.debt[k][y]).length,
     deterministic: r2(det.rows[y - 1].macro.levels[detKey] * 100) }]));
 }
+// Two-thirds bands (CBO pub 60664: the range left after removing the sixth of errors furthest above
+// and the sixth furthest below the median), censored as above. widthScaledFromP10P90 converts the
+// p10-p90 range with normal quantiles (0.9674 / 1.2816), the earlier approximation.
+const BAND_YEARS = [6, 10, 11];
+const pctlRaw = (a, q) => pctl(a.map(x => x === Infinity ? 1e300 : x), q);
+const bandOf = a => {
+  const lo = pctlRaw(a, 1 / 6), hi = pctlRaw(a, 5 / 6), p10 = pctlRaw(a, 0.1), p90 = pctlRaw(a, 0.9), ok = v => v < 1e299;
+  return { p10: cp(a, 0.1), p16_67: cp(a, 1 / 6), p50: cp(a, 0.5), p83_33: cp(a, 5 / 6), p90: cp(a, 0.9),
+    twoThirdsWidth: ok(hi) ? r2(hi - lo) : null, p10p90Width: ok(p90) ? r2(p90 - p10) : null,
+    widthScaledFromP10P90: ok(p90) ? r2((p90 - p10) * 0.96742 / 1.28155) : null,
+    crossedShare: share(a.filter(v => v === Infinity).length) };
+};
+const bandTable = debt => Object.fromEntries([['A', 'accord'], ['C', 'currentLaw']].map(([k, lab]) =>
+  [lab, Object.fromEntries(BAND_YEARS.map(y => [`year${y}`, bandOf(debt[k][y])]))]));
+// Spread by shock family: the same draws (bootstrap years) with only one family's deviations kept
+// (growth-core.js SHOCK_FAMILIES). The families are drawn jointly (the same historical years), so
+// the family runs keep each family's own path but drop its co-movement with the others; the
+// additivity check compares the sum of the family runs' deviations from the deterministic run with
+// the all-on run's deviation, draw by draw.
+const FAMILY_RUNS = { realGdpGrowth: ['realGdpGrowth'], realRateFederal: ['realRateFederal'], inflation: ['inflation'], equity: ['equity'], allOff: [] };
+const tF = Date.now(), famDebt = {};
+for (const [name, fams] of Object.entries(FAMILY_RUNS)) {
+  const debt = { A: Object.fromEntries(BAND_YEARS.map(y => [y, []])), C: Object.fromEntries(BAND_YEARS.map(y => [y, []])) };
+  for (let d = 0; d < N; d++) {
+    const LV = F.runFiscalSimulation({ ...P, __macroExp: exp, __macroCentral: central, macroShockDraw: d, __macroShockFamilies: fams }, HORIZON).rows.map(r => r.macro.levels);
+    for (const [k, key] of [['A', 'debtGdpEnd'], ['C', 'clDebtGdpEnd']]) {
+      const c = firstYear(LV, l => !Number.isFinite(l[key]) || l[key] * 100 > THR) ?? HORIZON + 1;
+      for (const y of BAND_YEARS) debt[k][y].push(y < c ? LV[y - 1][key] * 100 : Infinity);
+    }
+  }
+  famDebt[name] = debt;
+}
+const additivity = Object.fromEntries([['A', 'accord', 'debtGdpEnd'], ['C', 'currentLaw', 'clDebtGdpEnd']].map(([k, lab, key]) =>
+  [lab, Object.fromEntries(BAND_YEARS.map(y => {
+    const base = det.rows[y - 1].macro.levels[key] * 100, fams = ['realGdpGrowth', 'realRateFederal', 'inflation', 'equity'];
+    const all = acc.debt[k][y], sumDev = all.map((_, d) => fams.reduce((s, f) => s + famDebt[f][k][y][d] - base, 0));
+    const ok = all.map((v, d) => Number.isFinite(v) && Number.isFinite(sumDev[d]));
+    const allDev = all.filter((_, d) => ok[d]).map(v => v - base), sd_ = sumDev.filter((_, d) => ok[d]);
+    return [`year${y}`, { n: allDev.length, sdAllOn: r2(sd(allDev)), sdSumOfFamilyRuns: r2(sd(sd_)),
+      sdResidual: r2(sd(allDev.map((v, i) => v - sd_[i]))), corrAllOnWithSum: r4(corr(allDev, sd_)) }];
+  }))]));
+const familySpread = {
+  method: 'same 1,000 draws and bootstrap years (seed 42) as the all-on run; in each family run the drawn deviations of the other families are zero for the whole draw; families: realGdpGrowth (g), realRateFederal (r), inflation (pi), equity (the Z.1 valuation innovation v and the ex-US pool return x; the S&P return is not read by the engine); allOff keeps the stochastic-run machinery (rate floor, central-path rigid spending) with every deviation zero',
+  jointDrawsNote: 'the four families are drawn jointly (the same historical years for all series), so a family run keeps that family\'s own path but not its co-movement with the others; the family widths need not add up to the all-on width; additivity reports how far the sum of the family runs\' deviations from the deterministic run is from the all-on deviation, draw by draw',
+  allOn: bandTable(acc.debt),
+  ...Object.fromEntries(Object.entries(famDebt).map(([name, debt]) => [name, bandTable(debt)])),
+  additivity,
+  runSeconds: (Date.now() - tF) / 1000,
+};
+const cboBenchmark = { twoThirdsSpreadPctGdp: { budgetYear: 3.8, year6: 17.7, year11: 31.3 },
+  measure: 'two-thirds spread of errors in CBO\'s debt projections, % of GDP: the range left after removing the sixth of errors furthest above the median and the sixth furthest below; budget year 1985-2023, 6th year 1989-2023, 11th year 2006-2023',
+  source: 'CBO, An Evaluation of CBO\'s Projections of Deficits and Debt From 1984 to 2023 (December 2024, publication 60664), p. 9 and the data file\'s Figure 5 sheet (scripts/measures/data/60664-Data.xlsx, https://www.cbo.gov/publication/60664)',
+  note: 'CBO\'s spread is of forecast errors; the model\'s is the spread of outcomes around its own central path under historical shocks, with policy held fixed' };
+
 const crossShares = Object.fromEntries([['accord', 'A'], ['currentLaw', 'C']].map(([lab, k]) =>
   [lab, Object.fromEntries(CROSS_BY.map(y => [`byYear${y}`, share(acc.cross[k].filter(c => c != null && c <= y).length)]))]));
 crossShares.eitherPath = Object.fromEntries(CROSS_BY.map(y => [`byYear${y}`, share(acc.cross.A.filter((c, i) => (c != null && c <= y) || (acc.cross.C[i] != null && acc.cross.C[i] <= y)).length)]));
@@ -345,11 +404,13 @@ const report = {
   },
   marketAccessDebt: { measure: 'debt held by the public over GDP, end of year, % (engine debtToGdp; unrounded levels.debtGdpEnd x 100)',
     ...debtTable, tail,
+    twoThirdsBands: { ...bandTable(acc.debt), cboBenchmark },
     year35AccordAgainstCurrentLaw: { accordBelow: share(acc.y35vs.accordBelow), accordAbove: share(acc.y35vs.accordAbove),
       bothCrossedAccordLater: share(acc.y35vs.bothCrossedAccordLater), bothCrossedAccordEarlier: share(acc.y35vs.bothCrossedAccordEarlier), bothCrossedSameYear: share(acc.y35vs.bothCrossedSameYear),
       note: 'a path that has crossed by Year 35 counts as above one that has not; when both have crossed, the earlier crossing counts as higher' },
     diagnosticYear35BelowYear25: { accord: r4(acc.y35BelowY25.A / acc.y35Measured.A), currentLaw: r4(acc.y35BelowY25.C / acc.y35Measured.C), nAccord: acc.y35Measured.A, nCurrentLaw: acc.y35Measured.C } },
   diagnosis,
+  debtSpreadByShockFamily: familySpread,
   runSeconds,
 };
 mkdirSync('scripts/output/measures', { recursive: true });
