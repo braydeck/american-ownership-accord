@@ -1,0 +1,897 @@
+{
+ "generated": "scripts/measures/homeowner-credit-variants.mjs",
+ "params": "BASE_PARAMS with macroCoreOn: true; each design changes only the homeowner-credit parameters shown",
+ "designs": {
+  "ruled": "as ruled (card 1): every owner at enactment, loss up to $50K, 60% of each land-tax bill, portable, cash to 65+ sellers, lapses otherwise",
+  "bottom80": "as ruled, owners below the P80 Year-0 wealth line only",
+  "phaseP80P90": "as ruled, the balance falls linearly from full at the P80 Year-0 wealth line to zero at the P90 line",
+  "nwCap": "as ruled, the balance also capped at 25% of the household's Year-0 net worth (none at zero or negative net worth)",
+  "noCredit": "reference: no homeowner credit"
+ },
+ "wealthLinesYear0": {
+  "p50": 247706,
+  "p80": 1272544,
+  "p90": 2641676,
+  "p99": 14915726
+ },
+ "units": "granted and costs nominal $T (Year-1 dollars for balances); debt % of GDP; net worth gaps real Year-0 $ per household (Accord minus current law, with the credit); losses real Year-0 $ per owner household",
+ "marketAccessThresholdPctGdp": 259.03,
+ "draws": 1000,
+ "ruled": {
+  "params": {
+   "homeownerCreditTarget": "all"
+  },
+  "grantedT": 4.04,
+  "grantedPctYear1Gdp": 12.64,
+  "paidThroughYear35T": 3.19,
+  "costByYearT": {
+   "1": 0.2311,
+   "2": 0.2341,
+   "3": 0.2301,
+   "4": 0.2197,
+   "5": 0.2018,
+   "6": 0.1858,
+   "7": 0.1678,
+   "8": 0.1589,
+   "9": 0.1512,
+   "10": 0.145,
+   "11": 0.1352,
+   "12": 0.1279,
+   "13": 0.1204,
+   "14": 0.1091,
+   "15": 0.1014,
+   "16": 0.0913,
+   "17": 0.0842,
+   "18": 0.0743,
+   "19": 0.0678,
+   "20": 0.0587,
+   "21": 0.0528,
+   "22": 0.0445,
+   "23": 0.0394,
+   "24": 0.0316,
+   "25": 0.0267,
+   "26": 0.0226,
+   "27": 0.0192,
+   "28": 0.0161,
+   "29": 0.0129,
+   "30": 0.0116,
+   "31": 0.0104,
+   "32": 0.0012,
+   "33": 0.0004,
+   "34": 0.0002,
+   "35": 0
+  },
+  "grantedByYear0Wealth": {
+   "bottom50": {
+    "grantedT": 0.96,
+    "shareOfGranted": 0.2368,
+    "meanPerOwner": 36944,
+    "ownersWithBalanceM": 25.88,
+    "ownerHouseholdsM": 25.88
+   },
+   "p50p80": {
+    "grantedT": 1.8,
+    "shareOfGranted": 0.4449,
+    "meanPerOwner": 48735,
+    "ownersWithBalanceM": 36.86,
+    "ownerHouseholdsM": 36.86
+   },
+   "p80p90": {
+    "grantedT": 0.64,
+    "shareOfGranted": 0.1589,
+    "meanPerOwner": 49528,
+    "ownersWithBalanceM": 12.96,
+    "ownerHouseholdsM": 12.96
+   },
+   "p90p99": {
+    "grantedT": 0.58,
+    "shareOfGranted": 0.1431,
+    "meanPerOwner": 49380,
+    "ownersWithBalanceM": 11.7,
+    "ownerHouseholdsM": 11.7
+   },
+   "top1": {
+    "grantedT": 0.07,
+    "shareOfGranted": 0.0162,
+    "meanPerOwner": 49993,
+    "ownersWithBalanceM": 1.31,
+    "ownerHouseholdsM": 1.31
+   }
+  },
+  "grantedByHeadAge": {
+   "under35": {
+    "grantedT": 0.43,
+    "shareOfGranted": 0.1067,
+    "meanPerOwner": 45610,
+    "ownersWithBalanceM": 9.45
+   },
+   "35to54": {
+    "grantedT": 1.37,
+    "shareOfGranted": 0.3383,
+    "meanPerOwner": 46169,
+    "ownersWithBalanceM": 29.59
+   },
+   "55to64": {
+    "grantedT": 0.78,
+    "shareOfGranted": 0.1932,
+    "meanPerOwner": 45544,
+    "ownersWithBalanceM": 17.13
+   },
+   "65plus": {
+    "grantedT": 1.46,
+    "shareOfGranted": 0.3617,
+    "meanPerOwner": 44878,
+    "ownersWithBalanceM": 32.55
+   }
+  },
+  "accordDebtPctGdp": {
+   "year10": 128.28,
+   "year35": 151.81
+  },
+  "currentLawDebtPctGdp": {
+   "year10": 116.84,
+   "year35": 185.02
+  },
+  "crossedMarketAccessThreshold": {
+   "accord": {
+    "byYear20": 0.075,
+    "byYear35": 0.317
+   },
+   "currentLaw": {
+    "byYear20": 0.033,
+    "byYear35": 0.338
+   },
+   "failuresBeforeCrossing": {
+    "A": 0,
+    "C": 0
+   }
+  },
+  "netWorthGap": {
+   "resorted": {
+    "bottom50": {
+     "gapByYear": {
+      "1": -13153,
+      "5": 1483,
+      "10": 33564,
+      "15": 69386,
+      "20": 113371,
+      "35": 260724
+     },
+     "firstYearAtOrAboveThereafter": 5
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -77500,
+      "5": -89769,
+      "10": -59592,
+      "15": -34819,
+      "20": 4556,
+      "35": 224436
+     },
+     "firstYearAtOrAboveThereafter": 20
+    }
+   },
+   "fixedHousehold": {
+    "bottom50": {
+     "gapByYear": {
+      "1": -12402,
+      "5": 2457,
+      "10": 35405,
+      "15": 73530,
+      "20": 121578,
+      "35": 338261
+     },
+     "firstYearAtOrAboveThereafter": 5
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -77271,
+      "5": -88429,
+      "10": -56857,
+      "15": -30204,
+      "20": 11296,
+      "35": 252212
+     },
+     "firstYearAtOrAboveThereafter": 19
+    }
+   }
+  },
+  "year1LossAfterCredit": {
+   "under35": {
+    "ownerHouseholdsM": 9.45,
+    "meanLoss": 84586,
+    "meanCreditValue": 23386,
+    "meanLossAfterCredit": 61200,
+    "lossAfterCreditShareOfNetWorth": 0.1836,
+    "shareStillLosing": 1
+   },
+   "65plus": {
+    "ownerHouseholdsM": 32.55,
+    "meanLoss": 117675,
+    "meanCreditValue": 21514,
+    "meanLossAfterCredit": 96162,
+    "lossAfterCreditShareOfNetWorth": 0.0429,
+    "shareStillLosing": 1
+   }
+  }
+ },
+ "bottom80": {
+  "params": {
+   "homeownerCreditTarget": "bottom80"
+  },
+  "grantedT": 2.75,
+  "grantedPctYear1Gdp": 8.62,
+  "paidThroughYear35T": 2.07,
+  "costByYearT": {
+   "1": 0.1113,
+   "2": 0.1138,
+   "3": 0.114,
+   "4": 0.1117,
+   "5": 0.1066,
+   "6": 0.1016,
+   "7": 0.0969,
+   "8": 0.0962,
+   "9": 0.096,
+   "10": 0.0957,
+   "11": 0.0939,
+   "12": 0.0912,
+   "13": 0.0876,
+   "14": 0.0832,
+   "15": 0.0791,
+   "16": 0.0743,
+   "17": 0.0702,
+   "18": 0.0649,
+   "19": 0.0596,
+   "20": 0.0529,
+   "21": 0.0481,
+   "22": 0.0408,
+   "23": 0.0365,
+   "24": 0.0296,
+   "25": 0.0254,
+   "26": 0.0215,
+   "27": 0.0183,
+   "28": 0.0152,
+   "29": 0.0125,
+   "30": 0.0112,
+   "31": 0.01,
+   "32": 0.0006,
+   "33": 0.0004,
+   "34": 0.0001,
+   "35": 0
+  },
+  "grantedByYear0Wealth": {
+   "bottom50": {
+    "grantedT": 0.96,
+    "shareOfGranted": 0.3473,
+    "meanPerOwner": 36944,
+    "ownersWithBalanceM": 25.88,
+    "ownerHouseholdsM": 25.88
+   },
+   "p50p80": {
+    "grantedT": 1.8,
+    "shareOfGranted": 0.6526,
+    "meanPerOwner": 48735,
+    "ownersWithBalanceM": 36.86,
+    "ownerHouseholdsM": 36.86
+   },
+   "p80p90": {
+    "grantedT": 0,
+    "shareOfGranted": 0.0001,
+    "meanPerOwner": 23,
+    "ownersWithBalanceM": 0.01,
+    "ownerHouseholdsM": 12.96
+   },
+   "p90p99": {
+    "grantedT": 0,
+    "shareOfGranted": 0,
+    "meanPerOwner": 0,
+    "ownersWithBalanceM": 0,
+    "ownerHouseholdsM": 11.7
+   },
+   "top1": {
+    "grantedT": 0,
+    "shareOfGranted": 0,
+    "meanPerOwner": 0,
+    "ownersWithBalanceM": 0,
+    "ownerHouseholdsM": 1.31
+   }
+  },
+  "grantedByHeadAge": {
+   "under35": {
+    "grantedT": 0.41,
+    "shareOfGranted": 0.1505,
+    "meanPerOwner": 43834,
+    "ownersWithBalanceM": 9.11
+   },
+   "35to54": {
+    "grantedT": 1.02,
+    "shareOfGranted": 0.3722,
+    "meanPerOwner": 34628,
+    "ownersWithBalanceM": 22.7
+   },
+   "55to64": {
+    "grantedT": 0.43,
+    "shareOfGranted": 0.1563,
+    "meanPerOwner": 25117,
+    "ownersWithBalanceM": 10.09
+   },
+   "65plus": {
+    "grantedT": 0.88,
+    "shareOfGranted": 0.3211,
+    "meanPerOwner": 27155,
+    "ownersWithBalanceM": 20.85
+   }
+  },
+  "accordDebtPctGdp": {
+   "year10": 125.69,
+   "year35": 143.39
+  },
+  "currentLawDebtPctGdp": {
+   "year10": 116.84,
+   "year35": 185.02
+  },
+  "crossedMarketAccessThreshold": {
+   "accord": {
+    "byYear20": 0.049,
+    "byYear35": 0.295
+   },
+   "currentLaw": {
+    "byYear20": 0.033,
+    "byYear35": 0.338
+   },
+   "failuresBeforeCrossing": {
+    "A": 0,
+    "C": 0
+   }
+  },
+  "netWorthGap": {
+   "resorted": {
+    "bottom50": {
+     "gapByYear": {
+      "1": -13191,
+      "5": 1221,
+      "10": 33102,
+      "15": 68808,
+      "20": 112676,
+      "35": 264047
+     },
+     "firstYearAtOrAboveThereafter": 5
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -78201,
+      "5": -90539,
+      "10": -60205,
+      "15": -34801,
+      "20": 5485,
+      "35": 230684
+     },
+     "firstYearAtOrAboveThereafter": 20
+    }
+   },
+   "fixedHousehold": {
+    "bottom50": {
+     "gapByYear": {
+      "1": -12437,
+      "5": 2219,
+      "10": 35022,
+      "15": 73076,
+      "20": 121082,
+      "35": 337277
+     },
+     "firstYearAtOrAboveThereafter": 5
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -77417,
+      "5": -88893,
+      "10": -57268,
+      "15": -30061,
+      "20": 12241,
+      "35": 256714
+     },
+     "firstYearAtOrAboveThereafter": 19
+    }
+   }
+  },
+  "year1LossAfterCredit": {
+   "under35": {
+    "ownerHouseholdsM": 9.45,
+    "meanLoss": 84621,
+    "meanCreditValue": 22217,
+    "meanLossAfterCredit": 62404,
+    "lossAfterCreditShareOfNetWorth": 0.1872,
+    "shareStillLosing": 1
+   },
+   "65plus": {
+    "ownerHouseholdsM": 32.55,
+    "meanLoss": 117735,
+    "meanCreditValue": 10625,
+    "meanLossAfterCredit": 107110,
+    "lossAfterCreditShareOfNetWorth": 0.0478,
+    "shareStillLosing": 1
+   }
+  }
+ },
+ "phaseP80P90": {
+  "params": {
+   "homeownerCreditTarget": "phaseP80P90"
+  },
+  "grantedT": 3.12,
+  "grantedPctYear1Gdp": 9.75,
+  "paidThroughYear35T": 2.39,
+  "costByYearT": {
+   "1": 0.1554,
+   "2": 0.1546,
+   "3": 0.1512,
+   "4": 0.1437,
+   "5": 0.1327,
+   "6": 0.1242,
+   "7": 0.116,
+   "8": 0.1128,
+   "9": 0.1106,
+   "10": 0.1079,
+   "11": 0.1041,
+   "12": 0.1,
+   "13": 0.0952,
+   "14": 0.0893,
+   "15": 0.0842,
+   "16": 0.0782,
+   "17": 0.0731,
+   "18": 0.0672,
+   "19": 0.0613,
+   "20": 0.054,
+   "21": 0.0489,
+   "22": 0.0413,
+   "23": 0.0369,
+   "24": 0.0299,
+   "25": 0.0256,
+   "26": 0.0217,
+   "27": 0.0184,
+   "28": 0.0154,
+   "29": 0.0125,
+   "30": 0.0113,
+   "31": 0.01,
+   "32": 0.0008,
+   "33": 0.0004,
+   "34": 0.0001,
+   "35": 0
+  },
+  "grantedByYear0Wealth": {
+   "bottom50": {
+    "grantedT": 0.96,
+    "shareOfGranted": 0.3068,
+    "meanPerOwner": 36944,
+    "ownersWithBalanceM": 25.88,
+    "ownerHouseholdsM": 25.88
+   },
+   "p50p80": {
+    "grantedT": 1.8,
+    "shareOfGranted": 0.5766,
+    "meanPerOwner": 48735,
+    "ownersWithBalanceM": 36.86,
+    "ownerHouseholdsM": 36.86
+   },
+   "p80p90": {
+    "grantedT": 0.36,
+    "shareOfGranted": 0.1166,
+    "meanPerOwner": 28026,
+    "ownersWithBalanceM": 12.96,
+    "ownerHouseholdsM": 12.96
+   },
+   "p90p99": {
+    "grantedT": 0,
+    "shareOfGranted": 0,
+    "meanPerOwner": 0,
+    "ownersWithBalanceM": 0.02,
+    "ownerHouseholdsM": 11.7
+   },
+   "top1": {
+    "grantedT": 0,
+    "shareOfGranted": 0,
+    "meanPerOwner": 0,
+    "ownersWithBalanceM": 0,
+    "ownerHouseholdsM": 1.31
+   }
+  },
+  "grantedByHeadAge": {
+   "under35": {
+    "grantedT": 0.42,
+    "shareOfGranted": 0.1347,
+    "meanPerOwner": 44431,
+    "ownersWithBalanceM": 9.29
+   },
+   "35to54": {
+    "grantedT": 1.14,
+    "shareOfGranted": 0.3651,
+    "meanPerOwner": 38449,
+    "ownersWithBalanceM": 26.5
+   },
+   "55to64": {
+    "grantedT": 0.53,
+    "shareOfGranted": 0.1712,
+    "meanPerOwner": 31130,
+    "ownersWithBalanceM": 13.79
+   },
+   "65plus": {
+    "grantedT": 1.02,
+    "shareOfGranted": 0.329,
+    "meanPerOwner": 31492,
+    "ownersWithBalanceM": 26.14
+   }
+  },
+  "accordDebtPctGdp": {
+   "year10": 126.49,
+   "year35": 145.87
+  },
+  "currentLawDebtPctGdp": {
+   "year10": 116.84,
+   "year35": 185.02
+  },
+  "crossedMarketAccessThreshold": {
+   "accord": {
+    "byYear20": 0.056,
+    "byYear35": 0.301
+   },
+   "currentLaw": {
+    "byYear20": 0.033,
+    "byYear35": 0.338
+   },
+   "failuresBeforeCrossing": {
+    "A": 0,
+    "C": 0
+   }
+  },
+  "netWorthGap": {
+   "resorted": {
+    "bottom50": {
+     "gapByYear": {
+      "1": -13165,
+      "5": 1337,
+      "10": 33274,
+      "15": 69036,
+      "20": 112928,
+      "35": 262986
+     },
+     "firstYearAtOrAboveThereafter": 5
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -77594,
+      "5": -90065,
+      "10": -59918,
+      "15": -34647,
+      "20": 5383,
+      "35": 228821
+     },
+     "firstYearAtOrAboveThereafter": 20
+    }
+   },
+   "fixedHousehold": {
+    "bottom50": {
+     "gapByYear": {
+      "1": -12412,
+      "5": 2329,
+      "10": 35180,
+      "15": 73286,
+      "20": 121320,
+      "35": 337675
+     },
+     "firstYearAtOrAboveThereafter": 5
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -77342,
+      "5": -88681,
+      "10": -57110,
+      "15": -29956,
+      "20": 12132,
+      "35": 255497
+     },
+     "firstYearAtOrAboveThereafter": 19
+    }
+   }
+  },
+  "year1LossAfterCredit": {
+   "under35": {
+    "ownerHouseholdsM": 9.45,
+    "meanLoss": 84608,
+    "meanCreditValue": 22632,
+    "meanLossAfterCredit": 61976,
+    "lossAfterCreditShareOfNetWorth": 0.1859,
+    "shareStillLosing": 1
+   },
+   "65plus": {
+    "ownerHouseholdsM": 32.55,
+    "meanLoss": 117713,
+    "meanCreditValue": 13343,
+    "meanLossAfterCredit": 104370,
+    "lossAfterCreditShareOfNetWorth": 0.0465,
+    "shareStillLosing": 1
+   }
+  }
+ },
+ "nwCap": {
+  "params": {
+   "homeownerCreditTarget": "nwCap"
+  },
+  "grantedT": 3.76,
+  "grantedPctYear1Gdp": 11.76,
+  "paidThroughYear35T": 2.98,
+  "costByYearT": {
+   "1": 0.2291,
+   "2": 0.2317,
+   "3": 0.2275,
+   "4": 0.2166,
+   "5": 0.1986,
+   "6": 0.1824,
+   "7": 0.164,
+   "8": 0.1547,
+   "9": 0.1464,
+   "10": 0.1394,
+   "11": 0.129,
+   "12": 0.1212,
+   "13": 0.113,
+   "14": 0.1008,
+   "15": 0.0923,
+   "16": 0.082,
+   "17": 0.0744,
+   "18": 0.0638,
+   "19": 0.0564,
+   "20": 0.0471,
+   "21": 0.0412,
+   "22": 0.034,
+   "23": 0.0297,
+   "24": 0.0233,
+   "25": 0.0187,
+   "26": 0.0154,
+   "27": 0.0131,
+   "28": 0.0109,
+   "29": 0.0086,
+   "30": 0.0074,
+   "31": 0.0063,
+   "32": 0.0008,
+   "33": 0.0003,
+   "34": 0.0001,
+   "35": 0
+  },
+  "grantedByYear0Wealth": {
+   "bottom50": {
+    "grantedT": 0.67,
+    "shareOfGranted": 0.1794,
+    "meanPerOwner": 26037,
+    "ownersWithBalanceM": 24.44,
+    "ownerHouseholdsM": 25.88
+   },
+   "p50p80": {
+    "grantedT": 1.8,
+    "shareOfGranted": 0.4783,
+    "meanPerOwner": 48735,
+    "ownersWithBalanceM": 36.86,
+    "ownerHouseholdsM": 36.86
+   },
+   "p80p90": {
+    "grantedT": 0.64,
+    "shareOfGranted": 0.1709,
+    "meanPerOwner": 49528,
+    "ownersWithBalanceM": 12.96,
+    "ownerHouseholdsM": 12.96
+   },
+   "p90p99": {
+    "grantedT": 0.58,
+    "shareOfGranted": 0.1539,
+    "meanPerOwner": 49380,
+    "ownersWithBalanceM": 11.7,
+    "ownerHouseholdsM": 11.7
+   },
+   "top1": {
+    "grantedT": 0.07,
+    "shareOfGranted": 0.0175,
+    "meanPerOwner": 49993,
+    "ownersWithBalanceM": 1.31,
+    "ownerHouseholdsM": 1.31
+   }
+  },
+  "grantedByHeadAge": {
+   "under35": {
+    "grantedT": 0.32,
+    "shareOfGranted": 0.0852,
+    "meanPerOwner": 33872,
+    "ownersWithBalanceM": 8.9
+   },
+   "35to54": {
+    "grantedT": 1.25,
+    "shareOfGranted": 0.3339,
+    "meanPerOwner": 42387,
+    "ownersWithBalanceM": 29.07
+   },
+   "55to64": {
+    "grantedT": 0.75,
+    "shareOfGranted": 0.1987,
+    "meanPerOwner": 43551,
+    "ownersWithBalanceM": 17.05
+   },
+   "65plus": {
+    "grantedT": 1.44,
+    "shareOfGranted": 0.3822,
+    "meanPerOwner": 44100,
+    "ownersWithBalanceM": 32.25
+   }
+  },
+  "accordDebtPctGdp": {
+   "year10": 128.19,
+   "year35": 151.17
+  },
+  "currentLawDebtPctGdp": {
+   "year10": 116.84,
+   "year35": 185.02
+  },
+  "crossedMarketAccessThreshold": {
+   "accord": {
+    "byYear20": 0.075,
+    "byYear35": 0.315
+   },
+   "currentLaw": {
+    "byYear20": 0.033,
+    "byYear35": 0.338
+   },
+   "failuresBeforeCrossing": {
+    "A": 0,
+    "C": 0
+   }
+  },
+  "netWorthGap": {
+   "resorted": {
+    "bottom50": {
+     "gapByYear": {
+      "1": -14608,
+      "5": 96,
+      "10": 32274,
+      "15": 68345,
+      "20": 112714,
+      "35": 260962
+     },
+     "firstYearAtOrAboveThereafter": 5
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -77506,
+      "5": -89736,
+      "10": -59644,
+      "15": -34868,
+      "20": 4547,
+      "35": 224793
+     },
+     "firstYearAtOrAboveThereafter": 20
+    }
+   },
+   "fixedHousehold": {
+    "bottom50": {
+     "gapByYear": {
+      "1": -13857,
+      "5": 1070,
+      "10": 34115,
+      "15": 72489,
+      "20": 120912,
+      "35": 338083
+     },
+     "firstYearAtOrAboveThereafter": 5
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -77277,
+      "5": -88396,
+      "10": -56911,
+      "15": -30258,
+      "20": 11284,
+      "35": 252434
+     },
+     "firstYearAtOrAboveThereafter": 19
+    }
+   }
+  },
+  "year1LossAfterCredit": {
+   "under35": {
+    "ownerHouseholdsM": 9.45,
+    "meanLoss": 84591,
+    "meanCreditValue": 19142,
+    "meanLossAfterCredit": 65449,
+    "lossAfterCreditShareOfNetWorth": 0.1964,
+    "shareStillLosing": 1
+   },
+   "65plus": {
+    "ownerHouseholdsM": 32.55,
+    "meanLoss": 117683,
+    "meanCreditValue": 21347,
+    "meanLossAfterCredit": 96336,
+    "lossAfterCreditShareOfNetWorth": 0.043,
+    "shareStillLosing": 1
+   }
+  }
+ },
+ "noCredit": {
+  "params": {
+   "homeownerCreditOn": false
+  },
+  "grantedT": 0,
+  "grantedPctYear1Gdp": 0,
+  "paidThroughYear35T": 0,
+  "costByYearT": null,
+  "grantedByYear0Wealth": null,
+  "grantedByHeadAge": null,
+  "accordDebtPctGdp": {
+   "year10": 122.81,
+   "year35": 132.82
+  },
+  "currentLawDebtPctGdp": {
+   "year10": 116.84,
+   "year35": 185.02
+  },
+  "crossedMarketAccessThreshold": {
+   "accord": {
+    "byYear20": 0.035,
+    "byYear35": 0.249
+   },
+   "currentLaw": {
+    "byYear20": 0.033,
+    "byYear35": 0.338
+   },
+   "failuresBeforeCrossing": {
+    "A": 0,
+    "C": 0
+   }
+  },
+  "netWorthGap": {
+   "resorted": {
+    "bottom50": {
+     "gapByYear": {
+      "1": -19561,
+      "5": -4006,
+      "10": 28882,
+      "15": 65522,
+      "20": 110320,
+      "35": 267450
+     },
+     "firstYearAtOrAboveThereafter": 6
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -98528,
+      "5": -105331,
+      "10": -69285,
+      "15": -38870,
+      "20": 4950,
+      "35": 238385
+     },
+     "firstYearAtOrAboveThereafter": 20
+    }
+   },
+   "fixedHousehold": {
+    "bottom50": {
+     "gapByYear": {
+      "1": -18268,
+      "5": -2731,
+      "10": 30830,
+      "15": 69706,
+      "20": 118504,
+      "35": 334639
+     },
+     "firstYearAtOrAboveThereafter": 6
+    },
+    "p50p80": {
+     "gapByYear": {
+      "1": -98966,
+      "5": -104436,
+      "10": -66678,
+      "15": -34281,
+      "20": 11718,
+      "35": 261563
+     },
+     "firstYearAtOrAboveThereafter": 19
+    }
+   }
+  },
+  "year1LossAfterCredit": null
+ },
+ "runSeconds": 251.852
+}

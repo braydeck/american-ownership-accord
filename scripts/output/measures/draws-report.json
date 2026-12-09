@@ -1764,7 +1764,7 @@
         }
       }
     },
-    "runSeconds": 200.149
+    "runSeconds": 220.061
   },
   "card6Channels": {
     "note": "same 1,000 draws (seed 42); both = the default run above; crossing = debt held by the public past the market-access threshold",
@@ -2716,7 +2716,7 @@
         }
       }
     },
-    "runSeconds": 266.949
+    "runSeconds": 289.189
   },
   "card6LowStartTest": {
     "method": "current-law two-thirds bands of debt held by the public / GDP (16.67th-83.33rd percentiles) over the same 1,000 draws, with startingDebt set to the window average ratio x startingGdp; each start takes its own expectations and central path",
@@ -2868,7 +2868,7 @@
       "year6FromToday": 1.67,
       "year11FromToday": 1.99
     },
-    "runSeconds": 66.514
+    "runSeconds": 71.986
   },
-  "runSeconds": 33.886
+  "runSeconds": 38.944
 }
