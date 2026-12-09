@@ -1,33 +1,74 @@
 {
- "generated": "scripts/measures/household-report.mjs (sizing overlay)",
- "note": "Measured overlay only; not fed back into the fiscal engine. Real Year-0 dollars at the engine price level.",
+ "generated": "scripts/measures/household-report.mjs (homeowner credit)",
+ "note": "The credit is a default under the macro core (src/lib/macro/homeowner-credit.js); engine values are nominal $T, household values real Year-0 dollars at the engine price level.",
+ "rule": "Owners of a primary home at enactment: a personal credit equal to the Year-1 land-tax loss net of the existing land-tax credit, up to $50,000 (Year-1 dollars); pays 60% of each year's land-tax bill until used; carries to the next home bought and to a surviving spouse; an owner 65+ who sells and does not buy again is paid the rest in cash at 60% of the last bill a year; otherwise lapses 3 years after a sale with no new purchase, or at death with no spouse.",
+ "rates": {
+  "source": "scripts/measures/data/owner-mobility.json (AHS 2023) for sales and purchases by age; CDC 2023 life table (src/lib/age-profile.js) for deaths",
+  "saleAndPurchaseByAge": [
+   {
+    "fromAge": 0,
+    "saleRate": 0.06205,
+    "shareBuyingAgain": 0.5384
+   },
+   {
+    "fromAge": 35,
+    "saleRate": 0.04729,
+    "shareBuyingAgain": 0.7522
+   },
+   {
+    "fromAge": 45,
+    "saleRate": 0.03786,
+    "shareBuyingAgain": 0.6473
+   },
+   {
+    "fromAge": 55,
+    "saleRate": 0.03203,
+    "shareBuyingAgain": 0.7952
+   },
+   {
+    "fromAge": 65,
+    "saleRate": 0.02539,
+    "shareBuyingAgain": 0.7756
+   },
+   {
+    "fromAge": 75,
+    "saleRate": 0.02105,
+    "shareBuyingAgain": 0.7016
+   },
+   {
+    "fromAge": 85,
+    "saleRate": 0.02369,
+    "shareBuyingAgain": 0.2047
+   }
+  ]
+ },
  "year1HomeLandLoss": {
-  "totalT": 10.67,
+  "totalT": 10.66,
   "byGroup": {
    "bottom50": {
-    "lossPerHousehold": 19711,
-    "lossPerOwnerHousehold": 51537,
+    "lossPerHousehold": 19692,
+    "lossPerOwnerHousehold": 51490,
     "ownerHouseholdsM": 25.88,
     "householdsM": 67.66,
     "shareOfLoss": 0.125
    },
    "p50p80": {
-    "lossPerHousehold": 93059,
-    "lossPerOwnerHousehold": 102492,
+    "lossPerHousehold": 92982,
+    "lossPerOwnerHousehold": 102406,
     "ownerHouseholdsM": 36.86,
     "householdsM": 40.6,
     "shareOfLoss": 0.3542
    },
    "p80p99": {
-    "lossPerHousehold": 188962,
-    "lossPerOwnerHousehold": 197005,
+    "lossPerHousehold": 188789,
+    "lossPerOwnerHousehold": 196826,
     "ownerHouseholdsM": 24.66,
     "householdsM": 25.71,
     "shareOfLoss": 0.4555
    },
    "top1": {
-    "lossPerHousehold": 514135,
-    "lossPerOwnerHousehold": 530027,
+    "lossPerHousehold": 513460,
+    "lossPerOwnerHousehold": 529331,
     "ownerHouseholdsM": 1.31,
     "householdsM": 1.35,
     "shareOfLoss": 0.0652
@@ -35,488 +76,498 @@
   }
  },
  "year1RealGdpT": 31.17,
- "compensation": {
-  "cap25K": {
-   "costT": 2.13,
-   "costPctOfYear1Gdp": 6.83,
-   "shareByGroup": {
-    "bottom50": 0.2644,
-    "p50p80": 0.4312,
-    "p80p99": 0.2891,
-    "top1": 0.0154
-   },
-   "perHouseholdByGroup": {
-    "bottom50": 8317,
-    "p50p80": 22609,
-    "p80p99": 23936,
-    "top1": 24249
-   },
-   "year1NetWorthGap": {
-    "bottom50": {
-     "without": -19561,
-     "with": -10879
-    },
-    "p50p80": {
-     "without": -98528,
-     "with": -76457
-    },
-    "p80p99": {
-     "without": -257174,
-     "with": -233350
-    },
-    "top1": {
-     "without": -2682400,
-     "with": -2658150
-    }
-   },
-   "year1MedianGap": {
-    "without": -54255,
-    "with": -33292
-   },
-   "p50p80FirstYearAtOrAboveThereafter": 17,
-   "p50p80GapByYear": {
-    "1": -76457,
-    "5": -81718,
-    "10": -42935,
-    "15": -9727,
-    "20": 37178
-   }
+ "granted": {
+  "totalNominalT": 4.04,
+  "pctOfYear1Gdp": 12.64,
+  "ownerHouseholdsWithBalanceM": 88.72,
+  "shareOfOwnersAtCap": 0.7869,
+  "meanBalance": 45520,
+  "perHouseholdByGroup": {
+   "bottom50": 14129,
+   "p50p80": 44251,
+   "p80p99": 47438,
+   "top1": 48465
   },
-  "cap50K": {
-   "costT": 4.02,
-   "costPctOfYear1Gdp": 12.91,
-   "shareByGroup": {
-    "bottom50": 0.2354,
-    "p50p80": 0.4454,
-    "p80p99": 0.3029,
-    "top1": 0.0163
-   },
-   "perHouseholdByGroup": {
-    "bottom50": 14000,
-    "p50p80": 44157,
-    "p80p99": 47404,
-    "top1": 48494
-   },
-   "year1NetWorthGap": {
-    "bottom50": {
-     "without": -19561,
-     "with": -4887
-    },
-    "p50p80": {
-     "without": -98528,
-     "with": -55354
-    },
-    "p80p99": {
-     "without": -257174,
-     "with": -209991
-    },
-    "top1": {
-     "without": -2682400,
-     "with": -2633906
-    }
-   },
-   "year1MedianGap": {
-    "without": -54255,
-    "with": -14284
-   },
-   "p50p80FirstYearAtOrAboveThereafter": 13,
-   "p50p80GapByYear": {
-    "1": -55354,
-    "5": -59144,
-    "10": -17850,
-    "15": 18096,
-    "20": 68038
-   }
+  "perOwnerByGroup": {
+   "bottom50": 36944,
+   "p50p80": 48736,
+   "p80p99": 49457,
+   "top1": 49963
   },
-  "cap100K": {
-   "costT": 6.72,
-   "costPctOfYear1Gdp": 21.56,
-   "shareByGroup": {
-    "bottom50": 0.1872,
-    "p50p80": 0.4475,
-    "p80p99": 0.3459,
-    "top1": 0.0195
-   },
-   "perHouseholdByGroup": {
-    "bottom50": 18581,
-    "p50p80": 74049,
-    "p80p99": 90364,
-    "top1": 96802
-   },
-   "year1NetWorthGap": {
-    "bottom50": {
-     "without": -19561,
-     "with": 188
-    },
-    "p50p80": {
-     "without": -98528,
-     "with": -26009
-    },
-    "p80p99": {
-     "without": -257174,
-     "with": -167467
-    },
-    "top1": {
-     "without": -2682400,
-     "with": -2585597
-    }
-   },
-   "year1MedianGap": {
-    "without": -54255,
-    "with": -3552
-   },
-   "p50p80FirstYearAtOrAboveThereafter": 8,
-   "p50p80GapByYear": {
-    "1": -26009,
-    "5": -27992,
-    "10": 16841,
-    "15": 56569,
-    "20": 110444
-   }
+  "shareByGroup": {
+   "bottom50": 0.2368,
+   "p50p80": 0.4449,
+   "p80p99": 0.3021,
+   "top1": 0.0162
   },
-  "uncapped": {
-   "costT": 10.67,
-   "costPctOfYear1Gdp": 34.22,
-   "shareByGroup": {
-    "bottom50": 0.125,
-    "p50p80": 0.3542,
-    "p80p99": 0.4555,
-    "top1": 0.0652
-   },
-   "perHouseholdByGroup": {
-    "bottom50": 19711,
-    "p50p80": 93059,
-    "p80p99": 188962,
-    "top1": 514135
-   },
-   "year1NetWorthGap": {
-    "bottom50": {
-     "without": -19561,
-     "with": 1437
-    },
-    "p50p80": {
-     "without": -98528,
-     "with": -5918
-    },
-    "p80p99": {
-     "without": -257174,
-     "with": -70853
-    },
-    "top1": {
-     "without": -2682400,
-     "with": -2168973
-    }
-   },
-   "year1MedianGap": {
-    "without": -54255,
-    "with": 162
-   },
-   "p50p80FirstYearAtOrAboveThereafter": 6,
-   "p50p80GapByYear": {
-    "1": -5918,
-    "5": -7051,
-    "10": 39591,
-    "15": 82087,
-    "20": 138620
-   }
+  "householdTotalCheckT": 4.04
+ },
+ "costByYear": {
+  "1": {
+   "onBillsT": 0.23111,
+   "cashT": 0,
+   "pctOfGdp": 0.7234,
+   "outstandingT": 3.74,
+   "holdersM": 86.9128,
+   "lapsedAtSaleT": 0.03211,
+   "lapsedAtDeathT": 0.03421
+  },
+  "2": {
+   "onBillsT": 0.23348,
+   "cashT": 0.00059,
+   "pctOfGdp": 0.6962,
+   "outstandingT": 3.44,
+   "holdersM": 85.0777,
+   "lapsedAtSaleT": 0.02802,
+   "lapsedAtDeathT": 0.03598
+  },
+  "3": {
+   "onBillsT": 0.22893,
+   "cashT": 0.00119,
+   "pctOfGdp": 0.6505,
+   "outstandingT": 3.15,
+   "holdersM": 83.2318,
+   "lapsedAtSaleT": 0.02331,
+   "lapsedAtDeathT": 0.0371
+  },
+  "4": {
+   "onBillsT": 0.21787,
+   "cashT": 0.00181,
+   "pctOfGdp": 0.5907,
+   "outstandingT": 2.88,
+   "holdersM": 81.3595,
+   "lapsedAtSaleT": 0.0197,
+   "lapsedAtDeathT": 0.03763
+  },
+  "5": {
+   "onBillsT": 0.19942,
+   "cashT": 0.00235,
+   "pctOfGdp": 0.5162,
+   "outstandingT": 2.62,
+   "holdersM": 79.44,
+   "lapsedAtSaleT": 0.0172,
+   "lapsedAtDeathT": 0.03833
+  },
+  "6": {
+   "onBillsT": 0.18297,
+   "cashT": 0.00281,
+   "pctOfGdp": 0.4507,
+   "outstandingT": 2.38,
+   "holdersM": 77.4968,
+   "lapsedAtSaleT": 0.01531,
+   "lapsedAtDeathT": 0.03784
+  },
+  "7": {
+   "onBillsT": 0.16469,
+   "cashT": 0.00307,
+   "pctOfGdp": 0.3854,
+   "outstandingT": 2.16,
+   "holdersM": 75.5195,
+   "lapsedAtSaleT": 0.01341,
+   "lapsedAtDeathT": 0.03728
+  },
+  "8": {
+   "onBillsT": 0.15564,
+   "cashT": 0.00326,
+   "pctOfGdp": 0.3458,
+   "outstandingT": 1.95,
+   "holdersM": 73.5273,
+   "lapsedAtSaleT": 0.01126,
+   "lapsedAtDeathT": 0.03588
+  },
+  "9": {
+   "onBillsT": 0.14786,
+   "cashT": 0.00336,
+   "pctOfGdp": 0.3118,
+   "outstandingT": 1.76,
+   "holdersM": 71.5142,
+   "lapsedAtSaleT": 0.00967,
+   "lapsedAtDeathT": 0.03489
+  },
+  "10": {
+   "onBillsT": 0.14145,
+   "cashT": 0.0035,
+   "pctOfGdp": 0.2832,
+   "outstandingT": 1.57,
+   "holdersM": 69.4619,
+   "lapsedAtSaleT": 0.00843,
+   "lapsedAtDeathT": 0.03379
+  },
+  "11": {
+   "onBillsT": 0.13158,
+   "cashT": 0.00363,
+   "pctOfGdp": 0.2504,
+   "outstandingT": 1.4,
+   "holdersM": 67.4044,
+   "lapsedAtSaleT": 0.00738,
+   "lapsedAtDeathT": 0.03171
+  },
+  "12": {
+   "onBillsT": 0.12421,
+   "cashT": 0.00373,
+   "pctOfGdp": 0.2245,
+   "outstandingT": 1.23,
+   "holdersM": 65.344,
+   "lapsedAtSaleT": 0.0064,
+   "lapsedAtDeathT": 0.0295
+  },
+  "13": {
+   "onBillsT": 0.11673,
+   "cashT": 0.00367,
+   "pctOfGdp": 0.2003,
+   "outstandingT": 1.08,
+   "holdersM": 63.2496,
+   "lapsedAtSaleT": 0.00533,
+   "lapsedAtDeathT": 0.02779
+  },
+  "14": {
+   "onBillsT": 0.10546,
+   "cashT": 0.0036,
+   "pctOfGdp": 0.172,
+   "outstandingT": 0.94,
+   "holdersM": 61.1549,
+   "lapsedAtSaleT": 0.00453,
+   "lapsedAtDeathT": 0.02558
+  },
+  "15": {
+   "onBillsT": 0.09786,
+   "cashT": 0.00354,
+   "pctOfGdp": 0.1516,
+   "outstandingT": 0.81,
+   "holdersM": 59.0688,
+   "lapsedAtSaleT": 0.00372,
+   "lapsedAtDeathT": 0.02304
+  },
+  "16": {
+   "onBillsT": 0.08789,
+   "cashT": 0.00336,
+   "pctOfGdp": 0.1293,
+   "outstandingT": 0.7,
+   "holdersM": 56.9883,
+   "lapsedAtSaleT": 0.00318,
+   "lapsedAtDeathT": 0.02084
+  },
+  "17": {
+   "onBillsT": 0.08091,
+   "cashT": 0.00324,
+   "pctOfGdp": 0.1131,
+   "outstandingT": 0.59,
+   "holdersM": 54.9134,
+   "lapsedAtSaleT": 0.0026,
+   "lapsedAtDeathT": 0.01901
+  },
+  "18": {
+   "onBillsT": 0.07136,
+   "cashT": 0.00296,
+   "pctOfGdp": 0.0947,
+   "outstandingT": 0.5,
+   "holdersM": 52.8707,
+   "lapsedAtSaleT": 0.00208,
+   "lapsedAtDeathT": 0.01645
+  },
+  "19": {
+   "onBillsT": 0.06496,
+   "cashT": 0.00279,
+   "pctOfGdp": 0.0818,
+   "outstandingT": 0.41,
+   "holdersM": 50.8251,
+   "lapsedAtSaleT": 0.00165,
+   "lapsedAtDeathT": 0.01447
+  },
+  "20": {
+   "onBillsT": 0.05604,
+   "cashT": 0.00267,
+   "pctOfGdp": 0.0672,
+   "outstandingT": 0.34,
+   "holdersM": 48.8253,
+   "lapsedAtSaleT": 0.00131,
+   "lapsedAtDeathT": 0.01246
+  },
+  "21": {
+   "onBillsT": 0.05038,
+   "cashT": 0.00237,
+   "pctOfGdp": 0.0572,
+   "outstandingT": 0.28,
+   "holdersM": 46.8589,
+   "lapsedAtSaleT": 0.00105,
+   "lapsedAtDeathT": 0.01071
+  },
+  "22": {
+   "onBillsT": 0.04237,
+   "cashT": 0.00215,
+   "pctOfGdp": 0.0458,
+   "outstandingT": 0.22,
+   "holdersM": 44.9074,
+   "lapsedAtSaleT": 0.00078,
+   "lapsedAtDeathT": 0.00905
+  },
+  "23": {
+   "onBillsT": 0.03752,
+   "cashT": 0.0019,
+   "pctOfGdp": 0.0384,
+   "outstandingT": 0.18,
+   "holdersM": 42.9792,
+   "lapsedAtSaleT": 0.00056,
+   "lapsedAtDeathT": 0.00751
+  },
+  "24": {
+   "onBillsT": 0.02986,
+   "cashT": 0.00173,
+   "pctOfGdp": 0.0292,
+   "outstandingT": 0.14,
+   "holdersM": 41.1099,
+   "lapsedAtSaleT": 0.00041,
+   "lapsedAtDeathT": 0.00616
+  },
+  "25": {
+   "onBillsT": 0.02517,
+   "cashT": 0.00156,
+   "pctOfGdp": 0.0234,
+   "outstandingT": 0.11,
+   "holdersM": 39.3081,
+   "lapsedAtSaleT": 0.00028,
+   "lapsedAtDeathT": 0.00474
+  },
+  "26": {
+   "onBillsT": 0.02134,
+   "cashT": 0.0013,
+   "pctOfGdp": 0.0188,
+   "outstandingT": 0.08,
+   "holdersM": 37.5465,
+   "lapsedAtSaleT": 0.00019,
+   "lapsedAtDeathT": 0.00378
+  },
+  "27": {
+   "onBillsT": 0.01803,
+   "cashT": 0.00117,
+   "pctOfGdp": 0.0151,
+   "outstandingT": 0.06,
+   "holdersM": 35.8109,
+   "lapsedAtSaleT": 0.00013,
+   "lapsedAtDeathT": 0.00279
+  },
+  "28": {
+   "onBillsT": 0.01501,
+   "cashT": 0.00105,
+   "pctOfGdp": 0.012,
+   "outstandingT": 0.04,
+   "holdersM": 34.1138,
+   "lapsedAtSaleT": 0.00008,
+   "lapsedAtDeathT": 0.00199
+  },
+  "29": {
+   "onBillsT": 0.01205,
+   "cashT": 0.00089,
+   "pctOfGdp": 0.0092,
+   "outstandingT": 0.02,
+   "holdersM": 32.4903,
+   "lapsedAtSaleT": 0.00005,
+   "lapsedAtDeathT": 0.00134
+  },
+  "30": {
+   "onBillsT": 0.01082,
+   "cashT": 0.00074,
+   "pctOfGdp": 0.0078,
+   "outstandingT": 0.01,
+   "holdersM": 30.9132,
+   "lapsedAtSaleT": 0.00002,
+   "lapsedAtDeathT": 0.00078
+  },
+  "31": {
+   "onBillsT": 0.00974,
+   "cashT": 0.00064,
+   "pctOfGdp": 0.0066,
+   "outstandingT": 0,
+   "holdersM": 29.3992,
+   "lapsedAtSaleT": 0,
+   "lapsedAtDeathT": 0.00024
+  },
+  "32": {
+   "onBillsT": 0.00072,
+   "cashT": 0.00052,
+   "pctOfGdp": 0.0008,
+   "outstandingT": 0,
+   "holdersM": 27.8975,
+   "lapsedAtSaleT": 0,
+   "lapsedAtDeathT": 0.00013
+  },
+  "33": {
+   "onBillsT": 0,
+   "cashT": 0.00038,
+   "pctOfGdp": 0.0002,
+   "outstandingT": 0,
+   "holdersM": 26.4432,
+   "lapsedAtSaleT": 0,
+   "lapsedAtDeathT": 0.00005
+  },
+  "34": {
+   "onBillsT": 0,
+   "cashT": 0.00016,
+   "pctOfGdp": 0.0001,
+   "outstandingT": 0,
+   "holdersM": 25.0285,
+   "lapsedAtSaleT": 0,
+   "lapsedAtDeathT": 0
+  },
+  "35": {
+   "onBillsT": 0,
+   "cashT": 0,
+   "pctOfGdp": 0,
+   "outstandingT": 0,
+   "holdersM": 23.6926,
+   "lapsedAtSaleT": 0,
+   "lapsedAtDeathT": 0
   }
  },
- "gapsByBasis": {
-  "none": {
-   "resorted": {
-    "bottom50": {
-     "gapByYear": {
-      "1": -19561,
-      "5": -4006,
-      "10": 28887,
-      "15": 65522,
-      "20": 110315
-     },
-     "firstYearAtOrAboveThereafter": 6
+ "lastYearOfUse": 34,
+ "endShares": {
+  "usedOnBills": 0.771,
+  "paidInCashTo65PlusSellers": 0.0178,
+  "lapsedAtSaleWithoutPurchase": 0.0545,
+  "lapsedAtDeathWithoutSpouse": 0.1568,
+  "outstandingAtYear35": 0,
+  "note": "shares of the nominal balances granted in Year 1; they sum to 1"
+ },
+ "creditAssetPerHouseholdByGroup": {
+  "1": {
+   "bottom50": 7217,
+   "p50p80": 25836,
+   "p80p99": 31189,
+   "top1": 31179
+  },
+  "5": {
+   "bottom50": 5492,
+   "p50p80": 18021,
+   "p80p99": 16538,
+   "top1": 9411
+  },
+  "10": {
+   "bottom50": 3959,
+   "p50p80": 10600,
+   "p80p99": 6525,
+   "top1": 2147
+  },
+  "20": {
+   "bottom50": 1320,
+   "p50p80": 1665,
+   "p80p99": 453,
+   "top1": 19
+  }
+ },
+ "gapsWithCredit": {
+  "resorted": {
+   "bottom50": {
+    "gapByYear": {
+     "1": -11593,
+     "5": 2539,
+     "10": 34199,
+     "15": 69725,
+     "20": 113512,
+     "35": 260724
     },
-    "p50p80": {
-     "gapByYear": {
-      "1": -98528,
-      "5": -105330,
-      "10": -69236,
-      "15": -38868,
-      "20": 4944
-     },
-     "firstYearAtOrAboveThereafter": 20
-    }
+    "firstYearAtOrAboveThereafter": 5
    },
-   "fixedHousehold": {
-    "bottom50": {
-     "gapByYear": {
-      "1": -18268,
-      "5": -2731,
-      "10": 30835,
-      "15": 69705,
-      "20": 118499
-     },
-     "firstYearAtOrAboveThereafter": 6
+   "p50p80": {
+    "gapByYear": {
+     "1": -73012,
+     "5": -86604,
+     "10": -57804,
+     "15": -34016,
+     "20": 4820,
+     "35": 224436
     },
-    "p50p80": {
-     "gapByYear": {
-      "1": -98966,
-      "5": -104436,
-      "10": -66628,
-      "15": -34279,
-      "20": 11711
-     },
-     "firstYearAtOrAboveThereafter": 19
-    }
+    "firstYearAtOrAboveThereafter": 20
    }
   },
-  "cap25K": {
-   "resorted": {
-    "bottom50": {
-     "gapByYear": {
-      "1": -10879,
-      "5": 5016,
-      "10": 38720,
-      "15": 76501,
-      "20": 122528
-     },
-     "firstYearAtOrAboveThereafter": 5
+  "fixedHousehold": {
+   "bottom50": {
+    "gapByYear": {
+     "1": -10879,
+     "5": 3525,
+     "10": 36067,
+     "15": 73889,
+     "20": 121728,
+     "35": 338261
     },
-    "p50p80": {
-     "gapByYear": {
-      "1": -76457,
-      "5": -81718,
-      "10": -42935,
-      "15": -9727,
-      "20": 37178
-     },
-     "firstYearAtOrAboveThereafter": 17
-    }
+    "firstYearAtOrAboveThereafter": 5
    },
-   "fixedHousehold": {
-    "bottom50": {
-     "gapByYear": {
-      "1": -9951,
-      "5": 6076,
-      "10": 40566,
-      "15": 80527,
-      "20": 130496
-     },
-     "firstYearAtOrAboveThereafter": 4
+   "p50p80": {
+    "gapByYear": {
+     "1": -72695,
+     "5": -85244,
+     "10": -55065,
+     "15": -29407,
+     "20": 11554,
+     "35": 252212
     },
-    "p50p80": {
-     "gapByYear": {
-      "1": -76357,
-      "5": -80497,
-      "10": -40178,
-      "15": -4861,
-      "20": 44321
-     },
-     "firstYearAtOrAboveThereafter": 16
-    }
-   }
-  },
-  "cap50K": {
-   "resorted": {
-    "bottom50": {
-     "gapByYear": {
-      "1": -4887,
-      "5": 11190,
-      "10": 45446,
-      "15": 84017,
-      "20": 130887
-     },
-     "firstYearAtOrAboveThereafter": 3
-    },
-    "p50p80": {
-     "gapByYear": {
-      "1": -55354,
-      "5": -59144,
-      "10": -17850,
-      "15": 18096,
-      "20": 68038
-     },
-     "firstYearAtOrAboveThereafter": 13
-    }
-   },
-   "fixedHousehold": {
-    "bottom50": {
-     "gapByYear": {
-      "1": -4268,
-      "5": 12093,
-      "10": 47214,
-      "15": 87922,
-      "20": 138693
-     },
-     "firstYearAtOrAboveThereafter": 3
-    },
-    "p50p80": {
-     "gapByYear": {
-      "1": -54810,
-      "5": -57683,
-      "10": -14971,
-      "15": 23175,
-      "20": 75399
-     },
-     "firstYearAtOrAboveThereafter": 13
-    }
-   }
-  },
-  "cap100K": {
-   "resorted": {
-    "bottom50": {
-     "gapByYear": {
-      "1": 188,
-      "5": 16430,
-      "10": 51031,
-      "15": 90308,
-      "20": 138123
-     },
-     "firstYearAtOrAboveThereafter": 1
-    },
-    "p50p80": {
-     "gapByYear": {
-      "1": -26009,
-      "5": -27992,
-      "10": 16841,
-      "15": 56569,
-      "20": 110444
-     },
-     "firstYearAtOrAboveThereafter": 8
-    }
-   },
-   "fixedHousehold": {
-    "bottom50": {
-     "gapByYear": {
-      "1": 313,
-      "5": 16943,
-      "10": 52573,
-      "15": 93882,
-      "20": 145300
-     },
-     "firstYearAtOrAboveThereafter": 1
-    },
-    "p50p80": {
-     "gapByYear": {
-      "1": -24906,
-      "5": -26021,
-      "10": 20013,
-      "15": 62085,
-      "20": 118532
-     },
-     "firstYearAtOrAboveThereafter": 8
-    }
-   }
-  },
-  "uncapped": {
-   "resorted": {
-    "bottom50": {
-     "gapByYear": {
-      "1": 1437,
-      "5": 17817,
-      "10": 52709,
-      "15": 92471,
-      "20": 140926
-     },
-     "firstYearAtOrAboveThereafter": 1
-    },
-    "p50p80": {
-     "gapByYear": {
-      "1": -5918,
-      "5": -7051,
-      "10": 39591,
-      "15": 82087,
-      "20": 138620
-     },
-     "firstYearAtOrAboveThereafter": 6
-    }
-   },
-   "fixedHousehold": {
-    "bottom50": {
-     "gapByYear": {
-      "1": 1442,
-      "5": 18139,
-      "10": 53894,
-      "15": 95352,
-      "20": 146929
-     },
-     "firstYearAtOrAboveThereafter": 1
-    },
-    "p50p80": {
-     "gapByYear": {
-      "1": -5846,
-      "5": -5839,
-      "10": 42312,
-      "15": 86886,
-      "20": 146025
-     },
-     "firstYearAtOrAboveThereafter": 6
-    }
+    "firstYearAtOrAboveThereafter": 19
    }
   }
  },
  "homeownerIncidence": {
   "allOwners": {
    "householdsM": 88.72,
-   "meanLossPerHousehold": 120211,
+   "meanLossPerHousehold": 120101,
    "lossShareOfNetWorth": {
     "ofCellTotal": 0.0675,
-    "medianHousehold": 0.1619
+    "medianHousehold": 0.1617
    },
    "lossShareOfIncome": {
-    "ofCellTotal": 0.6547,
-    "medianHousehold": 0.7758
+    "ofCellTotal": 0.6541,
+    "medianHousehold": 0.7754
    },
    "shareOwingMoreThanHome": 0.0774
   },
   "byHeadAge": {
    "under35": {
     "householdsM": 9.45,
-    "meanLossPerHousehold": 84652,
+    "meanLossPerHousehold": 84586,
     "lossShareOfNetWorth": {
-     "ofCellTotal": 0.254,
-     "medianHousehold": 0.3018
+     "ofCellTotal": 0.2538,
+     "medianHousehold": 0.3016
     },
     "lossShareOfIncome": {
-     "ofCellTotal": 0.6488,
-     "medianHousehold": 0.6418
+     "ofCellTotal": 0.6483,
+     "medianHousehold": 0.6411
     },
     "shareOwingMoreThanHome": 0.3265
    },
    "35to54": {
     "householdsM": 29.59,
-    "meanLossPerHousehold": 127104,
+    "meanLossPerHousehold": 126992,
     "lossShareOfNetWorth": {
      "ofCellTotal": 0.0928,
-     "medianHousehold": 0.1932
+     "medianHousehold": 0.193
     },
     "lossShareOfIncome": {
-     "ofCellTotal": 0.6213,
-     "medianHousehold": 0.6983
+     "ofCellTotal": 0.6208,
+     "medianHousehold": 0.6976
     },
     "shareOwingMoreThanHome": 0.0793
    },
    "55to64": {
     "householdsM": 17.13,
-    "meanLossPerHousehold": 132522,
+    "meanLossPerHousehold": 132398,
     "lossShareOfNetWorth": {
      "ofCellTotal": 0.055,
-     "medianHousehold": 0.1168
+     "medianHousehold": 0.1167
     },
     "lossShareOfIncome": {
-     "ofCellTotal": 0.5442,
-     "medianHousehold": 0.7089
+     "ofCellTotal": 0.5437,
+     "medianHousehold": 0.7085
     },
     "shareOwingMoreThanHome": 0.0513
    },
    "65plus": {
     "householdsM": 32.55,
-    "meanLossPerHousehold": 117787,
+    "meanLossPerHousehold": 117675,
     "lossShareOfNetWorth": {
      "ofCellTotal": 0.0525,
-     "medianHousehold": 0.1196
+     "medianHousehold": 0.1194
     },
     "lossShareOfIncome": {
-     "ofCellTotal": 0.7935,
-     "medianHousehold": 1.0272
+     "ofCellTotal": 0.7928,
+     "medianHousehold": 1.0266
     },
     "shareOwingMoreThanHome": 0.017
    }
@@ -524,66 +575,66 @@
   "byLoanToValueAfterLoss": {
    "noMortgage": {
     "householdsM": 31.85,
-    "meanLossPerHousehold": 100924,
+    "meanLossPerHousehold": 100826,
     "lossShareOfNetWorth": {
      "ofCellTotal": 0.041,
      "medianHousehold": 0.1027
     },
     "lossShareOfIncome": {
-     "ofCellTotal": 0.5772,
-     "medianHousehold": 0.8003
+     "ofCellTotal": 0.5767,
+     "medianHousehold": 0.7993
     },
     "shareOwingMoreThanHome": 0
    },
    "under60": {
     "householdsM": 30.58,
-    "meanLossPerHousehold": 147367,
+    "meanLossPerHousehold": 147232,
     "lossShareOfNetWorth": {
-     "ofCellTotal": 0.0736,
-     "medianHousehold": 0.1532
+     "ofCellTotal": 0.0735,
+     "medianHousehold": 0.1531
     },
     "lossShareOfIncome": {
-     "ofCellTotal": 0.7225,
-     "medianHousehold": 0.8693
+     "ofCellTotal": 0.7218,
+     "medianHousehold": 0.8687
     },
     "shareOwingMoreThanHome": 0
    },
    "60to80": {
     "householdsM": 10.92,
-    "meanLossPerHousehold": 124210,
+    "meanLossPerHousehold": 124104,
     "lossShareOfNetWorth": {
-     "ofCellTotal": 0.1238,
-     "medianHousehold": 0.2417
+     "ofCellTotal": 0.1236,
+     "medianHousehold": 0.2415
     },
     "lossShareOfIncome": {
-     "ofCellTotal": 0.6433,
-     "medianHousehold": 0.6961
+     "ofCellTotal": 0.6428,
+     "medianHousehold": 0.6957
     },
     "shareOwingMoreThanHome": 0
    },
    "80to100": {
     "householdsM": 8.51,
-    "meanLossPerHousehold": 111599,
+    "meanLossPerHousehold": 111507,
     "lossShareOfNetWorth": {
-     "ofCellTotal": 0.1694,
-     "medianHousehold": 0.405
+     "ofCellTotal": 0.1692,
+     "medianHousehold": 0.4047
     },
     "lossShareOfIncome": {
-     "ofCellTotal": 0.678,
-     "medianHousehold": 0.6983
+     "ofCellTotal": 0.6774,
+     "medianHousehold": 0.6976
     },
     "shareOwingMoreThanHome": 0
    },
    "over100": {
     "householdsM": 6.86,
-    "meanLossPerHousehold": 93052,
+    "meanLossPerHousehold": 92978,
     "lossShareOfNetWorth": {
-     "ofCellTotal": 0.3668,
-     "medianHousehold": 0.6378
+     "ofCellTotal": 0.3665,
+     "medianHousehold": 0.6374
     },
     "lossShareOfIncome": {
-     "ofCellTotal": 0.6554,
-     "medianHousehold": 0.6807
+     "ofCellTotal": 0.6549,
+     "medianHousehold": 0.6802
     },
     "shareOwingMoreThanHome": 1
    }
@@ -591,6 +642,5 @@
   "annualLandTaxBill": null,
   "method": "Year-0 homeowners = SCF households with HOUSES > 0 (BILL and ELON excluded). Loss = Year-1 owner-occupied land-value loss by SCF home value net of the land-tax credit (section 4 home land component, sign flipped; negative = net gain). Net worth = the household's current-law Year-1 net worth; income = SCF income (Year 0). ofCellTotal = cell loss over cell net worth or income; medianHousehold = weighted median of the household ratio among households with a positive denominator. Loan-to-value = SCF MRTHEL (primary-residence mortgage and home-equity debt) over home value after the loss, Accord Year 1; bins [0, 0.6), [0.6, 0.8), [0.8, 1], above 1. annualLandTaxBill null: the household layer has a net land-tax bill only per persona (household-model.js lvtNetBr, owners and renters averaged), none per SCF household, so none is derived here."
  },
- "gapsByBasisMethod": "Per-household Accord minus current-law net worth gap with compensation min(cap, loss), for bottom50 and p50p80. resorted: each path re-ranked each year (as year1NetWorthGap). fixedHousehold: households kept in their Year-0 net worth group (household-report.json netWorth.fixedGroups), same households on both paths. firstYearAtOrAboveThereafter checks every year 1-35.",
- "method": "Loss = Accord Year-1 home land component (owner-occupied land-value loss by SCF home value net of the land-tax credit), SCF households benchmarked to DFA plus BILL and ELON. Incidence groups by current-law Year-1 net worth. Compensation min(cap, loss) paid in Year 1, held at the core real Treasury rate (Accord path). Gaps re-rank households on each path."
+ "method": "Loss = Accord Year-1 home land component (owner-occupied land-value loss by SCF home value net of the land-tax credit), SCF households benchmarked to DFA plus BILL and ELON (no credit, U23). Groups by current-law Year-1 net worth. Credit balances from the engine cells (homeowner-credit-cells.json) scaled to each SCF owner household by its home value; gaps as section 4 (resorted: each path re-ranked; fixedHousehold: Year-0 net worth groups), firstYearAtOrAboveThereafter over Years 1-35."
 }
