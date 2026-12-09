@@ -19,6 +19,8 @@
 //     its own debt-projection errors (pub 60664, Figure 5); the same bands rerun with one shock family
 //     active at a time (real GDP growth, the federal real rate, inflation, equity) and with all off,
 //     on the same bootstrap years: the other families' drawn deviations are set to zero;
+//   - card 6 channels: the bands and crossing shares with the rollover of the debt feedback and the
+//     spending response to shocked GDP each off, both off, and the rollover on the whole world rate;
 //   - the market-access threshold (scripts/measures/market-access.py, Bank of England millennium
 //     dataset): each path's measures stop when its debt passes it; crossing shares by Years 20, 35,
 //     50 and 75; the Year-35 tail; a paired diagnosis of draws where the Accord crosses by Year 75.
@@ -190,7 +192,8 @@ for (let d = 0; d < N; d++) {
   const nC = end.C;
   const clG = growth(series(res, 'clRealGdp'), P.startingGdp).slice(0, nC);
   const infl = dp.pi.map(v => P.inflationRate + v).slice(0, nC);
-  const clReal = LV.slice(0, nC).map((l, i) => l.clRate - infl[i]);
+  // The market rate (before the rollover of the debt feedback), the rate the draw's target is set on.
+  const clReal = LV.slice(0, nC).map((l, i) => (l.clRateMarket ?? l.clRate) - infl[i]);
   const clEq = equityReturns(res.macroState.C, 1).slice(0, nC);
   const dev = { realGdpGrowth: [], realRateFederal: [], realEquityReturn: [], inflation: dp.pi.slice(0, nC) };
   for (let t = 1; t <= nC; t++) {
@@ -272,7 +275,11 @@ const bandTable = debt => Object.fromEntries([['A', 'accord'], ['C', 'currentLaw
 // the family runs keep each family's own path but drop its co-movement with the others; the
 // additivity check compares the sum of the family runs' deviations from the deterministic run with
 // the all-on run's deviation, draw by draw.
-const FAMILY_RUNS = { realGdpGrowth: ['realGdpGrowth'], realRateFederal: ['realRateFederal'], inflation: ['inflation'], equity: ['equity'], allOff: [] };
+// realRateAndInflation: the drawn real rate on federal debt is history's effective rate less
+// inflation, so a year of surprise inflation shows as a low real rate; drawn together, the two
+// credit inflation's erosion of the debt to inflation and the real rate jointly (card 6).
+const FAMILY_RUNS = { realGdpGrowth: ['realGdpGrowth'], realRateFederal: ['realRateFederal'], inflation: ['inflation'],
+  realRateAndInflation: ['realRateFederal', 'inflation'], equity: ['equity'], allOff: [] };
 const tF = Date.now(), famDebt = {};
 for (const [name, fams] of Object.entries(FAMILY_RUNS)) {
   const debt = { A: Object.fromEntries(BAND_YEARS.map(y => [y, []])), C: Object.fromEntries(BAND_YEARS.map(y => [y, []])) };
@@ -295,13 +302,45 @@ const additivity = Object.fromEntries([['A', 'accord', 'debtGdpEnd'], ['C', 'cur
       sdResidual: r2(sd(allDev.map((v, i) => v - sd_[i]))), corrAllOnWithSum: r4(corr(allDev, sd_)) }];
   }))]));
 const familySpread = {
-  method: 'same 1,000 draws and bootstrap years (seed 42) as the all-on run; in each family run the drawn deviations of the other families are zero for the whole draw; families: realGdpGrowth (g), realRateFederal (r), inflation (pi), equity (the Z.1 valuation innovation v and the ex-US pool return x; the S&P return is not read by the engine); allOff keeps the stochastic-run machinery (rate floor, central-path rigid spending) with every deviation zero',
+  method: 'same 1,000 draws and bootstrap years (seed 42) as the all-on run; in each family run the drawn deviations of the other families are zero for the whole draw; families: realGdpGrowth (g), realRateFederal (r), inflation (pi), realRateAndInflation (r and pi together, so inflation\'s erosion of the debt, which history records as a low real rate in high-inflation years, is credited jointly; not in the additivity sum), equity (the Z.1 valuation innovation v and the ex-US pool return x; the S&P return is not read by the engine); allOff keeps the stochastic-run machinery (rate floor, central-path rigid spending) with every deviation zero',
   jointDrawsNote: 'the four families are drawn jointly (the same historical years for all series), so a family run keeps that family\'s own path but not its co-movement with the others; the family widths need not add up to the all-on width; additivity reports how far the sum of the family runs\' deviations from the deterministic run is from the all-on deviation, draw by draw',
   allOn: bandTable(acc.debt),
   ...Object.fromEntries(Object.entries(famDebt).map(([name, debt]) => [name, bandTable(debt)])),
   additivity,
   runSeconds: (Date.now() - tF) / 1000,
 };
+// Card 6 channels (2026-12-09): the rollover of the debt feedback (macroDebtMaturityYears) and rigid
+// spending following shocked GDP (macroSpendingGdpElasticity), both on by default; the same draws with
+// each off, both off, and the rollover applied to the whole world-rate path as well ('all' scope).
+// Each configuration takes its own deterministic expectations and central path.
+const CARD6 = { bothOff: { macroDebtMaturityYears: 0, macroSpendingGdpElasticity: 0 }, rolloverOnly: { macroSpendingGdpElasticity: 0 },
+  spendingOnly: { macroDebtMaturityYears: 0 }, both: null, bothRolloverAllScope: { macroRolloverScope: 'all' } };
+const tC = Date.now();
+const card6 = {};
+for (const [name, over] of Object.entries(CARD6)) {
+  let debt = acc.debt, crossA = acc.cross.A, crossC = acc.cross.C, detRowsC = det.rows;
+  if (over) {
+    const Pc = { ...P, ...over }, expC = Dr.macroExpectations(Pc, HORIZON, F.runFiscalSimulation).exp;
+    const centralC = Dr.macroCentral(Pc, HORIZON, F.runFiscalSimulation, expC);
+    detRowsC = F.runFiscalSimulation({ ...Pc, __macroExp: expC }, HORIZON).rows;
+    debt = { A: Object.fromEntries(BAND_YEARS.map(y => [y, []])), C: Object.fromEntries(BAND_YEARS.map(y => [y, []])) };
+    crossA = []; crossC = [];
+    for (let d = 0; d < N; d++) {
+      const LV = F.runFiscalSimulation({ ...Pc, __macroExp: expC, __macroCentral: centralC, macroShockDraw: d }, HORIZON).rows.map(r => r.macro.levels);
+      for (const [k, key, cr] of [['A', 'debtGdpEnd', crossA], ['C', 'clDebtGdpEnd', crossC]]) {
+        const c = firstYear(LV, l => Number.isFinite(l[key]) && l[key] * 100 > THR), nf = firstYear(LV, l => !Number.isFinite(l[key]));
+        const stopK = nf != null && (c == null || nf <= c) ? nf : c ?? HORIZON + 1;
+        cr.push(c != null && (nf == null || c < nf) ? c : null);
+        for (const y of BAND_YEARS) debt[k][y].push(y < stopK ? LV[y - 1][key] * 100 : Infinity);
+      }
+    }
+  }
+  const crossBy = (a, y) => share(a.filter(c => c != null && c <= y).length);
+  card6[name] = { params: over ?? 'defaults', bands: bandTable(debt),
+    crossedShare: { accord: { byYear20: crossBy(crossA, 20), byYear35: crossBy(crossA, 35) }, currentLaw: { byYear20: crossBy(crossC, 20), byYear35: crossBy(crossC, 35) } },
+    deterministicDebtPctGdp: Object.fromEntries([1, 10, 35].map(y => [`year${y}`, { accord: r2(100 * detRowsC[y - 1].macro.levels.debtGdpEnd), currentLaw: r2(100 * detRowsC[y - 1].macro.levels.clDebtGdpEnd) }])) };
+}
+const card6Channels = { note: 'same 1,000 draws (seed 42); both = the default run above; crossing = debt held by the public past the market-access threshold', ...card6, runSeconds: (Date.now() - tC) / 1000 };
 const cboBenchmark = { twoThirdsSpreadPctGdp: { budgetYear: 3.8, year6: 17.7, year11: 31.3 },
   measure: 'two-thirds spread of errors in CBO\'s debt projections, % of GDP: the range left after removing the sixth of errors furthest above the median and the sixth furthest below; budget year 1985-2023, 6th year 1989-2023, 11th year 2006-2023',
   source: 'CBO, An Evaluation of CBO\'s Projections of Deficits and Debt From 1984 to 2023 (December 2024, publication 60664), p. 9 and the data file\'s Figure 5 sheet (scripts/measures/data/60664-Data.xlsx, https://www.cbo.gov/publication/60664)',
@@ -364,7 +403,7 @@ const diagnosis = { groups: { accordCrossesByYear75: diagGroup(grp.crossed), acc
 const histG = H.SHOCK_HISTORY.realGdpGrowth, histE = H.SHOCK_HISTORY.realEquityReturn;
 const report = {
   generated: new Date().toISOString().slice(0, 10),
-  params: 'BASE_PARAMS with macroCoreOn: true (site defaults, CBO-consistent world rate, 2 bp debt effect)',
+  params: 'BASE_PARAMS with macroCoreOn: true (site defaults, CBO-consistent world rate, 2 bp debt effect reaching the stock through a 5.906-year rollover, rigid spending at 0.090 of the shocked GDP-level change, top-end core defaults)',
   draws: { count: N, years: HORIZON, seed: S.SHOCK_SEED, prng: 'src/lib/prng.js makeRng (LCG)', method: 'stationary bootstrap (Politis and Romano 1994), joint years for all four series, with the valuation innovation and the ex-US real equity return drawn in the same block years, series demeaned to 1950-2025 means',
     blockLengthMethod: 'Politis and White (2004) automatic selection with the Patton, Politis and White (2009) correction, per series (matches the Python arch package optimal_block_length to 6 decimals); joint mean block length = the largest of the four [U: combining rule]',
     jointMeanBlockLength: r2(S.BLOCK_LENGTH), indicesSha256: hashIdx(idxC), reproducibleFromSeed: reproducible, sameDrawRunTwiceIdentical },
@@ -411,6 +450,7 @@ const report = {
     diagnosticYear35BelowYear25: { accord: r4(acc.y35BelowY25.A / acc.y35Measured.A), currentLaw: r4(acc.y35BelowY25.C / acc.y35Measured.C), nAccord: acc.y35Measured.A, nCurrentLaw: acc.y35Measured.C } },
   diagnosis,
   debtSpreadByShockFamily: familySpread,
+  card6Channels,
   runSeconds,
 };
 mkdirSync('scripts/output/measures', { recursive: true });

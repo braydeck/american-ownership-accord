@@ -19,8 +19,15 @@
 // the top-end scoring fixes of 2026-12-09 (the gains share of the top response measured from today's
 // 23.8% gains rate, the inheritance base net of the tax at death, the gains part of the 12.4% on the
 // gains cycle factor) and the new topEnd row block (top-end.js provisions, all off): Accord debt/GDP
-// +0.125/+1.337/+7.943 points at Years 1/10/35, current law unchanged. Any other refresh needs a
-// stated reason. `--write` stores the
+// +0.125/+1.337/+7.943 points at Years 1/10/35, current law unchanged; refreshed for the card 6
+// channels and the core defaults ruled 2026-12-09: the debt feedback on the Treasury rate reaches the
+// stock through a 5.906-year rollover (MSPD, inputs.js DEBT_AVERAGE_MATURITY_YEARS; the rigid-spending
+// response to shocked GDP touches only shock draws), and with the core on the top-end settings default
+// to Treasury's step-up base with gifts, SOI 2022 gains shares, the interest charge with the postponed
+// share shrunk fully, the borrowing tax, §1031 repeal, the exit tax and the 21-year trust rule (the last
+// two unscored); new fields macro.levels.rateMarket/clRateMarket and macro.rate(.clRate).rolloverLag/
+// debtRateClamp: Accord debt/GDP -0.60/-6.11/-26.17 points at Years 1/10/35, current law
+// +0.00/+0.10/+0.00. Any other refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.
 // Run: node scripts/measures/check-core-on.mjs [--write]

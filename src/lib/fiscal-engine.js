@@ -11,7 +11,7 @@ import { incomeTaxSplitForFiscal, INCOME_TAX_DEFAULTS, accordSchedule, accordSch
 import { BRACKETS } from '@/lib/brackets';
 import { AGE_SHARE, AGE_QX, AGE_EX, RMD_DIVISOR } from '@/lib/age-profile';
 import { inheritanceTax, ESTATE_GIFT_TAX_GDP, inheritanceNetOfRealization } from '@/lib/inheritance';
-import { cgSharesFor, realizationGdpFor, accordTopGainsRate, deathInterestFactor, borrowingTaxYear, exitTaxYear, trustRealizationYear, likeKindYear } from '@/lib/top-end';
+import { withTopEndDefaults, cgSharesFor, realizationGdpFor, accordTopGainsRate, deathInterestFactor, borrowingTaxYear, exitTaxYear, trustRealizationYear, likeKindYear } from '@/lib/top-end';
 import { keptWeighted, BUDGET_MIX } from '@/lib/program-phase';
 import { retirementYear, EMPLOYER_CREDITED_PAYROLL_SHARE, NONCOVERED_SLG_PAYROLL_GDP, slgCoveredShare } from '@/lib/retirement';
 // Germany-model phase-in (decided 2026-12-03): a beneficiary's share of today's untaxed Social
@@ -28,7 +28,7 @@ import { cboFiscalShares, CBO_REV_MIX_2026 } from '@/lib/cbo-baseline';
 import { initMacro, outputCL, outputAccord, corporateYear, valuesYear, valuesYear0, rateYear, savingYear, nationalIncomeYear, recordShare, yearInflation, exUsYear } from '@/lib/macro/growth-core';
 import { runWithMacroCore } from '@/lib/macro/driver';
 import { householdCoreSeries } from '@/lib/macro/household-core';
-import { FEDERAL_CORP_TAX_RATE, GROWTH_TAX_CAPITAL_SHARE } from '@/lib/macro/inputs';
+import { FEDERAL_CORP_TAX_RATE, GROWTH_TAX_CAPITAL_SHARE, NONINTEREST_OUTLAY_GDP_ELASTICITY } from '@/lib/macro/inputs';
 import { HEALTH_DEFAULTS, healthExemptFor, healthFiscalYear, medicareGdp, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler } from '@/lib/health';
 
 const BASE_PARAMS = {
@@ -167,19 +167,20 @@ const BASE_PARAMS = {
   deferredIncomeShare:    0.50,
   deferredRealizeRate:    0.05,   // share of the postponed balance realized a year (assumption)
   deferredReturn:         0.07,   // nominal growth of the postponed balance (assumption)
-  // Top-end scoring alternatives and provisions (top-end.js; ruled 2026-12-09). Defaults leave the engine unchanged.
-  cgShareSource:          'model', // gains share of AGI by bracket: 'model' (brackets.js, unsourced) | 'soi2022' | 'soi2023' (IRS SOI Table 1.4)
-  realizationBase:        'pwbm',  // tax at death and on gifts: 'pwbm' | 'treasuryStepUp' | 'treasuryStepUpGifts' (Treasury tax expenditures FY2027)
-  interestChargeOn:       false,   // (a) interest at the Treasury rate on tax put off until sale or death (Auerbach 1991)
+  // Top-end scoring alternatives and provisions (top-end.js; ruled 2026-12-09). null = top-end.js withTopEndDefaults:
+  // the ruled default with the macro core on (TOP_END_CORE_DEFAULTS), the earlier value with it off (TOP_END_OFF_DEFAULTS).
+  cgShareSource:          null, // gains share of AGI by bracket: 'model' (brackets.js, unsourced) | 'soi2022' | 'soi2023' (IRS SOI Table 1.4)
+  realizationBase:        null,  // tax at death and on gifts: 'pwbm' | 'treasuryStepUp' | 'treasuryStepUpGifts' (Treasury tax expenditures FY2027)
+  interestChargeOn:       null,   // (a) interest at the Treasury rate on tax put off until sale or death (Auerbach 1991)
   interestChargeRate:     null,    // (a) rate on put-off tax; null: the path's Treasury rate last year (Auerbach 1991 uses the risk-free rate)
-  interestChargePostponedShrink: 0, // (a) share of the postponed flow realized at once instead, as waiting no longer pays (not sourced)
+  interestChargePostponedShrink: null, // (a) share of the postponed flow realized at once instead, as waiting no longer pays (not sourced)
   interestChargeDeathHoldYears: null, // (a) average holding period of gains taxed at death; null leaves the at-death charge unscored (no source)
-  borrowingTaxOn:         false,   // (b) borrowing above $5M a person is a sale of unrealized gains up to the loan (SCF 2025 base)
-  exitTaxOn:              false,   // (c) §877A mark-to-market at Accord rates
+  borrowingTaxOn:         null,   // (b) borrowing above $5M a person is a sale of unrealized gains up to the loan (SCF 2025 base)
+  exitTaxOn:              null,   // (c) §877A mark-to-market at Accord rates
   exitTaxGainsGdp:        0,       // (c) expatriates' unrealized gains a year, share of GDP (no source; unscored)
-  trustDeemedRealizationOn: false, // (d) trusts realize their gains every 21 years
+  trustDeemedRealizationOn: null, // (d) trusts realize their gains every 21 years
   trustUnrealizedGainsGdp: 0,      // (d) unrealized gains held in trusts, share of GDP (no source; unscored)
-  likeKindEndOn:          false,   // (e) like-kind exchanges no longer postpone gains (Treasury tax expenditure line 78)
+  likeKindEndOn:          null,   // (e) like-kind exchanges no longer postpone gains (Treasury tax expenditure line 78)
   ssBackstopOn:           true,   // general revenue tops the OASDI trust funds up to 100% of a year's cost (decided 2026-10-16)   // 12.4% Social Security contribution on all income above the cap, no benefit credit (gaps item 1)
   carbonRate:             0,      // no carbon tax or dividend (decided 2026-11-30); the air pollution fee stays
   stableTaxFrac:          STABLE_RENT_FRAC,
@@ -599,12 +600,20 @@ const IMMIGRANT_HEALTH_WEIGHT = (() => {
 })();
 const INFRA_CAPITAL_PER_RESIDENT = 47700 * 0.21;
 
+// Real trend that sizes rigid spending in a shock draw: the central path, moved by the elasticity
+// share of the path's shocked trend's deviation from it (p.macroSpendingGdpElasticity; 0 = central).
+function rigidShockedTrend(M, yr, shockedTrend) {
+  const c = M.shock.central.trend[yr], e = M.p.macroSpendingGdpElasticity ?? NONINTEREST_OUTLAY_GDP_ELASTICITY;
+  return e ? c * (1 + e * (shockedTrend / c - 1)) : c;
+}
+
 function citizenFloorPerCap(p, priceLevel) {
   return p.citizenFloor * priceLevel;
 }
 
 // horizon: years to project. 35 is the default for the fiscal pages; lifetime pages run 60–100.
 function runFiscalSimulation(p, horizon = 35) {
+  p = withTopEndDefaults(p);
   if (p.macroShockDraw != null && !p.macroCoreOn) throw new Error('macroShockDraw needs macroCoreOn');
   if (p.macroCoreOn && p.__macroExp === undefined) return runWithMacroCore(p, horizon, runFiscalSimulation);
   const M = p.macroCoreOn ? initMacro(p, p.__macroExp) : null;
@@ -749,9 +758,10 @@ function runFiscalSimulation(p, horizon = 35) {
     priceLevel *= (1 + inflNow);
     const nominalGdp = realGdp * priceLevel;
     const trendNomGdpBase = trendBase * priceLevel; // rigid commitments are sized off the trend
-    // With a shock draw, rigid spending follows the central (unshocked) real path, moved only by the
-    // drawn price level; revenue follows the shocked economy (theory-session call, 2026-12-07).
-    const rigidTrend = M?.shock ? M.shock.central.trend[yr] : trendBase;
+    // With a shock draw, rigid spending follows the central (unshocked) real path, moved by the drawn
+    // price level and by the share of the drawn GDP-level change CBO's rules of thumb imply (card 6,
+    // 2026-12-09; inputs.js NONINTEREST_OUTLAY_GDP_ELASTICITY); revenue follows the shocked economy.
+    const rigidTrend = M?.shock ? rigidShockedTrend(M, yr, trendBase) : trendBase;
     const rigidNomGdp = M?.shock ? rigidTrend * priceLevel : trendNomGdpBase;
     const rigidPotential = M?.shock ? rigidTrend * (1 - scarLevel) : potentialBase;
     const pop = nativePop + immigrants * 1e6;
@@ -1280,7 +1290,8 @@ function runFiscalSimulation(p, horizon = 35) {
     creditBp += (creditTarget - creditBp) / ASSET_CREDIT_PHASE_YEARS;
     // Macro core: the world real rate plus the debt effect (no asset credit).
     const macroRate = M ? rateYear(M, 'A', yr) : null;
-    const effectiveRate = M ? macroRate.nominal : Math.min(MAX_INTEREST_RATE, Math.max(0.005,
+    // Macro core: the rate on the stock of debt (the market rate with the debt feedback rolled over).
+    const effectiveRate = M ? macroRate.debtNominal : Math.min(MAX_INTEREST_RATE, Math.max(0.005,
       p.baseInterestRate + p.interestReflexivity * (debtToGdp - p.reflexivityThreshold) / 100 - creditBp));
     const interest = debt * effectiveRate;
     prevEffRate = effectiveRate;
@@ -1341,7 +1352,7 @@ function runFiscalSimulation(p, horizon = 35) {
     const clRev = clNomGdp * cbo.revenue * clRevDamping;
     const clDtG = clDebt / clNomGdp;
     const macroClRate = M ? rateYear(M, 'C', yr) : null;
-    const clRate = M ? macroClRate.nominal : Math.min(MAX_INTEREST_RATE, Math.max(0.005,
+    const clRate = M ? macroClRate.debtNominal : Math.min(MAX_INTEREST_RATE, Math.max(0.005,
       p.baseInterestRate + p.interestReflexivity * (clDtG - p.reflexivityThreshold) / 100));
     const clInterest = clDebt * clRate;
     // Macro core: national income for both paths, and this year's ownership share for next year's
@@ -1391,7 +1402,7 @@ function runFiscalSimulation(p, horizon = 35) {
     const clStabilizer = clTrendNom * CL_STABILIZER_ELASTICITY * clCycGap;
     // macroClDeficitShockGdp: added current-law noninterest spending, share of trend GDP, for the
     // deficit-offset calibration (scripts/measures/calibrate-crowding.mjs); macro core only.
-    const clRigidNom = M?.shock ? M.shock.central.trend[yr] * clPriceLevel : clTrendNom;
+    const clRigidNom = M?.shock ? rigidShockedTrend(M, yr, clTrend) * clPriceLevel : clTrendNom;
     const clDeficit = clRigidNom * cbo.noninterest + clStabilizer + clInterest - clRev + (M && p.macroClDeficitShockGdp ? clTrendNom * p.macroClDeficitShockGdp : 0);
     clDebt += clDeficit;
     // Macro core: this year's domestic saving finances next year's investment. Federal saving is
@@ -1406,7 +1417,7 @@ function runFiscalSimulation(p, horizon = 35) {
         domesticInvestmentPctGdp: pct(x.investment / y), borrowingFromAbroadPctGdp: pct(x.borrowing / y), netForeignLiabilitiesPctGdpEnd: pct(x.nflEnd / y) });
       macroRow.macro.saving = { accord: flows(sa, nominalGdp), currentLaw: flows(sv, clNomGdp) };
       Object.assign(macroRow.macro.levels, { savingFlows: sa, clSavingFlows: sv, debtGdpEnd: debt / nominalGdp, clDebtGdpEnd: clDebt / clNomGdp,
-        rate: effectiveRate, clRate, rateTerms: macroRate.terms, clRateTerms: macroClRate.terms,
+        rate: effectiveRate, clRate, rateMarket: macroRate.nominal, clRateMarket: macroClRate.nominal, rateTerms: macroRate.terms, clRateTerms: macroClRate.terms,
         clRevGdp: clRev / clNomGdp, clNoninterestGdp: (clDeficit - clInterest + clRev) / clNomGdp, clRealGrowth: clNomGdp / clNomGdpPrev / (1 + inflNow) - 1,
         debtGdpStart: macroRate.debtGdp, clDebtGdpStart: macroClRate.debtGdp });
       // Debt dynamics: primary balance = interest less the change in debt (Treasury-tranche cash and

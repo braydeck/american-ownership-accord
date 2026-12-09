@@ -47,9 +47,44 @@ export function cboDebtGdp(fy) {
 export function worldRealRate(p, yr) {
   if (p.macroWorldRate === 'cbo') {
     const fy = 2025 + yr, e = cboEcon(fy);
-    return e.rate - e.inflation - debtRateSlope(p) * (cboDebtGdp(fy - 1) - cboDebtGdp(2025));
+    return e.rate - e.inflation - worldDebtAdjustment(p, yr);
   }
   return typeof p.macroWorldRate === 'number' ? p.macroWorldRate : I.WORLD_REAL_RATE;
+}
+// The debt effect the 'cbo' world rate takes out of CBO's average rate (s x CBO's start-of-year
+// debt/GDP less its FY2025 level); zero for a flat world rate.
+export function worldDebtAdjustment(p, yr) {
+  if (p.macroWorldRate !== 'cbo') return 0;
+  const fy = 2025 + yr;
+  return debtRateSlope(p) * (cboDebtGdp(fy - 1) - cboDebtGdp(2025));
+}
+
+// ── Rollover (card 6) ──
+// Average maturity of marketable Treasury debt in years (I.DEBT_AVERAGE_MATURITY_YEARS, MSPD); 0 or
+// false turns the rollover off, so the whole stock reprices each year as before.
+export const debtMaturity = p => p.macroDebtMaturityYears === undefined || p.macroDebtMaturityYears === null
+  ? I.DEBT_AVERAGE_MATURITY_YEARS : (p.macroDebtMaturityYears || 0);
+// Share of the start-of-year stock carrying this year's market rate: the 1/maturity of last year's
+// stock that matured, plus net new borrowing.
+export function rolloverShare(stock, prevStock, maturity) {
+  if (!(stock > 0)) return 1;
+  return Math.min(1, (prevStock / maturity + Math.max(0, stock - prevStock)) / stock);
+}
+// The part of the market real rate that reaches the stock through rollover.
+//   'debtTerms' (default): the path's debt term less the debt effect taken out of CBO's average rate,
+//     s x (own debt/GDP - CBO's). CBO's average rate on debt held by the public is already an average
+//     over the stock, so it passes through as published.
+//   'all': the whole world real rate plus the debt term.
+export function rolloverComponent(p, yr, terms) {
+  return p.macroRolloverScope === 'all' ? terms.worldReal + terms.debtTerm : terms.debtTerm - worldDebtAdjustment(p, yr);
+}
+// Rate on the stock of debt from the market rate (closureRate) and the path's rolled-over
+// component (the previous year's, blended with this year's at the rollover share). Clamped as the
+// market rate is.
+export function debtRate(rate, lagged, component, stochastic) {
+  const unclamped = rate.nominal - rate.terms.clamp + (lagged - component);
+  const nominal = stochastic ? Math.max(STOCHASTIC_RATE_FLOOR, unclamped) : Math.min(RATE_CEILING, Math.max(RATE_FLOOR, unclamped));
+  return { nominal, real: nominal - rate.terms.inflation, rolloverLag: lagged - component, clamp: nominal - unclamped };
 }
 
 // debtGdp, debtGdp0: federal debt held by the public over GDP at the start of the year and at Year 0.

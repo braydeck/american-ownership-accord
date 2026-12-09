@@ -1,0 +1,47 @@
+{
+  "fetched": "2026-12-09",
+  "source": "U.S. Treasury, Bureau of the Fiscal Service, Monthly Statement of the Public Debt, Table III (marketable), Fiscal Data API",
+  "method": "outstanding-weighted average remaining maturity of every marketable security line with a CUSIP; FRNs to maturity; TIPS at inflation-adjusted outstanding",
+  "used": {
+    "value": 5.906,
+    "recordDate": "2025-09-30",
+    "note": "end of FY2025, the engine Year 0; inputs.js DEBT_AVERAGE_MATURITY_YEARS"
+  },
+  "corroboration": "Treasury Presentation to TBAC, Q4 2026 refunding (https://home.treasury.gov/system/files/221/TreasuryPresentationToTBACQ42026.pdf), p. 24: WANRR chart, values not printed",
+  "results": [
+    {
+      "recordDate": "2025-09-30",
+      "weightedAverageMaturityYears": 5.906,
+      "weightedAverageMaturityMonths": 70.87,
+      "shareMaturingWithin12Months": 0.3272,
+      "outstandingCountedMillions": 29710558.7,
+      "totalMarketableLineMillions": 29714713.3,
+      "mixShares": {
+        "Bills Maturity Value": 0.2153,
+        "Notes": 0.5181,
+        "Bonds": 0.1731,
+        "Inflation-Protected Securities": 0.0703,
+        "Floating Rate Notes": 0.0232
+      },
+      "file": "scripts/measures/data/treasury/mspd_table_3_market_2025-09-30.json",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_3_market?filter=record_date:eq:2025-09-30&page[size]=10000"
+    },
+    {
+      "recordDate": "2026-11-30",
+      "weightedAverageMaturityYears": 5.7292,
+      "weightedAverageMaturityMonths": 68.75,
+      "shareMaturingWithin12Months": 0.3448,
+      "outstandingCountedMillions": 32494240.6,
+      "totalMarketableLineMillions": 32497893.3,
+      "mixShares": {
+        "Notes": 0.5053,
+        "Bills Maturity Value": 0.2342,
+        "Bonds": 0.1721,
+        "Inflation-Protected Securities": 0.0674,
+        "Floating Rate Notes": 0.021
+      },
+      "file": "scripts/measures/data/treasury/mspd_table_3_market_2026-11-30.json",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_3_market?filter=record_date:eq:2026-11-30&page[size]=10000"
+    }
+  ]
+}

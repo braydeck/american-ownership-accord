@@ -1,0 +1,44 @@
+{
+  "source": "CBO publication 62257 (April 2026), Table 1 p. 4 and Table 2 p. 7, slower productivity growth scenario; 2036 shares from CBO Table 1-1 (cbo-baseline.js)",
+  "table1": {
+    "realGdpLevel2036Pct": -1.3,
+    "nominalGdpLevel2036Pct": -1.3
+  },
+  "table2": {
+    "revenues": {
+      "y2036": -122,
+      "total2027_2036": -614,
+      "label": "$B"
+    },
+    "mandatoryOutlays": {
+      "y2036": -11,
+      "total2027_2036": -51,
+      "label": "$B"
+    },
+    "totalOutlaysInclNetInterest": {
+      "y2036": -56,
+      "total2027_2036": -298,
+      "label": "$B"
+    },
+    "discretionary": "no line (unchanged)"
+  },
+  "cbo2036": {
+    "nominalGdpB": 47223.5,
+    "noninterestOutlaysPctGdp": 19.848,
+    "revenuesPctGdp": 17.77,
+    "noninterestOutlaysB": 9372.9,
+    "revenuesB": 8391.6
+  },
+  "derived": {
+    "noninterestOverRevenueChange2027_2036": 0.0831,
+    "noninterestOverRevenueChange2036": 0.0902,
+    "noninterestOutlayElasticity2036": 0.0903,
+    "revenueElasticity2036": 1.1183,
+    "arithmetic": "(-11B / 9373B) / (-1.3%) = 0.0903; revenue check (-122B / 8392B) / (-1.3%) = 1.1183",
+    "rounding": "Table 1 rounds the GDP change to 0.1 point and Table 2 rounds to $1B: 1.25-1.35% and $10.5-11.5B give 0.083-0.098"
+  },
+  "used": {
+    "NONINTEREST_OUTLAY_GDP_ELASTICITY": 0.09,
+    "note": "a 1% lower GDP level lowers rigid noninterest spending 0.09%; the 10-year horizon response, held over the 75 draw years"
+  }
+}

@@ -136,6 +136,14 @@ export const NET_PRIVATE_SAVING_RATE = 0.0891;
 // (ruled 2026-12-07; Laubach 2009; Neveu and Schafer 2024, 2.0) [S, as ruled]. A reduced form: it
 // includes crowding out and the convenience yield.
 export const DEBT_RATE_BP = { central: 2, low: 1, high: 3 };
+// Average maturity of marketable Treasury debt, 5.906 years (70.9 months) at the end of FY2025 [S/D]:
+// outstanding-weighted remaining maturity of every security in the Monthly Statement of the Public
+// Debt, Table III, 2025-09-30 (Fiscal Data API; scripts/measures/debt-maturity.py, result and URLs
+// in scripts/measures/data/treasury/debt-maturity.json); 5.73 years at 2026-11-30. Each year 1/5.906
+// of the stock plus net new borrowing reprices (interest-rate.js debtRate; card 6, 2026-12-09). The
+// simple rollover is the card's rule [U: the share maturing within 12 months is 32.7%, against 1/5.906
+// = 16.9%, because bills roll several times a year]. p.macroDebtMaturityYears = 0 turns it off.
+export const DEBT_AVERAGE_MATURITY_YEARS = 5.906;
 // World real rate, case A ('flat'): 1.07% [S/D]. New York Fed, Holston-Laubach-Williams one-sided
 // estimates of r* (current-estimates spreadsheet, final data point 2026Q2, fetched 2026-12-07 by
 // scripts/measures/hlw-rstar.py into scripts/measures/data/hlw_rstar.csv): Canada 1.92% and euro
@@ -184,3 +192,12 @@ export const SAVING_INVESTMENT_SLOPE_US = 0.69;
 // in Chinn, Eichengreen and Ito, NBER Working Paper 17513 (October 2011), p. 3, which also quotes
 // Abbas et al. (2010) at 0.2 to 0.3 (footnote 15) [S].
 export const TWIN_DEFICIT_RANGE = { chinnIto2005: 0.19, withInstitutions: 0.21, low: 0.1, high: 0.5 };
+// Rigid noninterest spending's response to a GDP-level shock in the draws (card 6, 2026-12-09): a 1%
+// lower GDP level lowers it 0.090% [S/D]. CBO, How Changes in Economic Conditions Might Affect the
+// Federal Budget: 2026 to 2036 (April 2026, pub 62257), slower productivity growth: GDP -1.3% in 2036
+// (Table 1, p. 4), mandatory outlays -$11B in 2036 and no discretionary change (Table 2, p. 7),
+// against CBO's 2036 noninterest outlays of $9,373B (19.848% of GDP); revenues -$122B, elasticity
+// 1.12 (scripts/measures/cbo-rules-of-thumb.mjs, data/cbo-rules-of-thumb.json). Over 2027-2036 the
+// noninterest change is 0.083 of the revenue change ($51B of $614B). Measured at CBO's 10-year
+// horizon and held over the draws [U]. p.macroSpendingGdpElasticity = 0 turns it off.
+export const NONINTEREST_OUTLAY_GDP_ELASTICITY = 0.090;

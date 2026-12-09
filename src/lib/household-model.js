@@ -349,12 +349,13 @@ function coreWealthGrowth(k, c, path) {
   const ds = dilutableShare(k), sb = smallBizShare(k);
   return (1 - ds - sb) * c.g[path] + ds * c.price[path] + sb * c.passPrice[path];
 }
-// Taxes on gains realized at death and on gifts are assigned to the top 1% personas by the same
-// holdings weights. This payer set dates from the $5M exclusion at death, which was replaced on
-// 2026-12-02 by installments for illiquid family businesses and farms (Canonical 4.4); with no
-// exclusion, estates of every size with gains pay, so the restriction to the top 1% is now an open
-// assumption [U].
+// Taxes on gains realized at death and on gifts are assigned by the same holdings weights. With the
+// core off they go to the top 1% personas, the payer set from the $5M exclusion at death. That
+// exclusion was replaced on 2026-12-02 by installments for illiquid family businesses and farms
+// (Canonical 4.4), so with no exclusion estates of every size with gains pay: with the core on, every
+// persona with dilutable holdings (the holdings weights' proxy for unrealized gains) is a payer.
 const REALIZATION_PAYERS = ['T1', 'BILL', 'ELON'];
+const realizationPayers = fx => fx?.macroCoreOn ? DEMO_KEYS : REALIZATION_PAYERS;
 // Musk is one living person, so no tax on gains at death falls on him inside the 35-year window;
 // his holdings stay in the denominator and his share goes unassigned. T1 and Billionaires are
 // groups (about 1.25 million and 800 households) in which some die or give assets away each year.
@@ -375,8 +376,9 @@ export function assignedRentTax(k, y, fx = FISCAL_DEFAULTS) {
   // Landlords' share of the rental building-tax cut and businesses' cut come off by holdings.
   const buildingRelief = (h.businessBuildingRelief ?? 0) * BUSINESS_SPLIT.owners + (h.rentalBuildingRelief ?? 0) * (1 - rentalPassThroughAt(y)) * (h.popScale ?? 1);
   const rent = denom > 0 ? (h.nonResLvt + h.stableTax - buildingRelief) * US_HOUSEHOLD_SHARE * wt(k) / denom : 0;
-  const denomTop = REALIZATION_PAYERS.reduce((s, j) => s + wt(j) * hh(j), 0);
-  const realization = REALIZATION_PAYERS.includes(k) && !REALIZATION_EXEMPT_INDIVIDUALS.includes(k) && denomTop > 0
+  const payers = realizationPayers(fx);
+  const denomTop = payers.reduce((s, j) => s + wt(j) * hh(j), 0);
+  const realization = payers.includes(k) && !REALIZATION_EXEMPT_INDIVIDUALS.includes(k) && denomTop > 0
     ? (h.realization ?? 0) * wt(k) / denomTop : 0;
   return rent + realization;
 }

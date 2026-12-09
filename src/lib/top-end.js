@@ -10,6 +10,24 @@
 import { CBO_GDP_FY2026, cboEcon } from '@/lib/cbo-baseline';
 import { STATE_TOP_RATE, SS_RATE } from '@/lib/income-tax';
 
+// ── Defaults ───────────────────────────────────────────────────────────────────────────────────
+// BASE_PARAMS leaves these null; a null takes the core default with the macro core on (Brayden's
+// rulings of 2026-12-09: the Treasury step-up base with gifts, SOI 2022 gains shares, the interest
+// charge with the tax-motivated postponed share shrunk fully, the borrowing tax, §1031 repeal, the
+// exit tax and the 21-year trust rule; the last two have no sourced base and score zero) and the
+// earlier behavior with the core off, which the live site's engine keeps. Interest accrues from
+// enactment only (deathInterestFactor), as built. An explicit value overrides either.
+export const TOP_END_CORE_DEFAULTS = { cgShareSource: 'soi2022', realizationBase: 'treasuryStepUpGifts', interestChargeOn: true,
+  interestChargePostponedShrink: 1, borrowingTaxOn: true, exitTaxOn: true, trustDeemedRealizationOn: true, likeKindEndOn: true };
+export const TOP_END_OFF_DEFAULTS = { cgShareSource: 'model', realizationBase: 'pwbm', interestChargeOn: false,
+  interestChargePostponedShrink: 0, borrowingTaxOn: false, exitTaxOn: false, trustDeemedRealizationOn: false, likeKindEndOn: false };
+export function withTopEndDefaults(p) {
+  const keys = Object.keys(TOP_END_CORE_DEFAULTS);
+  if (keys.every(k => p[k] != null)) return p;
+  const d = p.macroCoreOn ? TOP_END_CORE_DEFAULTS : TOP_END_OFF_DEFAULTS;
+  return { ...p, ...Object.fromEntries(keys.map(k => [k, p[k] ?? d[k]])) };
+}
+
 // ── Gains share of AGI by BRACKETS row ──────────────────────────────────────────────────────────
 // Net capital gain (capital gain distributions + Schedule D taxable net gain - net loss) over AGI,
 // IRS SOI Table 1.4, SOI classes mapped to BRACKETS rows as WAGE_SHARE (income-tax.js); the $0-10K
@@ -22,7 +40,7 @@ export const SOI_NET_GAIN_SHARE = {
 // p.cgShareSource: 'model' (brackets.js) | 'soi2022' | 'soi2023'. Applies to the income tax's gains
 // split (realization cycle factor) and the gains part of the top response; other uses of cgShare
 // (worker-equity.js, household-model.js current-law preference share, converted wages) are unchanged.
-export const cgSharesFor = p => SOI_NET_GAIN_SHARE[p.cgShareSource] ?? null;
+export const cgSharesFor = p => SOI_NET_GAIN_SHARE[withTopEndDefaults(p).cgShareSource] ?? null;
 
 // ── Combined top rates ─────────────────────────────────────────────────────────────────────────
 // Current law's top rate on gains, 20% + 3.8% NIIT [S]. The Accord's: top income rate plus the 12.4%
@@ -53,6 +71,7 @@ const rescaled = (teGdp, p) => teGdp * accordTopGainsRate(p) / CL_TOP_GAINS_RATE
 //   'treasuryStepUpGifts': the same plus carryover basis on gifts (line 76).
 const REALIZATION_GDP_AT_396 = 0.00052;
 export function realizationGdpFor(p) {
+  p = withTopEndDefaults(p);
   if (p.realizationBase === 'treasuryStepUp') return rescaled(TE_STEP_UP_GDP, p);
   if (p.realizationBase === 'treasuryStepUpGifts') return rescaled(TE_STEP_UP_GDP + TE_GIFT_CARRYOVER_GDP, p);
   return REALIZATION_GDP_AT_396 * accordTopGainsRate(p) / 0.396;

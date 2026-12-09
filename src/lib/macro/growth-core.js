@@ -56,7 +56,7 @@
 // zero. Expectations (payouts, rates, ownership shares, the TFP calibration) come from the
 // deterministic passes: the draws are not foreseen.
 import * as I from '@/lib/macro/inputs';
-import { closureRate, userCost, worldRealRate } from '@/lib/macro/interest-rate';
+import { closureRate, userCost, worldRealRate, debtMaturity, rolloverShare, rolloverComponent, debtRate } from '@/lib/macro/interest-rate';
 import { EXUS_DIVIDEND_YIELD } from '@/lib/macro/shock-history';
 import { qDriver, repealIncrease, privateShareOfValue } from '@/lib/macro/valuation';
 import { cboEcon } from '@/lib/cbo-baseline';
@@ -201,7 +201,19 @@ export function corporateYear(M, key, yr, q) {
     rate = closureRate(p, yr, debtGdp, M.d0, { real: d.real, inflation: d.inflation });
     if (rate.terms.clamp > 0) s.inv[key === 'C' ? 'rateFloorCL' : 'rateFloorAccord'][yr] = true;
   } else rate = closureRate(p, yr, debtGdp, M.d0);
-  S.rateNow = { ...rate, debtGdp };
+  // Rate on the stock of debt (card 6): the rolled-over component moves toward this year's at the
+  // share of the stock issued or matured this year; without the rollover it is the market rate.
+  const mat = debtMaturity(p);
+  let debt = null;
+  if (mat > 0) {
+    const comp = rolloverComponent(p, yr, rate.terms);
+    const w = rolloverShare(q.federalDebt, S.debtStockPrev ?? q.federalDebt, mat);
+    S.rollL = S.rollL == null ? comp : (1 - w) * S.rollL + w * comp;
+    S.debtStockPrev = q.federalDebt;
+    debt = debtRate(rate, S.rollL, comp, !!M.shock);
+  }
+  S.rateNow = { ...rate, debtGdp, debtNominal: debt ? debt.nominal : rate.nominal, debtReal: debt ? debt.real : rate.real,
+    ...(debt ? { terms: { ...rate.terms, rolloverLag: debt.rolloverLag, debtRateClamp: debt.clamp } } : {}) };
   const rE = rate.real + M.erp;
   const omega = key === 'A' ? dilutionWedge(S.sPrev, q.sExpPath, yr, rE) : 0;
   const uc = userCost(rE, q.tauFed, omega);
