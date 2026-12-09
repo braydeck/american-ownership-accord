@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-09",
-  "params": "BASE_PARAMS with macroCoreOn: true (site defaults, CBO-consistent world rate, 2 bp debt effect reaching the stock through a 5.906-year rollover, rigid spending at 0.090 of the shocked GDP-level change, top-end core defaults)",
+  "params": "BASE_PARAMS with macroCoreOn: true (site defaults, CBO-consistent world rate, 2 bp debt effect reaching the stock along the MSPD 2025-09-30 maturity profile, rigid spending following Accord-created and shocked GDP by the horizon response of spending-gdp-response.py, the TFP link cut past current law's crossing, top-end core defaults)",
   "draws": {
     "count": 1000,
     "years": 75,
@@ -13,7 +13,7 @@
     "reproducibleFromSeed": true,
     "sameDrawRunTwiceIdentical": true
   },
-  "mappingMethod": "growth by inversion: each year current law solves the TFP level that reproduces the drawn growth deviation from the central path, and the Accord takes the same TFP level; rate: each path = world real rate + the drawn real-rate deviation (the same on both paths) + 2 bp x (its own debt/GDP - Year-0 debt/GDP); valuation: q = q from the driver on the path central inputs, its rate input moved only by its own debt-driven rate deviation from its central path, times exp(x), x_t = rho x_{t-1} + drawn Z.1 AR(1) innovation, the same x on both paths; nothing references the other path; inflation enters directly. Stochastic rate bounds: floor 0% nominal, no ceiling.",
+  "mappingMethod": "growth by inversion: each year current law solves the TFP level that reproduces the drawn growth deviation from the central path, and the Accord takes the same TFP level; once current law has crossed the market-access threshold, the TFP level and the current-law reference output move with the drawn deviation on the central path instead of current law's capital (growth-core.js outputCL); rate: each path = world real rate + the drawn real-rate deviation (the same on both paths) + 2 bp x (its own debt/GDP - Year-0 debt/GDP); valuation: q = q from the driver on the path central inputs, its rate input moved only by its own debt-driven rate deviation from its central path, times exp(x), x_t = rho x_{t-1} + drawn Z.1 AR(1) innovation, the same x on both paths; nothing references the other path; inflation enters directly. Stochastic rate bounds: floor 0% nominal, no ceiling.",
   "qAr1": {
     "estimate1950_2025": {
       "rho": 0.9752886123,
@@ -43,18 +43,18 @@
   },
   "fundConservation": {
     "tolerance": 1e-9,
-    "amcfMaxRelErr": 1.1528475746948962e-15,
-    "workerMaxRelErr": 8.802384286117886e-16,
+    "amcfMaxRelErr": 1.1340317816810228e-15,
+    "workerMaxRelErr": 1.4712047607757793e-15,
     "amcfYearsOver": 0,
     "workerYearsOver": 0,
-    "kMax": 2.0576560600323015,
-    "kMin": 0.30089354412050806,
+    "kMax": 2.2016299917730375,
+    "kMin": 0.265900781587726,
     "kMaxAt": {
       "draw": 46,
       "year": 74,
-      "marketReturn": 1.0576560600323015
+      "marketReturn": 1.201629991773038
     },
-    "yearsChecked": 59438,
+    "yearsChecked": 58933,
     "note": "relative error |NAV_t - (NAV_{t-1}(1 + market return) + inflows)| / max(1, NAV_t), every finite year of every included draw; k = navBefore / claimsPrev, the AMCF claims rescaling"
   },
   "deterministicUnchanged": {
@@ -288,384 +288,12 @@
   },
   "runs": {
     "draws": 1000,
-    "failuresBeforeCrossing": 53,
-    "failuresAfterOtherPathCrossed": 53,
-    "failureList": [
-      {
-        "draw": 31,
-        "path": "accord",
-        "firstNonFiniteYear": 68,
-        "otherPathCrossYear": 27,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 34,
-        "path": "accord",
-        "firstNonFiniteYear": 70,
-        "otherPathCrossYear": 28,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 52,
-        "path": "accord",
-        "firstNonFiniteYear": 69,
-        "otherPathCrossYear": 27,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 57,
-        "path": "accord",
-        "firstNonFiniteYear": 66,
-        "otherPathCrossYear": 26,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 70,
-        "path": "accord",
-        "firstNonFiniteYear": 67,
-        "otherPathCrossYear": 29,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 141,
-        "path": "accord",
-        "firstNonFiniteYear": 65,
-        "otherPathCrossYear": 26,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 157,
-        "path": "accord",
-        "firstNonFiniteYear": 68,
-        "otherPathCrossYear": 26,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 212,
-        "path": "accord",
-        "firstNonFiniteYear": 68,
-        "otherPathCrossYear": 28,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 247,
-        "path": "accord",
-        "firstNonFiniteYear": 70,
-        "otherPathCrossYear": 24,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 279,
-        "path": "accord",
-        "firstNonFiniteYear": 73,
-        "otherPathCrossYear": 28,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 285,
-        "path": "accord",
-        "firstNonFiniteYear": 73,
-        "otherPathCrossYear": 30,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 292,
-        "path": "accord",
-        "firstNonFiniteYear": 74,
-        "otherPathCrossYear": 22,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 293,
-        "path": "accord",
-        "firstNonFiniteYear": 62,
-        "otherPathCrossYear": 22,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 294,
-        "path": "accord",
-        "firstNonFiniteYear": 72,
-        "otherPathCrossYear": 31,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 301,
-        "path": "accord",
-        "firstNonFiniteYear": 65,
-        "otherPathCrossYear": 26,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 331,
-        "path": "accord",
-        "firstNonFiniteYear": 74,
-        "otherPathCrossYear": 26,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 351,
-        "path": "accord",
-        "firstNonFiniteYear": 72,
-        "otherPathCrossYear": 30,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 366,
-        "path": "accord",
-        "firstNonFiniteYear": 66,
-        "otherPathCrossYear": 23,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 429,
-        "path": "accord",
-        "firstNonFiniteYear": 74,
-        "otherPathCrossYear": 26,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 458,
-        "path": "accord",
-        "firstNonFiniteYear": 72,
-        "otherPathCrossYear": 20,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 461,
-        "path": "accord",
-        "firstNonFiniteYear": 74,
-        "otherPathCrossYear": 32,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 473,
-        "path": "accord",
-        "firstNonFiniteYear": 65,
-        "otherPathCrossYear": 23,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 474,
-        "path": "accord",
-        "firstNonFiniteYear": 71,
-        "otherPathCrossYear": 26,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 497,
-        "path": "accord",
-        "firstNonFiniteYear": 70,
-        "otherPathCrossYear": 27,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 525,
-        "path": "accord",
-        "firstNonFiniteYear": 75,
-        "otherPathCrossYear": 37,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 533,
-        "path": "accord",
-        "firstNonFiniteYear": 69,
-        "otherPathCrossYear": 28,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 553,
-        "path": "accord",
-        "firstNonFiniteYear": 71,
-        "otherPathCrossYear": 29,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 569,
-        "path": "accord",
-        "firstNonFiniteYear": 68,
-        "otherPathCrossYear": 28,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 579,
-        "path": "accord",
-        "firstNonFiniteYear": 75,
-        "otherPathCrossYear": 26,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 603,
-        "path": "accord",
-        "firstNonFiniteYear": 72,
-        "otherPathCrossYear": 22,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 618,
-        "path": "accord",
-        "firstNonFiniteYear": 73,
-        "otherPathCrossYear": 25,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 633,
-        "path": "accord",
-        "firstNonFiniteYear": 74,
-        "otherPathCrossYear": 25,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 647,
-        "path": "accord",
-        "firstNonFiniteYear": 75,
-        "otherPathCrossYear": 24,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 673,
-        "path": "accord",
-        "firstNonFiniteYear": 67,
-        "otherPathCrossYear": 27,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 692,
-        "path": "accord",
-        "firstNonFiniteYear": 75,
-        "otherPathCrossYear": 36,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 748,
-        "path": "accord",
-        "firstNonFiniteYear": 72,
-        "otherPathCrossYear": 24,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 754,
-        "path": "accord",
-        "firstNonFiniteYear": 69,
-        "otherPathCrossYear": 25,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 763,
-        "path": "accord",
-        "firstNonFiniteYear": 70,
-        "otherPathCrossYear": 27,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 767,
-        "path": "accord",
-        "firstNonFiniteYear": 73,
-        "otherPathCrossYear": 34,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 798,
-        "path": "accord",
-        "firstNonFiniteYear": 67,
-        "otherPathCrossYear": 21,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 801,
-        "path": "accord",
-        "firstNonFiniteYear": 69,
-        "otherPathCrossYear": 21,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 802,
-        "path": "accord",
-        "firstNonFiniteYear": 71,
-        "otherPathCrossYear": 27,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 804,
-        "path": "accord",
-        "firstNonFiniteYear": 71,
-        "otherPathCrossYear": 31,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 836,
-        "path": "accord",
-        "firstNonFiniteYear": 70,
-        "otherPathCrossYear": 29,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 851,
-        "path": "accord",
-        "firstNonFiniteYear": 75,
-        "otherPathCrossYear": 34,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 881,
-        "path": "accord",
-        "firstNonFiniteYear": 70,
-        "otherPathCrossYear": 32,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 900,
-        "path": "accord",
-        "firstNonFiniteYear": 67,
-        "otherPathCrossYear": 23,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 924,
-        "path": "accord",
-        "firstNonFiniteYear": 73,
-        "otherPathCrossYear": 32,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 927,
-        "path": "accord",
-        "firstNonFiniteYear": 74,
-        "otherPathCrossYear": 25,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 935,
-        "path": "accord",
-        "firstNonFiniteYear": 71,
-        "otherPathCrossYear": 29,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 996,
-        "path": "accord",
-        "firstNonFiniteYear": 67,
-        "otherPathCrossYear": 28,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 997,
-        "path": "accord",
-        "firstNonFiniteYear": 75,
-        "otherPathCrossYear": 36,
-        "otherPathCrossedFirst": true
-      },
-      {
-        "draw": 998,
-        "path": "accord",
-        "firstNonFiniteYear": 66,
-        "otherPathCrossYear": 23,
-        "otherPathCrossedFirst": true
-      }
-    ],
+    "failuresBeforeCrossing": 0,
+    "failuresAfterOtherPathCrossed": 0,
+    "failureList": [],
     "nonFiniteAfterCrossing": {
-      "A": 250,
-      "C": 341
+      "A": 252,
+      "C": 307
     },
     "note": "every draw is included; each path is measured up to the year before it crosses the market-access threshold; a failure is a path that turns non-finite before crossing"
   },
@@ -679,21 +307,21 @@
     "crossingShares": {
       "accord": {
         "byYear20": 0.035,
-        "byYear35": 0.261,
-        "byYear50": 0.319,
-        "byYear75": 0.326
+        "byYear35": 0.25,
+        "byYear50": 0.339,
+        "byYear75": 0.363
       },
       "currentLaw": {
-        "byYear20": 0.039,
-        "byYear35": 0.379,
-        "byYear50": 0.538,
-        "byYear75": 0.654
+        "byYear20": 0.033,
+        "byYear35": 0.338,
+        "byYear50": 0.533,
+        "byYear75": 0.728
       },
       "eitherPath": {
-        "byYear20": 0.048,
-        "byYear35": 0.382,
-        "byYear50": 0.538,
-        "byYear75": 0.654
+        "byYear20": 0.045,
+        "byYear35": 0.349,
+        "byYear50": 0.534,
+        "byYear75": 0.728
       }
     }
   },
@@ -701,49 +329,49 @@
     "noSolution": {
       "resolution": "the bound is applied for that year (nominal rate at 0%; nonfinancial equity at 1% of replacement cost); rateFloorCurrentLaw counts the draw-years where current law's rate is held at the floor",
       "rateFloorCurrentLaw": {
-        "drawYears": 605,
-        "shareOfMeasuredDrawYears": 0.0192,
-        "draws": 299,
+        "drawYears": 480,
+        "shareOfMeasuredDrawYears": 0.0151,
+        "draws": 295,
         "historicalYears": [
           [
             "1952",
-            332
+            335
           ],
           [
             "1953",
-            34
-          ],
-          [
-            "1957",
-            26
-          ],
-          [
-            "1954",
             25
           ],
           [
-            "1959",
-            21
-          ],
-          [
-            "2015",
+            "1957",
             20
           ],
           [
-            "2023",
-            17
-          ],
-          [
-            "1958",
+            "1959",
             16
           ],
           [
-            "2013",
+            "1954",
             15
           ],
           [
+            "2015",
+            14
+          ],
+          [
+            "1958",
+            11
+          ],
+          [
+            "2023",
+            9
+          ],
+          [
+            "2013",
+            7
+          ],
+          [
             "2014",
-            12
+            5
           ]
         ],
         "first": [
@@ -776,8 +404,8 @@
       }
     },
     "maxAbsMissWhereSolved": {
-      "realGdpGrowth": 5.551115123125783e-16,
-      "realRateFederalOwnDebtFeedback": 0.039409605032959996,
+      "realGdpGrowth": 6.869504964868156e-16,
+      "realRateFederalOwnDebtFeedback": 0.031013461869229965,
       "note": "growth: inversion miss; rate: largest gap between current law's rate deviation from its central path and the drawn deviation, off the floor (its own debt feedback, 2 bp x its debt gap against the central path)"
     },
     "currentLawMomentsDeviationsFromCentral": {
@@ -793,7 +421,7 @@
       },
       "lag1.realGdpGrowth": {
         "history": 0.1577,
-        "model": 0.1189,
+        "model": 0.1185,
         "drawsP5": -0.04,
         "drawsMedian": 0.1133,
         "drawsP95": 0.2979,
@@ -803,7 +431,7 @@
       },
       "sd.realRateFederal": {
         "history": 0.0244,
-        "model": 0.0265,
+        "model": 0.0264,
         "drawsP5": 0.0168,
         "drawsMedian": 0.0234,
         "drawsP95": 0.0278,
@@ -813,7 +441,7 @@
       },
       "lag1.realRateFederal": {
         "history": 0.8234,
-        "model": 0.7461,
+        "model": 0.7443,
         "drawsP5": 0.4335,
         "drawsMedian": 0.7136,
         "drawsP95": 0.8491,
@@ -824,7 +452,7 @@
       "sd.realEquityReturn": {
         "history": 0.1692,
         "historyZ1": 0.1672,
-        "model": 0.2453,
+        "model": 0.2518,
         "drawsP5": 0.1506,
         "drawsMedian": 0.1677,
         "drawsP95": 0.1848,
@@ -835,7 +463,7 @@
       "lag1.realEquityReturn": {
         "history": -0.0551,
         "historyZ1": -0.0452,
-        "model": 0.3309,
+        "model": 0.3472,
         "drawsP5": -0.2024,
         "drawsMedian": -0.0573,
         "drawsP95": 0.0776,
@@ -855,7 +483,7 @@
       },
       "lag1.inflation": {
         "history": 0.7758,
-        "model": 0.6753,
+        "model": 0.6732,
         "drawsP5": 0.2956,
         "drawsMedian": 0.6705,
         "drawsP95": 0.8361,
@@ -865,7 +493,7 @@
       },
       "corr.realGdpGrowth x realRateFederal": {
         "history": 0.09,
-        "model": 0.0756,
+        "model": 0.076,
         "drawsP5": -0.0726,
         "drawsMedian": 0.1016,
         "drawsP95": 0.261,
@@ -876,7 +504,7 @@
       "corr.realGdpGrowth x realEquityReturn": {
         "history": -0.0018,
         "historyZ1": -0.0112,
-        "model": -0.0729,
+        "model": -0.0719,
         "drawsP5": -0.1522,
         "drawsMedian": 0.0024,
         "drawsP95": 0.1512,
@@ -886,7 +514,7 @@
       },
       "corr.realGdpGrowth x inflation": {
         "history": -0.0849,
-        "model": -0.0963,
+        "model": -0.0961,
         "drawsP5": -0.3609,
         "drawsMedian": -0.0813,
         "drawsP95": 0.2545,
@@ -897,7 +525,7 @@
       "corr.realRateFederal x realEquityReturn": {
         "history": 0.1323,
         "historyZ1": 0.188,
-        "model": 0.0121,
+        "model": 0.0146,
         "drawsP5": -0.0088,
         "drawsMedian": 0.1393,
         "drawsP95": 0.269,
@@ -907,7 +535,7 @@
       },
       "corr.realRateFederal x inflation": {
         "history": -0.4445,
-        "model": -0.4544,
+        "model": -0.456,
         "drawsP5": -0.6928,
         "drawsMedian": -0.4876,
         "drawsP95": -0.257,
@@ -918,7 +546,7 @@
       "corr.realEquityReturn x inflation": {
         "history": -0.274,
         "historyZ1": -0.2823,
-        "model": -0.0933,
+        "model": -0.0916,
         "drawsP5": -0.3946,
         "drawsMedian": -0.2765,
         "drawsP95": -0.1388,
@@ -930,40 +558,40 @@
     "currentLawMomentsLevels": {
       "sd.realGdpGrowth": {
         "history": 0.023,
-        "model": 0.023,
-        "drawsP5": 0.0158,
-        "drawsMedian": 0.0228,
+        "model": 0.0231,
+        "drawsP5": 0.0159,
+        "drawsMedian": 0.0229,
         "drawsP95": 0.0274,
-        "historyPercentileAmongDraws": 0.527,
+        "historyPercentileAmongDraws": 0.519,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "lag1.realGdpGrowth": {
         "history": 0.1577,
-        "model": 0.1211,
-        "drawsP5": -0.1622,
-        "drawsMedian": 0.1145,
-        "drawsP95": 0.4425,
-        "historyPercentileAmongDraws": 0.606,
+        "model": 0.1203,
+        "drawsP5": -0.1462,
+        "drawsMedian": 0.1142,
+        "drawsP95": 0.4389,
+        "historyPercentileAmongDraws": 0.611,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "sd.realRateFederal": {
         "history": 0.0244,
-        "model": 0.0266,
+        "model": 0.0265,
         "drawsP5": 0.0108,
-        "drawsMedian": 0.0212,
-        "drawsP95": 0.0313,
-        "historyPercentileAmongDraws": 0.673,
+        "drawsMedian": 0.0213,
+        "drawsP95": 0.0312,
+        "historyPercentileAmongDraws": 0.664,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "lag1.realRateFederal": {
         "history": 0.8234,
-        "model": 0.7399,
-        "drawsP5": 0.2445,
-        "drawsMedian": 0.6759,
-        "drawsP95": 0.8929,
+        "model": 0.7381,
+        "drawsP5": 0.2337,
+        "drawsMedian": 0.6774,
+        "drawsP95": 0.8946,
         "historyPercentileAmongDraws": 0.818,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
@@ -971,22 +599,22 @@
       "sd.realEquityReturn": {
         "history": 0.1692,
         "historyZ1": 0.1672,
-        "model": 0.2456,
-        "drawsP5": 0.1066,
-        "drawsMedian": 0.1476,
-        "drawsP95": 0.2371,
-        "historyPercentileAmongDraws": 0.73,
+        "model": 0.2521,
+        "drawsP5": 0.1054,
+        "drawsMedian": 0.1473,
+        "drawsP95": 0.2356,
+        "historyPercentileAmongDraws": 0.738,
         "historyWithinP5P95": true,
         "modelWithinP5P95": false
       },
       "lag1.realEquityReturn": {
         "history": -0.0551,
         "historyZ1": -0.0452,
-        "model": 0.3322,
-        "drawsP5": -0.3233,
-        "drawsMedian": -0.0937,
-        "drawsP95": 0.1311,
-        "historyPercentileAmongDraws": 0.629,
+        "model": 0.3484,
+        "drawsP5": -0.3227,
+        "drawsMedian": -0.0961,
+        "drawsP95": 0.1349,
+        "historyPercentileAmongDraws": 0.63,
         "historyWithinP5P95": true,
         "modelWithinP5P95": false
       },
@@ -994,82 +622,82 @@
         "history": 0.0221,
         "model": 0.0222,
         "drawsP5": 0.0076,
-        "drawsMedian": 0.0206,
+        "drawsMedian": 0.0207,
         "drawsP95": 0.0278,
-        "historyPercentileAmongDraws": 0.568,
+        "historyPercentileAmongDraws": 0.569,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "lag1.inflation": {
         "history": 0.7758,
-        "model": 0.6753,
-        "drawsP5": 0.1503,
-        "drawsMedian": 0.6126,
-        "drawsP95": 0.8651,
-        "historyPercentileAmongDraws": 0.794,
+        "model": 0.6732,
+        "drawsP5": 0.1558,
+        "drawsMedian": 0.6139,
+        "drawsP95": 0.8638,
+        "historyPercentileAmongDraws": 0.797,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "corr.realGdpGrowth x realRateFederal": {
         "history": 0.09,
-        "model": 0.0717,
-        "drawsP5": -0.2009,
-        "drawsMedian": 0.1427,
-        "drawsP95": 0.4076,
-        "historyPercentileAmongDraws": 0.366,
+        "model": 0.0713,
+        "drawsP5": -0.1838,
+        "drawsMedian": 0.1387,
+        "drawsP95": 0.4121,
+        "historyPercentileAmongDraws": 0.377,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "corr.realGdpGrowth x realEquityReturn": {
         "history": -0.0018,
         "historyZ1": -0.0112,
-        "model": -0.0777,
-        "drawsP5": -0.314,
-        "drawsMedian": -0.1193,
-        "drawsP95": 0.1658,
-        "historyPercentileAmongDraws": 0.789,
+        "model": -0.0767,
+        "drawsP5": -0.3162,
+        "drawsMedian": -0.1157,
+        "drawsP95": 0.1581,
+        "historyPercentileAmongDraws": 0.793,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "corr.realGdpGrowth x inflation": {
         "history": -0.0849,
-        "model": -0.0968,
+        "model": -0.0965,
         "drawsP5": -0.4753,
-        "drawsMedian": -0.0777,
-        "drawsP95": 0.4237,
-        "historyPercentileAmongDraws": 0.494,
+        "drawsMedian": -0.0814,
+        "drawsP95": 0.4085,
+        "historyPercentileAmongDraws": 0.498,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "corr.realRateFederal x realEquityReturn": {
         "history": 0.1323,
         "historyZ1": 0.188,
-        "model": 0.0195,
-        "drawsP5": -0.2415,
-        "drawsMedian": 0.0419,
-        "drawsP95": 0.336,
-        "historyPercentileAmongDraws": 0.697,
+        "model": 0.0219,
+        "drawsP5": -0.2302,
+        "drawsMedian": 0.044,
+        "drawsP95": 0.3463,
+        "historyPercentileAmongDraws": 0.693,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "corr.realRateFederal x inflation": {
         "history": -0.4445,
-        "model": -0.4515,
-        "drawsP5": -0.8841,
-        "drawsMedian": -0.6001,
-        "drawsP95": -0.0197,
-        "historyPercentileAmongDraws": 0.713,
+        "model": -0.4528,
+        "drawsP5": -0.8834,
+        "drawsMedian": -0.6025,
+        "drawsP95": -0.0274,
+        "historyPercentileAmongDraws": 0.72,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       },
       "corr.realEquityReturn x inflation": {
         "history": -0.274,
         "historyZ1": -0.2823,
-        "model": -0.0928,
-        "drawsP5": -0.4413,
-        "drawsMedian": -0.2228,
-        "drawsP95": 0.0094,
-        "historyPercentileAmongDraws": 0.329,
+        "model": -0.0911,
+        "drawsP5": -0.4398,
+        "drawsMedian": -0.2234,
+        "drawsP95": 0.0026,
+        "historyPercentileAmongDraws": 0.336,
         "historyWithinP5P95": true,
         "modelWithinP5P95": true
       }
@@ -1082,14 +710,14 @@
       "historyMean1950_2025": 0.0318,
       "years": "1-35",
       "accord": {
-        "pooledSd": 0.0233,
-        "meanWithinDrawSd": 0.0226,
+        "pooledSd": 0.0234,
+        "meanWithinDrawSd": 0.0227,
         "sdOfDeviationFromDeterministic": 0.0233,
         "deterministicPathSd": 0.0155,
-        "pooledMean": 0.0294
+        "pooledMean": 0.0292
       },
       "currentLaw": {
-        "pooledSd": 0.023,
+        "pooledSd": 0.0231,
         "meanWithinDrawSd": 0.0224,
         "sdOfDeviationFromDeterministic": 0.023,
         "deterministicPathSd": 0.0018,
@@ -1101,28 +729,28 @@
       "historyMean1950_2025": 0.0959,
       "definition": "nonfinancial corporate equity, (V_t + payouts_t) / V_{t-1} deflated by the year's inflation, Years 2-35",
       "accord": {
-        "pooledSd": 0.2503,
-        "meanWithinDrawSd": 0.1672,
-        "sdOfDeviationFromDeterministic": 0.2498,
-        "deterministicPathSd": 0.0113,
-        "pooledMean": 0.0941
+        "pooledSd": 0.2536,
+        "meanWithinDrawSd": 0.1667,
+        "sdOfDeviationFromDeterministic": 0.2531,
+        "deterministicPathSd": 0.0108,
+        "pooledMean": 0.0945
       },
       "currentLaw": {
-        "pooledSd": 0.2482,
-        "meanWithinDrawSd": 0.168,
-        "sdOfDeviationFromDeterministic": 0.2478,
-        "deterministicPathSd": 0.0198,
-        "pooledMean": 0.0846
+        "pooledSd": 0.2548,
+        "meanWithinDrawSd": 0.1678,
+        "sdOfDeviationFromDeterministic": 0.2545,
+        "deterministicPathSd": 0.0202,
+        "pooledMean": 0.0851
       },
       "drawsWithEquityAtFloor": {
         "note": "nonfinancial equity at its floor of 1% of replacement cost in some year",
         "years1_35": {
           "accord": 0.005,
-          "currentLaw": 0.005
+          "currentLaw": 0.004
         },
         "years1_75": {
-          "accord": 0.024,
-          "currentLaw": 0.006
+          "accord": 0.027,
+          "currentLaw": 0.007
         }
       }
     },
@@ -1130,19 +758,19 @@
       "floorNominal": 0,
       "ceiling": "none",
       "shareOfMeasuredDrawYearsBinding_years1_35": {
-        "accord": 0.0263,
-        "currentLaw": 0.0192
+        "accord": 0.0202,
+        "currentLaw": 0.0151
       },
       "shareOfDrawsBindingAnyYear": {
         "years1_35": {
-          "accord": 0.333,
-          "currentLaw": 0.299,
-          "eitherPath": 0.341
+          "accord": 0.319,
+          "currentLaw": 0.295,
+          "eitherPath": 0.33
         },
         "years1_75": {
-          "accord": 0.632,
-          "currentLaw": 0.397,
-          "eitherPath": 0.634
+          "accord": 0.593,
+          "currentLaw": 0.362,
+          "eitherPath": 0.595
         }
       }
     }
@@ -1151,46 +779,46 @@
     "measure": "debt held by the public over GDP, end of year, % (engine debtToGdp; unrounded levels.debtGdpEnd x 100)",
     "accord": {
       "year10": {
-        "p10": 86.09,
-        "p50": 123.04,
-        "p90": 162.95,
-        "p95": 167.68,
+        "p10": 87.01,
+        "p50": 124.47,
+        "p90": 165.68,
+        "p95": 170.45,
         "crossedShare": 0,
-        "meanOfUncrossed": 124.02,
+        "meanOfUncrossed": 125.65,
         "nUncrossed": 1000,
-        "deterministic": 121.2
+        "deterministic": 122.81
       },
       "year35": {
-        "p10": 33.53,
-        "p50": 153.71,
+        "p10": 53.93,
+        "p50": 144.87,
         "p90": "crossed",
         "p95": "crossed",
-        "crossedShare": 0.261,
-        "meanOfUncrossed": 117.21,
-        "nUncrossed": 739,
-        "deterministic": 134.65
+        "crossedShare": 0.25,
+        "meanOfUncrossed": 122.1,
+        "nUncrossed": 750,
+        "deterministic": 132.98
       }
     },
     "currentLaw": {
       "year10": {
-        "p10": 86.85,
-        "p50": 117.26,
-        "p90": 153.7,
-        "p95": 158.95,
+        "p10": 86.5,
+        "p50": 117.32,
+        "p90": 154.04,
+        "p95": 159.44,
         "crossedShare": 0,
-        "meanOfUncrossed": 119.48,
+        "meanOfUncrossed": 119.53,
         "nUncrossed": 1000,
-        "deterministic": 116.86
+        "deterministic": 116.84
       },
       "year35": {
-        "p10": 59.51,
-        "p50": 202.22,
+        "p10": 79.84,
+        "p50": 197.1,
         "p90": "crossed",
         "p95": "crossed",
-        "crossedShare": 0.379,
-        "meanOfUncrossed": 133.25,
-        "nUncrossed": 621,
-        "deterministic": 184.97
+        "crossedShare": 0.338,
+        "meanOfUncrossed": 147.02,
+        "nUncrossed": 662,
+        "deterministic": 185.01
       }
     },
     "tail": {
@@ -1207,85 +835,85 @@
       "engineValuesYear35": {
         "n": 1000,
         "accord": {
-          "p90": 368.19,
-          "p95": 564.37
+          "p90": 463.71,
+          "p95": 679.32
         },
         "currentLaw": {
-          "p90": 489.47,
-          "p95": 592.34
+          "p90": 460.62,
+          "p95": 554.33
         },
-        "accordAboveCurrentLawBy20PointsShare": 0.087
+        "accordAboveCurrentLawBy20PointsShare": 0.119
       },
       "note": "censored: the threshold rule (crossed paths unmeasured); engineValuesYear35: the engine debt ratio at Year 35, including paths already past the threshold"
     },
     "twoThirdsBands": {
       "accord": {
         "year6": {
-          "p10": 91.88,
-          "p16_67": 98.86,
-          "p50": 115.93,
-          "p83_33": 132.32,
-          "p90": 139.39,
-          "twoThirdsWidth": 33.46,
-          "p10p90Width": 47.5,
-          "widthScaledFromP10P90": 35.86,
+          "p10": 92.16,
+          "p16_67": 99.43,
+          "p50": 116.98,
+          "p83_33": 133.65,
+          "p90": 141.01,
+          "twoThirdsWidth": 34.21,
+          "p10p90Width": 48.85,
+          "widthScaledFromP10P90": 36.88,
           "crossedShare": 0
         },
         "year10": {
-          "p10": 86.09,
-          "p16_67": 93.8,
-          "p50": 123.04,
-          "p83_33": 155.58,
-          "p90": 162.95,
-          "twoThirdsWidth": 61.78,
-          "p10p90Width": 76.86,
-          "widthScaledFromP10P90": 58.02,
+          "p10": 87.01,
+          "p16_67": 94.62,
+          "p50": 124.47,
+          "p83_33": 157.86,
+          "p90": 165.68,
+          "twoThirdsWidth": 63.24,
+          "p10p90Width": 78.68,
+          "widthScaledFromP10P90": 59.39,
           "crossedShare": 0
         },
         "year11": {
-          "p10": 84.55,
-          "p16_67": 92.38,
-          "p50": 124.7,
-          "p83_33": 160.54,
-          "p90": 170.05,
-          "twoThirdsWidth": 68.16,
-          "p10p90Width": 85.51,
-          "widthScaledFromP10P90": 64.55,
+          "p10": 85.4,
+          "p16_67": 93.3,
+          "p50": 126.32,
+          "p83_33": 163.39,
+          "p90": 173.37,
+          "twoThirdsWidth": 70.09,
+          "p10p90Width": 87.97,
+          "widthScaledFromP10P90": 66.41,
           "crossedShare": 0
         }
       },
       "currentLaw": {
         "year6": {
-          "p10": 89.15,
-          "p16_67": 94.94,
-          "p50": 108.07,
-          "p83_33": 123.99,
-          "p90": 130.1,
-          "twoThirdsWidth": 29.06,
-          "p10p90Width": 40.95,
-          "widthScaledFromP10P90": 30.92,
+          "p10": 88.75,
+          "p16_67": 94.68,
+          "p50": 108.17,
+          "p83_33": 124.23,
+          "p90": 130.39,
+          "twoThirdsWidth": 29.55,
+          "p10p90Width": 41.64,
+          "widthScaledFromP10P90": 31.43,
           "crossedShare": 0
         },
         "year10": {
-          "p10": 86.85,
-          "p16_67": 92.45,
-          "p50": 117.26,
-          "p83_33": 148.11,
-          "p90": 153.7,
-          "twoThirdsWidth": 55.66,
-          "p10p90Width": 66.85,
-          "widthScaledFromP10P90": 50.47,
+          "p10": 86.5,
+          "p16_67": 92.2,
+          "p50": 117.32,
+          "p83_33": 148.56,
+          "p90": 154.04,
+          "twoThirdsWidth": 56.36,
+          "p10p90Width": 67.55,
+          "widthScaledFromP10P90": 50.99,
           "crossedShare": 0
         },
         "year11": {
-          "p10": 86.52,
-          "p16_67": 92.34,
-          "p50": 120.21,
-          "p83_33": 153.73,
-          "p90": 159.44,
-          "twoThirdsWidth": 61.39,
-          "p10p90Width": 72.92,
-          "widthScaledFromP10P90": 55.05,
+          "p10": 86.04,
+          "p16_67": 92.06,
+          "p50": 120.19,
+          "p83_33": 154.19,
+          "p90": 160.2,
+          "twoThirdsWidth": 62.13,
+          "p10p90Width": 74.15,
+          "widthScaledFromP10P90": 55.98,
           "crossedShare": 0
         }
       },
@@ -1301,281 +929,281 @@
       }
     },
     "year35AccordAgainstCurrentLaw": {
-      "accordBelow": 0.695,
-      "accordAbove": 0.047,
-      "bothCrossedAccordLater": 0.106,
-      "bothCrossedAccordEarlier": 0.112,
-      "bothCrossedSameYear": 0.04,
+      "accordBelow": 0.726,
+      "accordAbove": 0.035,
+      "bothCrossedAccordLater": 0.129,
+      "bothCrossedAccordEarlier": 0.091,
+      "bothCrossedSameYear": 0.019,
       "note": "a path that has crossed by Year 35 counts as above one that has not; when both have crossed, the earlier crossing counts as higher"
     },
     "diagnosticYear35BelowYear25": {
-      "accord": 0.5886,
-      "currentLaw": 0.4122,
-      "nAccord": 739,
-      "nCurrentLaw": 621
+      "accord": 0.5493,
+      "currentLaw": 0.3444,
+      "nAccord": 750,
+      "nCurrentLaw": 662
     }
   },
   "diagnosis": {
     "groups": {
       "accordCrossesByYear75": {
-        "n": 326,
+        "n": 363,
         "drawn": {
           "cumSpReal1_10": {
-            "mean": 1.0141,
-            "n": 326
+            "mean": 1.1612,
+            "n": 363
           },
           "cumSpReal1_20": {
-            "mean": 3.6742,
-            "n": 326
+            "mean": 3.9637,
+            "n": 363
           },
           "cumValuationInnovation1_10": {
-            "mean": -0.1147,
-            "n": 326
+            "mean": -0.069,
+            "n": 363
           },
           "cumValuationInnovation1_20": {
-            "mean": -0.076,
-            "n": 326
+            "mean": -0.0422,
+            "n": 363
           },
           "meanGrowth1_20": {
-            "mean": 0.0264,
-            "n": 326
+            "mean": 0.0273,
+            "n": 363
           },
           "meanRealRate1_20": {
-            "mean": 0.0194,
-            "n": 326
+            "mean": 0.0219,
+            "n": 363
           },
           "meanInflation1_20": {
-            "mean": 0.031,
-            "n": 326
+            "mean": 0.0312,
+            "n": 363
           },
           "cumExUsReal1_20": {
-            "mean": 3.0358,
-            "n": 326
+            "mean": 3.4514,
+            "n": 363
           },
           "meanGrowth1_10": {
-            "mean": 0.0256,
-            "n": 326
+            "mean": 0.027,
+            "n": 363
           },
           "meanRealRate1_10": {
-            "mean": 0.0201,
-            "n": 326
+            "mean": 0.0226,
+            "n": 363
           }
         },
         "accordGrowthTaxPctGdpMinusDeterministic": {
           "year5": {
-            "mean": 0.1549,
-            "n": 326
+            "mean": 0.3111,
+            "n": 363
           },
           "year10": {
-            "mean": 0.4718,
-            "n": 326
+            "mean": 0.6454,
+            "n": 363
           },
           "year20": {
-            "mean": -0.0007,
-            "n": 291
+            "mean": 0.0019,
+            "n": 328
           }
         },
         "accordEquityExcisePctGdpMinusDeterministic": {
           "year5": {
-            "mean": -0.8767,
-            "n": 326
+            "mean": -0.6664,
+            "n": 363
           },
           "year10": {
-            "mean": -0.0559,
-            "n": 326
+            "mean": -0.04,
+            "n": 363
           },
           "year20": {
-            "mean": -0.0596,
-            "n": 291
+            "mean": -0.0424,
+            "n": 328
           }
         },
         "accordMinusCurrentLawDebtPoints": {
           "year10": {
-            "mean": 8.1757,
-            "n": 326
+            "mean": 8.7987,
+            "n": 363
           },
           "year20": {
-            "mean": 3.4995,
-            "n": 279
+            "mean": 0.0545,
+            "n": 319
           }
         }
       },
       "accordDoesNotCross": {
-        "n": 674,
+        "n": 637,
         "drawn": {
           "cumSpReal1_10": {
-            "mean": 1.7359,
-            "n": 674
+            "mean": 1.694,
+            "n": 637
           },
           "cumSpReal1_20": {
-            "mean": 5.713,
-            "n": 674
+            "mean": 5.6665,
+            "n": 637
           },
           "cumValuationInnovation1_10": {
-            "mean": 0.0628,
-            "n": 674
+            "mean": 0.047,
+            "n": 637
           },
           "cumValuationInnovation1_20": {
-            "mean": 0.0167,
-            "n": 674
+            "mean": 0.0028,
+            "n": 637
           },
           "meanGrowth1_20": {
             "mean": 0.0342,
-            "n": 674
+            "n": 637
           },
           "meanRealRate1_20": {
-            "mean": 0.0138,
-            "n": 674
+            "mean": 0.0121,
+            "n": 637
           },
           "meanInflation1_20": {
             "mean": 0.0324,
-            "n": 674
+            "n": 637
           },
           "cumExUsReal1_20": {
-            "mean": 5.4916,
-            "n": 674
+            "mean": 5.3973,
+            "n": 637
           },
           "meanGrowth1_10": {
-            "mean": 0.0346,
-            "n": 674
+            "mean": 0.0344,
+            "n": 637
           },
           "meanRealRate1_10": {
-            "mean": 0.0139,
-            "n": 674
+            "mean": 0.0121,
+            "n": 637
           }
         },
         "accordGrowthTaxPctGdpMinusDeterministic": {
           "year5": {
-            "mean": 1.4748,
-            "n": 674
+            "mean": 1.4598,
+            "n": 637
           },
           "year10": {
-            "mean": 1.8313,
-            "n": 674
+            "mean": 1.7995,
+            "n": 637
           },
           "year20": {
-            "mean": 0.4183,
-            "n": 674
+            "mean": 0.4667,
+            "n": 637
           }
         },
         "accordEquityExcisePctGdpMinusDeterministic": {
           "year5": {
-            "mean": 1.0111,
-            "n": 674
+            "mean": 1.0002,
+            "n": 637
           },
           "year10": {
-            "mean": 0.1026,
-            "n": 674
+            "mean": 0.103,
+            "n": 637
           },
           "year20": {
-            "mean": 0.1267,
-            "n": 674
+            "mean": 0.1299,
+            "n": 637
           }
         },
         "accordMinusCurrentLawDebtPoints": {
           "year10": {
-            "mean": 2.7784,
-            "n": 674
+            "mean": 4.5808,
+            "n": 637
           },
           "year20": {
-            "mean": -10.3005,
-            "n": 673
+            "mean": -7.6002,
+            "n": 636
           }
         }
       }
     },
     "separation": {
       "cumSpReal1_10": {
-        "diffInMeans": -0.7218,
-        "standardizedDiff": -0.63,
-        "auc": 0.315,
-        "separation": 0.37
+        "diffInMeans": -0.5329,
+        "standardizedDiff": -0.4566,
+        "auc": 0.3699,
+        "separation": 0.2602
       },
       "cumSpReal1_20": {
-        "diffInMeans": -2.0388,
-        "standardizedDiff": -0.5047,
-        "auc": 0.3567,
-        "separation": 0.2865
+        "diffInMeans": -1.7028,
+        "standardizedDiff": -0.4184,
+        "auc": 0.3827,
+        "separation": 0.2347
       },
       "cumValuationInnovation1_10": {
-        "diffInMeans": -0.1775,
-        "standardizedDiff": -0.4821,
-        "auc": 0.3666,
-        "separation": 0.2669
+        "diffInMeans": -0.116,
+        "standardizedDiff": -0.3107,
+        "auc": 0.4133,
+        "separation": 0.1734
       },
       "cumValuationInnovation1_20": {
-        "diffInMeans": -0.0926,
-        "standardizedDiff": -0.1736,
-        "auc": 0.4536,
-        "separation": 0.0928
+        "diffInMeans": -0.045,
+        "standardizedDiff": -0.0842,
+        "auc": 0.4734,
+        "separation": 0.0532
       },
       "meanGrowth1_20": {
-        "diffInMeans": -0.0078,
-        "standardizedDiff": -1.7551,
-        "auc": 0.1045,
-        "separation": 0.791
+        "diffInMeans": -0.0069,
+        "standardizedDiff": -1.4402,
+        "auc": 0.1508,
+        "separation": 0.6984
       },
       "meanRealRate1_20": {
-        "diffInMeans": 0.0056,
-        "standardizedDiff": 0.4304,
-        "auc": 0.6215,
-        "separation": 0.2429
+        "diffInMeans": 0.0098,
+        "standardizedDiff": 0.7846,
+        "auc": 0.7075,
+        "separation": 0.415
       },
       "meanInflation1_20": {
-        "diffInMeans": -0.0014,
-        "standardizedDiff": -0.1252,
-        "auc": 0.4354,
-        "separation": 0.1291
+        "diffInMeans": -0.0012,
+        "standardizedDiff": -0.1096,
+        "auc": 0.4484,
+        "separation": 0.1032
       },
       "cumExUsReal1_20": {
-        "diffInMeans": -2.4558,
-        "standardizedDiff": -0.4487,
-        "auc": 0.2952,
-        "separation": 0.4097
+        "diffInMeans": -1.9459,
+        "standardizedDiff": -0.3529,
+        "auc": 0.3465,
+        "separation": 0.3069
       },
       "meanGrowth1_10": {
-        "diffInMeans": -0.009,
-        "standardizedDiff": -1.3315,
-        "auc": 0.1793,
-        "separation": 0.6415
+        "diffInMeans": -0.0073,
+        "standardizedDiff": -1.0203,
+        "auc": 0.2403,
+        "separation": 0.5194
       },
       "meanRealRate1_10": {
-        "diffInMeans": 0.0062,
-        "standardizedDiff": 0.382,
-        "auc": 0.6167,
-        "separation": 0.2334
+        "diffInMeans": 0.0104,
+        "standardizedDiff": 0.6608,
+        "auc": 0.68,
+        "separation": 0.36
       }
     },
     "bestSeparatingDrawnVariable": "meanGrowth1_20",
     "logit": {
       "n": 1000,
-      "crossed": 326,
+      "crossed": 363,
       "note": "coefficients per one SD of each drawn variable (standardized), log-odds of the Accord crossing by Year 75",
       "coefficients": {
         "constant": {
-          "b": -1.6779,
-          "se": 0.1405,
-          "z": -11.94
+          "b": -1.2785,
+          "se": 0.1205,
+          "z": -10.61
         },
         "cumValuationInnovation1_20": {
-          "b": -0.2665,
-          "se": 0.1413,
-          "z": -1.89
+          "b": -0.2714,
+          "se": 0.1352,
+          "z": -2.01
         },
         "meanGrowth1_20": {
-          "b": -2.7602,
-          "se": 0.1927,
-          "z": -14.32
+          "b": -2.1804,
+          "se": 0.1534,
+          "z": -14.21
         },
         "meanRealRate1_20": {
-          "b": 0.8743,
-          "se": 0.1077,
-          "z": 8.12
+          "b": 1.2485,
+          "se": 0.1078,
+          "z": 11.59
         },
         "meanInflation1_20": {
-          "b": 0.2275,
-          "se": 0.1323,
-          "z": 1.72
+          "b": 0.2212,
+          "se": 0.1263,
+          "z": 1.75
         }
       }
     },
@@ -1587,71 +1215,71 @@
     "allOn": {
       "accord": {
         "year6": {
-          "p10": 91.88,
-          "p16_67": 98.86,
-          "p50": 115.93,
-          "p83_33": 132.32,
-          "p90": 139.39,
-          "twoThirdsWidth": 33.46,
-          "p10p90Width": 47.5,
-          "widthScaledFromP10P90": 35.86,
+          "p10": 92.16,
+          "p16_67": 99.43,
+          "p50": 116.98,
+          "p83_33": 133.65,
+          "p90": 141.01,
+          "twoThirdsWidth": 34.21,
+          "p10p90Width": 48.85,
+          "widthScaledFromP10P90": 36.88,
           "crossedShare": 0
         },
         "year10": {
-          "p10": 86.09,
-          "p16_67": 93.8,
-          "p50": 123.04,
-          "p83_33": 155.58,
-          "p90": 162.95,
-          "twoThirdsWidth": 61.78,
-          "p10p90Width": 76.86,
-          "widthScaledFromP10P90": 58.02,
+          "p10": 87.01,
+          "p16_67": 94.62,
+          "p50": 124.47,
+          "p83_33": 157.86,
+          "p90": 165.68,
+          "twoThirdsWidth": 63.24,
+          "p10p90Width": 78.68,
+          "widthScaledFromP10P90": 59.39,
           "crossedShare": 0
         },
         "year11": {
-          "p10": 84.55,
-          "p16_67": 92.38,
-          "p50": 124.7,
-          "p83_33": 160.54,
-          "p90": 170.05,
-          "twoThirdsWidth": 68.16,
-          "p10p90Width": 85.51,
-          "widthScaledFromP10P90": 64.55,
+          "p10": 85.4,
+          "p16_67": 93.3,
+          "p50": 126.32,
+          "p83_33": 163.39,
+          "p90": 173.37,
+          "twoThirdsWidth": 70.09,
+          "p10p90Width": 87.97,
+          "widthScaledFromP10P90": 66.41,
           "crossedShare": 0
         }
       },
       "currentLaw": {
         "year6": {
-          "p10": 89.15,
-          "p16_67": 94.94,
-          "p50": 108.07,
-          "p83_33": 123.99,
-          "p90": 130.1,
-          "twoThirdsWidth": 29.06,
-          "p10p90Width": 40.95,
-          "widthScaledFromP10P90": 30.92,
+          "p10": 88.75,
+          "p16_67": 94.68,
+          "p50": 108.17,
+          "p83_33": 124.23,
+          "p90": 130.39,
+          "twoThirdsWidth": 29.55,
+          "p10p90Width": 41.64,
+          "widthScaledFromP10P90": 31.43,
           "crossedShare": 0
         },
         "year10": {
-          "p10": 86.85,
-          "p16_67": 92.45,
-          "p50": 117.26,
-          "p83_33": 148.11,
-          "p90": 153.7,
-          "twoThirdsWidth": 55.66,
-          "p10p90Width": 66.85,
-          "widthScaledFromP10P90": 50.47,
+          "p10": 86.5,
+          "p16_67": 92.2,
+          "p50": 117.32,
+          "p83_33": 148.56,
+          "p90": 154.04,
+          "twoThirdsWidth": 56.36,
+          "p10p90Width": 67.55,
+          "widthScaledFromP10P90": 50.99,
           "crossedShare": 0
         },
         "year11": {
-          "p10": 86.52,
-          "p16_67": 92.34,
-          "p50": 120.21,
-          "p83_33": 153.73,
-          "p90": 159.44,
-          "twoThirdsWidth": 61.39,
-          "p10p90Width": 72.92,
-          "widthScaledFromP10P90": 55.05,
+          "p10": 86.04,
+          "p16_67": 92.06,
+          "p50": 120.19,
+          "p83_33": 154.19,
+          "p90": 160.2,
+          "twoThirdsWidth": 62.13,
+          "p10p90Width": 74.15,
+          "widthScaledFromP10P90": 55.98,
           "crossedShare": 0
         }
       }
@@ -1659,71 +1287,71 @@
     "realGdpGrowth": {
       "accord": {
         "year6": {
-          "p10": 98.06,
-          "p16_67": 101.62,
-          "p50": 116.78,
-          "p83_33": 125.87,
-          "p90": 128.9,
-          "twoThirdsWidth": 24.24,
-          "p10p90Width": 30.84,
-          "widthScaledFromP10P90": 23.28,
+          "p10": 98.55,
+          "p16_67": 102.23,
+          "p50": 117.78,
+          "p83_33": 127.19,
+          "p90": 130.21,
+          "twoThirdsWidth": 24.96,
+          "p10p90Width": 31.66,
+          "widthScaledFromP10P90": 23.9,
           "crossedShare": 0
         },
         "year10": {
-          "p10": 93.38,
-          "p16_67": 100.46,
-          "p50": 122.33,
-          "p83_33": 143.9,
-          "p90": 151.12,
-          "twoThirdsWidth": 43.45,
-          "p10p90Width": 57.74,
-          "widthScaledFromP10P90": 43.59,
+          "p10": 94.22,
+          "p16_67": 101.64,
+          "p50": 123.98,
+          "p83_33": 146.2,
+          "p90": 153.74,
+          "twoThirdsWidth": 44.56,
+          "p10p90Width": 59.52,
+          "widthScaledFromP10P90": 44.93,
           "crossedShare": 0
         },
         "year11": {
-          "p10": 92.72,
-          "p16_67": 99.38,
-          "p50": 124.6,
-          "p83_33": 148.28,
-          "p90": 157.37,
-          "twoThirdsWidth": 48.9,
-          "p10p90Width": 64.65,
-          "widthScaledFromP10P90": 48.8,
+          "p10": 93.57,
+          "p16_67": 100.58,
+          "p50": 126.39,
+          "p83_33": 150.85,
+          "p90": 160.1,
+          "twoThirdsWidth": 50.27,
+          "p10p90Width": 66.52,
+          "widthScaledFromP10P90": 50.22,
           "crossedShare": 0
         }
       },
       "currentLaw": {
         "year6": {
-          "p10": 94.71,
-          "p16_67": 97.53,
-          "p50": 110.01,
-          "p83_33": 117.05,
-          "p90": 120.18,
-          "twoThirdsWidth": 19.52,
-          "p10p90Width": 25.47,
-          "widthScaledFromP10P90": 19.23,
+          "p10": 94.38,
+          "p16_67": 97.21,
+          "p50": 110.09,
+          "p83_33": 117.24,
+          "p90": 120.39,
+          "twoThirdsWidth": 20.03,
+          "p10p90Width": 26.01,
+          "widthScaledFromP10P90": 19.63,
           "crossedShare": 0
         },
         "year10": {
-          "p10": 94.86,
-          "p16_67": 99.89,
+          "p10": 94.41,
+          "p16_67": 99.67,
           "p50": 117.66,
-          "p83_33": 134.92,
-          "p90": 140.57,
-          "twoThirdsWidth": 35.03,
-          "p10p90Width": 45.71,
-          "widthScaledFromP10P90": 34.51,
+          "p83_33": 135.24,
+          "p90": 140.94,
+          "twoThirdsWidth": 35.57,
+          "p10p90Width": 46.53,
+          "widthScaledFromP10P90": 35.12,
           "crossedShare": 0
         },
         "year11": {
-          "p10": 95.1,
-          "p16_67": 100.26,
-          "p50": 119.95,
-          "p83_33": 139.31,
-          "p90": 147.49,
-          "twoThirdsWidth": 39.06,
-          "p10p90Width": 52.39,
-          "widthScaledFromP10P90": 39.54,
+          "p10": 94.66,
+          "p16_67": 99.83,
+          "p50": 119.92,
+          "p83_33": 139.66,
+          "p90": 147.89,
+          "twoThirdsWidth": 39.84,
+          "p10p90Width": 53.23,
+          "widthScaledFromP10P90": 40.18,
           "crossedShare": 0
         }
       }
@@ -1731,71 +1359,71 @@
     "realRateFederal": {
       "accord": {
         "year6": {
-          "p10": 103.78,
-          "p16_67": 105.52,
-          "p50": 112.35,
-          "p83_33": 130.54,
-          "p90": 134.91,
-          "twoThirdsWidth": 25.02,
-          "p10p90Width": 31.13,
-          "widthScaledFromP10P90": 23.5,
+          "p10": 104.6,
+          "p16_67": 106.33,
+          "p50": 113.22,
+          "p83_33": 131.67,
+          "p90": 136.07,
+          "twoThirdsWidth": 25.34,
+          "p10p90Width": 31.47,
+          "widthScaledFromP10P90": 23.76,
           "crossedShare": 0
         },
         "year10": {
-          "p10": 104.22,
-          "p16_67": 106.54,
-          "p50": 117.46,
-          "p83_33": 144.39,
-          "p90": 153.19,
-          "twoThirdsWidth": 37.85,
-          "p10p90Width": 48.97,
-          "widthScaledFromP10P90": 36.97,
+          "p10": 105.48,
+          "p16_67": 107.81,
+          "p50": 119.02,
+          "p83_33": 146.29,
+          "p90": 155.1,
+          "twoThirdsWidth": 38.48,
+          "p10p90Width": 49.62,
+          "widthScaledFromP10P90": 37.46,
           "crossedShare": 0
         },
         "year11": {
-          "p10": 104.43,
-          "p16_67": 107.27,
-          "p50": 118.39,
-          "p83_33": 148.6,
-          "p90": 157.93,
-          "twoThirdsWidth": 41.33,
-          "p10p90Width": 53.5,
-          "widthScaledFromP10P90": 40.38,
+          "p10": 105.83,
+          "p16_67": 108.69,
+          "p50": 120.1,
+          "p83_33": 150.87,
+          "p90": 160.3,
+          "twoThirdsWidth": 42.17,
+          "p10p90Width": 54.47,
+          "widthScaledFromP10P90": 41.12,
           "crossedShare": 0
         }
       },
       "currentLaw": {
         "year6": {
-          "p10": 97.33,
-          "p16_67": 99.21,
-          "p50": 105.93,
-          "p83_33": 123.45,
-          "p90": 127.23,
-          "twoThirdsWidth": 24.24,
-          "p10p90Width": 29.9,
-          "widthScaledFromP10P90": 22.57,
+          "p10": 97.28,
+          "p16_67": 99.15,
+          "p50": 105.91,
+          "p83_33": 123.56,
+          "p90": 127.33,
+          "twoThirdsWidth": 24.41,
+          "p10p90Width": 30.05,
+          "widthScaledFromP10P90": 22.68,
           "crossedShare": 0
         },
         "year10": {
-          "p10": 98.78,
-          "p16_67": 101.42,
-          "p50": 112.77,
-          "p83_33": 138.99,
-          "p90": 147.71,
-          "twoThirdsWidth": 37.57,
-          "p10p90Width": 48.93,
-          "widthScaledFromP10P90": 36.93,
+          "p10": 98.67,
+          "p16_67": 101.3,
+          "p50": 112.69,
+          "p83_33": 139.11,
+          "p90": 148.01,
+          "twoThirdsWidth": 37.81,
+          "p10p90Width": 49.34,
+          "widthScaledFromP10P90": 37.25,
           "crossedShare": 0
         },
         "year11": {
-          "p10": 99.84,
-          "p16_67": 102.76,
-          "p50": 114.68,
-          "p83_33": 142.91,
-          "p90": 153.15,
-          "twoThirdsWidth": 40.15,
-          "p10p90Width": 53.31,
-          "widthScaledFromP10P90": 40.24,
+          "p10": 99.7,
+          "p16_67": 102.61,
+          "p50": 114.61,
+          "p83_33": 143.18,
+          "p90": 153.43,
+          "twoThirdsWidth": 40.58,
+          "p10p90Width": 53.73,
+          "widthScaledFromP10P90": 40.56,
           "crossedShare": 0
         }
       }
@@ -1803,69 +1431,69 @@
     "inflation": {
       "accord": {
         "year6": {
-          "p10": 113.71,
-          "p16_67": 114.21,
-          "p50": 115.11,
-          "p83_33": 115.65,
-          "p90": 115.7,
-          "twoThirdsWidth": 1.43,
-          "p10p90Width": 1.99,
-          "widthScaledFromP10P90": 1.5,
+          "p10": 114.61,
+          "p16_67": 115.13,
+          "p50": 116.04,
+          "p83_33": 116.6,
+          "p90": 116.65,
+          "twoThirdsWidth": 1.47,
+          "p10p90Width": 2.04,
+          "widthScaledFromP10P90": 1.54,
           "crossedShare": 0
         },
         "year10": {
-          "p10": 118.84,
-          "p16_67": 119.89,
-          "p50": 122.14,
-          "p83_33": 123.12,
-          "p90": 123.28,
-          "twoThirdsWidth": 3.23,
-          "p10p90Width": 4.44,
-          "widthScaledFromP10P90": 3.35,
+          "p10": 120.25,
+          "p16_67": 121.41,
+          "p50": 123.73,
+          "p83_33": 124.72,
+          "p90": 124.91,
+          "twoThirdsWidth": 3.31,
+          "p10p90Width": 4.66,
+          "widthScaledFromP10P90": 3.52,
           "crossedShare": 0
         },
         "year11": {
-          "p10": 120.12,
-          "p16_67": 121.43,
-          "p50": 123.9,
-          "p83_33": 124.99,
-          "p90": 125.22,
-          "twoThirdsWidth": 3.56,
-          "p10p90Width": 5.1,
-          "widthScaledFromP10P90": 3.85,
+          "p10": 121.63,
+          "p16_67": 123.04,
+          "p50": 125.63,
+          "p83_33": 126.78,
+          "p90": 127.03,
+          "twoThirdsWidth": 3.74,
+          "p10p90Width": 5.4,
+          "widthScaledFromP10P90": 4.08,
           "crossedShare": 0
         }
       },
       "currentLaw": {
         "year6": {
-          "p10": 108.17,
-          "p16_67": 108.28,
-          "p50": 108.44,
-          "p83_33": 108.51,
-          "p90": 108.52,
+          "p10": 108.16,
+          "p16_67": 108.27,
+          "p50": 108.43,
+          "p83_33": 108.5,
+          "p90": 108.51,
           "twoThirdsWidth": 0.23,
           "p10p90Width": 0.36,
           "widthScaledFromP10P90": 0.27,
           "crossedShare": 0
         },
         "year10": {
-          "p10": 116.48,
-          "p16_67": 116.63,
-          "p50": 116.94,
-          "p83_33": 117.08,
-          "p90": 117.1,
+          "p10": 116.46,
+          "p16_67": 116.61,
+          "p50": 116.93,
+          "p83_33": 117.06,
+          "p90": 117.09,
           "twoThirdsWidth": 0.45,
-          "p10p90Width": 0.62,
+          "p10p90Width": 0.63,
           "widthScaledFromP10P90": 0.47,
           "crossedShare": 0
         },
         "year11": {
-          "p10": 118.77,
-          "p16_67": 118.92,
-          "p50": 119.27,
-          "p83_33": 119.43,
-          "p90": 119.46,
-          "twoThirdsWidth": 0.51,
+          "p10": 118.75,
+          "p16_67": 118.9,
+          "p50": 119.26,
+          "p83_33": 119.42,
+          "p90": 119.45,
+          "twoThirdsWidth": 0.52,
           "p10p90Width": 0.69,
           "widthScaledFromP10P90": 0.52,
           "crossedShare": 0
@@ -1875,71 +1503,71 @@
     "realRateAndInflation": {
       "accord": {
         "year6": {
-          "p10": 101.03,
-          "p16_67": 104.29,
-          "p50": 112.35,
-          "p83_33": 130.99,
-          "p90": 135.12,
-          "twoThirdsWidth": 26.69,
-          "p10p90Width": 34.08,
-          "widthScaledFromP10P90": 25.73,
+          "p10": 101.81,
+          "p16_67": 105.09,
+          "p50": 113.29,
+          "p83_33": 132.12,
+          "p90": 136.28,
+          "twoThirdsWidth": 27.03,
+          "p10p90Width": 34.47,
+          "widthScaledFromP10P90": 26.02,
           "crossedShare": 0
         },
         "year10": {
-          "p10": 101.71,
-          "p16_67": 104.36,
-          "p50": 118.24,
-          "p83_33": 143.27,
-          "p90": 152.87,
-          "twoThirdsWidth": 38.91,
-          "p10p90Width": 51.16,
-          "widthScaledFromP10P90": 38.62,
+          "p10": 102.54,
+          "p16_67": 105.65,
+          "p50": 119.81,
+          "p83_33": 145.25,
+          "p90": 155.18,
+          "twoThirdsWidth": 39.6,
+          "p10p90Width": 52.64,
+          "widthScaledFromP10P90": 39.74,
           "crossedShare": 0
         },
         "year11": {
-          "p10": 101.82,
-          "p16_67": 104.75,
-          "p50": 119.88,
-          "p83_33": 147.68,
-          "p90": 158.05,
-          "twoThirdsWidth": 42.93,
-          "p10p90Width": 56.23,
-          "widthScaledFromP10P90": 42.44,
+          "p10": 103.04,
+          "p16_67": 106.08,
+          "p50": 121.58,
+          "p83_33": 149.88,
+          "p90": 160.41,
+          "twoThirdsWidth": 43.81,
+          "p10p90Width": 57.36,
+          "widthScaledFromP10P90": 43.3,
           "crossedShare": 0
         }
       },
       "currentLaw": {
         "year6": {
-          "p10": 96.47,
-          "p16_67": 98.76,
-          "p50": 105.9,
-          "p83_33": 123.42,
-          "p90": 127.54,
-          "twoThirdsWidth": 24.65,
-          "p10p90Width": 31.07,
-          "widthScaledFromP10P90": 23.45,
+          "p10": 96.37,
+          "p16_67": 98.73,
+          "p50": 105.85,
+          "p83_33": 123.49,
+          "p90": 127.61,
+          "twoThirdsWidth": 24.76,
+          "p10p90Width": 31.24,
+          "widthScaledFromP10P90": 23.58,
           "crossedShare": 0
         },
         "year10": {
-          "p10": 97.63,
-          "p16_67": 100.44,
-          "p50": 112.43,
-          "p83_33": 139.18,
-          "p90": 148.41,
-          "twoThirdsWidth": 38.74,
-          "p10p90Width": 50.78,
-          "widthScaledFromP10P90": 38.33,
+          "p10": 97.5,
+          "p16_67": 100.34,
+          "p50": 112.34,
+          "p83_33": 139.37,
+          "p90": 148.67,
+          "twoThirdsWidth": 39.03,
+          "p10p90Width": 51.17,
+          "widthScaledFromP10P90": 38.63,
           "crossedShare": 0
         },
         "year11": {
-          "p10": 98.25,
-          "p16_67": 101.32,
-          "p50": 114.7,
-          "p83_33": 143.49,
-          "p90": 153.36,
-          "twoThirdsWidth": 42.17,
-          "p10p90Width": 55.11,
-          "widthScaledFromP10P90": 41.6,
+          "p10": 98.09,
+          "p16_67": 101.2,
+          "p50": 114.66,
+          "p83_33": 143.78,
+          "p90": 153.6,
+          "twoThirdsWidth": 42.58,
+          "p10p90Width": 55.51,
+          "widthScaledFromP10P90": 41.9,
           "crossedShare": 0
         }
       }
@@ -1947,68 +1575,68 @@
     "equity": {
       "accord": {
         "year6": {
-          "p10": 112.67,
-          "p16_67": 113.09,
-          "p50": 114.26,
-          "p83_33": 115.36,
-          "p90": 115.62,
-          "twoThirdsWidth": 2.27,
-          "p10p90Width": 2.95,
-          "widthScaledFromP10P90": 2.23,
+          "p10": 113.54,
+          "p16_67": 113.95,
+          "p50": 115.17,
+          "p83_33": 116.31,
+          "p90": 116.57,
+          "twoThirdsWidth": 2.35,
+          "p10p90Width": 3.03,
+          "widthScaledFromP10P90": 2.29,
           "crossedShare": 0
         },
         "year10": {
-          "p10": 116.18,
-          "p16_67": 116.93,
-          "p50": 119.89,
-          "p83_33": 122.74,
-          "p90": 123.53,
-          "twoThirdsWidth": 5.81,
-          "p10p90Width": 7.35,
-          "widthScaledFromP10P90": 5.55,
+          "p10": 117.48,
+          "p16_67": 118.27,
+          "p50": 121.4,
+          "p83_33": 124.39,
+          "p90": 125.22,
+          "twoThirdsWidth": 6.12,
+          "p10p90Width": 7.74,
+          "widthScaledFromP10P90": 5.84,
           "crossedShare": 0
         },
         "year11": {
-          "p10": 117.14,
-          "p16_67": 117.76,
-          "p50": 121.21,
-          "p83_33": 124.67,
-          "p90": 125.64,
-          "twoThirdsWidth": 6.92,
-          "p10p90Width": 8.51,
-          "widthScaledFromP10P90": 6.42,
+          "p10": 118.5,
+          "p16_67": 119.25,
+          "p50": 122.82,
+          "p83_33": 126.5,
+          "p90": 127.39,
+          "twoThirdsWidth": 7.25,
+          "p10p90Width": 8.89,
+          "widthScaledFromP10P90": 6.71,
           "crossedShare": 0
         }
       },
       "currentLaw": {
         "year6": {
-          "p10": 108.39,
-          "p16_67": 108.39,
-          "p50": 108.39,
-          "p83_33": 108.39,
-          "p90": 108.39,
+          "p10": 108.38,
+          "p16_67": 108.38,
+          "p50": 108.38,
+          "p83_33": 108.38,
+          "p90": 108.38,
           "twoThirdsWidth": 0,
           "p10p90Width": 0,
           "widthScaledFromP10P90": 0,
           "crossedShare": 0
         },
         "year10": {
-          "p10": 116.86,
-          "p16_67": 116.86,
-          "p50": 116.86,
-          "p83_33": 116.86,
-          "p90": 116.86,
+          "p10": 116.84,
+          "p16_67": 116.84,
+          "p50": 116.84,
+          "p83_33": 116.84,
+          "p90": 116.84,
           "twoThirdsWidth": 0,
           "p10p90Width": 0,
           "widthScaledFromP10P90": 0,
           "crossedShare": 0
         },
         "year11": {
-          "p10": 119.19,
-          "p16_67": 119.19,
-          "p50": 119.19,
-          "p83_33": 119.19,
-          "p90": 119.19,
+          "p10": 119.17,
+          "p16_67": 119.17,
+          "p50": 119.17,
+          "p83_33": 119.17,
+          "p90": 119.17,
           "twoThirdsWidth": 0,
           "p10p90Width": 0,
           "widthScaledFromP10P90": 0,
@@ -2019,33 +1647,33 @@
     "allOff": {
       "accord": {
         "year6": {
-          "p10": 114.74,
-          "p16_67": 114.74,
-          "p50": 114.74,
-          "p83_33": 114.74,
-          "p90": 114.74,
+          "p10": 115.67,
+          "p16_67": 115.67,
+          "p50": 115.67,
+          "p83_33": 115.67,
+          "p90": 115.67,
           "twoThirdsWidth": 0,
           "p10p90Width": 0,
           "widthScaledFromP10P90": 0,
           "crossedShare": 0
         },
         "year10": {
-          "p10": 121.2,
-          "p16_67": 121.2,
-          "p50": 121.2,
-          "p83_33": 121.2,
-          "p90": 121.2,
+          "p10": 122.81,
+          "p16_67": 122.81,
+          "p50": 122.81,
+          "p83_33": 122.81,
+          "p90": 122.81,
           "twoThirdsWidth": 0,
           "p10p90Width": 0,
           "widthScaledFromP10P90": 0,
           "crossedShare": 0
         },
         "year11": {
-          "p10": 122.82,
-          "p16_67": 122.82,
-          "p50": 122.82,
-          "p83_33": 122.82,
-          "p90": 122.82,
+          "p10": 124.58,
+          "p16_67": 124.58,
+          "p50": 124.58,
+          "p83_33": 124.58,
+          "p90": 124.58,
           "twoThirdsWidth": 0,
           "p10p90Width": 0,
           "widthScaledFromP10P90": 0,
@@ -2054,33 +1682,33 @@
       },
       "currentLaw": {
         "year6": {
-          "p10": 108.39,
-          "p16_67": 108.39,
-          "p50": 108.39,
-          "p83_33": 108.39,
-          "p90": 108.39,
+          "p10": 108.38,
+          "p16_67": 108.38,
+          "p50": 108.38,
+          "p83_33": 108.38,
+          "p90": 108.38,
           "twoThirdsWidth": 0,
           "p10p90Width": 0,
           "widthScaledFromP10P90": 0,
           "crossedShare": 0
         },
         "year10": {
-          "p10": 116.86,
-          "p16_67": 116.86,
-          "p50": 116.86,
-          "p83_33": 116.86,
-          "p90": 116.86,
+          "p10": 116.84,
+          "p16_67": 116.84,
+          "p50": 116.84,
+          "p83_33": 116.84,
+          "p90": 116.84,
           "twoThirdsWidth": 0,
           "p10p90Width": 0,
           "widthScaledFromP10P90": 0,
           "crossedShare": 0
         },
         "year11": {
-          "p10": 119.19,
-          "p16_67": 119.19,
-          "p50": 119.19,
-          "p83_33": 119.19,
-          "p90": 119.19,
+          "p10": 119.17,
+          "p16_67": 119.17,
+          "p50": 119.17,
+          "p83_33": 119.17,
+          "p90": 119.17,
           "twoThirdsWidth": 0,
           "p10p90Width": 0,
           "widthScaledFromP10P90": 0,
@@ -2092,58 +1720,795 @@
       "accord": {
         "year6": {
           "n": 1000,
-          "sdAllOn": 16.06,
-          "sdSumOfFamilyRuns": 16,
-          "sdResidual": 1.12,
+          "sdAllOn": 16.39,
+          "sdSumOfFamilyRuns": 16.35,
+          "sdResidual": 1.15,
           "corrAllOnWithSum": 0.9976
         },
         "year10": {
           "n": 1000,
-          "sdAllOn": 27.5,
-          "sdSumOfFamilyRuns": 27.93,
-          "sdResidual": 2.2,
-          "corrAllOnWithSum": 0.997
+          "sdAllOn": 28.17,
+          "sdSumOfFamilyRuns": 28.66,
+          "sdResidual": 2.31,
+          "corrAllOnWithSum": 0.9968
         },
         "year11": {
           "n": 1000,
-          "sdAllOn": 30.58,
-          "sdSumOfFamilyRuns": 31.24,
-          "sdResidual": 2.64,
-          "corrAllOnWithSum": 0.9966
+          "sdAllOn": 31.34,
+          "sdSumOfFamilyRuns": 32.07,
+          "sdResidual": 2.79,
+          "corrAllOnWithSum": 0.9964
         }
       },
       "currentLaw": {
         "year6": {
           "n": 1000,
-          "sdAllOn": 14.42,
-          "sdSumOfFamilyRuns": 14.21,
-          "sdResidual": 0.98,
-          "corrAllOnWithSum": 0.9978
+          "sdAllOn": 14.59,
+          "sdSumOfFamilyRuns": 14.39,
+          "sdResidual": 1,
+          "corrAllOnWithSum": 0.9977
         },
         "year10": {
           "n": 1000,
-          "sdAllOn": 24.49,
-          "sdSumOfFamilyRuns": 24.37,
-          "sdResidual": 1.71,
-          "corrAllOnWithSum": 0.9976
+          "sdAllOn": 24.79,
+          "sdSumOfFamilyRuns": 24.68,
+          "sdResidual": 1.76,
+          "corrAllOnWithSum": 0.9975
         },
         "year11": {
           "n": 1000,
-          "sdAllOn": 27.24,
-          "sdSumOfFamilyRuns": 27.18,
-          "sdResidual": 1.96,
-          "corrAllOnWithSum": 0.9974
+          "sdAllOn": 27.57,
+          "sdSumOfFamilyRuns": 27.52,
+          "sdResidual": 2.02,
+          "corrAllOnWithSum": 0.9973
         }
       }
     },
-    "runSeconds": 156.683
+    "runSeconds": 143.724
   },
   "card6Channels": {
     "note": "same 1,000 draws (seed 42); both = the default run above; crossing = debt held by the public past the market-access threshold",
+    "both": {
+      "params": "defaults",
+      "bands": {
+        "accord": {
+          "year6": {
+            "p10": 92.16,
+            "p16_67": 99.43,
+            "p50": 116.98,
+            "p83_33": 133.65,
+            "p90": 141.01,
+            "twoThirdsWidth": 34.21,
+            "p10p90Width": 48.85,
+            "widthScaledFromP10P90": 36.88,
+            "crossedShare": 0
+          },
+          "year10": {
+            "p10": 87.01,
+            "p16_67": 94.62,
+            "p50": 124.47,
+            "p83_33": 157.86,
+            "p90": 165.68,
+            "twoThirdsWidth": 63.24,
+            "p10p90Width": 78.68,
+            "widthScaledFromP10P90": 59.39,
+            "crossedShare": 0
+          },
+          "year11": {
+            "p10": 85.4,
+            "p16_67": 93.3,
+            "p50": 126.32,
+            "p83_33": 163.39,
+            "p90": 173.37,
+            "twoThirdsWidth": 70.09,
+            "p10p90Width": 87.97,
+            "widthScaledFromP10P90": 66.41,
+            "crossedShare": 0
+          }
+        },
+        "currentLaw": {
+          "year6": {
+            "p10": 88.75,
+            "p16_67": 94.68,
+            "p50": 108.17,
+            "p83_33": 124.23,
+            "p90": 130.39,
+            "twoThirdsWidth": 29.55,
+            "p10p90Width": 41.64,
+            "widthScaledFromP10P90": 31.43,
+            "crossedShare": 0
+          },
+          "year10": {
+            "p10": 86.5,
+            "p16_67": 92.2,
+            "p50": 117.32,
+            "p83_33": 148.56,
+            "p90": 154.04,
+            "twoThirdsWidth": 56.36,
+            "p10p90Width": 67.55,
+            "widthScaledFromP10P90": 50.99,
+            "crossedShare": 0
+          },
+          "year11": {
+            "p10": 86.04,
+            "p16_67": 92.06,
+            "p50": 120.19,
+            "p83_33": 154.19,
+            "p90": 160.2,
+            "twoThirdsWidth": 62.13,
+            "p10p90Width": 74.15,
+            "widthScaledFromP10P90": 55.98,
+            "crossedShare": 0
+          }
+        }
+      },
+      "crossedShare": {
+        "accord": {
+          "byYear20": 0.035,
+          "byYear35": 0.25
+        },
+        "currentLaw": {
+          "byYear20": 0.033,
+          "byYear35": 0.338
+        }
+      },
+      "failuresBeforeCrossing": {
+        "accord": 0,
+        "currentLaw": 0
+      },
+      "deterministicDebtPctGdp": {
+        "year1": {
+          "accord": 101.58,
+          "currentLaw": 100.36
+        },
+        "year10": {
+          "accord": 122.81,
+          "currentLaw": 116.84
+        },
+        "year35": {
+          "accord": 132.98,
+          "currentLaw": 185.01
+        }
+      }
+    },
+    "earlierDefaults": {
+      "params": {
+        "macroDebtRollover": "average",
+        "macroSpendingResponse": "flat",
+        "macroClCrossingCut": false
+      },
+      "bands": {
+        "accord": {
+          "year6": {
+            "p10": 91.88,
+            "p16_67": 98.86,
+            "p50": 115.93,
+            "p83_33": 132.32,
+            "p90": 139.39,
+            "twoThirdsWidth": 33.46,
+            "p10p90Width": 47.5,
+            "widthScaledFromP10P90": 35.86,
+            "crossedShare": 0
+          },
+          "year10": {
+            "p10": 86.09,
+            "p16_67": 93.8,
+            "p50": 123.04,
+            "p83_33": 155.58,
+            "p90": 162.95,
+            "twoThirdsWidth": 61.78,
+            "p10p90Width": 76.86,
+            "widthScaledFromP10P90": 58.02,
+            "crossedShare": 0
+          },
+          "year11": {
+            "p10": 84.55,
+            "p16_67": 92.38,
+            "p50": 124.7,
+            "p83_33": 160.54,
+            "p90": 170.05,
+            "twoThirdsWidth": 68.16,
+            "p10p90Width": 85.51,
+            "widthScaledFromP10P90": 64.55,
+            "crossedShare": 0
+          }
+        },
+        "currentLaw": {
+          "year6": {
+            "p10": 89.15,
+            "p16_67": 94.94,
+            "p50": 108.07,
+            "p83_33": 123.99,
+            "p90": 130.1,
+            "twoThirdsWidth": 29.06,
+            "p10p90Width": 40.95,
+            "widthScaledFromP10P90": 30.92,
+            "crossedShare": 0
+          },
+          "year10": {
+            "p10": 86.85,
+            "p16_67": 92.45,
+            "p50": 117.26,
+            "p83_33": 148.11,
+            "p90": 153.7,
+            "twoThirdsWidth": 55.66,
+            "p10p90Width": 66.85,
+            "widthScaledFromP10P90": 50.47,
+            "crossedShare": 0
+          },
+          "year11": {
+            "p10": 86.52,
+            "p16_67": 92.34,
+            "p50": 120.21,
+            "p83_33": 153.73,
+            "p90": 159.44,
+            "twoThirdsWidth": 61.39,
+            "p10p90Width": 72.92,
+            "widthScaledFromP10P90": 55.05,
+            "crossedShare": 0
+          }
+        }
+      },
+      "crossedShare": {
+        "accord": {
+          "byYear20": 0.035,
+          "byYear35": 0.261
+        },
+        "currentLaw": {
+          "byYear20": 0.039,
+          "byYear35": 0.379
+        }
+      },
+      "failuresBeforeCrossing": {
+        "accord": 53,
+        "currentLaw": 0
+      },
+      "deterministicDebtPctGdp": {
+        "year1": {
+          "accord": 101.51,
+          "currentLaw": 100.36
+        },
+        "year10": {
+          "accord": 121.2,
+          "currentLaw": 116.86
+        },
+        "year35": {
+          "accord": 134.65,
+          "currentLaw": 184.97
+        }
+      }
+    },
+    "rolloverAverage": {
+      "params": {
+        "macroDebtRollover": "average"
+      },
+      "bands": {
+        "accord": {
+          "year6": {
+            "p10": 92.23,
+            "p16_67": 99.49,
+            "p50": 116.93,
+            "p83_33": 133.54,
+            "p90": 140.79,
+            "twoThirdsWidth": 34.05,
+            "p10p90Width": 48.56,
+            "widthScaledFromP10P90": 36.66,
+            "crossedShare": 0
+          },
+          "year10": {
+            "p10": 87.19,
+            "p16_67": 94.68,
+            "p50": 124.42,
+            "p83_33": 157.49,
+            "p90": 165.27,
+            "twoThirdsWidth": 62.81,
+            "p10p90Width": 78.09,
+            "widthScaledFromP10P90": 58.95,
+            "crossedShare": 0
+          },
+          "year11": {
+            "p10": 85.6,
+            "p16_67": 93.46,
+            "p50": 126.18,
+            "p83_33": 162.95,
+            "p90": 172.73,
+            "twoThirdsWidth": 69.49,
+            "p10p90Width": 87.13,
+            "widthScaledFromP10P90": 65.77,
+            "crossedShare": 0
+          }
+        },
+        "currentLaw": {
+          "year6": {
+            "p10": 88.85,
+            "p16_67": 94.77,
+            "p50": 108.18,
+            "p83_33": 124.11,
+            "p90": 130.24,
+            "twoThirdsWidth": 29.34,
+            "p10p90Width": 41.39,
+            "widthScaledFromP10P90": 31.24,
+            "crossedShare": 0
+          },
+          "year10": {
+            "p10": 86.68,
+            "p16_67": 92.3,
+            "p50": 117.32,
+            "p83_33": 148.27,
+            "p90": 153.65,
+            "twoThirdsWidth": 55.97,
+            "p10p90Width": 66.96,
+            "widthScaledFromP10P90": 50.55,
+            "crossedShare": 0
+          },
+          "year11": {
+            "p10": 86.29,
+            "p16_67": 92.15,
+            "p50": 120.23,
+            "p83_33": 153.76,
+            "p90": 159.83,
+            "twoThirdsWidth": 61.61,
+            "p10p90Width": 73.53,
+            "widthScaledFromP10P90": 55.51,
+            "crossedShare": 0
+          }
+        }
+      },
+      "crossedShare": {
+        "accord": {
+          "byYear20": 0.033,
+          "byYear35": 0.246
+        },
+        "currentLaw": {
+          "byYear20": 0.028,
+          "byYear35": 0.336
+        }
+      },
+      "failuresBeforeCrossing": {
+        "accord": 0,
+        "currentLaw": 0
+      },
+      "deterministicDebtPctGdp": {
+        "year1": {
+          "accord": 101.58,
+          "currentLaw": 100.36
+        },
+        "year10": {
+          "accord": 122.74,
+          "currentLaw": 116.86
+        },
+        "year35": {
+          "accord": 133.54,
+          "currentLaw": 184.97
+        }
+      }
+    },
+    "rolloverOff": {
+      "params": {
+        "macroDebtMaturityYears": 0
+      },
+      "bands": {
+        "accord": {
+          "year6": {
+            "p10": 91.89,
+            "p16_67": 99.2,
+            "p50": 117.17,
+            "p83_33": 134.11,
+            "p90": 141.85,
+            "twoThirdsWidth": 34.91,
+            "p10p90Width": 49.97,
+            "widthScaledFromP10P90": 37.72,
+            "crossedShare": 0
+          },
+          "year10": {
+            "p10": 86.25,
+            "p16_67": 94.11,
+            "p50": 124.84,
+            "p83_33": 159.49,
+            "p90": 167.54,
+            "twoThirdsWidth": 65.39,
+            "p10p90Width": 81.29,
+            "widthScaledFromP10P90": 61.36,
+            "crossedShare": 0
+          },
+          "year11": {
+            "p10": 84.57,
+            "p16_67": 92.84,
+            "p50": 126.97,
+            "p83_33": 165.43,
+            "p90": 176.13,
+            "twoThirdsWidth": 72.59,
+            "p10p90Width": 91.56,
+            "widthScaledFromP10P90": 69.12,
+            "crossedShare": 0
+          }
+        },
+        "currentLaw": {
+          "year6": {
+            "p10": 88.33,
+            "p16_67": 94.25,
+            "p50": 108.11,
+            "p83_33": 124.77,
+            "p90": 131.04,
+            "twoThirdsWidth": 30.52,
+            "p10p90Width": 42.7,
+            "widthScaledFromP10P90": 32.24,
+            "crossedShare": 0
+          },
+          "year10": {
+            "p10": 85.67,
+            "p16_67": 91.7,
+            "p50": 117.4,
+            "p83_33": 149.73,
+            "p90": 155.9,
+            "twoThirdsWidth": 58.03,
+            "p10p90Width": 70.23,
+            "widthScaledFromP10P90": 53.02,
+            "crossedShare": 0
+          },
+          "year11": {
+            "p10": 84.93,
+            "p16_67": 91.27,
+            "p50": 120.14,
+            "p83_33": 155.75,
+            "p90": 161.9,
+            "twoThirdsWidth": 64.48,
+            "p10p90Width": 76.97,
+            "widthScaledFromP10P90": 58.1,
+            "crossedShare": 0
+          }
+        }
+      },
+      "crossedShare": {
+        "accord": {
+          "byYear20": 0.05,
+          "byYear35": 0.281
+        },
+        "currentLaw": {
+          "byYear20": 0.057,
+          "byYear35": 0.36
+        }
+      },
+      "failuresBeforeCrossing": {
+        "accord": 0,
+        "currentLaw": 0
+      },
+      "deterministicDebtPctGdp": {
+        "year1": {
+          "accord": 101.58,
+          "currentLaw": 100.36
+        },
+        "year10": {
+          "accord": 123.12,
+          "currentLaw": 116.76
+        },
+        "year35": {
+          "accord": 129.91,
+          "currentLaw": 184.97
+        }
+      }
+    },
+    "spendingFlat": {
+      "params": {
+        "macroSpendingResponse": "flat"
+      },
+      "bands": {
+        "accord": {
+          "year6": {
+            "p10": 91.81,
+            "p16_67": 98.8,
+            "p50": 115.97,
+            "p83_33": 132.42,
+            "p90": 139.57,
+            "twoThirdsWidth": 33.62,
+            "p10p90Width": 47.76,
+            "widthScaledFromP10P90": 36.05,
+            "crossedShare": 0
+          },
+          "year10": {
+            "p10": 85.98,
+            "p16_67": 93.71,
+            "p50": 123.11,
+            "p83_33": 155.94,
+            "p90": 163.32,
+            "twoThirdsWidth": 62.23,
+            "p10p90Width": 77.34,
+            "widthScaledFromP10P90": 58.38,
+            "crossedShare": 0
+          },
+          "year11": {
+            "p10": 84.34,
+            "p16_67": 92.3,
+            "p50": 124.77,
+            "p83_33": 160.99,
+            "p90": 170.59,
+            "twoThirdsWidth": 68.69,
+            "p10p90Width": 86.25,
+            "widthScaledFromP10P90": 65.11,
+            "crossedShare": 0
+          }
+        },
+        "currentLaw": {
+          "year6": {
+            "p10": 89.05,
+            "p16_67": 94.82,
+            "p50": 108.05,
+            "p83_33": 124.05,
+            "p90": 130.25,
+            "twoThirdsWidth": 29.23,
+            "p10p90Width": 41.2,
+            "widthScaledFromP10P90": 31.1,
+            "crossedShare": 0
+          },
+          "year10": {
+            "p10": 86.64,
+            "p16_67": 92.36,
+            "p50": 117.31,
+            "p83_33": 148.34,
+            "p90": 154.01,
+            "twoThirdsWidth": 55.99,
+            "p10p90Width": 67.37,
+            "widthScaledFromP10P90": 50.86,
+            "crossedShare": 0
+          },
+          "year11": {
+            "p10": 86.27,
+            "p16_67": 92.25,
+            "p50": 120.18,
+            "p83_33": 154.16,
+            "p90": 159.85,
+            "twoThirdsWidth": 61.91,
+            "p10p90Width": 73.58,
+            "widthScaledFromP10P90": 55.54,
+            "crossedShare": 0
+          }
+        }
+      },
+      "crossedShare": {
+        "accord": {
+          "byYear20": 0.037,
+          "byYear35": 0.295
+        },
+        "currentLaw": {
+          "byYear20": 0.045,
+          "byYear35": 0.381
+        }
+      },
+      "failuresBeforeCrossing": {
+        "accord": 0,
+        "currentLaw": 0
+      },
+      "deterministicDebtPctGdp": {
+        "year1": {
+          "accord": 101.51,
+          "currentLaw": 100.36
+        },
+        "year10": {
+          "accord": 121.25,
+          "currentLaw": 116.84
+        },
+        "year35": {
+          "accord": 134.12,
+          "currentLaw": 185.01
+        }
+      }
+    },
+    "spendingHealthLocked": {
+      "params": {
+        "macroHealthSpendingLongRun": "locked"
+      },
+      "bands": {
+        "accord": {
+          "year6": {
+            "p10": 92.16,
+            "p16_67": 99.43,
+            "p50": 116.98,
+            "p83_33": 133.65,
+            "p90": 141.01,
+            "twoThirdsWidth": 34.21,
+            "p10p90Width": 48.85,
+            "widthScaledFromP10P90": 36.88,
+            "crossedShare": 0
+          },
+          "year10": {
+            "p10": 87,
+            "p16_67": 94.62,
+            "p50": 124.47,
+            "p83_33": 157.86,
+            "p90": 165.68,
+            "twoThirdsWidth": 63.24,
+            "p10p90Width": 78.67,
+            "widthScaledFromP10P90": 59.39,
+            "crossedShare": 0
+          },
+          "year11": {
+            "p10": 85.4,
+            "p16_67": 93.3,
+            "p50": 126.32,
+            "p83_33": 163.39,
+            "p90": 173.37,
+            "twoThirdsWidth": 70.09,
+            "p10p90Width": 87.97,
+            "widthScaledFromP10P90": 66.41,
+            "crossedShare": 0
+          }
+        },
+        "currentLaw": {
+          "year6": {
+            "p10": 88.75,
+            "p16_67": 94.68,
+            "p50": 108.17,
+            "p83_33": 124.23,
+            "p90": 130.39,
+            "twoThirdsWidth": 29.55,
+            "p10p90Width": 41.64,
+            "widthScaledFromP10P90": 31.43,
+            "crossedShare": 0
+          },
+          "year10": {
+            "p10": 86.5,
+            "p16_67": 92.2,
+            "p50": 117.32,
+            "p83_33": 148.56,
+            "p90": 154.04,
+            "twoThirdsWidth": 56.36,
+            "p10p90Width": 67.55,
+            "widthScaledFromP10P90": 50.99,
+            "crossedShare": 0
+          },
+          "year11": {
+            "p10": 86.04,
+            "p16_67": 92.06,
+            "p50": 120.19,
+            "p83_33": 154.19,
+            "p90": 160.2,
+            "twoThirdsWidth": 62.13,
+            "p10p90Width": 74.15,
+            "widthScaledFromP10P90": 55.98,
+            "crossedShare": 0
+          }
+        }
+      },
+      "crossedShare": {
+        "accord": {
+          "byYear20": 0.038,
+          "byYear35": 0.272
+        },
+        "currentLaw": {
+          "byYear20": 0.04,
+          "byYear35": 0.347
+        }
+      },
+      "failuresBeforeCrossing": {
+        "accord": 0,
+        "currentLaw": 0
+      },
+      "deterministicDebtPctGdp": {
+        "year1": {
+          "accord": 101.58,
+          "currentLaw": 100.36
+        },
+        "year10": {
+          "accord": 122.81,
+          "currentLaw": 116.84
+        },
+        "year35": {
+          "accord": 135.6,
+          "currentLaw": 185.01
+        }
+      }
+    },
+    "crossingCutOff": {
+      "params": {
+        "macroClCrossingCut": false
+      },
+      "bands": {
+        "accord": {
+          "year6": {
+            "p10": 92.16,
+            "p16_67": 99.43,
+            "p50": 116.98,
+            "p83_33": 133.65,
+            "p90": 141.01,
+            "twoThirdsWidth": 34.21,
+            "p10p90Width": 48.85,
+            "widthScaledFromP10P90": 36.88,
+            "crossedShare": 0
+          },
+          "year10": {
+            "p10": 87.01,
+            "p16_67": 94.62,
+            "p50": 124.47,
+            "p83_33": 157.86,
+            "p90": 165.68,
+            "twoThirdsWidth": 63.24,
+            "p10p90Width": 78.68,
+            "widthScaledFromP10P90": 59.39,
+            "crossedShare": 0
+          },
+          "year11": {
+            "p10": 85.4,
+            "p16_67": 93.3,
+            "p50": 126.32,
+            "p83_33": 163.39,
+            "p90": 173.37,
+            "twoThirdsWidth": 70.09,
+            "p10p90Width": 87.97,
+            "widthScaledFromP10P90": 66.41,
+            "crossedShare": 0
+          }
+        },
+        "currentLaw": {
+          "year6": {
+            "p10": 88.75,
+            "p16_67": 94.68,
+            "p50": 108.17,
+            "p83_33": 124.23,
+            "p90": 130.39,
+            "twoThirdsWidth": 29.55,
+            "p10p90Width": 41.64,
+            "widthScaledFromP10P90": 31.43,
+            "crossedShare": 0
+          },
+          "year10": {
+            "p10": 86.5,
+            "p16_67": 92.2,
+            "p50": 117.32,
+            "p83_33": 148.56,
+            "p90": 154.04,
+            "twoThirdsWidth": 56.36,
+            "p10p90Width": 67.55,
+            "widthScaledFromP10P90": 50.99,
+            "crossedShare": 0
+          },
+          "year11": {
+            "p10": 86.04,
+            "p16_67": 92.06,
+            "p50": 120.19,
+            "p83_33": 154.19,
+            "p90": 160.2,
+            "twoThirdsWidth": 62.13,
+            "p10p90Width": 74.15,
+            "widthScaledFromP10P90": 55.98,
+            "crossedShare": 0
+          }
+        }
+      },
+      "crossedShare": {
+        "accord": {
+          "byYear20": 0.035,
+          "byYear35": 0.22
+        },
+        "currentLaw": {
+          "byYear20": 0.033,
+          "byYear35": 0.338
+        }
+      },
+      "failuresBeforeCrossing": {
+        "accord": 71,
+        "currentLaw": 0
+      },
+      "deterministicDebtPctGdp": {
+        "year1": {
+          "accord": 101.58,
+          "currentLaw": 100.36
+        },
+        "year10": {
+          "accord": 122.81,
+          "currentLaw": 116.84
+        },
+        "year35": {
+          "accord": 132.98,
+          "currentLaw": 185.01
+        }
+      }
+    },
     "bothOff": {
       "params": {
         "macroDebtMaturityYears": 0,
-        "macroSpendingGdpElasticity": 0
+        "macroSpendingResponse": "flat",
+        "macroSpendingGdpElasticity": 0,
+        "macroClCrossingCut": false
       },
       "bands": {
         "accord": {
@@ -2227,207 +2592,9 @@
           "byYear35": 0.405
         }
       },
-      "deterministicDebtPctGdp": {
-        "year1": {
-          "accord": 101.51,
-          "currentLaw": 100.36
-        },
-        "year10": {
-          "accord": 121.5,
-          "currentLaw": 116.76
-        },
-        "year35": {
-          "accord": 130.96,
-          "currentLaw": 184.97
-        }
-      }
-    },
-    "rolloverOnly": {
-      "params": {
-        "macroSpendingGdpElasticity": 0
-      },
-      "bands": {
-        "accord": {
-          "year6": {
-            "p10": 91.16,
-            "p16_67": 98.87,
-            "p50": 116.32,
-            "p83_33": 133,
-            "p90": 139.97,
-            "twoThirdsWidth": 34.13,
-            "p10p90Width": 48.81,
-            "widthScaledFromP10P90": 36.84,
-            "crossedShare": 0
-          },
-          "year10": {
-            "p10": 85.01,
-            "p16_67": 92.52,
-            "p50": 122.93,
-            "p83_33": 156.52,
-            "p90": 163.65,
-            "twoThirdsWidth": 64,
-            "p10p90Width": 78.63,
-            "widthScaledFromP10P90": 59.36,
-            "crossedShare": 0
-          },
-          "year11": {
-            "p10": 82.89,
-            "p16_67": 91.86,
-            "p50": 125.42,
-            "p83_33": 161.81,
-            "p90": 170.82,
-            "twoThirdsWidth": 69.95,
-            "p10p90Width": 87.93,
-            "widthScaledFromP10P90": 66.38,
-            "crossedShare": 0
-          }
-        },
-        "currentLaw": {
-          "year6": {
-            "p10": 88.44,
-            "p16_67": 94.56,
-            "p50": 108.35,
-            "p83_33": 124.7,
-            "p90": 130.4,
-            "twoThirdsWidth": 30.14,
-            "p10p90Width": 41.96,
-            "widthScaledFromP10P90": 31.67,
-            "crossedShare": 0
-          },
-          "year10": {
-            "p10": 86.11,
-            "p16_67": 92.09,
-            "p50": 117.62,
-            "p83_33": 148.52,
-            "p90": 154.44,
-            "twoThirdsWidth": 56.43,
-            "p10p90Width": 68.33,
-            "widthScaledFromP10P90": 51.58,
-            "crossedShare": 0
-          },
-          "year11": {
-            "p10": 84.99,
-            "p16_67": 91.88,
-            "p50": 120.34,
-            "p83_33": 154.02,
-            "p90": 161.31,
-            "twoThirdsWidth": 62.15,
-            "p10p90Width": 76.33,
-            "widthScaledFromP10P90": 57.62,
-            "crossedShare": 0
-          }
-        }
-      },
-      "crossedShare": {
-        "accord": {
-          "byYear20": 0.042,
-          "byYear35": 0.282
-        },
-        "currentLaw": {
-          "byYear20": 0.044,
-          "byYear35": 0.388
-        }
-      },
-      "deterministicDebtPctGdp": {
-        "year1": {
-          "accord": 101.51,
-          "currentLaw": 100.36
-        },
-        "year10": {
-          "accord": 121.2,
-          "currentLaw": 116.86
-        },
-        "year35": {
-          "accord": 134.65,
-          "currentLaw": 184.97
-        }
-      }
-    },
-    "spendingOnly": {
-      "params": {
-        "macroDebtMaturityYears": 0
-      },
-      "bands": {
-        "accord": {
-          "year6": {
-            "p10": 91.53,
-            "p16_67": 98.56,
-            "p50": 116.15,
-            "p83_33": 132.9,
-            "p90": 140.48,
-            "twoThirdsWidth": 34.34,
-            "p10p90Width": 48.95,
-            "widthScaledFromP10P90": 36.95,
-            "crossedShare": 0
-          },
-          "year10": {
-            "p10": 85.53,
-            "p16_67": 93.12,
-            "p50": 123.18,
-            "p83_33": 157.41,
-            "p90": 165.52,
-            "twoThirdsWidth": 64.3,
-            "p10p90Width": 79.99,
-            "widthScaledFromP10P90": 60.38,
-            "crossedShare": 0
-          },
-          "year11": {
-            "p10": 83.95,
-            "p16_67": 92.2,
-            "p50": 125.04,
-            "p83_33": 163.07,
-            "p90": 173.2,
-            "twoThirdsWidth": 70.87,
-            "p10p90Width": 89.25,
-            "widthScaledFromP10P90": 67.37,
-            "crossedShare": 0
-          }
-        },
-        "currentLaw": {
-          "year6": {
-            "p10": 88.64,
-            "p16_67": 94.39,
-            "p50": 107.99,
-            "p83_33": 124.44,
-            "p90": 130.9,
-            "twoThirdsWidth": 30.05,
-            "p10p90Width": 42.26,
-            "widthScaledFromP10P90": 31.9,
-            "crossedShare": 0
-          },
-          "year10": {
-            "p10": 85.69,
-            "p16_67": 91.88,
-            "p50": 117.41,
-            "p83_33": 149.37,
-            "p90": 155.61,
-            "twoThirdsWidth": 57.49,
-            "p10p90Width": 69.92,
-            "widthScaledFromP10P90": 52.78,
-            "crossedShare": 0
-          },
-          "year11": {
-            "p10": 85.17,
-            "p16_67": 91.57,
-            "p50": 119.96,
-            "p83_33": 155.63,
-            "p90": 161.74,
-            "twoThirdsWidth": 64.06,
-            "p10p90Width": 76.57,
-            "widthScaledFromP10P90": 57.8,
-            "crossedShare": 0
-          }
-        }
-      },
-      "crossedShare": {
-        "accord": {
-          "byYear20": 0.061,
-          "byYear35": 0.282
-        },
-        "currentLaw": {
-          "byYear20": 0.059,
-          "byYear35": 0.404
-        }
+      "failuresBeforeCrossing": {
+        "accord": 0,
+        "currentLaw": 0
       },
       "deterministicDebtPctGdp": {
         "year1": {
@@ -2440,105 +2607,6 @@
         },
         "year35": {
           "accord": 130.96,
-          "currentLaw": 184.97
-        }
-      }
-    },
-    "both": {
-      "params": "defaults",
-      "bands": {
-        "accord": {
-          "year6": {
-            "p10": 91.88,
-            "p16_67": 98.86,
-            "p50": 115.93,
-            "p83_33": 132.32,
-            "p90": 139.39,
-            "twoThirdsWidth": 33.46,
-            "p10p90Width": 47.5,
-            "widthScaledFromP10P90": 35.86,
-            "crossedShare": 0
-          },
-          "year10": {
-            "p10": 86.09,
-            "p16_67": 93.8,
-            "p50": 123.04,
-            "p83_33": 155.58,
-            "p90": 162.95,
-            "twoThirdsWidth": 61.78,
-            "p10p90Width": 76.86,
-            "widthScaledFromP10P90": 58.02,
-            "crossedShare": 0
-          },
-          "year11": {
-            "p10": 84.55,
-            "p16_67": 92.38,
-            "p50": 124.7,
-            "p83_33": 160.54,
-            "p90": 170.05,
-            "twoThirdsWidth": 68.16,
-            "p10p90Width": 85.51,
-            "widthScaledFromP10P90": 64.55,
-            "crossedShare": 0
-          }
-        },
-        "currentLaw": {
-          "year6": {
-            "p10": 89.15,
-            "p16_67": 94.94,
-            "p50": 108.07,
-            "p83_33": 123.99,
-            "p90": 130.1,
-            "twoThirdsWidth": 29.06,
-            "p10p90Width": 40.95,
-            "widthScaledFromP10P90": 30.92,
-            "crossedShare": 0
-          },
-          "year10": {
-            "p10": 86.85,
-            "p16_67": 92.45,
-            "p50": 117.26,
-            "p83_33": 148.11,
-            "p90": 153.7,
-            "twoThirdsWidth": 55.66,
-            "p10p90Width": 66.85,
-            "widthScaledFromP10P90": 50.47,
-            "crossedShare": 0
-          },
-          "year11": {
-            "p10": 86.52,
-            "p16_67": 92.34,
-            "p50": 120.21,
-            "p83_33": 153.73,
-            "p90": 159.44,
-            "twoThirdsWidth": 61.39,
-            "p10p90Width": 72.92,
-            "widthScaledFromP10P90": 55.05,
-            "crossedShare": 0
-          }
-        }
-      },
-      "crossedShare": {
-        "accord": {
-          "byYear20": 0.035,
-          "byYear35": 0.261
-        },
-        "currentLaw": {
-          "byYear20": 0.039,
-          "byYear35": 0.379
-        }
-      },
-      "deterministicDebtPctGdp": {
-        "year1": {
-          "accord": 101.51,
-          "currentLaw": 100.36
-        },
-        "year10": {
-          "accord": 121.2,
-          "currentLaw": 116.86
-        },
-        "year35": {
-          "accord": 134.65,
           "currentLaw": 184.97
         }
       }
@@ -2550,101 +2618,257 @@
       "bands": {
         "accord": {
           "year6": {
-            "p10": 90.15,
-            "p16_67": 97.22,
-            "p50": 113.82,
-            "p83_33": 130.21,
-            "p90": 137.09,
-            "twoThirdsWidth": 33,
-            "p10p90Width": 46.94,
-            "widthScaledFromP10P90": 35.44,
+            "p10": 90.71,
+            "p16_67": 98.1,
+            "p50": 115.27,
+            "p83_33": 131.94,
+            "p90": 139.11,
+            "twoThirdsWidth": 33.84,
+            "p10p90Width": 48.4,
+            "widthScaledFromP10P90": 36.53,
             "crossedShare": 0
           },
           "year10": {
-            "p10": 83.67,
-            "p16_67": 90.98,
-            "p50": 119.55,
-            "p83_33": 151.79,
-            "p90": 158.57,
-            "twoThirdsWidth": 60.81,
-            "p10p90Width": 74.89,
-            "widthScaledFromP10P90": 56.53,
+            "p10": 84.78,
+            "p16_67": 92.32,
+            "p50": 121.7,
+            "p83_33": 154.69,
+            "p90": 162.03,
+            "twoThirdsWidth": 62.37,
+            "p10p90Width": 77.24,
+            "widthScaledFromP10P90": 58.31,
             "crossedShare": 0
           },
           "year11": {
-            "p10": 82.15,
-            "p16_67": 89.88,
-            "p50": 121.05,
-            "p83_33": 155.99,
-            "p90": 165.54,
-            "twoThirdsWidth": 66.11,
-            "p10p90Width": 83.39,
-            "widthScaledFromP10P90": 62.95,
+            "p10": 83.43,
+            "p16_67": 91.42,
+            "p50": 123.37,
+            "p83_33": 159.71,
+            "p90": 169.32,
+            "twoThirdsWidth": 68.29,
+            "p10p90Width": 85.9,
+            "widthScaledFromP10P90": 64.84,
             "crossedShare": 0
           }
         },
         "currentLaw": {
           "year6": {
-            "p10": 87.33,
-            "p16_67": 93.06,
-            "p50": 105.92,
-            "p83_33": 121.91,
-            "p90": 127.85,
-            "twoThirdsWidth": 28.85,
-            "p10p90Width": 40.53,
-            "widthScaledFromP10P90": 30.59,
+            "p10": 87.27,
+            "p16_67": 93.23,
+            "p50": 106.43,
+            "p83_33": 122.42,
+            "p90": 128.56,
+            "twoThirdsWidth": 29.19,
+            "p10p90Width": 41.29,
+            "widthScaledFromP10P90": 31.17,
             "crossedShare": 0
           },
           "year10": {
             "p10": 84.12,
-            "p16_67": 89.68,
-            "p50": 113.8,
-            "p83_33": 143.75,
-            "p90": 149.21,
-            "twoThirdsWidth": 54.07,
-            "p10p90Width": 65.09,
-            "widthScaledFromP10P90": 49.13,
+            "p16_67": 89.86,
+            "p50": 114.35,
+            "p83_33": 144.98,
+            "p90": 150.28,
+            "twoThirdsWidth": 55.12,
+            "p10p90Width": 66.15,
+            "widthScaledFromP10P90": 49.94,
             "crossedShare": 0
           },
           "year11": {
-            "p10": 83.11,
-            "p16_67": 89.19,
-            "p50": 116.29,
-            "p83_33": 148.93,
-            "p90": 154.43,
-            "twoThirdsWidth": 59.74,
-            "p10p90Width": 71.32,
-            "widthScaledFromP10P90": 53.84,
+            "p10": 83.21,
+            "p16_67": 89.62,
+            "p50": 116.97,
+            "p83_33": 150.18,
+            "p90": 156.05,
+            "twoThirdsWidth": 60.56,
+            "p10p90Width": 72.84,
+            "widthScaledFromP10P90": 54.99,
             "crossedShare": 0
           }
         }
       },
       "crossedShare": {
         "accord": {
-          "byYear20": 0.03,
-          "byYear35": 0.244
+          "byYear20": 0.029,
+          "byYear35": 0.221
         },
         "currentLaw": {
-          "byYear20": 0.018,
-          "byYear35": 0.345
+          "byYear20": 0.011,
+          "byYear35": 0.315
         }
+      },
+      "failuresBeforeCrossing": {
+        "accord": 0,
+        "currentLaw": 0
       },
       "deterministicDebtPctGdp": {
         "year1": {
-          "accord": 101.51,
+          "accord": 101.58,
           "currentLaw": 100.36
         },
         "year10": {
-          "accord": 117.74,
-          "currentLaw": 113.23
+          "accord": 119.94,
+          "currentLaw": 113.84
         },
         "year35": {
-          "accord": 129.44,
-          "currentLaw": 174.6
+          "accord": 128.04,
+          "currentLaw": 174.95
         }
       }
     },
-    "runSeconds": 102.871
+    "runSeconds": 194.537
   },
-  "runSeconds": 24.781
+  "card6LowStartTest": {
+    "method": "current-law two-thirds bands of debt held by the public / GDP (16.67th-83.33rd percentiles) over the same 1,000 draws, with startingDebt set to the window average ratio x startingGdp; each start takes its own expectations and central path",
+    "source": "CBO pub 60664 data, Figure 6 (target years of the debt-projection errors); CBO pub 62044 data, Table 2 (debt held by the public, % of GDP)",
+    "timing": "projection published in fiscal year X: 6th year X + 5, 11th year X + 10; start debt = end of FY X - 1 (last actual at publication)",
+    "cboSpread": {
+      "year6": 17.7,
+      "year11": 31.3
+    },
+    "startYear6Window": {
+      "startDebtPctGdp": 46.75,
+      "startDebtYears": [
+        1983,
+        2017
+      ],
+      "nProjections": 35,
+      "currentLaw": {
+        "year6": {
+          "p10": 46.28,
+          "p16_67": 49.55,
+          "p50": 59.16,
+          "p83_33": 67.69,
+          "p90": 70.56,
+          "twoThirdsWidth": 18.14,
+          "p10p90Width": 24.28,
+          "widthScaledFromP10P90": 18.33,
+          "crossedShare": 0
+        },
+        "year10": {
+          "p10": 45.65,
+          "p16_67": 50.23,
+          "p50": 68.16,
+          "p83_33": 86.09,
+          "p90": 88.96,
+          "twoThirdsWidth": 35.86,
+          "p10p90Width": 43.31,
+          "widthScaledFromP10P90": 32.69,
+          "crossedShare": 0
+        },
+        "year11": {
+          "p10": 45.31,
+          "p16_67": 50.97,
+          "p50": 70.67,
+          "p83_33": 91.23,
+          "p90": 94.07,
+          "twoThirdsWidth": 40.27,
+          "p10p90Width": 48.76,
+          "widthScaledFromP10P90": 36.81,
+          "crossedShare": 0
+        }
+      },
+      "deterministicCurrentLawDebtPctGdp": {
+        "year1": 48.56,
+        "year6": 57.99,
+        "year10": 66.35,
+        "year11": 68.6
+      }
+    },
+    "startYear11Window": {
+      "startDebtPctGdp": 43.41,
+      "startDebtYears": [
+        1995,
+        2012
+      ],
+      "nProjections": 18,
+      "currentLaw": {
+        "year6": {
+          "p10": 43.63,
+          "p16_67": 46.69,
+          "p50": 55.86,
+          "p83_33": 64.06,
+          "p90": 66.71,
+          "twoThirdsWidth": 17.37,
+          "p10p90Width": 23.08,
+          "widthScaledFromP10P90": 17.42,
+          "crossedShare": 0
+        },
+        "year10": {
+          "p10": 42.99,
+          "p16_67": 47.66,
+          "p50": 64.99,
+          "p83_33": 81.95,
+          "p90": 84.75,
+          "twoThirdsWidth": 34.29,
+          "p10p90Width": 41.77,
+          "widthScaledFromP10P90": 31.53,
+          "crossedShare": 0
+        },
+        "year11": {
+          "p10": 42.74,
+          "p16_67": 48.24,
+          "p50": 67.5,
+          "p83_33": 86.79,
+          "p90": 89.76,
+          "twoThirdsWidth": 38.56,
+          "p10p90Width": 47.01,
+          "widthScaledFromP10P90": 35.49,
+          "crossedShare": 0
+        }
+      },
+      "deterministicCurrentLawDebtPctGdp": {
+        "year1": 45.28,
+        "year6": 54.79,
+        "year10": 63.15,
+        "year11": 65.39
+      }
+    },
+    "today": {
+      "startDebtPctGdp": 99.37,
+      "currentLaw": {
+        "year6": {
+          "p10": 88.75,
+          "p16_67": 94.68,
+          "p50": 108.17,
+          "p83_33": 124.23,
+          "p90": 130.39,
+          "twoThirdsWidth": 29.55,
+          "p10p90Width": 41.64,
+          "widthScaledFromP10P90": 31.43,
+          "crossedShare": 0
+        },
+        "year10": {
+          "p10": 86.5,
+          "p16_67": 92.2,
+          "p50": 117.32,
+          "p83_33": 148.56,
+          "p90": 154.04,
+          "twoThirdsWidth": 56.36,
+          "p10p90Width": 67.55,
+          "widthScaledFromP10P90": 50.99,
+          "crossedShare": 0
+        },
+        "year11": {
+          "p10": 86.04,
+          "p16_67": 92.06,
+          "p50": 120.19,
+          "p83_33": 154.19,
+          "p90": 160.2,
+          "twoThirdsWidth": 62.13,
+          "p10p90Width": 74.15,
+          "widthScaledFromP10P90": 55.98,
+          "crossedShare": 0
+        }
+      }
+    },
+    "ratioToCbo": {
+      "year6FromYear6WindowStart": 1.02,
+      "year11FromYear11WindowStart": 1.23,
+      "year6FromToday": 1.67,
+      "year11FromToday": 1.98
+    },
+    "runSeconds": 48.656
+  },
+  "runSeconds": 24.813
 }
