@@ -29,6 +29,7 @@ import { initMacro, outputCL, outputAccord, corporateYear, valuesYear, valuesYea
 import { runWithMacroCore } from '@/lib/macro/driver';
 import { householdCoreSeries } from '@/lib/macro/household-core';
 import { creditInit, creditYear } from '@/lib/macro/homeowner-credit';
+import SALE_OUTLAYS from '@/lib/macro/sale-outlays.json';
 import { FEDERAL_CORP_TAX_RATE, GROWTH_TAX_CAPITAL_SHARE, NONINTEREST_OUTLAY_GDP_ELASTICITY, SPENDING_GDP_RESPONSE, SPENDING_GDP_RESPONSE_SS, MARKET_ACCESS_DEBT_GDP } from '@/lib/macro/inputs';
 import { HEALTH_DEFAULTS, healthExemptFor, healthFiscalYear, medicareGdp, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler, CORE_HEALTH_PER_FILER, coreConvertedWagePerFiler } from '@/lib/health';
 
@@ -153,8 +154,8 @@ const BASE_PARAMS = {
   homeownerUnderwaterRelief: true,      // macro core only: bottom-80%-of-income owners still under water after the principal paydown get the rest of the gap paid to principal at enactment (ruled yes, Brayden 2026-12-10; homeowner-credit.js)
   homeownerUnderwaterTarget: 'zero',    // macro core only: relief restores equity to 'zero' or to 'sellingCost' (selling cost of the home); 'zero' until ruled
   homeownerCreditExitCash: true,        // macro core only: scheduled cash payout of the remaining balance after any sale without buying again, at any age (ruled, Brayden 2026-12-10); false = cash only to sellers 65+
-  homeownerCreditSaleClearing: false,   // household report only: at a sale, remaining balance pays the lender's shortfall after selling costs (not ruled; reported, not in the budget)
-  homeownerReliefSaleCover: false,      // household report only: relief recipients selling in Years 1-5 have the lender's shortfall after selling costs paid by the government, owner gets nothing (not ruled; reported, not in the budget: the engine's cells carry no mortgage amortization)
+  homeownerCreditSaleClearing: false,   // at a sale, remaining balance pays the lender's shortfall after selling costs (not ruled); budget: expected net outlay series from the household layer (sale-outlays.json)
+  homeownerReliefSaleCover: false,      // relief recipients selling in Years 1-5 have the lender's shortfall after selling costs paid by the government, owner gets nothing (not ruled; off until Brayden rules); budget: expected outlay series from the household layer (sale-outlays.json)
   ownerDownsizeLandShare: null,         // household report only: share of land given up by a downsizer (measure (b)); no source, null counts no downsizing
   // Income tax: 6.1% on all income, no exemption; above $47K a smooth rise that passes 6.1% near
   // $76K and reaches 41.78% at $244K (thresholds rise with average wages). The health contribution
@@ -1202,6 +1203,11 @@ function runFiscalSimulation(p, horizon = 35) {
     const creditPrincipal = hc ? hc.principal : 0;
     // Underwater relief beyond the credit balance (homeownerUnderwaterRelief): a Year-1 outlay.
     const creditRelief = hc ? hc.relief : 0;
+    // Relief sale cover and sale clearing (household-report options): expected outlays by year from the
+    // household layer, as shares of nominal GDP (src/lib/macro/sale-outlays.json, scripts/measures/sale-outlays.mjs).
+    const saleSeries = (arr) => hc && arr && yr < arr.length ? arr[yr] * nominalGdp : 0;
+    const creditSaleCover = p.homeownerReliefSaleCover ? saleSeries(SALE_OUTLAYS.cover[p.homeownerUnderwaterTarget ?? 'zero']) : 0;
+    const creditSaleClearing = p.homeownerCreditSaleClearing ? saleSeries(SALE_OUTLAYS.clearing) : 0;
     // Deferral by owners 65+: the deferred tax becomes a lien at last year's Treasury rate; a share of
     // the liens is collected each year as owners die or sell without replacing the home. Only the
     // bill left after the homeowner credit can be deferred.
@@ -1358,7 +1364,7 @@ function runFiscalSimulation(p, horizon = 35) {
     const federalCarbonSpend = FEDERAL_CARBON_SHARE * (carbonRev + pollutionFeeRev);
     const healthcareAMCF = cashT * HEALTHCARE_RESERVE_SHARE; // spent on new health commitments
     const totalSpend = baseSpend + prebateSpend + childcareSpend + familyLeaveSpend + carbonDividendSpend + ceocSpend + zoningSpend
-      + immigrantServiceSpend + immigrantCapitalSpend + ssImmigrantSpend + federalCarbonSpend + (hlthSpend ? hlthSpend.netOutlays : 0) + lvtBackfill + lvtBuildingCredit + lvtUnderwaterCover + creditPrincipal + creditRelief
+      + immigrantServiceSpend + immigrantCapitalSpend + ssImmigrantSpend + federalCarbonSpend + (hlthSpend ? hlthSpend.netOutlays : 0) + lvtBackfill + lvtBuildingCredit + lvtUnderwaterCover + creditPrincipal + creditRelief + creditSaleCover + creditSaleClearing
       - (hlth && p.healthReserveToFund ? healthcareAMCF : 0);
 
     // ── Interest ──
@@ -1574,7 +1580,7 @@ function runFiscalSimulation(p, horizon = 35) {
       ...(M ? { topEnd: { interestCharge: T(interestChargeRev), borrowingTax: T(borrowingTaxRev), exitTax: T(exitTaxRev),
         trustRealization: T(trustRealizationRev), likeKind: T(likeKindRev), deferredTaxOwed: T(deferredTaxOwed) } } : {}),
       // Homeowner credit ($T nominal, 5 decimals), core on only.
-      ...(hc ? { homeownerCredit: { onBills: T5(hc.onBills), cash: T5(hc.cash), principal: T5(hc.principal), relief: T5(hc.relief), lapsedSale: T5(hc.lapsedSale), lapsedDeath: T5(hc.lapsedDeath),
+      ...(hc ? { homeownerCredit: { onBills: T5(hc.onBills), cash: T5(hc.cash), principal: T5(hc.principal), relief: T5(hc.relief), saleCover: T5(creditSaleCover), saleClearing: T5(creditSaleClearing), lapsedSale: T5(hc.lapsedSale), lapsedDeath: T5(hc.lapsedDeath),
         balance: T5(hc.balance), granted: T5(hCredit.granted), holdersM: +(hc.holders / 1e6).toFixed(4),
         byPersona: Object.fromEntries(Object.entries(hc.byPersona).map(([k, v]) => [k, T5(v)])) } } : {}),
     });

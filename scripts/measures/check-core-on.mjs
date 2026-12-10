@@ -103,7 +103,11 @@
 // converted wages and the 2025 cap; no parameter isolates it): income tax on converted wages 16.8% to
 // 18.4% of those wages, Social Security above the cap 1.28% to 1.60%, share under the cap 89.7% to
 // 87.1%; Accord debt/GDP 101.1/108.9/97.3/59.4 to 101.1/108.3/95.9/57.8 at Years 1/10/20/35, current
-// law unchanged; fiscal goal Year 25 to 24, crossover 38 to 37, debt floor 45 to 44. Any other
+// law unchanged; fiscal goal Year 25 to 24, crossover 38 to 37, debt floor 45 to 44. Refreshed
+// 2026-12-10 (eighth pass) for two new zero fields, homeownerCredit.saleCover and saleClearing (the
+// relief sale cover and sale clearing enter the budget as household-layer outlay series when their
+// options are on; both default off): the 150 differing values were those fields, every other value
+// identical. Any other
 // refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.

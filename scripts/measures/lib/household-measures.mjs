@@ -1139,12 +1139,19 @@ const ownerLoss = (() => {
     drawsPercentile: null, note: 'deterministic path only: the draws carry no house- or land-price shock and the household layer does not run on them; mortgages amortize on each owner\'s SCF rate and remaining term (U30 for home-equity lines)' };
   // Sale clearing (p.homeownerCreditSaleClearing, not ruled): at a sale, the remaining balance pays the
   // lender any shortfall of the sale price net of selling costs below the mortgage; no cash to the
-  // owner. Its use is reported whether or not the option is set; it is not in the engine's budget.
+  // owner. Its use is reported whether or not the option is set; in the engine's budget when it is set.
   // Expected use per Year-0 owner household: for t = 1..35, the chance of a sale in year t (any sale,
   // AHS 2023 by head age, among owners surviving deaths, CDC 2023, as a single owner [D]) times the
   // lesser of the balance left (Year-1 balance less 60% of each earlier year's bill on the home,
   // deflated) and the shortfall, discounted to Year 1 at the real Treasury rate.
+  // Engine budget (homeownerCreditSaleClearing; src/lib/macro/sale-outlays.json via
+  // scripts/measures/sale-outlays.mjs): by year, nominal, the balance paid to lenders at sales less the
+  // scheduled payments that balance would have made later (bills on a new home or cash after a sale
+  // without buying again), the same balance paid earlier; later payments weighted by the head's survival
+  // (CDC 2023, single life [D]) and counted through Year 35 [D].
   const share = P.homeownerCreditShare ?? HC.HOMEOWNER_CREDIT.billShare;
+  const clearingByYear = new Float64Array(36);
+  const tailPays = (rem, th, t0) => { const out = []; for (let s = t0 + 1; s <= 35; s++) { const pay = Math.min(rem, share * th * HCS.bills[s]); out.push(pay); rem -= pay; } return out; };
   const clearing = recs.map(r => {
     const x = r.x; if (!HCS || x.creditIdx < 0) return { use: 0, any: false };
     const th = HC.CREDIT_HOUSEHOLDS[x.creditIdx][2];
@@ -1154,15 +1161,22 @@ const ownerLoss = (() => {
       const bal = Math.max(0, x.creditB - used) / rows[t - 1].priceLevel, e = equityNet(x, t), short = Math.max(0, e.mort - (1 - SC) * e.price);
       if (short > 1) any = true;
       own *= 1 - q; use += own * sale * Math.min(bal, short) * DISC[t];
+      const dN = Math.min(bal, short) * rows[t - 1].priceLevel, wS = r.w * own * sale;
+      if (dN > 0 && wS > 0) {
+        clearingByYear[t] += wS * dN;
+        const remN = Math.max(0, x.creditB - used - share * th * HCS.bills[t]), A = tailPays(remN, th, t), B = tailPays(Math.max(0, remN - dN), th, t);
+        let surv = 1;
+        for (let j = 0; j < A.length; j++) { surv *= 1 - HC.qxAt(a + j + 1); clearingByYear[t + j + 1] -= wS * surv * (A[j] - B[j]); }
+      }
       used += share * th * HCS.bills[t]; own *= 1 - sale;
     }
     return { use, any };
   });
   const W80r = r => r.w * (r.inc.bottom50 + r.inc.p50p80);
-  const saleClearing = { on: !!P.homeownerCreditSaleClearing, inBudget: false,
+  const saleClearing = { on: !!P.homeownerCreditSaleClearing, inBudget: !!P.homeownerCreditSaleClearing,
     expectedUseB: r2(recs.reduce((t, r, i) => t + r.w * clearing[i].use, 0) / 1e9), expectedUseBottom80IncomeB: r2(recs.reduce((t, r, i) => t + W80r(r) * clearing[i].use, 0) / 1e9),
     ownersWithShortfallAnyYearM: r2(recs.reduce((t, r, i) => t + (clearing[i].any ? r.w : 0), 0) / 1e6),
-    note: 'real Year-1 $ present value of expected balance paid to lenders at sales, Years 1-35; reported, not in the engine budget' };
+    note: 'real Year-1 $ present value of expected balance paid to lenders at sales, Years 1-35; in the engine budget when the option is on, as the net outlay series (src/lib/macro/sale-outlays.json)' };
   // Expected exit loss against the Year-1 land loss, owner by owner (both gross of the credit, valued
   // at the land capitalization rate): exits during life cannot realize more than the whole loss.
   const overLand = recs.filter(r => r.exitLoss > r.loss + 1), Wall = recs.reduce((t, r) => t + r.w, 0);
@@ -1178,11 +1192,13 @@ const ownerLoss = (() => {
   // ownerExits' care hazard; among owners surviving deaths, CDC 2023, couples and singles as in
   // ownerExits; deaths excluded, exits during life only) times the shortfall that year on section 4's
   // path (mortgages amortizing on each owner's SCF rate and term), discounted to Year 1 at the real
-  // Treasury rate, a government cost. Reported whether or not the option is set; not in the engine budget.
+  // Treasury rate, a government cost. Reported whether or not the option is set; in the engine budget
+  // when it is set (saleOutlaySeries below).
   const COVER_YEARS = 5;
   // Also reported: the cost if the cover also reached owners the land loss pushed under water whom the
   // principal paydown alone brought back to zero equity (same position at a sale, no relief paid).
-  const coverOf = r => {
+  const coverByYear = new Float64Array(COVER_YEARS + 1);
+  const coverOf = (r, byYear = null) => {
     const x = r.x;
     let mC = x.adults >= 2 ? 1 : 0, mS = 1 - mC, cost = 0, any = false;
     for (let t = 1; t <= COVER_YEARS; t++) {
@@ -1193,21 +1209,25 @@ const ownerLoss = (() => {
       const e = equityNet(x, t), short = Math.max(0, e.mort - (1 - SC) * e.price);
       if (short > 1) any = true;
       cost += (toCare + (nC + nS) * sale) * short * DISC[t];
+      if (byYear) byYear[t] += r.w * (toCare + (nC + nS) * sale) * short * rows[t - 1].priceLevel;
       mC = nC * (1 - sale); mS = nS * (1 - sale);
     }
     return { cost, any };
   };
-  const cover = recs.map(r => gotRelief(r) ? coverOf(r) : { cost: 0, any: false });
+  const cover = recs.map(r => gotRelief(r) ? coverOf(r, coverByYear) : { cost: 0, any: false });
   const coverWide = recs.map(r => (gotRelief(r) || r.pushed && !r.afterPrincipal && r.principal > RELIEF_MIN) ? coverOf(r) : { cost: 0, any: false });
-  const reliefSaleCover = { on: !!P.homeownerReliefSaleCover, inBudget: false, target: P.homeownerUnderwaterTarget ?? 'zero', years: COVER_YEARS,
+  const reliefSaleCover = { on: !!P.homeownerReliefSaleCover, inBudget: !!P.homeownerReliefSaleCover, target: P.homeownerUnderwaterTarget ?? 'zero', years: COVER_YEARS,
     expectedCostB: r2(recs.reduce((t, r, i) => t + r.w * cover[i].cost, 0) / 1e9),
     reliefRecipientsM: r2(recs.reduce((t, r) => t + (gotRelief(r) ? r.w : 0), 0) / 1e6),
     ifAlsoPrincipalOnlyToZeroB: r2(recs.reduce((t, r, i) => t + r.w * coverWide[i].cost, 0) / 1e9),
     recipientsPlusPrincipalOnlyToZeroM: r2(recs.reduce((t, r) => t + ((gotRelief(r) || r.pushed && !r.afterPrincipal && r.principal > RELIEF_MIN) ? r.w : 0), 0) / 1e6),
     recipientsWithShortfallAnyYearM: r2(recs.reduce((t, r, i) => t + (cover[i].any ? r.w : 0), 0) / 1e6),
     reliefPaidB: r2(recs.reduce((t, r) => t + r.w * r.relief, 0) / 1e9),
-    note: 'expected cost: real Year-1 $ (Year-0 prices) present value at the real Treasury rate of lender shortfalls paid at sales by relief recipients in Years 1-5; relief paid is nominal Year-1 $; reported, not in the engine budget' };
-  return { byIncome, byWealth, byHeadAge, allOwners: cell(() => 1), limits, reliefEquity, saleClearing, reliefSaleCover, exitVsLandLoss, exitLossOf: x => exitLossOf(x),
+    note: 'expected cost: real Year-1 $ (Year-0 prices) present value at the real Treasury rate of lender shortfalls paid at sales by relief recipients in Years 1-5; relief paid is nominal Year-1 $; in the engine budget when the option is on, as an outlay series (src/lib/macro/sale-outlays.json)' };
+  // Outlay series for the engine, share of nominal GDP by year (index = year), on this run's path.
+  const gdpN = t => rows[t - 1].nominalGdp * 1e12;
+  const saleOutlaySeries = { cover: Array.from(coverByYear, (v, t) => t ? v / gdpN(t) : 0), clearing: Array.from(clearingByYear, (v, t) => t ? v / gdpN(t) : 0) };
+  return { byIncome, byWealth, byHeadAge, allOwners: cell(() => 1), limits, reliefEquity, saleClearing, reliefSaleCover, exitVsLandLoss, saleOutlaySeries, exitLossOf: x => exitLossOf(x),
     method: 'SCF 2025 owner households (HOUSES > 0) benchmarked to DFA 2025:Q3; BILL and ELON excluded. Income groups: all households ranked by SCF income; wealth groups by benchmarked Year-0 net worth; fractional at the edges. Net worth = current-law Year-1 net worth; shares of net worth over households with positive net worth (nonPositiveNetWorthM counted apart). Dollars real Year-1 (Year-0 prices) except principal (nominal Year-1). (b) discounts at the land capitalization rate, the owner-occupied ground-rent yield plus real land growth (U27, U28).' };
 })();
 
