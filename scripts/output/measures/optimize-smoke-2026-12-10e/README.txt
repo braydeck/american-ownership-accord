@@ -1,0 +1,1 @@
+Optimizer smoke test after the 2026-12-10 round-5 fixes (exit loss discounted at 2.7% plus real land growth per house, sale cover default, sale outlay series recomputed): node scripts/measures/optimize.mjs --stage screen --candidates 36 --shard i/3 --out scripts/output/measures/optimize-smoke-2026-12-10e (seed 42), e = 0.15, default options.
