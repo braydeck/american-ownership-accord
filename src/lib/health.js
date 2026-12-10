@@ -39,7 +39,7 @@
 //     figure; the engine taxes converted wages bottom-up at Accord rates).
 import { BRACKETS } from '@/lib/brackets';
 import { POVERTY_2025, TO_2024 } from '@/lib/current-law-benefits';
-import { INCOME_REF_GDP, accordScheduleTax, ssAboveCapBase, SS_RATE, bracketPoints, earnersPerFiler, SS_CAP_SNAPSHOT } from '@/lib/income-tax';
+import { INCOME_REF_GDP, accordScheduleTax, ssAboveCapBase, SS_RATE, bracketPoints, earnersPerFiler, SS_CAP_SNAPSHOT, CORE_BRACKETS, CORE_REF_GDP } from '@/lib/income-tax';
 
 const GDP_2024 = 29_184e9;
 const share = b => b * 1e9 / GDP_2024;
@@ -426,6 +426,22 @@ const OOP_SCALE = HEALTH_GDP_2024.oopUnder65 * INCOME_REF_GDP / BRACKETS.reduce(
 const NONGROUP_SCALE = HEALTH_GDP_2024.nongroupPrivate * INCOME_REF_GDP / BRACKETS.reduce((s, b, bi) => s + b.filers * NONGROUP_RATE[bi], 0);
 export const oopPerFiler = bi => oopRaw(BRACKETS[bi]) * OOP_SCALE;
 export const nongroupPremiumPerFiler = bi => NONGROUP_RATE[bi] * NONGROUP_SCALE;
+// Macro core (fix 2026-12-10): the same per-filer figures on the SOI FY2025 rows (income-tax.js
+// CORE_BRACKETS): coverage rates averaged over each row's income points against the 2025 poverty
+// guideline (the rows are FY2025 dollars), calibrated to the same CMS shares of GDP at CORE_REF_GDP
+// over the SOI returns. Used by the engine's labor-supply response under the core.
+export const CORE_HEALTH_PER_FILER = (() => {
+  const rateOver = (b, f) => b.corePts.reduce((t, a) => t + f(a / POVERTY_2025(b.hhSz)), 0) / b.corePts.length;
+  const esi = CORE_BRACKETS.map(b => rateOver(b, esiRateAtFpl)), ng = CORE_BRACKETS.map(b => rateOver(b, nongroupAtFpl));
+  const policy = (b, i, v) => esi[i] * (familyShare(b) * v.family + (1 - familyShare(b)) * v.single);
+  const total = f => CORE_BRACKETS.reduce((t, b, i) => t + b.filers * f(b, i), 0);
+  const eS = HEALTH_GDP_2024.esiEmployer * CORE_REF_GDP / total((b, i) => policy(b, i, KFF_EMPLOYER));
+  const wS = HEALTH_GDP_2024.esiEmployee * CORE_REF_GDP / total((b, i) => policy(b, i, KFF_WORKER));
+  const oS = HEALTH_GDP_2024.oopUnder65 * CORE_REF_GDP / total(b => oopRaw(b));
+  const nS = HEALTH_GDP_2024.nongroupPrivate * CORE_REF_GDP / total((b, i) => ng[i]);
+  return CORE_BRACKETS.map((b, i) => ({ employer: policy(b, i, KFF_EMPLOYER) * eS, worker: policy(b, i, KFF_WORKER) * wS, oop: oopRaw(b) * oS, nongroup: ng[i] * nS }));
+})();
+export const coreConvertedWagePerFiler = (bi, medicareFolded = false) => CORE_HEALTH_PER_FILER[bi].employer / (1 + (medicareFolded ? SS_EMPLOYER_PAYROLL : EMPLOYER_PAYROLL));
 
 // Coverage gained by the lawfully present uninsured, valued at what the Fund spends on them, as
 // CBO values Medicaid in household income (CBO, The Distribution of Household Income). In-kind:

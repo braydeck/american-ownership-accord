@@ -91,7 +91,14 @@
 // to 163.7M returns, AGI unchanged at $16.84T, so AGI per return grows by nominal GDP per adult; a
 // data change, no parameter reproduces the old rows): Year-1 Accord income tax $2.651T to $2.631T;
 // Accord debt/GDP 101.0/107.7/94.3/55.5 to 101.1/108.8/96.9/59.2 at Years 1/10/20/35, current law
-// unchanged; fiscal goal Year 24 to 25, crossover 37 to 38, debt floor 44 to 45. Any other
+// unchanged; fiscal goal Year 24 to 25, crossover 37 to 38, debt floor 44 to 45. Refreshed
+// 2026-12-10 (sixth pass) for the labor-supply response and the Social Security cap on the SOI rows
+// (under incomeBracketBase 'soiFy2025' the labor response loops over CORE_BRACKETS with per-filer
+// health figures re-derived on them, health.js CORE_HEALTH_PER_FILER, and the per-worker cap on those
+// rows is the 2025 base, $176,100, in place of 2024's $168,600; no parameter isolates it): labor
+// level 0.9962/0.9900 to 0.9964/0.9904 at Years 1/10; Social Security income $2.115T to $2.105T in
+// Year 1; Accord debt/GDP 101.1/108.8/96.9/59.2 to 101.1/108.9/97.3/59.4 at Years 1/10/20/35, current
+// law unchanged, milestones unchanged. Any other
 // refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.

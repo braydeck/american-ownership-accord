@@ -116,10 +116,14 @@ export const bracketPoints = bi => POINTS[bi];
 // rows' other fields (joint share, gains share, household size, ...) stay as in BRACKETS; untaxed Social
 // Security per filer is rescaled to this AGI as UNTAXED_SS_PER_FILER is to BRACKETS'.
 export const CORE_REF_GDP = SOI_BRACKETS.refGdp;
+// Per-worker Social Security cap on these rows: the 2025 contribution and benefit base, $176,100 (SSA,
+// https://www.ssa.gov/oact/cola/cbb.html), in FY2025 dollars and scaled with the rows as SS_CAP_SNAPSHOT
+// is with BRACKETS.
+export const SS_CAP_2025 = 176_100;
 const CORE_AGI = SOI_BRACKETS.rows.reduce((t, r) => t + r.agi, 0);
 export const CORE_BRACKETS = BRACKETS.map((b, i) => {
   const r = SOI_BRACKETS.rows[i];
-  return { ...b, filers: r.filers, agi: r.agi, coreIndex: i, untaxedSs: UNTAXED_SS_2022[i] * CORE_AGI / SOI_AGI_2022,
+  return { ...b, filers: r.filers, agi: r.agi, coreIndex: i, untaxedSs: UNTAXED_SS_2022[i] * CORE_AGI / SOI_AGI_2022, ssCap: SS_CAP_2025,
     corePts: spreadPoints(BRACKET_BOUNDS[i][0], BRACKET_BOUNDS[i][1], r.agi / r.filers, POINTS_PER_BRACKET) };
 });
 const bracketRows = structure => structure.bracketBase === 'soiFy2025' ? CORE_BRACKETS : BRACKETS;
@@ -237,9 +241,9 @@ export function accordMarginalRate(income, ded, sched) {
 export const SS_CAP_SNAPSHOT = 168_600;
 export const SS_RATE = 0.124;
 export const earnersPerFiler = jFrac => 1 + 0.6 * jFrac;
-export function ssAboveCapBase(income, jFrac) {
+export function ssAboveCapBase(income, jFrac, cap = SS_CAP_SNAPSHOT) {
   const e = earnersPerFiler(jFrac);
-  return Math.max(0, income / e - SS_CAP_SNAPSHOT) * e;
+  return Math.max(0, income / e - cap) * e;
 }
 // Social Security on market capital income below the cap (decided 2026-12-02: "capital income is
 // income"), with no benefit credit: the capital income that fits under the cap left after wages,
@@ -288,8 +292,9 @@ export function bracketIncomeTax(b, {
   const pts = b.corePts ?? POINTS[bi] ?? [meanAgi];
   const cg = cgShares?.[bi] ?? b.cgShare;
   const hx = typeof healthExempt === 'function' ? healthExempt(b) : healthExempt;
-  const ssAt = x => (ssUncapOn ? ssAboveCapBase(x, b.jFrac) : 0) + (ssCapitalOn ? ssCapitalBelowCapBase(x, bi, b.jFrac, ssCapitalExempt) : 0);
-  const ssContrib = x => ssEmployeeDeduct ? 0.062 * Math.min(WAGE_SHARE[bi] * x, SS_CAP_SNAPSHOT * earnersPerFiler(b.jFrac)) : 0;
+  const ssCap = b.ssCap ?? SS_CAP_SNAPSHOT;
+  const ssAt = x => (ssUncapOn ? ssAboveCapBase(x, b.jFrac, ssCap) : 0) + (ssCapitalOn ? ssCapitalBelowCapBase(x, bi, b.jFrac, ssCapitalExempt, ssCap) : 0);
+  const ssContrib = x => ssEmployeeDeduct ? 0.062 * Math.min(WAGE_SHARE[bi] * x, ssCap * earnersPerFiler(b.jFrac)) : 0;
   const ssDed = x => ssEmployeeRelief === 'deduction' ? ssContrib(x) : 0;
   const ssCredit = x => ssEmployeeRelief === 'credit' ? sched[0][1] * ssContrib(x) : 0;
   const untaxedSs = b.untaxedSs ?? UNTAXED_SS_PER_FILER[bi] ?? 0;

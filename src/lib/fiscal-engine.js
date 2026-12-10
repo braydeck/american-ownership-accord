@@ -7,7 +7,7 @@
 import { lvtFiscalBreakdown, LAND_GROWTH_ELASTICITY } from '@/lib/land';
 import { buildingCreditGdpAt, underwaterDeferShareAt, underwaterCoverPerLandAt, DEFERRAL_TAKEUP, OWNER65_LAND_SHARE, LIEN_EXIT_RATE } from '@/lib/land-credit';
 import { incomeTaxSplitForFiscal, INCOME_TAX_DEFAULTS, accordSchedule, accordScheduleTax, accordMarginalRate,
-  clMarginalRate, ssAboveCapBase, earnersPerFiler, SS_CAP_SNAPSHOT, SS_RATE, etiTopFloor, bracketPoints } from '@/lib/income-tax';
+  clMarginalRate, ssAboveCapBase, earnersPerFiler, SS_CAP_SNAPSHOT, SS_CAP_2025, SS_RATE, etiTopFloor, bracketPoints, CORE_BRACKETS } from '@/lib/income-tax';
 import { BRACKETS } from '@/lib/brackets';
 import { AGE_SHARE, AGE_QX, AGE_EX, RMD_DIVISOR } from '@/lib/age-profile';
 import { inheritanceTax, ESTATE_GIFT_TAX_GDP, inheritanceNetOfRealization } from '@/lib/inheritance';
@@ -30,7 +30,7 @@ import { runWithMacroCore } from '@/lib/macro/driver';
 import { householdCoreSeries } from '@/lib/macro/household-core';
 import { creditInit, creditYear } from '@/lib/macro/homeowner-credit';
 import { FEDERAL_CORP_TAX_RATE, GROWTH_TAX_CAPITAL_SHARE, NONINTEREST_OUTLAY_GDP_ELASTICITY, SPENDING_GDP_RESPONSE, SPENDING_GDP_RESPONSE_SS, MARKET_ACCESS_DEBT_GDP } from '@/lib/macro/inputs';
-import { HEALTH_DEFAULTS, healthExemptFor, healthFiscalYear, medicareGdp, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler } from '@/lib/health';
+import { HEALTH_DEFAULTS, healthExemptFor, healthFiscalYear, medicareGdp, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler, CORE_HEALTH_PER_FILER, coreConvertedWagePerFiler } from '@/lib/health';
 
 const BASE_PARAMS = {
   // ── Corporate base and the Growth Tax ──
@@ -475,15 +475,22 @@ function laborSupplyEffect(p, realIdx, gdpPcIdx, yr, wageSupplement = 0) {
   // Employers convert their health premiums to cash wages (health.js), so pay per hour rises and,
   // net of tax, so does income at fixed hours (decided 2026-11-15).
   const conversion = p.healthSupplementOn ? Math.min(1, yr / 2) : 0;
+  // Macro core: the SOI FY2025 rows the income tax uses (income-tax.js CORE_BRACKETS), their per-filer
+  // health figures (health.js CORE_HEALTH_PER_FILER) and the 2025 Social Security cap (fix 2026-12-10).
+  const core = !!p.macroCoreOn && p.incomeBracketBase === 'soiFy2025';
+  const rowsL = core ? CORE_BRACKETS : BRACKETS, ssCap = core ? SS_CAP_2025 : SS_CAP_SNAPSHOT;
+  const hpf = core ? bi => CORE_HEALTH_PER_FILER[bi] : bi => ({ worker: workerPremiumPerFiler(bi), nongroup: nongroupPremiumPerFiler(bi), oop: oopPerFiler(bi) });
+  const cwpf = core ? coreConvertedWagePerFiler : convertedWagePerFiler;
   let wSum = 0, sub = 0, inc = 0;
-  BRACKETS.forEach((b, bi) => {
-    const pts = bracketPoints(bi), mean = b.agi / b.filers;
+  rowsL.forEach((b, bi) => {
+    const pts = core ? b.corePts : bracketPoints(bi), mean = b.agi / b.filers;
     const ded = b.jFrac * p.incomeTaxExemptJoint + (1 - b.jFrac) * p.incomeTaxExemptSingle;
-    const raise = conversion * convertedWagePerFiler(bi, p.medicareFolded) / (mean * (1 - b.cgShare));
+    const raise = conversion * cwpf(bi, p.medicareFolded) / (mean * (1 - b.cgShare));
+    const hb = hpf(bi);
     for (const agi of pts) {
       if (agi > topFloor) continue;
       const w = b.agi * (1 - b.cgShare) * agi / mean / pts.length;
-      const aboveCap = agi / earnersPerFiler(b.jFrac) > SS_CAP_SNAPSHOT;
+      const aboveCap = agi / earnersPerFiler(b.jFrac) > ssCap;
       const pay = aboveCap ? CL_PAYROLL_ABOVE_CAP : CL_EMPLOYEE_PAYROLL;
       // With Medicare folded into the health contribution, the Accord's payroll tax is Social Security only.
       const payA = !(p.medicareFolded && p.healthSupplementOn) ? pay : aboveCap ? 0 : SS_RATE / 2;
@@ -494,12 +501,12 @@ function laborSupplyEffect(p, realIdx, gdpPcIdx, yr, wageSupplement = 0) {
       const hx = healthExemptFor(p, b.hhSz);
       const hc = p.healthSupplementOn && agi > hx ? p.healthContributionRate : 0;
       const healthNet = p.healthSupplementOn ? hc * (agi - hx)
-        - workerPremiumPerFiler(bi) - nongroupPremiumPerFiler(bi) - oopPerFiler(bi) * costShareAbsorbed(p) : 0;
+        - hb.worker - hb.nongroup - hb.oop * costShareAbsorbed(p) : 0;
       const mA = accordMarginalRate(agi, ded, sched);
       const nA = (1 - mA - payA - ssExtra - hc) / (1 + payA + ssExtra) / (1 + tc) * (1 + raise) * (1 + wageSupplement);
       const raiseNet = raise * agi * (1 - b.cgShare) * (1 - mA - hc - payA) / (1 + tc);
       const taxDelta = accordScheduleTax(agi, ded, sched) - b.effCL * agi + tc * b.cRat * agi
-        + (p.ssUncapOn ? SS_RATE * ssAboveCapBase(agi, b.jFrac) : 0) + healthNet - (pay - payA) * agi * (1 - b.cgShare);
+        + (p.ssUncapOn ? SS_RATE * ssAboveCapBase(agi, b.jFrac, ssCap) : 0) + healthNet - (pay - payA) * agi * (1 - b.cgShare);
       // The income gain nets out the programs the prebate replaces (decided 2026-11-29).
       const lost = p.keepReplacedPrograms ? 0 : replacedProgramsPerPerson(agi) * b.hhSz / gdpPcIdx * (1 - programsKeptShare(p, yr));
       const dY = ((prebate + cdiv) * b.hhSz - lost - taxDelta + raiseNet) / (agi * (1 - b.effCL - pay));
