@@ -5,7 +5,7 @@
   "totalNominalT": 0.22,
   "ownersM": 6.86,
   "underwaterGapAtEnactmentT": 0.32,
-  "shareOfGapLeft": 0.3155,
+  "shareOfGapLeft": 0.1934,
   "note": "owners under water after the land loss apply balance to mortgage principal at enactment up to zero equity (Brayden 2026-12-09); the existing under-water deferral and cover are scaled by shareOfGapLeft. By group and age: household-report.json ownerLossMeasures."
  },
  "rule": "Owners of a primary home at enactment: a personal credit equal to the Year-1 land-tax loss net of the existing land-tax credit, up to $50,000 (Year-1 dollars); an owner under water after the land loss applies balance to mortgage principal at enactment up to zero equity; pays 60% of each year's land-tax bill until used; carries to the next home bought and to a surviving spouse; an owner 65+ who sells and does not buy again is paid the rest in cash at 60% of the last bill a year; otherwise lapses 3 years after a sale with no new purchase, or at death with no spouse.",
@@ -141,7 +141,7 @@
    "lapsedAtDeathT": 0.03658
   },
   "4": {
-   "onBillsT": 0.21052,
+   "onBillsT": 0.21051,
    "cashT": 0.0018,
    "principalT": 0,
    "pctOfGdp": 0.571,
@@ -151,7 +151,7 @@
    "lapsedAtDeathT": 0.03705
   },
   "5": {
-   "onBillsT": 0.19225,
+   "onBillsT": 0.19224,
    "cashT": 0.00234,
    "principalT": 0,
    "pctOfGdp": 0.498,
@@ -161,7 +161,7 @@
    "lapsedAtDeathT": 0.03769
   },
   "6": {
-   "onBillsT": 0.17627,
+   "onBillsT": 0.17626,
    "cashT": 0.00279,
    "principalT": 0,
    "pctOfGdp": 0.4345,
@@ -171,7 +171,7 @@
    "lapsedAtDeathT": 0.03715
   },
   "7": {
-   "onBillsT": 0.15776,
+   "onBillsT": 0.15775,
    "cashT": 0.00304,
    "principalT": 0,
    "pctOfGdp": 0.3695,
@@ -181,7 +181,7 @@
    "lapsedAtDeathT": 0.03653
   },
   "8": {
-   "onBillsT": 0.14847,
+   "onBillsT": 0.14846,
    "cashT": 0.00323,
    "principalT": 0,
    "pctOfGdp": 0.3303,
@@ -191,17 +191,17 @@
    "lapsedAtDeathT": 0.0351
   },
   "9": {
-   "onBillsT": 0.14013,
+   "onBillsT": 0.14012,
    "cashT": 0.00331,
    "principalT": 0,
    "pctOfGdp": 0.296,
    "outstandingT": 1.63,
    "holdersM": 71.5142,
    "lapsedAtSaleT": 0.00828,
-   "lapsedAtDeathT": 0.03408
+   "lapsedAtDeathT": 0.03409
   },
   "10": {
-   "onBillsT": 0.13346,
+   "onBillsT": 0.13344,
    "cashT": 0.00344,
    "principalT": 0,
    "pctOfGdp": 0.2677,
@@ -211,27 +211,27 @@
    "lapsedAtDeathT": 0.03298
   },
   "11": {
-   "onBillsT": 0.12377,
+   "onBillsT": 0.12376,
    "cashT": 0.00357,
    "principalT": 0,
    "pctOfGdp": 0.2359,
    "outstandingT": 1.29,
    "holdersM": 67.4044,
-   "lapsedAtSaleT": 0.0063,
-   "lapsedAtDeathT": 0.03091
+   "lapsedAtSaleT": 0.00631,
+   "lapsedAtDeathT": 0.03092
   },
   "12": {
-   "onBillsT": 0.11663,
+   "onBillsT": 0.11662,
    "cashT": 0.00367,
    "principalT": 0,
-   "pctOfGdp": 0.2112,
+   "pctOfGdp": 0.2113,
    "outstandingT": 1.13,
    "holdersM": 65.344,
    "lapsedAtSaleT": 0.00542,
    "lapsedAtDeathT": 0.02873
   },
   "13": {
-   "onBillsT": 0.10911,
+   "onBillsT": 0.1091,
    "cashT": 0.00361,
    "principalT": 0,
    "pctOfGdp": 0.1876,
@@ -241,17 +241,17 @@
    "lapsedAtDeathT": 0.02705
   },
   "14": {
-   "onBillsT": 0.09779,
+   "onBillsT": 0.09778,
    "cashT": 0.00353,
    "principalT": 0,
    "pctOfGdp": 0.1599,
    "outstandingT": 0.86,
    "holdersM": 61.1549,
    "lapsedAtSaleT": 0.00373,
-   "lapsedAtDeathT": 0.02488
+   "lapsedAtDeathT": 0.02489
   },
   "15": {
-   "onBillsT": 0.09089,
+   "onBillsT": 0.09088,
    "cashT": 0.00348,
    "principalT": 0,
    "pctOfGdp": 0.1412,
@@ -261,27 +261,27 @@
    "lapsedAtDeathT": 0.0224
   },
   "16": {
-   "onBillsT": 0.08097,
+   "onBillsT": 0.08096,
    "cashT": 0.00331,
    "principalT": 0,
    "pctOfGdp": 0.1195,
    "outstandingT": 0.63,
    "holdersM": 56.9883,
    "lapsedAtSaleT": 0.00256,
-   "lapsedAtDeathT": 0.02024
+   "lapsedAtDeathT": 0.02025
   },
   "17": {
-   "onBillsT": 0.07402,
+   "onBillsT": 0.07403,
    "cashT": 0.00318,
    "principalT": 0,
    "pctOfGdp": 0.1038,
    "outstandingT": 0.53,
    "holdersM": 54.9134,
    "lapsedAtSaleT": 0.00208,
-   "lapsedAtDeathT": 0.01847
+   "lapsedAtDeathT": 0.01848
   },
   "18": {
-   "onBillsT": 0.06418,
+   "onBillsT": 0.06417,
    "cashT": 0.00291,
    "principalT": 0,
    "pctOfGdp": 0.0855,
@@ -291,24 +291,24 @@
    "lapsedAtDeathT": 0.01597
   },
   "19": {
-   "onBillsT": 0.05789,
+   "onBillsT": 0.0579,
    "cashT": 0.0027,
    "principalT": 0,
-   "pctOfGdp": 0.0732,
+   "pctOfGdp": 0.0733,
    "outstandingT": 0.37,
    "holdersM": 50.8251,
    "lapsedAtSaleT": 0.00128,
-   "lapsedAtDeathT": 0.01401
+   "lapsedAtDeathT": 0.01402
   },
   "20": {
-   "onBillsT": 0.0496,
+   "onBillsT": 0.04959,
    "cashT": 0.00257,
    "principalT": 0,
    "pctOfGdp": 0.0598,
    "outstandingT": 0.31,
    "holdersM": 48.8253,
    "lapsedAtSaleT": 0.001,
-   "lapsedAtDeathT": 0.01213
+   "lapsedAtDeathT": 0.01214
   },
   "21": {
    "onBillsT": 0.04415,
@@ -341,10 +341,10 @@
    "lapsedAtDeathT": 0.00731
   },
   "24": {
-   "onBillsT": 0.02679,
+   "onBillsT": 0.0268,
    "cashT": 0.00167,
    "principalT": 0,
-   "pctOfGdp": 0.0263,
+   "pctOfGdp": 0.0264,
    "outstandingT": 0.12,
    "holdersM": 41.1099,
    "lapsedAtSaleT": 0.00032,
@@ -358,7 +358,7 @@
    "outstandingT": 0.1,
    "holdersM": 39.3081,
    "lapsedAtSaleT": 0.00021,
-   "lapsedAtDeathT": 0.00459
+   "lapsedAtDeathT": 0.0046
   },
   "26": {
    "onBillsT": 0.01913,
@@ -381,7 +381,7 @@
    "lapsedAtDeathT": 0.00268
   },
   "28": {
-   "onBillsT": 0.01331,
+   "onBillsT": 0.01332,
    "cashT": 0.00101,
    "principalT": 0,
    "pctOfGdp": 0.0107,
@@ -421,7 +421,7 @@
    "lapsedAtDeathT": 0.00024
   },
   "32": {
-   "onBillsT": 0.00076,
+   "onBillsT": 0.00079,
    "cashT": 0.00051,
    "principalT": 0,
    "pctOfGdp": 0.0008,
@@ -473,22 +473,22 @@
  },
  "creditAssetPerHouseholdByGroup": {
   "1": {
-   "bottom50": 4632,
-   "p50p80": 20628,
-   "p80p99": 27740,
-   "top1": 29336
+   "bottom50": 4630,
+   "p50p80": 20623,
+   "p80p99": 27736,
+   "top1": 29333
   },
   "5": {
-   "bottom50": 3557,
-   "p50p80": 14341,
-   "p80p99": 14508,
+   "bottom50": 3556,
+   "p50p80": 14337,
+   "p80p99": 14506,
    "top1": 8539
   },
   "10": {
    "bottom50": 2624,
-   "p50p80": 8514,
+   "p50p80": 8512,
    "p80p99": 5641,
-   "top1": 1974
+   "top1": 1975
   },
   "20": {
    "bottom50": 957,
@@ -545,7 +545,7 @@
      "25": 0.0131,
      "26": 0.0119,
      "27": 0.0108,
-     "28": 0.0092,
+     "28": 0.0093,
      "29": 0.0076,
      "30": 0.007,
      "31": 0.0065,
@@ -576,7 +576,7 @@
      "10": 0.0673,
      "11": 0.0653,
      "12": 0.0626,
-     "13": 0.0588,
+     "13": 0.0587,
      "14": 0.0539,
      "15": 0.0504,
      "16": 0.0465,
@@ -928,7 +928,7 @@
    "3": 0.223,
    "4": 0.2123,
    "5": 0.1946,
-   "6": 0.1791,
+   "6": 0.179,
    "7": 0.1608,
    "8": 0.1517,
    "9": 0.1434,
@@ -963,43 +963,43 @@
    "under35": {
     "ownerHouseholdsM": 9.45,
     "meanLoss": 84591,
-    "meanCreditValue": 29201,
-    "meanLossAfterCredit": 55390,
-    "lossAfterCreditShareOfNetWorth": 0.1662,
+    "meanCreditValue": 30629,
+    "meanLossAfterCredit": 53962,
+    "lossAfterCreditShareOfNetWorth": 0.1619,
     "shareStillLosing": 1
    },
    "35to54": {
     "ownerHouseholdsM": 29.59,
     "meanLoss": 126999,
-    "meanCreditValue": 29071,
-    "meanLossAfterCredit": 97929,
-    "lossAfterCreditShareOfNetWorth": 0.0715,
+    "meanCreditValue": 29338,
+    "meanLossAfterCredit": 97661,
+    "lossAfterCreditShareOfNetWorth": 0.0713,
     "shareStillLosing": 1
    },
    "55to64": {
     "ownerHouseholdsM": 17.13,
     "meanLoss": 132406,
-    "meanCreditValue": 28794,
-    "meanLossAfterCredit": 103613,
-    "lossAfterCreditShareOfNetWorth": 0.043,
+    "meanCreditValue": 29605,
+    "meanLossAfterCredit": 102802,
+    "lossAfterCreditShareOfNetWorth": 0.0427,
     "shareStillLosing": 1
    },
    "65plus": {
     "ownerHouseholdsM": 32.55,
     "meanLoss": 117683,
-    "meanCreditValue": 21802,
-    "meanLossAfterCredit": 95881,
-    "lossAfterCreditShareOfNetWorth": 0.0428,
+    "meanCreditValue": 21886,
+    "meanLossAfterCredit": 95797,
+    "lossAfterCreditShareOfNetWorth": 0.0427,
     "shareStillLosing": 1
    }
   },
   "deterministicDebtPctGdp": {
    "year10": {
-    "accord": 128.91,
+    "accord": 129.06,
     "currentLaw": 116.84
    },
    "year35": {
-    "accord": 153.42,
+    "accord": 153.87,
     "currentLaw": 185.02
    }
   },
@@ -1009,23 +1009,23 @@
   "resorted": {
    "bottom50": {
     "gapByYear": {
-     "1": -11797,
-     "5": 3180,
-     "10": 35627,
-     "15": 71887,
-     "20": 116307,
-     "35": 263254
+     "1": -11334,
+     "5": 3658,
+     "10": 36122,
+     "15": 72409,
+     "20": 116834,
+     "35": 263566
     },
     "firstYearAtOrAboveThereafter": 5
    },
    "p50p80": {
     "gapByYear": {
-     "1": -77042,
-     "5": -89491,
-     "10": -59342,
-     "15": -34616,
-     "20": 4627,
-     "35": 223771
+     "1": -76874,
+     "5": -89322,
+     "10": -59181,
+     "15": -34484,
+     "20": 4786,
+     "35": 223865
     },
     "firstYearAtOrAboveThereafter": 20
    }
@@ -1033,23 +1033,23 @@
   "fixedHousehold": {
    "bottom50": {
     "gapByYear": {
-     "1": -11066,
-     "5": 4056,
-     "10": 37332,
-     "15": 75830,
-     "20": 124262,
-     "35": 341793
+     "1": -10632,
+     "5": 4508,
+     "10": 37814,
+     "15": 76344,
+     "20": 124816,
+     "35": 342506
     },
     "firstYearAtOrAboveThereafter": 5
    },
    "p50p80": {
     "gapByYear": {
-     "1": -76783,
-     "5": -88009,
-     "10": -56420,
-     "15": -29712,
-     "20": 11745,
-     "35": 252074
+     "1": -76567,
+     "5": -87796,
+     "10": -56235,
+     "15": -29559,
+     "20": 11870,
+     "35": 252116
     },
     "firstYearAtOrAboveThereafter": 19
    }
