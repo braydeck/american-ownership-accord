@@ -25,6 +25,7 @@
 // (IRS SOI, updated June 2026).
 
 import { BRACKETS } from '@/lib/brackets';
+import SOI_BRACKETS from '@/lib/macro/soi-brackets.json';
 
 // Year-1 nominal GDP the BRACKETS AGI snapshot is anchored to. The fiscal engine scales
 // year-1 revenue by nominalGdp/INCOME_REF_GDP so income tax grows with the economy
@@ -105,6 +106,23 @@ function spreadPoints(lo, hi, mean, n) {
 }
 const POINTS = BRACKETS.map((b, i) => spreadPoints(BRACKET_BOUNDS[i][0], BRACKET_BOUNDS[i][1], b.agi / b.filers, POINTS_PER_BRACKET));
 export const bracketPoints = bi => POINTS[bi];
+
+// Macro core (bracketBase 'soiFy2025', fix 2026-12-10): BRACKETS' returns and AGI are round figures
+// with no table behind them ($13.55T over 175.1M filers). Under the core the income tax uses IRS SOI
+// Table 1.1, tax year 2023, on the engine's FY2025 base (src/lib/macro/soi-brackets.json,
+// scripts/measures/soi-brackets.py): the same 15 rows and bounds, read as FY2025 dollars, $16.84T of
+// AGI over 160.6M returns, scaled from Year 0 by nominal GDP over the FY2025 GDP (CORE_REF_GDP). The
+// rows' other fields (joint share, gains share, household size, ...) stay as in BRACKETS; untaxed Social
+// Security per filer is rescaled to this AGI as UNTAXED_SS_PER_FILER is to BRACKETS'.
+export const CORE_REF_GDP = SOI_BRACKETS.refGdp;
+const CORE_AGI = SOI_BRACKETS.rows.reduce((t, r) => t + r.agi, 0);
+export const CORE_BRACKETS = BRACKETS.map((b, i) => {
+  const r = SOI_BRACKETS.rows[i];
+  return { ...b, filers: r.filers, agi: r.agi, coreIndex: i, untaxedSs: UNTAXED_SS_2022[i] * CORE_AGI / SOI_AGI_2022,
+    corePts: spreadPoints(BRACKET_BOUNDS[i][0], BRACKET_BOUNDS[i][1], r.agi / r.filers, POINTS_PER_BRACKET) };
+});
+const bracketRows = structure => structure.bracketBase === 'soiFy2025' ? CORE_BRACKETS : BRACKETS;
+const refGdpOf = structure => structure.bracketBase === 'soiFy2025' ? CORE_REF_GDP : INCOME_REF_GDP;
 
 // Per-bracket blended standard deduction: joint filers (jFrac of the bracket) get the
 // larger joint deduction; the rest get the single deduction.
@@ -265,21 +283,22 @@ export function bracketIncomeTax(b, {
   const sd = bracketDeduction(b, exemptSingle, exemptJoint);
   const sched = accordSchedule({ brackets, lowRate, highRate, threshold, riseEnd, riseShape, floorRate });
   const floor = etiTopFloor(sched);
-  const pts = POINTS[BRACKETS.indexOf(b)] ?? [meanAgi];
-  const bi = BRACKETS.indexOf(b);
+  const bi = b.coreIndex ?? BRACKETS.indexOf(b);
+  const pts = b.corePts ?? POINTS[bi] ?? [meanAgi];
   const cg = cgShares?.[bi] ?? b.cgShare;
   const hx = typeof healthExempt === 'function' ? healthExempt(b) : healthExempt;
   const ssAt = x => (ssUncapOn ? ssAboveCapBase(x, b.jFrac) : 0) + (ssCapitalOn ? ssCapitalBelowCapBase(x, bi, b.jFrac, ssCapitalExempt) : 0);
   const ssContrib = x => ssEmployeeDeduct ? 0.062 * Math.min(WAGE_SHARE[bi] * x, SS_CAP_SNAPSHOT * earnersPerFiler(b.jFrac)) : 0;
   const ssDed = x => ssEmployeeRelief === 'deduction' ? ssContrib(x) : 0;
   const ssCredit = x => ssEmployeeRelief === 'credit' ? sched[0][1] * ssContrib(x) : 0;
-  const ssBen = (UNTAXED_SS_PER_FILER[bi] ?? 0) * ssBenefitTaxShare;
+  const untaxedSs = b.untaxedSs ?? UNTAXED_SS_PER_FILER[bi] ?? 0;
+  const ssBen = untaxedSs * ssBenefitTaxShare;
   const itBase = x => x + ssBen - ssDed(x);
   let raw = 0, perFiler = 0, ssPerFiler = 0, healthPerFiler = 0, lostPerFiler = 0, mNew = 0, mCL = 0;
   for (const agi of pts) {
     const r = Math.max(0, accordScheduleTax(itBase(agi), sd, sched) - ssCredit(agi));
     const ssBase = ssAt(agi);
-    const ssU = healthRate > 0 ? UNTAXED_SS_PER_FILER[bi] ?? 0 : 0;
+    const ssU = healthRate > 0 ? untaxedSs : 0;
     const healthBase = Math.max(0, agi + ssU - hx);
     const m = accordMarginalRate(agi, sd, sched) + (ssBase > 0 ? SS_RATE : 0) + (healthBase > 0 ? healthRate : 0);
     const mcOrd = clMarginalRate(agi, b.jFrac);
@@ -315,9 +334,9 @@ export function bracketIncomeTax(b, {
 // Total individual income tax and Social Security contribution revenue, with a per-bracket
 // breakdown, for a given structure.
 export function incomeTaxRevenue(structure = {}) {
-  const byBracket = BRACKETS.map(b => {
+  const byBracket = bracketRows(structure).map((b, i) => {
     const { sd, eff, bFactor, perFiler, ssPerFiler, healthPerFiler, lostPerFiler, mNew, mCL } = bracketIncomeTax(b, structure);
-    const cg = structure.cgShares?.[BRACKETS.indexOf(b)] ?? b.cgShare;
+    const cg = structure.cgShares?.[i] ?? b.cgShare;
     return { label: b.label, sd, eff, bFactor, perFiler, mNew, mCL, revenue: perFiler * b.filers,
              ssRevenue: ssPerFiler * b.filers, healthRevenue: healthPerFiler * b.filers, capGainsRevenue: perFiler * b.filers * cg,
              ssCapGainsRevenue: ssPerFiler * b.filers * cg, lostIncome: lostPerFiler * b.filers };
@@ -332,19 +351,19 @@ export function incomeTaxRevenue(structure = {}) {
   const ssCapGains = byBracket.reduce((s, x) => s + x.ssCapGainsRevenue, 0);
   const health = byBracket.reduce((s, x) => s + x.healthRevenue, 0);
   const lostIncome = byBracket.reduce((s, x) => s + x.lostIncome, 0);
-  return { total, capGains, ss, ssCapGains, health, lostIncome, byBracket, fracOfGdp: total / INCOME_REF_GDP };
+  return { total, capGains, ss, ssCapGains, health, lostIncome, byBracket, fracOfGdp: total / refGdpOf(structure) };
 }
 
 // ─── FISCAL-ENGINE DROP-IN ───────────────────────────────────────────────────
 // Computes the two-bracket revenue and scales it by nominalGdp/INCOME_REF_GDP so income
 // tax grows with the economy.
 export function incomeTaxRevForFiscal({ nominalGdp, ...structure }) {
-  return incomeTaxRevenue(structure).total * (nominalGdp / INCOME_REF_GDP);
+  return incomeTaxRevenue(structure).total * (nominalGdp / refGdpOf(structure));
 }
 
 // Same revenue split into the tax on capital gains and the tax on all other income.
 export function incomeTaxSplitForFiscal({ nominalGdp, ...structure }) {
   const { total, capGains, ss, ssCapGains, health, lostIncome } = incomeTaxRevenue(structure);
-  const scale = nominalGdp / INCOME_REF_GDP;
+  const scale = nominalGdp / refGdpOf(structure);
   return { ordinary: (total - capGains) * scale, capGains: capGains * scale, ss: ss * scale, ssCapGains: ssCapGains * scale, health: health * scale, lostIncome: lostIncome * scale };
 }

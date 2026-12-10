@@ -78,7 +78,15 @@
 // etiVat, set to the VAT rate under the core; Diamond and Saez 2011 count consumption taxes): more
 // reported income at the top shrinks, Year-1 Accord income tax $2.203T to $2.150T; Accord debt/GDP
 // +0.13/+1.39/+3.62/+9.55 points at Years 1/10/20/35, current law unchanged; milestones move
-// (fiscal goal Year 58 to 62, crossover 60 to 62, debt floor 67 to 69). Any other
+// (fiscal goal Year 58 to 62, crossover 60 to 62, debt floor 67 to 69). Refreshed 2026-12-10 (fourth
+// pass) for the income tax's brackets on a stated year (incomeBracketBase 'soiFy2025' under the core:
+// IRS SOI Table 1.1 TY2023 on the FY2025 base, $16.84T of AGI over 160.6M returns, in place of
+// brackets.js's unsourced $13.55T over 175.1M scaled to $14.69T at Year 0), after --params
+// '{"incomeBracketBase":null}' reproduced the previous snapshot: Year-1 Accord income tax $2.150T to
+// $2.651T; Accord debt/GDP 103.07/130.58/150.08/164.13 to 101.02/107.65/94.29/55.49 at Years
+// 1/10/20/35, current law unchanged; fiscal goal Year 62 to 24, crossover 62 to 37, debt floor 69 to
+// 44. Check: today's tax on the new rows (brackets.js effCL) is $2.40T against SOI TY2023 total income
+// tax $2.148T x 1.091 = $2.34T; on the old rows $2.04T. Any other
 // refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.

@@ -21,10 +21,11 @@
 //     t_other = 12.4% Social Security on all income + health contribution + the average state top
 //     rate 5.86% (+ Medicare 3.8% when not folded). So the schedule's cap is
 //     1 - t_other - (1 - t*) x (1 + v), set per candidate from its VAT (mechanical fix, 2026-12-10).
-//     The engine's top income response (income-tax.js) still leaves the VAT out of the net-of-tax rate.
+//     The engine's top income response counts the VAT the same way under the core (income-tax.js etiVat).
 //   top-1% income line: IRS SOI's published top-1% AGI floor (Table 4.1, tax year 2022, $663,164),
 //     scaled to FY2025 by nominal GDP: $772,600 (scripts/measures/soi-top1-line.py,
-//     data/soi-top1-line.json; replaces Pareto interpolation in the engine's brackets, 2026-12-10).
+//     data/soi-top1-line.json; replaces Pareto interpolation in the engine's brackets, 2026-12-10), the
+//     same FY2025 nominal-GDP basis as the core's income brackets (income-tax.js CORE_BRACKETS, SOI TY2023).
 //   VAT, LVT, prebate per person; the credit's share s, equity threshold k, cap C and income phase-out
 //     (start, end; linear). The phase-out start may not be below the P80 household income line
 //     (homeowner-credit-cells.json incomeLines.p80, SCF income, Year-0 $), since the credit's rules

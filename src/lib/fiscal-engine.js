@@ -167,6 +167,7 @@ const BASE_PARAMS = {
   incomeTaxExemptSingle:  0,
   incomeTaxExemptJoint:   0,
   incomeTaxEtiTop:        INCOME_TAX_DEFAULTS.etiTop,
+  incomeBracketBase:      'soiFy2025', // macro core only: income tax on IRS SOI TY2023 brackets in FY2025 dollars (income-tax.js CORE_BRACKETS); null keeps brackets.js BRACKETS
   incomeTaxBrackets:      null,   // [[upper income bound, rate], ...]; null = the two-rate low/high/threshold form
   realizationOn:          true,   // gains realized at death and on gifts (incl. charitable), pledged-asset backstop (gaps item 3)
   ssUncapOn:              true,
@@ -1227,6 +1228,8 @@ function runFiscalSimulation(p, horizon = 35) {
       gainsBaselineCL: topFixes, cgShares: cgSharesFor(p),
       // Macro core: the VAT enters the top earners' net-of-tax rate (Diamond and Saez 2011; fix 2026-12-10).
       etiVat: M ? p.vatRate : 0,
+      // Macro core: brackets from IRS SOI TY2023 on the FY2025 base (income-tax.js CORE_BRACKETS; fix 2026-12-10).
+      bracketBase: M ? p.incomeBracketBase : undefined,
     });
     // Postponed income (3.9): part of the top earners' income drop is held in companies or unsold
     // shares and taxed at sale, on large loans or at death under carryover basis (Canonical 4.1-4.4).
