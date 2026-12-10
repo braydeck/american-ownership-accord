@@ -13,17 +13,25 @@
 //     (income-tax.js risingSchedule, the default's form) with end / start of at least MIN_RISE (2.5, no
 //     near-jumps); a second smooth rise from the top-1% income line to the top rate, end / start of at
 //     least MIN_RISE. No tax jumps: both rises are continuous, steps of 1/24 of the rise.
-//   the top rate is capped so the combined top marginal rate (schedule + 12.4% Social Security on all
-//     income + health contribution + the average state top rate 5.86%, + Medicare 3.8% when not
-//     folded; the rate the engine's top income response uses, income-tax.js bracketIncomeTax) is at
-//     most the Diamond and Saez (2011) optimum 1 / (1 + a e) with a = 1.5: 81.6% at e = 0.15 (the
-//     model's top elasticity, central), 72.7% at 0.25 and 57.1% at 0.5 (--e; a sensitivity run also
-//     sets the engine's top elasticity incomeTaxEtiTop to e, so revenue and cap use the same e).
-//   top-1% income line: the 99th percentile of tax filers in the engine's IRS SOI income brackets
-//     (brackets.js BRACKETS, 2024 snapshot dollars, which the engine indexes to wages), Pareto-
-//     interpolated within the bracket from the tail above its lower bound [D].
+//   the top rate is capped so the combined top marginal rate is at most the Diamond and Saez (2011)
+//     optimum 1 / (1 + a e) with a = 1.5 (81.6% at e = 0.15, the model's top elasticity, central;
+//     72.7% at 0.25; 57.1% at 0.5; --e, and a sensitivity run also sets the engine's top elasticity
+//     incomeTaxEtiTop to e). The combined rate counts consumption taxes, as Diamond and Saez do:
+//     1 - t_combined = (1 - t_schedule - t_other) x (1 - v / (1 + v)), v the candidate's VAT rate and
+//     t_other = 12.4% Social Security on all income + health contribution + the average state top
+//     rate 5.86% (+ Medicare 3.8% when not folded). So the schedule's cap is
+//     1 - t_other - (1 - t*) x (1 + v), set per candidate from its VAT (mechanical fix, 2026-12-10).
+//     The engine's top income response (income-tax.js) still leaves the VAT out of the net-of-tax rate.
+//   top-1% income line: IRS SOI's published top-1% AGI floor (Table 4.1, tax year 2022, $663,164),
+//     scaled to FY2025 by nominal GDP: $772,600 (scripts/measures/soi-top1-line.py,
+//     data/soi-top1-line.json; replaces Pareto interpolation in the engine's brackets, 2026-12-10).
 //   VAT, LVT, prebate per person; the credit's share s, equity threshold k, cap C and income phase-out
-//     (start, end; linear).
+//     (start, end; linear). The phase-out start may not be below the P80 household income line
+//     (homeowner-credit-cells.json incomeLines.p80, SCF income, Year-0 $), since the credit's rules
+//     protect bottom-80% owners (2026-12-10).
+// Credit options (env, default as BASE_PARAMS): EXIT_CASH=1 sets homeownerCreditExitCash (scheduled
+//   payout after any exit during life); UNDERWATER_RELIEF=0 turns off homeownerUnderwaterRelief
+//   (ruled yes 2026-12-10, default on); UNDERWATER_TARGET=zero|sellingCost.
 //
 // Hard tests (a design passes only if all hold):
 //   1. real net interest of the consolidated public perimeter (public-sector.js realNetInterestGdp,
@@ -35,9 +43,10 @@
 //      2026-12-09; 'a', Year-1 loss); households with zero or negative net worth have no share and
 //      are reported apart (household-measures.mjs ownerLoss.limits).
 //   3. no bottom-80%-of-income owner household pushed into negative home equity by the land loss after
-//      the principal paydown (ruled 2026-12-09).
-//   4. P50-P80 net worth at or above current law from P50P80_CATCHUP_BY on, on NW_MEASURE and NW_BASIS.
-//      No default year: unset, the catch-up year is reported, not tested.
+//      the principal paydown and the underwater relief (ruled 2026-12-09 and 2026-12-10).
+//   4. P50-P80 net worth at or above current law from P50P80_CATCHUP_BY on, on NW_MEASURE and NW_BASIS
+//      (default 'later': the later of the re-sorted and fixed-household years, 2026-12-10). No default
+//      year: unset, the catch-up year is reported, not tested.
 //   5. bottom-50% post-tax income per adult (distributional national accounts, health at the common
 //      value) at or above current law from BOTTOM50_AHEAD_FROM (default 3, the year the current family
 //      guard requires P10-P40 ahead; B10 is guarded from Year 1 there).
@@ -78,7 +87,7 @@ const E = Number(argOf('--e', 0.15));
 const OUT = argOf('--out', `scripts/output/measures/optimize-e${E}`);
 const LOSS_MEASURE = process.env.LOSS_MEASURE ?? 'b';
 const NW_MEASURE = process.env.NW_MEASURE ?? 'landAtCurrentLaw';
-const NW_BASIS = process.env.NW_BASIS ?? 'resorted';
+const NW_BASIS = process.env.NW_BASIS ?? 'later';
 const CATCHUP_BY = process.env.P50P80_CATCHUP_BY ? Number(process.env.P50P80_CATCHUP_BY) : null;
 const B50_FROM = Number(process.env.BOTTOM50_AHEAD_FROM ?? 3);
 const W_INC = Number(process.env.OBJ_INCOME_WEIGHT ?? 0.5);
@@ -88,7 +97,7 @@ const MIN_RISE = Number(process.env.MIN_RISE ?? 2.5);
 const RNI_MAX = 0.02, H = 35;
 if (!['a', 'b'].includes(LOSS_MEASURE)) throw new Error('LOSS_MEASURE: a or b');
 if (!['total', 'excludingHousing', 'landAtCurrentLaw'].includes(NW_MEASURE)) throw new Error('NW_MEASURE: total, excludingHousing or landAtCurrentLaw');
-if (!['resorted', 'fixed'].includes(NW_BASIS)) throw new Error('NW_BASIS: resorted or fixed');
+if (!['resorted', 'fixed', 'later'].includes(NW_BASIS)) throw new Error('NW_BASIS: resorted, fixed or later');
 
 const server = await createServer({ root: process.cwd(), logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
 const M = await loadHouseholdModules(server);
@@ -101,12 +110,20 @@ const THR = JSON.parse(readFileSync('scripts/measures/data/market-access.json', 
 mkdirSync(OUT, { recursive: true });
 
 // ── Fixed settings ──
-const BASE = { ...F.BASE_PARAMS, macroCoreOn: true, interestChargeOn: true, exitTaxOn: true, ...(E !== 0.15 ? { incomeTaxEtiTop: E } : {}) };
+const OPTIONS = { ...(process.env.EXIT_CASH ? { homeownerCreditExitCash: process.env.EXIT_CASH === '1' } : {}),
+  ...(process.env.UNDERWATER_RELIEF ? { homeownerUnderwaterRelief: process.env.UNDERWATER_RELIEF === '1' } : {}),
+  ...(process.env.UNDERWATER_TARGET ? { homeownerUnderwaterTarget: process.env.UNDERWATER_TARGET } : {}) };
+const BASE = { ...F.BASE_PARAMS, macroCoreOn: true, interestChargeOn: true, exitTaxOn: true, ...(E !== 0.15 ? { incomeTaxEtiTop: E } : {}), ...OPTIONS };
 const otherTop = IT.SS_RATE + (BASE.healthSupplementOn ? BASE.healthContributionRate ?? 0 : 0) + IT.STATE_TOP_RATE + (BASE.medicareFolded ? 0 : IT.MEDICARE_CL_TOP);
-const DS_COMBINED = 1 / (1 + 1.5 * E), TOP_CAP = DS_COMBINED - otherTop;
-// Top-1% line of tax filers in BRACKETS (lower bounds from the labels), Pareto within the bracket.
+const DS_COMBINED = 1 / (1 + 1.5 * E);
+// Schedule top-rate cap at VAT rate v (Diamond and Saez 2011 count consumption taxes in the combined rate).
+const topCapAt = v => 1 - otherTop - (1 - DS_COMBINED) * (1 + v);
+const P80_INCOME = M.HC.CREDIT_CELLS.incomeLines.p80;
+const SOI_TOP1 = JSON.parse(readFileSync('scripts/measures/data/soi-top1-line.json', 'utf8'));
+const TOP1_LINE = SOI_TOP1.top1LineFy2025;
+// The former line (Pareto within BRACKETS), reported for comparison only.
 const LOWER = [0, 10e3, 15e3, 25e3, 40e3, 55e3, 75e3, 100e3, 150e3, 200e3, 500e3, 1e6, 2e6, 5e6, 15e6];
-const TOP1_LINE = (() => {
+const TOP1_LINE_PARETO = (() => {
   const total = BR.reduce((t, b) => t + b.filers, 0), target = 0.01 * total;
   let above = 0;
   for (let i = BR.length - 1; i >= 0; i--) {
@@ -119,12 +136,15 @@ const TOP1_LINE = (() => {
   }
   return null;
 })();
+// high and top are drawn as shares u of their range and mapped in toParams to [0.25, cap(v)] once the
+// candidate's VAT v is known.
 const BOUNDS = {
-  floor: [0, 0.12], start: [20e3, 150e3], riseRatio: [MIN_RISE, 15], shape: [0.33, 3], high: [0.25, Math.min(0.65, TOP_CAP)],
-  top: [0.25, TOP_CAP], riseRatio2: [MIN_RISE, 20], shape2: [0.33, 3],
+  floor: [0, 0.12], start: [20e3, 150e3], riseRatio: [MIN_RISE, 15], shape: [0.33, 3], high: [0, 1],
+  top: [0, 1], riseRatio2: [MIN_RISE, 20], shape2: [0.33, 3],
   vat: [0.10, 0.20], lvt: [0.02, 0.10], prebate: [3000, 9000],
-  share: [0, 1.5], equityK: [0, 0.5], cap: [10e3, 150e3], phaseStart: [50e3, 400e3], phaseRatio: [1.25, 4],
+  share: [0, 1.5], equityK: [0, 0.5], cap: [10e3, 150e3], phaseStart: [Math.max(50e3, P80_INCOME), 400e3], phaseRatio: [1.25, 4],
 };
+const TOP_CAP_RANGE = { atVat10: topCapAt(0.10), atVat20: topCapAt(0.20), atDefaultVat: topCapAt(F.BASE_PARAMS.vatRate) };
 const LOG = new Set(['start', 'riseRatio', 'shape', 'riseRatio2', 'shape2', 'cap', 'phaseStart', 'phaseRatio']);
 const DIMS = Object.keys(BOUNDS);
 const lever = (k, u) => { const [a, b] = BOUNDS[k]; return LOG.has(k) ? a * Math.pow(b / a, u) : a + (b - a) * u; };
@@ -137,7 +157,9 @@ function candidates(n) {
 const rnd = (v, s) => Math.round(v / s) * s;
 function toParams(x) {
   if (x.default) return { ...BASE };
-  const start = rnd(x.start, 1000), end1 = Math.min(TOP1_LINE, rnd(start * x.riseRatio, 1000)), high = +x.high.toFixed(4), top = +Math.max(high, x.top).toFixed(4);
+  const vat = +x.vat.toFixed(4), cap = topCapAt(vat);
+  const start = rnd(x.start, 1000), end1 = Math.min(TOP1_LINE, rnd(start * x.riseRatio, 1000));
+  const high = +(0.25 + (Math.min(0.65, cap) - 0.25) * x.high).toFixed(4), top = +Math.max(high, 0.25 + (cap - 0.25) * x.top).toFixed(4);
   const first = IT.risingSchedule({ low: 0, top: high, start, end: Math.max(end1, start * MIN_RISE), shape: +x.shape.toFixed(3) });
   // Flat at the first top rate up to the top-1% line, then the second rise.
   const second = top > high ? IT.risingSchedule({ low: high, top, start: TOP1_LINE, end: rnd(TOP1_LINE * x.riseRatio2, 1000), shape: +x.shape2.toFixed(3) }) : [[Infinity, high]];
@@ -145,12 +167,12 @@ function toParams(x) {
   const phaseStart = rnd(x.phaseStart, 1000);
   return { ...BASE, incomeTaxBrackets: brackets, incomeTaxFloorRate: +x.floor.toFixed(4), incomeTaxLow: brackets[0][1], incomeTaxHigh: brackets.at(-1)[1],
     incomeTaxThreshold: start, incomeTaxRiseEnd: end1, incomeTaxRiseShape: +x.shape.toFixed(3), incomeTaxExemptSingle: 0, incomeTaxExemptJoint: 0,
-    vatRate: +x.vat.toFixed(4), lvtRate: +x.lvt.toFixed(4), prebatePerCapita: rnd(x.prebate, 50),
+    vatRate: vat, lvtRate: +x.lvt.toFixed(4), prebatePerCapita: rnd(x.prebate, 50),
     homeownerCreditTarget: 'lossShare', homeownerCreditLossShare: +x.share.toFixed(3), homeownerCreditEquityThreshold: +x.equityK.toFixed(3),
     homeownerCreditCap: rnd(x.cap, 500), homeownerCreditPhaseStart: phaseStart, homeownerCreditPhaseEnd: rnd(phaseStart * x.phaseRatio, 1000) };
 }
 const summaryOf = p => ({ brackets: p.incomeTaxBrackets?.map(([b, r]) => [b === Infinity ? null : b, r]) ?? null, floor: p.incomeTaxFloorRate, start: p.incomeTaxThreshold, riseEnd: p.incomeTaxRiseEnd,
-  shape: p.incomeTaxRiseShape, top: p.incomeTaxHigh, combinedTop: +(p.incomeTaxHigh + otherTop).toFixed(4), vat: p.vatRate, lvt: p.lvtRate, prebate: p.prebatePerCapita,
+  shape: p.incomeTaxRiseShape, top: p.incomeTaxHigh, combinedTop: +(p.incomeTaxHigh + otherTop).toFixed(4), combinedTopWithVat: +(1 - (1 - p.incomeTaxHigh - otherTop) / (1 + p.vatRate)).toFixed(4), scheduleTopCap: +topCapAt(p.vatRate).toFixed(4), vat: p.vatRate, lvt: p.lvtRate, prebate: p.prebatePerCapita,
   credit: p.homeownerCreditTarget === 'lossShare' ? { target: 'lossShare', share: p.homeownerCreditLossShare, equityThreshold: p.homeownerCreditEquityThreshold, cap: p.homeownerCreditCap, phaseStart: p.homeownerCreditPhaseStart, phaseEnd: p.homeownerCreditPhaseEnd } : { target: p.homeownerCreditTarget ?? 'all', cap: p.homeownerCreditCap ?? 50000 } });
 
 const firstFrom = gap => { for (let y = 1; y <= H; y++) { let ok = true; for (let t = y; t <= H; t++) if (!(gap[t] >= 0)) { ok = false; break; } if (ok) return y; } return null; };
@@ -172,9 +194,11 @@ function evaluate(p) {
   const per = PS.publicPerimeter(res0, p).years;
   const rni = per.map(y => y.accord.realNetInterestGdp), rniC = per.map(y => y.currentLaw.realNetInterestGdp);
   const rniMax = Math.max(...rni.slice(RNI_FROM - 1, RNI_TO));
-  const nw = api.nwVariantGaps(NW_MEASURE, ['bottom50', 'p50p80'])[NW_BASIS];
-  const gapP = Object.fromEntries(Array.from({ length: H }, (_, i) => [i + 1, nw.p50p80.A[i + 1] - nw.p50p80.C[i + 1]]));
-  const p5080Year = firstFrom(gapP);
+  const nwAll = api.nwVariantGaps(NW_MEASURE, ['bottom50', 'p50p80']), nw = nwAll[NW_BASIS === 'later' ? 'resorted' : NW_BASIS];
+  const gapOf = b => Object.fromEntries(Array.from({ length: H }, (_, i) => [i + 1, nwAll[b].p50p80.A[i + 1] - nwAll[b].p50p80.C[i + 1]]));
+  const gapP = gapOf(NW_BASIS === 'later' ? 'resorted' : NW_BASIS);
+  const catchUpYears = { resorted: firstFrom(gapOf('resorted')), fixed: firstFrom(gapOf('fixed')) };
+  const p5080Year = NW_BASIS === 'later' ? (catchUpYears.resorted == null || catchUpYears.fixed == null ? null : Math.max(catchUpYears.resorted, catchUpYears.fixed)) : catchUpYears[NW_BASIS];
   const inc = api.dinaPostTaxByYear('bottom50');
   const b50IncGap = Object.fromEntries(inc.map(r => [r.year, r.A - r.C]));
   const b50AheadFrom = firstFrom(b50IncGap);
@@ -196,7 +220,7 @@ function evaluate(p) {
     measures: { realNetInterestPctGdp: { maxInTestYears: r4(rniMax * 100), year35: r4(rni[34] * 100), currentLawYear35: r4(rniC[34] * 100) },
       creditLimit: { measure: LOSS_MEASURE, bottom80OwnersOverM: lim.ownersOverM, shareOver: r4(lim.shareOver), other: LOSS_MEASURE === 'b' ? { aShareOver: r4(L.a.shareOver) } : { bShareOver: r4(L.b.shareOver) }, nonPositiveNetWorthM: L.nonPositiveNetWorthM },
       underwaterAfterPrincipalBottom80M: L.underwaterAfterPrincipal.ownersM,
-      p50p80NetWorthCatchUpYear: p5080Year, bottom50PostTaxAheadFromYear: b50AheadFrom,
+      p50p80NetWorthCatchUpYear: p5080Year, p50p80CatchUpByBasis: catchUpYears, bottom50PostTaxAheadFromYear: b50AheadFrom,
       bottom50PostTaxGapYear1: Math.round(b50IncGap[1]), p50p80NetWorthGapYear1: Math.round(gapP[1]) },
     reported: { netFinancialWorthPctGdp: Object.fromEntries([10, 25, 35].map(y => [y, { accord: r4(per[y - 1].accord.nfwGdp * 100), currentLaw: r4(per[y - 1].currentLaw.nfwGdp * 100) }])),
       debtHeldByPublicPctGdp: Object.fromEntries([10, 35].map(y => [y, { accord: r4(lv(y).debtGdpEnd * 100), currentLaw: r4(lv(y).clDebtGdpEnd * 100) }])),
@@ -243,14 +267,14 @@ function drawsEval(p, nDraws) {
 }
 
 const readJsonl = f => existsSync(f) ? readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
-const settings = { E, dsCombinedCap: r4(DS_COMBINED), scheduleTopCap: r4(TOP_CAP), otherTopRates: r4(otherTop), top1Line: TOP1_LINE, LOSS_MEASURE, NW_MEASURE, NW_BASIS, P50P80_CATCHUP_BY: CATCHUP_BY,
+const settings = { E, dsCombinedCap: r4(DS_COMBINED), scheduleTopCap: Object.fromEntries(Object.entries(TOP_CAP_RANGE).map(([k, v]) => [k, r4(v)])), otherTopRates: r4(otherTop), top1Line: TOP1_LINE, top1LineSource: SOI_TOP1, top1LineParetoFormer: TOP1_LINE_PARETO, p80IncomeLine: P80_INCOME, options: OPTIONS, LOSS_MEASURE, NW_MEASURE, NW_BASIS, P50P80_CATCHUP_BY: CATCHUP_BY,
   BOTTOM50_AHEAD_FROM: B50_FROM, OBJ_INCOME_WEIGHT: W_INC, RNI_YEARS: [RNI_FROM, RNI_TO], LOSS_LIMIT_TOL: LOSS_TOL, MIN_RISE, bounds: BOUNDS, candidates: N_CAND };
 
 if (STAGE === 'screen') {
   const file = `${OUT}/screen-${SHARD}of${SHARDS}.jsonl`, done = new Set(readJsonl(file).map(r => r.id));
   const list = [{ default: true }, ...candidates(N_CAND - 1)];
   writeFileSync(`${OUT}/settings.json`, JSON.stringify(settings, null, 1));
-  console.log(`screen: ${N_CAND} candidates, shard ${SHARD}/${SHARDS}, ${done.size} already done; DS cap ${(DS_COMBINED * 100).toFixed(1)}% combined, schedule top <= ${(TOP_CAP * 100).toFixed(2)}%, top-1% line $${TOP1_LINE}`);
+  console.log(`screen: ${N_CAND} candidates, shard ${SHARD}/${SHARDS}, ${done.size} already done; DS cap ${(DS_COMBINED * 100).toFixed(1)}% combined, schedule top <= ${(TOP_CAP_RANGE.atVat10 * 100).toFixed(2)}% (VAT 10%) to ${(TOP_CAP_RANGE.atVat20 * 100).toFixed(2)}% (VAT 20%), top-1% line $${TOP1_LINE} (Pareto was $${TOP1_LINE_PARETO}); options ${JSON.stringify(OPTIONS)}`);
   if (process.argv.includes('--check-shared')) {
     // Seed the shared values from the default, then recompute them for candidate 1 from scratch.
     { const d0 = householdMeasures(M, toParams(list[0]), { full: false, clCache: SHARED.clCache }).api; SHARED.topScale = d0.topScale; d0.dinaPostTaxByYear('bottom50'); }

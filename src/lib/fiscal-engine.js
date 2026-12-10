@@ -150,6 +150,11 @@ const BASE_PARAMS = {
   healthAddedResidentValue: 'ageWeighted', // household report (macro core): added residents' health at current law's age-weighted cost per insured person under 65 (fix 2026-12-09); 'mean' = the under-65 mean for every added resident
   homeownerCreditPrincipalOn: true,      // macro core only: owners under water after the land loss apply balance to mortgage principal at enactment, up to zero equity (Brayden, 2026-12-09)
   homeownerCreditLossShare: null, homeownerCreditEquityThreshold: null, homeownerCreditPhaseStart: null, homeownerCreditPhaseEnd: null, // 'lossShare' settings (set by the search; homeownerCreditCap is the cap)
+  homeownerUnderwaterRelief: true,      // macro core only: bottom-80%-of-income owners still under water after the principal paydown get the rest of the gap paid to principal at enactment (ruled yes, Brayden 2026-12-10; homeowner-credit.js)
+  homeownerUnderwaterTarget: 'zero',    // macro core only: relief restores equity to 'zero' or to 'sellingCost' (selling cost of the home); 'zero' until ruled
+  homeownerCreditExitCash: false,       // macro core only: scheduled cash payout of the remaining balance after any sale without buying again, at any age (Brayden 2026-12-10; not ruled); false = cash only to sellers 65+
+  homeownerCreditSaleClearing: false,   // household report only: at a sale, remaining balance pays the lender's shortfall after selling costs (not ruled; reported, not in the budget)
+  ownerDownsizeLandShare: null,         // household report only: share of land given up by a downsizer (measure (b)); no source, null counts no downsizing
   // Income tax: 6.1% on all income, no exemption; above $47K a smooth rise that passes 6.1% near
   // $76K and reaches 41.78% at $244K (thresholds rise with average wages). The health contribution
   // is folded into this schedule. riseEnd at or below the threshold gives two rates.
@@ -1185,6 +1190,8 @@ function runFiscalSimulation(p, horizon = 35) {
     const creditOnBills = hc ? hc.onBills : 0, creditCash = hc ? hc.cash : 0;
     // Credit balance applied to underwater owners' mortgage principal at enactment: a Year-1 outlay.
     const creditPrincipal = hc ? hc.principal : 0;
+    // Underwater relief beyond the credit balance (homeownerUnderwaterRelief): a Year-1 outlay.
+    const creditRelief = hc ? hc.relief : 0;
     // Deferral by owners 65+: the deferred tax becomes a lien at last year's Treasury rate; a share of
     // the liens is collected each year as owners die or sell without replacing the home. Only the
     // bill left after the homeowner credit can be deferred.
@@ -1337,7 +1344,7 @@ function runFiscalSimulation(p, horizon = 35) {
     const federalCarbonSpend = FEDERAL_CARBON_SHARE * (carbonRev + pollutionFeeRev);
     const healthcareAMCF = cashT * HEALTHCARE_RESERVE_SHARE; // spent on new health commitments
     const totalSpend = baseSpend + prebateSpend + childcareSpend + familyLeaveSpend + carbonDividendSpend + ceocSpend + zoningSpend
-      + immigrantServiceSpend + immigrantCapitalSpend + ssImmigrantSpend + federalCarbonSpend + (hlthSpend ? hlthSpend.netOutlays : 0) + lvtBackfill + lvtBuildingCredit + lvtUnderwaterCover + creditPrincipal
+      + immigrantServiceSpend + immigrantCapitalSpend + ssImmigrantSpend + federalCarbonSpend + (hlthSpend ? hlthSpend.netOutlays : 0) + lvtBackfill + lvtBuildingCredit + lvtUnderwaterCover + creditPrincipal + creditRelief
       - (hlth && p.healthReserveToFund ? healthcareAMCF : 0);
 
     // ── Interest ──
@@ -1553,7 +1560,7 @@ function runFiscalSimulation(p, horizon = 35) {
       ...(M ? { topEnd: { interestCharge: T(interestChargeRev), borrowingTax: T(borrowingTaxRev), exitTax: T(exitTaxRev),
         trustRealization: T(trustRealizationRev), likeKind: T(likeKindRev), deferredTaxOwed: T(deferredTaxOwed) } } : {}),
       // Homeowner credit ($T nominal, 5 decimals), core on only.
-      ...(hc ? { homeownerCredit: { onBills: T5(hc.onBills), cash: T5(hc.cash), principal: T5(hc.principal), lapsedSale: T5(hc.lapsedSale), lapsedDeath: T5(hc.lapsedDeath),
+      ...(hc ? { homeownerCredit: { onBills: T5(hc.onBills), cash: T5(hc.cash), principal: T5(hc.principal), relief: T5(hc.relief), lapsedSale: T5(hc.lapsedSale), lapsedDeath: T5(hc.lapsedDeath),
         balance: T5(hc.balance), granted: T5(hCredit.granted), holdersM: +(hc.holders / 1e6).toFixed(4),
         byPersona: Object.fromEntries(Object.entries(hc.byPersona).map(([k, v]) => [k, T5(v)])) } } : {}),
     });

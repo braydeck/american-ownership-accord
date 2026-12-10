@@ -1,0 +1,25 @@
+{
+  "fetched": "2026-12-10",
+  "url": "https://www.irs.gov/pub/irs-soi/22in41ts.xls",
+  "xls": {
+    "bytes": 82944,
+    "sha256": "6d5cfbd6dc87021311dd93b8379a0144db5201b302e7cd441b09c5999bf30891"
+  },
+  "source": "IRS SOI Table 4.1 (Publication 1304, October 2024), AGI floor on percentiles, current dollars, top 1 percent, all returns excluding dependents",
+  "taxYear": 2022,
+  "top1AgiFloor": 663164,
+  "recentYears": {
+    "2018": 540009,
+    "2019": 546434,
+    "2020": 548336,
+    "2021": 682577,
+    "2022": 663164
+  },
+  "scaling": {
+    "method": "nominal GDP, CY of the tax year to FY2025 (engine startingGdp)",
+    "nominalGdpTaxYear": 26059709000000.0,
+    "startingGdpFy2025": 30360000000000.0,
+    "factor": 1.165017
+  },
+  "top1LineFy2025": 772600.0
+}

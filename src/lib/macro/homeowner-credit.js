@@ -50,8 +50,10 @@ export const OWNER_SALE_BY_AGE = [
   // [first age, sale rate, share buying again]
   [0, 0.06205, 0.5384], [35, 0.04729, 0.7522], [45, 0.03786, 0.6473], [55, 0.03203, 0.7952], [65, 0.02539, 0.7756], [75, 0.02105, 0.7016], [85, 0.02369, 0.2047],
 ];
+export const saleRateAt = a => { const [, sale, again] = bandOf(a); return { sale, again }; };
 const bandOf = a => { let r = OWNER_SALE_BY_AGE[0]; for (const b of OWNER_SALE_BY_AGE) if (a >= b[0]) r = b; return r; };
 const qx = a => AGE_QX[Math.min(AGE_QX.length - 1, Math.max(0, Math.round(a)))];
+export const qxAt = qx;
 
 // Cell key shared with the cells script and the household report: Year-0 head age band, couple,
 // home value bin (log steps of 0.15), persona.
@@ -105,6 +107,20 @@ export function householdGrant(p, target, L, e0, nw, income, cap) {
   if (target === 'nwCap') return Math.min(m, (p.homeownerCreditNwCapShare ?? CREDIT_NW_CAP_SHARE) * Math.max(0, nw));
   return m;
 }
+// Underwater relief (p.homeownerUnderwaterRelief, coordinator 2026-12-10; default false, not ruled): an
+// owner household with SCF income at or below the P80 household income line (CELLS.incomeLines.p80, Year-0
+// $) whose equity after the land loss is still below zero after the credit's principal paydown has the
+// rest of the gap paid to its mortgage principal by the government at enactment, up to zero equity.
+// The mortgage is the enactment-year balance (SCF MRTHEL times homeIdx), standing for the last Form
+// 1098 before announcement, so a cash-out refinance after announcement cannot raise the relief. A
+// federal outlay in Year 1, beside the principal paydown. Ruled yes by Brayden, 2026-12-10 (default
+// on under the core). Target (p.homeownerUnderwaterTarget): 'zero' (default until ruled), equity
+// restored to zero; 'sellingCost', equity restored to the selling cost of the home at its post-loss
+// price (SELLING_COST_SHARE), so the owner can sell without bringing cash. Either way the relief
+// restores at most the household's equity before the land loss [D: Claude's reading, the relief
+// answers the land loss, not negative equity the owner already had].
+export const SELLING_COST_SHARE = 0.0484; // buyer's + listing agent commission, Redfin 2025 Q3; lower bound (scripts/measures/data/selling-costs.json)
+export const UNDERWATER_TARGETS = ['zero', 'sellingCost'];
 // Every SCF owner household's balance, principal applied and balance left (nominal Year-1 $), in
 // CELLS.households order; shared by creditInit and the household report.
 export function householdCredits(p, lossPerTheta, homeIdx) {
@@ -112,12 +128,16 @@ export function householdCredits(p, lossPerTheta, homeIdx) {
   if (!CREDIT_TARGETS.includes(target)) throw new Error(`homeownerCreditTarget ${target}: one of ${CREDIT_TARGETS.join(', ')}`);
   if (target === 'lossShare') for (const k of LOSS_SHARE_KEYS) if (!Number.isFinite(p[k])) throw new Error(`homeownerCreditTarget 'lossShare' needs ${k} (no default)`);
   const cap = p.homeownerCreditCap ?? HOMEOWNER_CREDIT.cap, principalOn = p.homeownerCreditPrincipalOn !== false;
+  const reliefOn = !!p.homeownerUnderwaterRelief, p80 = CELLS.incomeLines.p80, uwTarget = p.homeownerUnderwaterTarget ?? 'zero';
+  if (!UNDERWATER_TARGETS.includes(uwTarget)) throw new Error(`homeownerUnderwaterTarget ${uwTarget}: one of ${UNDERWATER_TARGETS.join(', ')}`);
   return CELLS.households.map(([ci, , th, houses, mort, income, nw]) => {
     const L = th * CELLS.cells[ci][5] * lossPerTheta, home = houses * homeIdx, debt = mort * homeIdx;
     const b0 = householdGrant(p, target, L, home - debt, nw, income, cap);
     const under = Math.max(0, debt - (home - L));
     const principal = principalOn ? Math.min(b0, under) : 0;
-    return { L, home, debt, b0, principal, b: b0 - principal, under };
+    const e0 = home - debt, e1 = e0 - L, goal = Math.min(e0, uwTarget === 'sellingCost' ? SELLING_COST_SHARE * Math.max(0, home - L) : 0);
+    const relief = reliefOn && income <= p80 ? Math.max(0, goal - e1 - principal) : 0;
+    return { L, home, debt, b0, principal, relief, b: b0 - principal, under };
   });
 }
 
@@ -127,13 +147,14 @@ export function creditInit(p, lossPerTheta, homeIdx) {
   const cap = p.homeownerCreditCap ?? HOMEOWNER_CREDIT.cap, target = creditTargetOf(p);
   const hh = householdCredits(p, lossPerTheta, homeIdx), bin = Math.max(250, cap / 40);
   const subs = new Map(), subOf = new Int32Array(hh.length);
-  let granted = 0, principal = 0, principalOwners = 0, households = 0, under = 0;
+  let granted = 0, principal = 0, principalOwners = 0, households = 0, under = 0, relief = 0, reliefOwners = 0;
   CELLS.households.forEach(([ci, w, th], i) => {
     const h = hh[i], key = `${ci}#${h.b > 0 ? Math.round(h.b / bin) : -1}`;
     let s = subs.get(key);
     if (!s) { s = { key, cell: ci, w: 0, wb: 0, wth: 0, idx: subs.size }; subs.set(key, s); }
     s.w += w; s.wb += w * h.b; s.wth += w * th; subOf[i] = s.idx;
     granted += w * h.b0; principal += w * h.principal; if (h.principal > 0) principalOwners += w; households += w; under += w * h.under;
+    relief += w * h.relief; if (h.relief > 0) reliefOwners += w;
   });
   const cells = [...subs.values()].map(s => {
     const [ckey, a0, couple] = CELLS.cells[s.cell], b0 = s.wb / s.w;
@@ -142,33 +163,86 @@ export function creditInit(p, lossPerTheta, homeIdx) {
   // Share of the owners' under-water gap at enactment left after the principal paydown: scales the
   // existing under-water relief (LVT deferral while under water and the cover of the shortfall at sale,
   // land-credit.js), whose paths were built without the paydown [D].
-  const underwaterLeft = under > 0 ? 1 - principal / under : 1;
-  return { p, cap, target, lossPerTheta, homeIdx, cells, granted, principal, principalOwners, households, underwaterGap: under, underwaterLeft, householdCredits: hh, householdSubCell: subOf,
-    hist: [], bills: [], paid: [], cum: { onBills: 0, cash: 0, lapsedSale: 0, lapsedDeath: 0, principal: 0 } };
+  const underwaterLeft = under > 0 ? Math.max(0, 1 - (principal + relief) / under) : 1;
+  return { p, cap, target, lossPerTheta, homeIdx, cells, granted, principal, principalOwners, relief, reliefOwners, households, underwaterGap: under, underwaterLeft, householdCredits: hh, householdSubCell: subOf,
+    hist: [], bills: [], paid: [], cum: { onBills: 0, cash: 0, lapsedSale: 0, lapsedDeath: 0, principal: 0, relief: 0 } };
 }
 
-// Owners at enactment followed by head age (Year-0 age a0 + t), as stepCell follows a cell: deaths
-// (end of year; a couple exits when both die) and sales among survivors without buying again (AHS
-// 2023). Returns exit[t] for t = 1..years: the share of the Year-0 households leaving owning in year
-// t, split { death, sale }. Shared by the household report's expected realized loss (measure b).
+// Exits during the owner's life for the expected realized loss (measure (b), Brayden 2026-12-10:
+// death is not an exit for the owner; the heir's side flows through inheritance income):
+//   sale to rent: AHS 2023 sales without buying again, by head age (OWNER_SALE_BY_AGE).
+//   long-term care: a long nursing-home stay (over 100 days). Hurd, Michaud and Rohwedder (2017),
+//     "Distribution of lifetime nursing home use and of out-of-pocket spending", PNAS 114(37):
+//     9838-9842 (HRS 1998-2010; PMC5603996), p. 9840, text after Table 2: "We estimate that 27.0% of
+//     individuals age 57 will have a long nursing home stay." The source gives the lifetime total,
+//     not an entry rate by age; the yearly entry hazard is taken proportional to the CDC 2023 death
+//     rate, h(a) = c x qx(a), with c set so that the lifetime chance of a first long stay from age
+//     57 is 27.0% against the same life table [D: the age profile is Claude's construction]. A
+//     single owner who enters care leaves owning at entry; in a couple the other spouse stays and
+//     the household continues as a single owner [D]. Every single entrant is taken to sell during
+//     life, though some die in the stay with the home unsold [D, overstates the exit].
+//   downsizing: sellers who buy again (AHS 2023) with lower housing costs than in the previous home
+//     (owner-mobility.json rebuyersCostsDecreased, the AHS's only measure of the move's direction)
+//     give up a share p.ownerDownsizeLandShare of their land, the realized loss being on that share
+//     only, and hold the rest after. No source for the share (the AHS has no previous-home value or
+//     lot size; HRS and PSID need a registered login): no default, null counts no downsizing.
+// The cohort's land is followed in expected units (1 at Year 0), so each exit carries the land then
+// held. Returns, for t = 1..years, the land given up in year t per Year-0 household and unit of
+// Year-0 land: { sale, care, downsize, death } (death reported only, for the old measure). Options:
+// { care: false } and { downsizeLandShare } (default 0).
+export const LONG_STAY_LIFETIME_FROM_57 = 0.27;
+export const OWNER_DOWNSIZE_BY_AGE = [
+  // [first age, share of sellers buying again whose housing costs decreased] (AHS 2023, owner-mobility.json)
+  [0, 0.198], [35, 0.0718], [45, 0.1439], [55, 0.301], [65, 0.3575], [75, 0.2518], [85, 0.4155],
+];
+const downOf = a => { let r = OWNER_DOWNSIZE_BY_AGE[0]; for (const b of OWNER_DOWNSIZE_BY_AGE) if (a >= b[0]) r = b; return r[1]; };
+// c in h(a) = c x qx(a): first long stay from 57 among survivors of each year's deaths, bisection.
+export const CARE_HAZARD_SCALE = (() => {
+  const life = c => { let S = 1, P = 0; for (let a = 57; a < AGE_QX.length; a++) { const q = qx(a), h = Math.min(1, c * q); P += S * (1 - q) * h; S *= (1 - q) * (1 - h); } return P; };
+  let lo = 0, hi = 5; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (life(m) < LONG_STAY_LIFETIME_FROM_57) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+})();
+export const careHazard = a => Math.min(1, CARE_HAZARD_SCALE * qx(a));
 const exitCache = new Map();
-export function ownerExits(a0, couple, years) {
-  const key = `${Math.round(a0)}|${couple}|${years}`;
+export function ownerExits(a0, couple, years, opts = {}) {
+  const care = opts.care !== false, g = opts.downsizeLandShare ?? 0;
+  const key = `${Math.round(a0)}|${couple}|${years}|${care}|${g}`;
   if (exitCache.has(key)) return exitCache.get(key);
-  let mC = couple, mS = 1 - couple;
-  const death = new Float64Array(years + 1), sale = new Float64Array(years + 1);
+  // mC, mS: shares of Year-0 households still owning as couples / singles; L: land per owning household.
+  let mC = couple, mS = 1 - couple, L = 1;
+  const death = new Float64Array(years + 1), sale = new Float64Array(years + 1), careX = new Float64Array(years + 1), down = new Float64Array(years + 1);
   for (let t = 1; t <= years; t++) {
     const a = Math.round(a0) + t, q = qx(a);
-    death[t] = mC * q * q + mS * q;
-    const nC = mC * (1 - q) * (1 - q), nS = mS * (1 - q) + mC * 2 * q * (1 - q);
-    const [, s, again] = bandOf(a), leave = s * (1 - again);
-    sale[t] = (nC + nS) * leave;
+    death[t] = (mC * q * q + mS * q) * L;
+    let nC = mC * (1 - q) * (1 - q), nS = mS * (1 - q) + mC * 2 * q * (1 - q);
+    if (care) {
+      const h = careHazard(a);
+      careX[t] = (nS * h + nC * h * h) * L;
+      [nC, nS] = [nC * (1 - h) * (1 - h), nS * (1 - h) + nC * 2 * h * (1 - h)];
+    }
+    const [, s, again] = bandOf(a), leave = s * (1 - again), dn = s * again * downOf(a) * g;
+    sale[t] = (nC + nS) * leave * L;
+    // Downsizers stay owners; the cohort's land per owning household falls by their share given up.
+    down[t] = (nC + nS) * dn * L;
     mC = nC * (1 - leave); mS = nS * (1 - leave);
+    L *= 1 - dn / (1 - leave);
   }
-  const out = { death, sale };
+  const out = { death, sale, care: careX, downsize: down };
   exitCache.set(key, out);
   return out;
 }
+
+// Scheduled payout after an exit during life (p.homeownerCreditExitCash, Brayden 2026-12-10; default
+// false, not ruled): the credit's schedule does not depend on ownership. While owning it offsets 60% of
+// the land-tax bill; after a sale without buying again, at any age, the remaining balance is paid in
+// cash on the same schedule (60% of the last bill each year) until used, and resumes as a bill offset
+// on buying again (the payout pool carries the same yearly amount, so a later purchase does not change
+// the flows). It removes the lapse at a sale; death with no spouse still ends it. Off: the current
+// design, cash only to sellers 65 and over. Moves into care and downsizing are not followed in the
+// cells: under either design a care entrant's balance keeps its schedule (cash at 65 and over, where
+// nearly all long stays begin [D]), and a downsizer's next bill is taken equal to the last [U], which
+// is the scheduled payout's flow on the land given up.
+const cashAgeOf = p => p.homeownerCreditExitCash ? 0 : (p.homeownerCreditCashAge ?? HOMEOWNER_CREDIT.cashAge);
 
 // One cell, one year at head age a with the cell's bill (nominal $ per Year-0 household that owns):
 // the bill is paid (credit first), payouts are made, then deaths and sales. Mutates the cell; returns
@@ -210,9 +284,9 @@ export function creditYear(S, yr, billPerTheta) {
   // the land tax they come off is.
   if (!Number.isFinite(billPerTheta)) {
     S.bills[yr] = NaN; S.paid[yr] = NaN;
-    return { onBills: NaN, cash: NaN, principal: NaN, lapsedSale: NaN, lapsedDeath: NaN, balance: NaN, holders: NaN, byPersona: Object.fromEntries(S.cells.map(c => [c.persona, NaN])) };
+    return { onBills: NaN, cash: NaN, principal: NaN, relief: NaN, lapsedSale: NaN, lapsedDeath: NaN, balance: NaN, holders: NaN, byPersona: Object.fromEntries(S.cells.map(c => [c.persona, NaN])) };
   }
-  const share = S.p.homeownerCreditShare ?? HOMEOWNER_CREDIT.billShare, cashAge = S.p.homeownerCreditCashAge ?? HOMEOWNER_CREDIT.cashAge;
+  const share = S.p.homeownerCreditShare ?? HOMEOWNER_CREDIT.billShare, cashAge = cashAgeOf(S.p);
   let onBills = 0, cash = 0, lapsedSale = 0, lapsedDeath = 0, balance = 0, holders = 0;
   const byPersona = {}, paid = S.keepHistory ? new Float64Array(S.cells.length) : null;
   S.cells.forEach((c, i) => {
@@ -227,11 +301,11 @@ export function creditYear(S, yr, billPerTheta) {
     if (paid) paid[i] = f.own * f.use + f.payC + f.payS;
   });
   // Principal paydown at enactment (creditInit), paid in Year 1.
-  const principal = yr === 1 ? S.principal : 0;
-  S.cum.onBills += onBills; S.cum.cash += cash; S.cum.lapsedSale += lapsedSale; S.cum.lapsedDeath += lapsedDeath; S.cum.principal += principal;
+  const principal = yr === 1 ? S.principal : 0, relief = yr === 1 ? S.relief : 0;
+  S.cum.onBills += onBills; S.cum.cash += cash; S.cum.lapsedSale += lapsedSale; S.cum.lapsedDeath += lapsedDeath; S.cum.principal += principal; S.cum.relief += relief;
   S.bills[yr] = billPerTheta; S.paid[yr] = onBills + cash + principal; S.lastYear = yr;
   if (paid) S.hist[yr] = { billPerTheta, paid };
-  return { onBills, cash, principal, lapsedSale, lapsedDeath, balance, holders, byPersona };
+  return { onBills, cash, principal, relief, lapsedSale, lapsedDeath, balance, holders, byPersona };
 }
 
 // Discount rates for t = 1..T with any non-finite year (a path past its crossing) held at the last
@@ -243,7 +317,7 @@ const finiteRates = (rates, T) => { const out = []; let last = 0; for (let t = 1
 // creditYear, bills growing at their last year's rate and discounted at the last year's rate. Works on
 // copies; the state is not changed.
 function creditTail(S, rateT) {
-  const share = S.p.homeownerCreditShare ?? HOMEOWNER_CREDIT.billShare, cashAge = S.p.homeownerCreditCashAge ?? HOMEOWNER_CREDIT.cashAge;
+  const share = S.p.homeownerCreditShare ?? HOMEOWNER_CREDIT.billShare, cashAge = cashAgeOf(S.p);
   const T = S.lastYear, g = S.bills[T - 1] > 0 ? S.bills[T] / S.bills[T - 1] : 1;
   return S.cells.map(c0 => {
     if (!(c0.b > 1e-9 * c0.b0 || c0.RC > 0 || c0.RS > 0)) return 0;

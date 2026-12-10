@@ -1,0 +1,23 @@
+{
+  "fetched": "2026-12-10",
+  "use": "homeowner-credit.js SELLING_COST_SHARE: the selling-cost share of price for the underwater relief target 'sellingCost' and the sale-clearing option",
+  "buyerAgentCommission": {
+    "value": 0.0242,
+    "period": "2025 Q3, closed U.S. home sales",
+    "source": "Redfin, 'The Average Buyer's Agent Commission has Risen Slightly Since New NAR Rules Went Into Effect', 2025-12-08 (Redfin agents' listings and deals referred to partner agents; thousands of transactions per quarter)",
+    "url": "https://www.redfin.com/news/commissions-q3-2025/",
+    "quote": "The average U.S. buyer's agent commission was 2.42% for homes sold in the third quarter, up from 2.36% a year earlier."
+  },
+  "listingAgentCommission": {
+    "value": 0.0242,
+    "tag": "D",
+    "note": "No listing-side figure fetched; taken equal to the buyer's side. Redfin's report covers the buyer's agent only."
+  },
+  "transferTaxesAndSellerClosingCosts": {
+    "value": null,
+    "tag": "U",
+    "note": "Not sourced: no script-accessible primary or industry source found for state and local transfer taxes and seller closing costs (title, escrow, recording). Left out, so the share is a lower bound."
+  },
+  "sellingCostShare": 0.0484,
+  "sellingCostShareNote": "buyer's plus listing agent commission; lower bound (transfer taxes and seller closing costs not included)"
+}

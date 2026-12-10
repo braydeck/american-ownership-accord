@@ -49,6 +49,12 @@ const ranked = [...scf.map(x => ({ w: x.wgt, nw: x.nw })), ...synth.map(s => ({ 
 const totalW = ranked.reduce((t, x) => t + x.w, 0);
 const lineAt = q => { let c = 0; for (const x of ranked) { c += x.w; if (c / totalW >= q) return x.nw; } return ranked[ranked.length - 1].nw; };
 const wealthLines = Object.fromEntries([['p50', 0.5], ['p80', 0.8], ['p90', 0.9], ['p99', 0.99]].map(([k, q]) => [k, Math.round(lineAt(q))]));
+// Year-0 household income lines (SCF income, BILL and ELON at their persona income; the household
+// report's income ranking, household-measures.mjs incFrac): the P80 line bounds the credit's income
+// phase-out start and sets eligibility for the underwater relief (homeowner-credit.js).
+const rankedInc = [...scf.map(x => ({ w: x.wgt, v: x.income })), ...synth.map(s => ({ w: s.households, v: D.DEMOS[s.k].income }))].sort((a, b) => a.v - b.v);
+const incAt = q => { let c = 0; for (const x of rankedInc) { c += x.w; if (c / totalW >= q) return x.v; } return rankedInc[rankedInc.length - 1].v; };
+const incomeLines = Object.fromEntries([['p50', 0.5], ['p80', 0.8], ['p90', 0.9], ['p99', 0.99]].map(([k, q]) => [k, Math.round(incAt(q))]));
 const index = new Map(rows.map((r, i) => [r[0], i]));
 // Owner households in loadScfHouseholds order (the household report rebuilds the same order):
 // [cell index, households, share of SCF owner-occupied home value, home value, MRTHEL, income, net worth].
@@ -60,11 +66,12 @@ const out = {
   ownerHouseholdsM: +(rows.reduce((t, r) => t + r[3], 0) / 1e6).toFixed(3),
   sharesSum: +rows.reduce((t, r) => t + r[3] * r[4], 0).toFixed(6),
   cells: rows,
+  incomeLines, incomeLinesNote: 'Year-0 household income lines (SCF 2025 income, Year-0 $; BILL and ELON at persona income), weighted percentiles of all households',
   targeting: { wealthLines, note: 'Year-0 net worth lines (SCF 2025 benchmarked to DFA 2025:Q3, with BILL and ELON), for the sizing variants' },
   householdFields: ['cell index', 'households', 'share of SCF owner-occupied home value', 'home value (Year-0 $)', 'primary-residence mortgage and home-equity debt, MRTHEL (Year-0 $)', 'SCF income', 'net worth (Year-0 $)'],
   households,
 };
 writeFileSync('src/lib/macro/homeowner-credit-cells.json', JSON.stringify(out) + '\n');
-console.log(`wealth lines ${JSON.stringify(out.targeting.wealthLines)}; ${households.length} owner household records`);
+console.log(`income lines ${JSON.stringify(incomeLines)}; wealth lines ${JSON.stringify(out.targeting.wealthLines)}; ${households.length} owner household records`);
 console.log(`wrote ${rows.length} cells, ${out.ownerHouseholdsM}M owner households, home value shares sum ${out.sharesSum}; k range ${Math.min(...rows.map(r => r[5]))}-${Math.max(...rows.map(r => r[5]))}`);
 await server.close();

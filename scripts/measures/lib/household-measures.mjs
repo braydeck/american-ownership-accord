@@ -214,13 +214,13 @@ const CREDIT_LINES = HC.CREDIT_CELLS.targeting.wealthLines;
 // the household's mortgage from then on, scaled like the mortgage (section 4).
 {
   const owners = scf.filter(x => x.houses > 0);
-  for (const x of scf) { x.creditCell = -1; x.creditB0 = 0; x.creditB = 0; x.creditPrincipal = 0; x.principal0 = 0; x.credit = null; }
+  for (const x of scf) { x.creditCell = -1; x.creditB0 = 0; x.creditB = 0; x.creditPrincipal = 0; x.creditRelief = 0; x.principal0 = 0; x.credit = null; x.creditIdx = -1; }
   if (HCS) {
     if (owners.length !== HC.CREDIT_HOUSEHOLDS.length) throw new Error('owner households differ from the credit records: rerun scripts/measures/homeowner-credit-cells.mjs');
     owners.forEach((x, i) => {
       if (Math.abs(HC.CREDIT_HOUSEHOLDS[i][3] - x.houses) > 1) throw new Error('owner household order differs from the credit records: rerun scripts/measures/homeowner-credit-cells.mjs');
       const h = HCS.householdCredits[i];
-      x.credit = h; x.creditCell = HCS.householdSubCell[i]; x.creditB0 = h.b0; x.creditB = h.b; x.creditPrincipal = h.principal; x.principal0 = h.principal / HCS.homeIdx;
+      x.credit = h; x.creditIdx = i; x.creditCell = HCS.householdSubCell[i]; x.creditB0 = h.b0; x.creditB = h.b; x.creditPrincipal = h.principal; x.creditRelief = h.relief; x.principal0 = (h.principal + h.relief) / HCS.homeIdx;
     });
   }
 }
@@ -970,16 +970,20 @@ const decompNw3035 = !full ? null : (() => {
 //       4 home land component, sign flipped) less the credit's value at enactment (principal paid,
 //       the Year-1 payment and the present value at the end of Year 1 of the rest), over the
 //       household's current-law Year-1 net worth.
-//   (b) expected realized loss on exit, share of net worth: the fall in the home's price (owner-
-//       occupied land loss by home value, less the building-tax shift's gain on home value) in each
-//       year the household leaves owning without buying again, weighted by the chance of that exit
-//       (homeowner-credit.js ownerExits: CDC 2023 deaths, a couple exiting when both die; AHS 2023
-//       sales without a purchase within the year, by head age), discounted to Year 1 at the Accord's
-//       real market Treasury rate, through head age 110; less the credit's value at enactment; over
-//       current-law Year-1 net worth. After Year 35 the loss per dollar of home value grows at its
-//       Year 34-35 rate and is discounted at the Year-35 real rate [U27]. Owners who buy again are
-//       taken to replace the home at the same lower land price (no realized loss; downsizing is not
-//       measured) [U28].
+//   (b) expected realized loss on exit during the owner's life, share of net worth (Brayden,
+//       2026-12-10; death is not an exit, the heir's side flows through inheritance income): the fall
+//       in the home's price (owner-occupied land loss by home value, less the building-tax shift's
+//       gain on home value) on the land given up in each year, weighted by the chance of the exit
+//       (homeowner-credit.js ownerExits): a sale without buying again (AHS 2023 by head age); a move
+//       into long-term care (a first long nursing-home stay, Hurd, Michaud and Rohwedder 2017, age
+//       profile proportional to the CDC 2023 death rate [D]); downsizing, only the land given up
+//       (P.ownerDownsizeLandShare of the land of sellers who buy again with lower housing costs, AHS
+//       2023; no source for the share, null counts none [U29]). Discounted to Year 1 at the Accord's
+//       real market Treasury rate, through head age 110; less the credit's value at enactment
+//       (principal paid, underwater relief, the Year-1 payment and the present value of the rest);
+//       over current-law Year-1 net worth. After Year 35 the loss per dollar of home value grows at
+//       its Year 34-35 rate and is discounted at the Year-35 real rate [U27]. The measure as first
+//       built (deaths and sales, no care) is reported beside it (bOld).
 //   (c) owners pushed to negative home equity by the land loss: equity at enactment (home value less
 //       mortgage, the engine's enactment values, homeowner-credit.js householdCredits) at or above
 //       zero before the loss and below zero after it; after the principal paydown (what a lender
@@ -988,7 +992,8 @@ const decompNw3035 = !full ? null : (() => {
 // Groups: all households ranked by SCF income and, separately, by benchmarked Year-0 net worth (BILL
 // and ELON included in the ranking), fractional at the edges; head age at Year 0.
 U('U27', 'Expected realized exit loss after Year 35: the land loss per dollar of home value grows at its Year 34-35 rate and is discounted at the Year-35 real Treasury rate; exits follow the AHS 2023 sale rates and the CDC 2023 life table at every later age.');
-U('U28', 'An owner who sells and buys again within the AHS window replaces the home at the same lower land price, so no loss is realized; downsizing and moves into care (not in the AHS householder data) are not counted as exits.');
+U('U28', 'An owner who sells and buys again within the AHS window replaces the home at the same lower land price, so no loss is realized beyond the land a downsizer gives up; a move into care is a long nursing-home stay, with the age profile of entry proportional to the death rate (Claude\'s construction from the lifetime total) and every single entrant selling during life.');
+U('U29', 'Downsizing: the share of land a downsizer gives up has no source (the AHS has no previous-home value or lot size; HRS and PSID microdata need a registered login); ownerDownsizeLandShare null counts none. Downsizers are sellers who buy again and report lower housing costs (AHS 2023 MVG1COST).');
 const realRateAt = t => (1 + lv(t).rateMarket) / (rows[t - 1].priceLevel / (t > 1 ? rows[t - 2].priceLevel : 1)) - 1;
 const DISC = [1, 1];
 for (let t = 2; t <= 35; t++) DISC[t] = DISC[t - 1] / (1 + realRateAt(t));
@@ -996,18 +1001,26 @@ for (let t = 2; t <= 35; t++) DISC[t] = DISC[t - 1] / (1 + realRateAt(t));
 const priceLossCache = {};
 const priceLossPerHouse = (k, t) => (priceLossCache[`${k}|${t}`] ??= (fx.hh[t].ownerLandLoss ?? 0) / HOUSES_TOTAL - (meanHouses[k] > 0 ? H.landCreditGain(k, t, fx) / meanHouses[k] : 0));
 const exitPvCache = {};
-// Present value at Year 1 of the expected realized loss per dollar of home value (gross of the credit).
-const exitPvPerHouse = (age, couple, k) => (exitPvCache[`${Math.round(age)}|${couple}|${k}`] ??= (() => {
-  const n = Math.max(1, 110 - Math.round(age)), e = HC.ownerExits(age, couple, n);
+// Present value at Year 1 of the expected realized loss per dollar of home value (gross of the credit),
+// by exit: { sale, care, downsize, death }. opts: { care, downsizeLandShare } (homeowner-credit.js ownerExits).
+const DOWNSIZE_SHARE = P.ownerDownsizeLandShare ?? 0;
+const exitPvParts = (age, couple, k, opts = { downsizeLandShare: DOWNSIZE_SHARE }) => (exitPvCache[`${Math.round(age)}|${couple}|${k}|${opts.care !== false}|${opts.downsizeLandShare ?? 0}`] ??= (() => {
+  const n = Math.max(1, 110 - Math.round(age)), e = HC.ownerExits(age, couple, n, opts);
   const l34 = priceLossPerHouse(k, 34), l35 = priceLossPerHouse(k, 35), g = l34 > 0 && l35 > 0 ? l35 / l34 : 1, r35 = realRateAt(35);
-  let pv = 0;
+  const pv = { sale: 0, care: 0, downsize: 0, death: 0 };
   for (let t = 1; t <= n; t++) {
     const loss = t <= 35 ? priceLossPerHouse(k, t) : l35 * Math.pow(g, t - 35), d = t <= 35 ? DISC[t] : DISC[35] / Math.pow(1 + r35, t - 35);
-    pv += (e.death[t] + e.sale[t]) * loss * d;
+    for (const key of Object.keys(pv)) pv[key] += e[key][t] * loss * d;
   }
   return pv;
 })());
+// Measure (b): exits during the owner's life (sale to rent, care, downsizing); death is not an exit
+// (Brayden, 2026-12-10).
+const exitPvPerHouse = (age, couple, k) => { const v = exitPvParts(age, couple, k); return v.sale + v.care + v.downsize; };
 const exitLossOf = x => x.houses > 0 ? x.houses * exitPvPerHouse(x.age, x.adults >= 2 ? 1 : 0, x.k) : 0;
+const exitPartsOf = x => { const v = exitPvParts(x.age, x.adults >= 2 ? 1 : 0, x.k); return Object.fromEntries(Object.entries(v).map(([k, u]) => [k, x.houses * u])); };
+// The measure as first built (2026-12-10 morning): deaths and sales to rent, no care, no downsizing.
+const oldExitPartsOf = x => { const v = exitPvParts(x.age, x.adults >= 2 ? 1 : 0, x.k, { care: false, downsizeLandShare: 0 }); return { death: x.houses * v.death, sale: x.houses * v.sale }; };
 const LOSS_EDGES = [['bottom50', 0, 0.5], ['p50p80', 0.5, 0.8], ['p80p99', 0.8, 0.99], ['top1', 0.99, 1]];
 const LOSS_AGE = [['under35', 0, 35], ['35to54', 35, 55], ['55to64', 55, 65], ['65plus', 65, Infinity]];
 const fracsBy = vals => { const pts = vals.map((v, i) => ({ i, v, w: i < scf.length ? scf[i].wgt : synth[i - scf.length].households })).sort((a, b) => a.v - b.v);
@@ -1021,14 +1034,16 @@ const ownerLoss = (() => {
   scf.forEach((x, i) => {
     if (!(x.houses > 0)) return;
     const pA = nwParts(x, 1, true), nwCl = Object.values(nwParts(x, 1, false)).reduce((a, b) => a + b, 0);
-    const loss = -pA.homeLand, credit = HCS ? creditAtEnactment(x) : 0, exitLoss = exitLossOf(x);
+    const loss = -pA.homeLand, credit = HCS ? creditAtEnactment(x) : 0, exitLoss = exitLossOf(x), parts = exitPartsOf(x), old = oldExitPartsOf(x);
     const h = x.credit;
     // Equity at enactment, nominal Year-1 $ (engine values); without the credit, section 4's values.
     const e0 = h ? h.home - h.debt : pA.homeValue + pA.mortgageDebt, e1 = h ? e0 - h.L : e0 + pA.homeLand;
-    const pr = h ? h.principal : 0, rest = h ? creditPaidOf(x, 1) + creditValueOf(x, 1) * rows[0].priceLevel : 0;
-    recs.push({ x, w: x.wgt, inc: incFrac[i], wl: nwFrac[i], age: x.age, nwCl, loss, credit, exitLoss, principal: pr, principalReal: HCS ? principalReal1(x) : 0,
-      a: nwCl > 0 ? (loss - credit) / nwCl : null, b: nwCl > 0 ? (exitLoss - credit) / nwCl : null,
-      under0: e0 < 0, pushed: e0 >= 0 && e1 < 0, afterPrincipal: e0 >= 0 && e1 + pr < -1, countingBalance: e0 >= 0 && e1 + pr + rest < -1 });
+    const pr = h ? h.principal : 0, rl = h ? h.relief : 0, rest = h ? creditPaidOf(x, 1) + creditValueOf(x, 1) * rows[0].priceLevel : 0;
+    const exitOld = old.death + old.sale;
+    recs.push({ x, w: x.wgt, inc: incFrac[i], wl: nwFrac[i], age: x.age, nwCl, loss, credit, exitLoss, parts, exitOld, oldDeath: old.death, principal: pr, relief: rl, principalReal: HCS ? principalReal1(x) : 0,
+      a: nwCl > 0 ? (loss - credit) / nwCl : null, b: nwCl > 0 ? (exitLoss - credit) / nwCl : null, bOld: nwCl > 0 ? (exitOld - credit) / nwCl : null,
+      under0: e0 < 0, pushed: e0 >= 0 && e1 < 0, afterPrincipalOnly: e0 >= 0 && e1 + pr < -1, afterPrincipal: e0 >= 0 && e1 + pr + rl < -1, countingBalance: e0 >= 0 && e1 + pr + rl + rest < -1,
+      unpaidGap: e0 >= 0 ? Math.max(0, -(e1 + pr)) : 0 });
   });
   const LIMIT = 0.10;
   const median = pts => { const s = pts.filter(p => p.v != null).sort((a, b) => a.v - b.v), W = s.reduce((t, p) => t + p.w, 0); let cw = 0; for (const p of s) { cw += p.w; if (cw / W >= 0.5) return p.v; } return null; };
@@ -1037,15 +1052,19 @@ const ownerLoss = (() => {
     if (!(W > 0)) return { ownerHouseholdsM: 0 };
     const sum = f => rs.reduce((t, q) => t + q.w * f(q.r), 0), pos = rs.filter(q => q.r.nwCl > 0), Wp = pos.reduce((t, q) => t + q.w, 0);
     const share = f => r4(rs.reduce((t, q) => t + (f(q.r) ? q.w : 0), 0) / W), M_ = f => r2(rs.reduce((t, q) => t + (f(q.r) ? q.w : 0), 0) / 1e6);
-    const measure = key => ({ ofGroupTotal: r4(sum(r => (key === 'a' ? r.loss : r.exitLoss) - r.credit) / sum(r => r.nwCl)),
+    const measure = key => ({ ofGroupTotal: r4(sum(r => (key === 'a' ? r.loss : key === 'bOld' ? r.exitOld : r.exitLoss) - r.credit) / sum(r => r.nwCl)),
       medianHousehold: r4(median(pos.map(q => ({ w: q.w, v: q.r[key] })))),
       shareOver10PctOfNetWorth: r4(pos.reduce((t, q) => t + (q.r[key] > LIMIT ? q.w : 0), 0) / Wp), ownersOver10PctM: r2(pos.reduce((t, q) => t + (q.r[key] > LIMIT ? q.w : 0), 0) / 1e6) });
     return { ownerHouseholdsM: r2(W / 1e6), nonPositiveNetWorthM: r2((W - Wp) / 1e6),
       meanYear1LandLoss: r0(sum(r => r.loss) / W), meanCreditValueAtEnactment: r0(sum(r => r.credit) / W), meanExpectedRealizedExitLoss: r0(sum(r => r.exitLoss) / W),
-      a_year1LossAfterCredit: measure('a'), b_expectedRealizedLossAfterCredit: measure('b'),
+      a_year1LossAfterCredit: measure('a'), b_expectedRealizedLossAfterCredit: measure('b'), bOld_withDeathNoCare: measure('bOld'),
+      expectedExitLossByExit: { saleToRent: r0(sum(r => r.parts.sale) / W), care: r0(sum(r => r.parts.care) / W), downsizing: r0(sum(r => r.parts.downsize) / W),
+        oldMeasureDeath: r0(sum(r => r.oldDeath) / W), oldMeasureTotal: r0(sum(r => r.exitOld) / W), oldMeasureShareFromDeath: r4(sum(r => r.oldDeath) / sum(r => r.exitOld)) },
+      underwaterRelief: { totalNominalB: r2(sum(r => r.relief) / 1e9), ownersM: M_(r => r.relief > 0) },
       principalPaydown: { totalNominalB: r2(sum(r => r.principal) / 1e9), ownersM: M_(r => r.principal > 0), meanPerOwnerPaid: (() => { const n = rs.reduce((t, q) => t + (q.r.principal > 0 ? q.w : 0), 0); return n > 0 ? r0(sum(r => r.principal) / n) : null; })() },
       c_negativeEquity: { alreadyBelowZeroBeforeLossM: M_(r => r.under0), pushedByLossBeforeCreditM: M_(r => r.pushed), pushedByLossBeforeCreditShare: share(r => r.pushed),
-        stillBelowZeroAfterPrincipalM: M_(r => r.afterPrincipal), stillBelowZeroAfterPrincipalShare: share(r => r.afterPrincipal),
+        stillBelowZeroAfterPrincipalOnlyM: M_(r => r.afterPrincipalOnly), stillBelowZeroAfterPrincipalOnlyShare: share(r => r.afterPrincipalOnly),
+        stillBelowZeroAfterPrincipalAndReliefM: M_(r => r.afterPrincipal), stillBelowZeroAfterPrincipalAndReliefShare: share(r => r.afterPrincipal),
         belowZeroCountingRestOfBalanceM: M_(r => r.countingBalance), belowZeroCountingRestOfBalanceShare: share(r => r.countingBalance) } };
   };
   const byIncome = Object.fromEntries(LOSS_EDGES.map(([g]) => [g, cell(r => r.inc[g])]));
@@ -1059,10 +1078,63 @@ const ownerLoss = (() => {
   const W80 = recs.reduce((t, r) => t + w80(r), 0), pos80 = recs.filter(r => r.nwCl > 0), Wp80 = pos80.reduce((t, r) => t + w80(r), 0);
   const limitOf = key => { const over = pos80.reduce((t, r) => t + (r[key] > LIMIT ? w80(r) : 0), 0);
     return { ownersOverM: r2(over / 1e6), shareOver: over / Wp80, maxShareOfNetWorth: r4(Math.max(...pos80.filter(r => w80(r) > 0).map(r => r[key]))), passes: over === 0 }; };
-  const uw80 = recs.reduce((t, r) => t + (r.afterPrincipal ? w80(r) : 0), 0);
+  const uw80 = recs.reduce((t, r) => t + (r.afterPrincipal ? w80(r) : 0), 0), uw80Only = recs.reduce((t, r) => t + (r.afterPrincipalOnly ? w80(r) : 0), 0);
+  const gap80 = recs.reduce((t, r) => t + w80(r) * r.unpaidGap, 0), relief80 = recs.reduce((t, r) => t + w80(r) * r.relief, 0);
+  const lvtY1 = rows[0].lvtRev * 1e12;
   const limits = { bottom80IncomeOwnersM: r2(W80 / 1e6), nonPositiveNetWorthM: r2((W80 - Wp80) / 1e6), limitShareOfNetWorth: LIMIT,
-    a: limitOf('a'), b: limitOf('b'), underwaterAfterPrincipal: { ownersM: r2(uw80 / 1e6), owners: Math.round(uw80), passes: uw80 === 0 } };
-  return { byIncome, byWealth, byHeadAge, allOwners: cell(() => 1), limits, exitLossOf: x => exitLossOf(x),
+    a: limitOf('a'), b: limitOf('b'), bOld: limitOf('bOld'),
+    underwaterAfterPrincipal: { ownersM: r2(uw80 / 1e6), owners: Math.round(uw80), passes: uw80 === 0, ownersBeforeReliefM: r2(uw80Only / 1e6),
+      unpaidGapAfterCreditPrincipalB: r2(gap80 / 1e9), unpaidGapShareOfYear1LvtRevenue: r4(gap80 / lvtY1), reliefPaidB: r2(relief80 / 1e9), reliefPaidShareOfYear1LvtRevenue: r4(relief80 / lvtY1), year1LvtRevenueB: r2(lvtY1 / 1e9) } };
+  // Owners who received underwater relief: home equity net of selling costs (HC.SELLING_COST_SHARE of
+  // the home's price) at Years 1, 2, 3 and 5 on the deterministic path, from section 4's home value,
+  // home land component and mortgage (real Year-0 $); unable to sell = below zero by more than 0.1% of
+  // the price (the relief is set on the engine's nominal enactment values, rounding). The household layer grows the mortgage with GDP
+  // per person like the home and does not amortize it: the SCF summary extract has no mortgage rate or
+  // term and the engine has none [U30]. The draws carry no house- or land-price shock (shocks.js draws
+  // growth, rates, inflation and equity valuation), and the household layer runs on the central path
+  // only, so there is no draws percentile.
+  U('U30', 'Mortgages are not amortized in the household layer: the balance grows with GDP per person like the home (SCF summary extract has no mortgage rate or term; the engine has none).');
+  const SC = HC.SELLING_COST_SHARE, EQ_YEARS = [1, 2, 3, 5];
+  const equityNet = (x, y) => { const q = nwParts(x, y, true), price = q.homeValue + q.homeLand; return { net: price + q.mortgageDebt - SC * price, price, mort: -q.mortgageDebt }; };
+  const reliefRecs = recs.filter(r => r.relief > 0);
+  const eqCell = wOf => { const rs = reliefRecs.map(r => ({ r, w: r.w * wOf(r) })).filter(q => q.w > 0), W = rs.reduce((t, q) => t + q.w, 0);
+    if (!(W > 0)) return { ownersM: 0 };
+    // couldSellBefore: equity at enactment before the land loss covered the selling cost.
+    const cs = rs.filter(q => q.r.x.credit && q.r.x.credit.home - q.r.x.credit.debt >= SC * q.r.x.credit.home), Wc = cs.reduce((t, q) => t + q.w, 0);
+    const tol = (q, y) => -Math.max(1, 0.001 * equityNet(q.r.x, y).price);
+    return { ownersM: r2(W / 1e6), shareUnableToSellWithoutCash: Object.fromEntries(EQ_YEARS.map(y => [y, r4(rs.reduce((t, q) => t + (equityNet(q.r.x, y).net < tol(q, y) ? q.w : 0), 0) / W)])),
+      couldSellBeforeLossM: r2(Wc / 1e6), shareUnableAmongCouldSellBefore: Wc > 0 ? Object.fromEntries(EQ_YEARS.map(y => [y, r4(cs.reduce((t, q) => t + (equityNet(q.r.x, y).net < tol(q, y) ? q.w : 0), 0) / Wc)])) : null,
+      meanEquityNetOfSellingCost: Object.fromEntries(EQ_YEARS.map(y => [y, r0(rs.reduce((t, q) => t + q.w * equityNet(q.r.x, y).net, 0) / W)])) }; };
+  const reliefEquity = { sellingCostShare: SC, target: P.homeownerUnderwaterTarget ?? 'zero', all: eqCell(() => 1),
+    byIncome: Object.fromEntries(LOSS_EDGES.map(([g]) => [g, eqCell(r => r.inc[g])])), byHeadAge: Object.fromEntries(LOSS_AGE.map(([g, lo, hi]) => [g, eqCell(r => r.age >= lo && r.age < hi ? 1 : 0)])),
+    drawsPercentile: null, note: 'deterministic path only: the draws carry no house- or land-price shock and the household layer does not run on them; mortgages not amortized (U30)' };
+  // Sale clearing (p.homeownerCreditSaleClearing, not ruled): at a sale, the remaining balance pays the
+  // lender any shortfall of the sale price net of selling costs below the mortgage; no cash to the
+  // owner. Its use is reported whether or not the option is set; it is not in the engine's budget.
+  // Expected use per Year-0 owner household: for t = 1..35, the chance of a sale in year t (any sale,
+  // AHS 2023 by head age, among owners surviving deaths, CDC 2023, as a single owner [D]) times the
+  // lesser of the balance left (Year-1 balance less 60% of each earlier year's bill on the home,
+  // deflated) and the shortfall, discounted to Year 1 at the real Treasury rate.
+  const share = P.homeownerCreditShare ?? HC.HOMEOWNER_CREDIT.billShare;
+  const clearing = recs.map(r => {
+    const x = r.x; if (!HCS || x.creditIdx < 0) return { use: 0, any: false };
+    const th = HC.CREDIT_HOUSEHOLDS[x.creditIdx][2];
+    let own = 1, used = 0, use = 0, any = false;
+    for (let t = 1; t <= 35; t++) {
+      const a = Math.round(x.age) + t, q = HC.qxAt(a), { sale } = HC.saleRateAt(a);
+      const bal = Math.max(0, x.creditB - used) / rows[t - 1].priceLevel, e = equityNet(x, t), short = Math.max(0, e.mort - (1 - SC) * e.price);
+      if (short > 1) any = true;
+      own *= 1 - q; use += own * sale * Math.min(bal, short) * DISC[t];
+      used += share * th * HCS.bills[t]; own *= 1 - sale;
+    }
+    return { use, any };
+  });
+  const W80r = r => r.w * (r.inc.bottom50 + r.inc.p50p80);
+  const saleClearing = { on: !!P.homeownerCreditSaleClearing, inBudget: false,
+    expectedUseB: r2(recs.reduce((t, r, i) => t + r.w * clearing[i].use, 0) / 1e9), expectedUseBottom80IncomeB: r2(recs.reduce((t, r, i) => t + W80r(r) * clearing[i].use, 0) / 1e9),
+    ownersWithShortfallAnyYearM: r2(recs.reduce((t, r, i) => t + (clearing[i].any ? r.w : 0), 0) / 1e6),
+    note: 'real Year-1 $ present value of expected balance paid to lenders at sales, Years 1-35; reported, not in the engine budget' };
+  return { byIncome, byWealth, byHeadAge, allOwners: cell(() => 1), limits, reliefEquity, saleClearing, exitLossOf: x => exitLossOf(x),
     method: 'SCF 2025 owner households (HOUSES > 0) benchmarked to DFA 2025:Q3; BILL and ELON excluded. Income groups: all households ranked by SCF income; wealth groups by benchmarked Year-0 net worth; fractional at the edges. Net worth = current-law Year-1 net worth; shares of net worth over households with positive net worth (nonPositiveNetWorthM counted apart). Dollars real Year-1 (Year-0 prices) except principal (nominal Year-1). (b) discounts at the Accord real market Treasury rate (U27, U28).' };
 })();
 
@@ -1264,7 +1336,8 @@ const report = !full ? null : {
     method: 'SCF 2025 households benchmarked to DFA 2025:Q3 wealth-group counts and net worth; Gini by the Lorenz trapezoid on household-level points, negatives kept; median = weighted 50th percentile household.' },
   dina: { year0: dina0, widPretaxShares2025: S.widPretax['2025'], widTopPt1Share2025: S.widTopPt1['2025'], topPt1KeyScale: r4(topScale), years: dinaYears,
     method: 'Piketty-Saez-Zucman (2018) items and incidence (appendix sections in household-report.mjs); equal-split adults; national income net of depreciation; national income deflator; theory calls 2026-12-07 (Claude interpretation, Brayden may reverse). preTax is the PSZ market-price series (comparable with WID); preTaxFactorCost leaves out sales and excise taxes (incl. VAT and FAT) and is deflated by the producer price level, the headline for the ownership pillars (framework 2.2). State and local taxes and spending other than Medicaid are outside post-tax income (U18; accepted 2026-12-07 for now).' },
-  ownerLossMeasures: (({ exitLossOf, ...o }) => ({ ...o, limits: { ...o.limits, a: { ...o.limits.a, shareOver: r4(o.limits.a.shareOver) }, b: { ...o.limits.b, shareOver: r4(o.limits.b.shareOver) } } }))(ownerLoss),
+  ownerLossMeasures: (({ exitLossOf, ...o }) => ({ ...o, limits: { ...o.limits, a: { ...o.limits.a, shareOver: r4(o.limits.a.shareOver) }, b: { ...o.limits.b, shareOver: r4(o.limits.b.shareOver) }, bOld: { ...o.limits.bOld, shareOver: r4(o.limits.bOld.shareOver) } },
+    exitRates: { care: { source: 'Hurd, Michaud and Rohwedder (2017), PNAS 114(37):9838-9842, p. 9840: 27.0% of individuals age 57 will have a long (over 100 days) nursing home stay; https://pmc.ncbi.nlm.nih.gov/articles/PMC5603996/', lifetimeFrom57: HC.LONG_STAY_LIFETIME_FROM_57, hazardScaleOnDeathRate: r4(HC.CARE_HAZARD_SCALE), hazardAt: Object.fromEntries([60, 70, 80, 85, 90].map(a => [a, r4(HC.careHazard(a))])), tag: 'D (age profile proportional to the CDC 2023 death rate)' }, downsizing: { landShareGivenUp: P.ownerDownsizeLandShare ?? null, rebuyersCostsDecreasedByAge: HC.OWNER_DOWNSIZE_BY_AGE, source: 'scripts/measures/data/owner-mobility.json (AHS 2023 MVG1COST)', tag: 'U29' } } }))(ownerLoss),
   decompositions: { dinaItemGapsPerAdult: dinaItemGaps, wageGap: decompWage, netWorthByComponent: decompNetWorth, netWorthYear30To35: decompNw3035, netWorthP50P80: p5080 },
   unsourced,
 };

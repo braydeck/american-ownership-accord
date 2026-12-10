@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-09",
+  "fetched": "2026-12-10",
   "source": "U.S. Census Bureau and HUD, American Housing Survey 2023, national PUF v1.1 (flat CSV)",
   "url": "https://www2.census.gov/programs-surveys/ahs/2023/AHS%202023%20National%20PUF%20v1.1%20Flat%20CSV.zip",
   "zip": {
@@ -7,6 +7,7 @@
     "sha256": "429be06168986d87a9e5f9b2bc2c722ece90726c2e0cdbf7630c444073d6d08a"
   },
   "method": "owner households TENURE=1; selling owners HHMOVE=2022 with MVG1STAT=1 and MVG1TEN=1 (previous home owned by the moving household), unreported previous-home items spread within band; buying again = sellers now TENURE=1; weight WEIGHT; SE from REPWEIGHT1-160 (Fay, 4/160); age = householder age at the 2023 interview",
+  "downsizing": "rebuyersCostsDecreased: share of sellers who buy again with MVG1COST=2 (housing costs decreased vs the previous home), unreported spread in proportion; a direction-of-move proxy only, the AHS has no previous-home value or lot size",
   "notCaptured": "owners who stop being householders (join another household, enter care) and sellers who buy again after more than a year; 2022 a low-mobility year",
   "bands": {
     "under35": {
@@ -17,6 +18,9 @@
       "shareBuyingAgain": 0.5384,
       "shareBuyingAgainSE": 0.0551,
       "ownerHouseholdsM": 7.926,
+      "rebuyersCostsDecreased": 0.198,
+      "rebuyersCostsDecreasedSE": 0.0684,
+      "sampleRebuyersCostReported": 60,
       "sampleOwners": 2314,
       "sampleSellers": 125
     },
@@ -28,6 +32,9 @@
       "shareBuyingAgain": 0.7522,
       "shareBuyingAgainSE": 0.0351,
       "ownerHouseholdsM": 14.782,
+      "rebuyersCostsDecreased": 0.0718,
+      "rebuyersCostsDecreasedSE": 0.0256,
+      "sampleRebuyersCostReported": 133,
       "sampleOwners": 4542,
       "sampleSellers": 186
     },
@@ -39,6 +46,9 @@
       "shareBuyingAgain": 0.6473,
       "shareBuyingAgainSE": 0.0396,
       "ownerHouseholdsM": 15.288,
+      "rebuyersCostsDecreased": 0.1439,
+      "rebuyersCostsDecreasedSE": 0.0425,
+      "sampleRebuyersCostReported": 104,
       "sampleOwners": 4868,
       "sampleSellers": 163
     },
@@ -50,6 +60,9 @@
       "shareBuyingAgain": 0.7952,
       "shareBuyingAgainSE": 0.038,
       "ownerHouseholdsM": 19.517,
+      "rebuyersCostsDecreased": 0.301,
+      "rebuyersCostsDecreasedSE": 0.0576,
+      "sampleRebuyersCostReported": 105,
       "sampleOwners": 5946,
       "sampleSellers": 143
     },
@@ -61,6 +74,9 @@
       "shareBuyingAgain": 0.7756,
       "shareBuyingAgainSE": 0.0415,
       "ownerHouseholdsM": 16.475,
+      "rebuyersCostsDecreased": 0.3575,
+      "rebuyersCostsDecreasedSE": 0.0594,
+      "sampleRebuyersCostReported": 90,
       "sampleOwners": 5922,
       "sampleSellers": 132
     },
@@ -72,6 +88,9 @@
       "shareBuyingAgain": 0.7016,
       "shareBuyingAgainSE": 0.0644,
       "ownerHouseholdsM": 9.734,
+      "rebuyersCostsDecreased": 0.2518,
+      "rebuyersCostsDecreasedSE": 0.0939,
+      "sampleRebuyersCostReported": 35,
       "sampleOwners": 3464,
       "sampleSellers": 64
     },
@@ -83,6 +102,9 @@
       "shareBuyingAgain": 0.2047,
       "shareBuyingAgainSE": 0.0859,
       "ownerHouseholdsM": 3.131,
+      "rebuyersCostsDecreased": 0.4155,
+      "rebuyersCostsDecreasedSE": 0.236,
+      "sampleRebuyersCostReported": 7,
       "sampleOwners": 1136,
       "sampleSellers": 29
     }

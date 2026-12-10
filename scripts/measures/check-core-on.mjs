@@ -60,7 +60,15 @@
 // water after the land loss apply credit balance to mortgage principal at enactment, up to zero
 // equity, a Year-1 outlay (homeownerCreditPrincipalOn, default true), and the existing under-water
 // deferral and cover are scaled by the share of the under-water gap left after it: Accord debt/GDP
-// +0.618/+0.632/+1.611 points at Years 1/10/35, current law unchanged, milestones unchanged. Any other
+// +0.618/+0.632/+1.611 points at Years 1/10/35, current law unchanged, milestones unchanged. Refreshed
+// 2026-12-10 for the underwater relief (Brayden ruled yes; homeownerUnderwaterRelief, default true under
+// the core, target 'zero'), after --params '{"homeownerUnderwaterRelief":false}' reproduced the earlier
+// snapshot (75 values differ, all the new homeownerCredit.relief field, 0 before): bottom-80%-of-income
+// owners still under water after the principal paydown get the rest of the gap paid to principal at
+// enactment, a Year-1 outlay of $39.5B to 2.96M owners; Accord debt/GDP +0.11/+0.15/+0.45 points at
+// Years 1/10/35, current law unchanged, milestones unchanged. New options default off
+// (homeownerCreditExitCash) or household-report only (homeownerCreditSaleClearing,
+// ownerDownsizeLandShare) and leave the engine unchanged. Any other
 // refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.

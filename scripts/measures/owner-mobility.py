@@ -15,6 +15,10 @@ Method (interviewed households, INTSTATUS = 1, weight WEIGHT):
     Movers with the previous-home items not reported are spread in proportion within each age band.
   Sale rate = selling owners / owner households, by the householder's age at the 2023 interview.
   Share buying again = selling owners who own the new home (TENURE = 1) / selling owners.
+  Downsizing proxy (added 2026-12-10, measure (b) of the homeowner credit): among sellers who buy
+    again, the share reporting lower housing costs than in the previous home (MVG1COST = 2,
+    "Decreased"; unreported spread in proportion). The AHS records no value, lot size or rooms of the
+    previous home, so it gives the direction of the move, not the land given up [D].
   Standard errors: AHS replicate weights REPWEIGHT1-160, Fay's method, variance = 4/160 x sum of
     squared replicate deviations (AHS 2023 National Sample Design, Weighting, and Error Estimation).
 Not captured [U]: owners who leave owning to join another household or enter care (they are no longer
@@ -50,11 +54,11 @@ if '--offline' not in sys.argv or not ZIP.exists():
     with urllib.request.urlopen(req, timeout=600) as r:
         ZIP.write_bytes(r.read())
 blob = ZIP.read_bytes()
-cols = ['TENURE', 'HHAGE', 'HHMOVE', 'WEIGHT', 'MVG1TEN', 'MVG1STAT', 'INTSTATUS'] + REPS
+cols = ['TENURE', 'HHAGE', 'HHMOVE', 'WEIGHT', 'MVG1TEN', 'MVG1STAT', 'MVG1COST', 'INTSTATUS'] + REPS
 with zipfile.ZipFile(io.BytesIO(blob)) as z:
     with z.open('ahs2023n.csv') as f:
         d = pd.read_csv(f, usecols=cols, dtype=str)
-for c in ['TENURE', 'HHMOVE', 'MVG1TEN', 'MVG1STAT', 'INTSTATUS']:
+for c in ['TENURE', 'HHMOVE', 'MVG1TEN', 'MVG1STAT', 'MVG1COST', 'INTSTATUS']:
     d[c] = d[c].str.strip("'")
 d = d[d.INTSTATUS == '1'].copy()
 d['age'] = pd.to_numeric(d.HHAGE.str.strip("'"))
@@ -76,7 +80,9 @@ def estimates(w):
         movers, movers_valid = d.loc[mover & band, w].sum(), d.loc[valid & band, w].sum()
         sellers = d.loc[seller & band, w].sum() * movers / movers_valid
         rebuy = d.loc[seller & band & own, w].sum() / d.loc[seller & band, w].sum()
-        out[name] = (sellers / owners, rebuy, owners)
+        rb = seller & band & own
+        down = d.loc[rb & (d.MVG1COST == '2'), w].sum() / d.loc[rb & d.MVG1COST.isin(['1', '2', '3']), w].sum()
+        out[name] = (sellers / owners, rebuy, owners, down)
     return out
 
 
@@ -90,6 +96,8 @@ for name, lo, hi in BANDS:
                    'saleRate': round(main[name][0], 5), 'saleRateSE': round(se(name, 0), 5),
                    'shareBuyingAgain': round(main[name][1], 4), 'shareBuyingAgainSE': round(se(name, 1), 4),
                    'ownerHouseholdsM': round(main[name][2] / 1e6, 3),
+                   'rebuyersCostsDecreased': round(main[name][3], 4), 'rebuyersCostsDecreasedSE': round(se(name, 3), 4),
+                   'sampleRebuyersCostReported': int((seller & band & own & d.MVG1COST.isin(['1', '2', '3'])).sum()),
                    'sampleOwners': int((own & band).sum()), 'sampleSellers': int((seller & band).sum())}
 out = {
     'fetched': dt.date.today().isoformat(),
@@ -97,6 +105,7 @@ out = {
     'url': URL,
     'zip': {'bytes': len(blob), 'sha256': hashlib.sha256(blob).hexdigest()},
     'method': 'owner households TENURE=1; selling owners HHMOVE=2022 with MVG1STAT=1 and MVG1TEN=1 (previous home owned by the moving household), unreported previous-home items spread within band; buying again = sellers now TENURE=1; weight WEIGHT; SE from REPWEIGHT1-160 (Fay, 4/160); age = householder age at the 2023 interview',
+    'downsizing': 'rebuyersCostsDecreased: share of sellers who buy again with MVG1COST=2 (housing costs decreased vs the previous home), unreported spread in proportion; a direction-of-move proxy only, the AHS has no previous-home value or lot size',
     'notCaptured': 'owners who stop being householders (join another household, enter care) and sellers who buy again after more than a year; 2022 a low-mobility year',
     'bands': bands,
     'ownerHouseholdsTotalM': round(sum(b['ownerHouseholdsM'] for b in bands.values()), 2),

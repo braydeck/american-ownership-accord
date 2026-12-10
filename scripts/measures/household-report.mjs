@@ -11,7 +11,11 @@
 // occupied housing equity, and owner-occupied land at current law's price less the expected realized
 // exit loss; netWorth.catchUpByMeasure) and the homeowner credit's loss measures per owner household
 // by income, wealth and head-age group (ownerLossMeasures: Year-1 loss, expected realized exit loss,
-// negative equity before and after the principal paydown, the 10% and under-water limits).
+// negative equity before and after the principal paydown, the 10% and under-water limits). From
+// 2026-12-10 the expected exit loss counts exits during the owner's life only (sale to rent, long-term
+// care, the land a downsizer gives up; Brayden: death is not an exit), with the earlier version
+// (deaths and sales) beside it; the underwater relief, equity net of selling costs for its
+// recipients at Years 1-5, and the sale-clearing option's expected use are reported there too.
 // The computation lives in scripts/measures/lib/household-measures.mjs (shared with optimize.mjs).
 //
 // Provenance (fetched 2026-12-07; extraction in scripts/measures/household-sources.py):
