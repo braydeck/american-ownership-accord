@@ -73,6 +73,11 @@
 // Run:
 //   node scripts/measures/optimize.mjs --stage screen --candidates 2000 [--shard 0/4] [--e 0.15] [--out DIR]
 //   node scripts/measures/optimize.mjs --stage draws --shortlist 10 [--draws 1000] [--out DIR]
+//   node scripts/measures/optimize.mjs --stage detail --ids 0,17 [--out DIR]   (full household measures
+//     for screened designs: post-tax income and goal-measure net worth by group, catch-up by head age)
+//   --seeds FILE (screen): a JSON array of design summaries (the screen records' `design`) evaluated
+//     after the default as candidates 1..k; the Latin hypercube fills the rest. Stages draws and
+//     detail rebuild each design from its screen record's summary (fromSummary).
 //   env: LOSS_MEASURE=b|a  NW_MEASURE=landAtCurrentLaw|total|excludingHousing  NW_BASIS=resorted|fixed
 //        P50P80_CATCHUP_BY=<year>  BOTTOM50_AHEAD_FROM=3  OBJ_INCOME_WEIGHT=0.5  RNI_YEARS=20-35
 //        LOSS_LIMIT_TOL=0 (share of bottom-80% owners allowed over the limit)  MIN_RISE=2.5
@@ -172,6 +177,16 @@ function toParams(x) {
     vatRate: vat, lvtRate: +x.lvt.toFixed(4), prebatePerCapita: rnd(x.prebate, 50),
     homeownerCreditTarget: 'lossShare', homeownerCreditLossShare: +x.share.toFixed(3), homeownerCreditEquityThreshold: +x.equityK.toFixed(3),
     homeownerCreditCap: rnd(x.cap, 500), homeownerCreditPhaseStart: phaseStart, homeownerCreditPhaseEnd: rnd(phaseStart * x.phaseRatio, 1000) };
+}
+// Rebuilds the parameters from a design summary (summaryOf); brackets null is the default design.
+function fromSummary(d) {
+  if (!d.brackets) return { ...BASE };
+  const brackets = d.brackets.map(([b, r]) => [b == null ? Infinity : b, r]), c = d.credit ?? {};
+  return { ...BASE, incomeTaxBrackets: brackets, incomeTaxFloorRate: d.floor, incomeTaxLow: brackets[0][1], incomeTaxHigh: brackets.at(-1)[1],
+    incomeTaxThreshold: d.start, incomeTaxRiseEnd: d.riseEnd, incomeTaxRiseShape: d.shape, incomeTaxExemptSingle: 0, incomeTaxExemptJoint: 0,
+    vatRate: d.vat, lvtRate: d.lvt, prebatePerCapita: d.prebate,
+    ...(c.target === 'lossShare' ? { homeownerCreditTarget: 'lossShare', homeownerCreditLossShare: c.share, homeownerCreditEquityThreshold: c.equityThreshold,
+      homeownerCreditCap: c.cap, homeownerCreditPhaseStart: c.phaseStart, homeownerCreditPhaseEnd: c.phaseEnd } : {}) };
 }
 const summaryOf = p => ({ brackets: p.incomeTaxBrackets?.map(([b, r]) => [b === Infinity ? null : b, r]) ?? null, floor: p.incomeTaxFloorRate, start: p.incomeTaxThreshold, riseEnd: p.incomeTaxRiseEnd,
   shape: p.incomeTaxRiseShape, top: p.incomeTaxHigh, combinedTop: +(p.incomeTaxHigh + otherTop).toFixed(4), combinedTopWithVat: +(1 - (1 - p.incomeTaxHigh - otherTop) / (1 + p.vatRate)).toFixed(4), scheduleTopCap: +topCapAt(p.vatRate).toFixed(4), vat: p.vatRate, lvt: p.lvtRate, prebate: p.prebatePerCapita,
@@ -274,8 +289,9 @@ const settings = { E, dsCombinedCap: r4(DS_COMBINED), scheduleTopCap: Object.fro
 
 if (STAGE === 'screen') {
   const file = `${OUT}/screen-${SHARD}of${SHARDS}.jsonl`, done = new Set(readJsonl(file).map(r => r.id));
-  const list = [{ default: true }, ...candidates(N_CAND - 1)];
-  writeFileSync(`${OUT}/settings.json`, JSON.stringify(settings, null, 1));
+  const SEEDS = argOf('--seeds') ? JSON.parse(readFileSync(argOf('--seeds'), 'utf8')) : [];
+  const list = [{ default: true }, ...SEEDS.map(d => ({ seed: d })), ...candidates(N_CAND - 1 - SEEDS.length)];
+  writeFileSync(`${OUT}/settings.json`, JSON.stringify({ ...settings, seeds: SEEDS }, null, 1));
   console.log(`screen: ${N_CAND} candidates, shard ${SHARD}/${SHARDS}, ${done.size} already done; DS cap ${(DS_COMBINED * 100).toFixed(1)}% combined, schedule top <= ${(TOP_CAP_RANGE.atVat10 * 100).toFixed(2)}% (VAT 10%) to ${(TOP_CAP_RANGE.atVat20 * 100).toFixed(2)}% (VAT 20%), top-1% line $${TOP1_LINE} (Pareto was $${TOP1_LINE_PARETO}); options ${JSON.stringify(OPTIONS)}`);
   if (process.argv.includes('--check-shared')) {
     // Seed the shared values from the default, then recompute them for candidate 1 from scratch.
@@ -287,7 +303,7 @@ if (STAGE === 'screen') {
   }
   for (let i = SHARD; i < list.length; i += SHARDS) {
     if (done.has(i)) continue;
-    const p = toParams(list[i]);
+    const p = list[i].seed ? fromSummary(list[i].seed) : toParams(list[i]);
     let r;
     try { r = evaluate(p); } catch (e) { r = { pass: false, error: String(e.message ?? e) }; }
     appendFileSync(file, JSON.stringify({ id: i, design: summaryOf(p), ...r }) + '\n');
@@ -300,14 +316,33 @@ if (STAGE === 'screen') {
   // tests, then objective (flagged passedAllTests false).
   const ranked = [...all].sort((a, b) => (b.pass - a.pass) || (a.failed.length - b.failed.length) || (b.objective - a.objective)).slice(0, SHORTLIST);
   const file = `${OUT}/draws-${nDraws}.jsonl`, done = new Set(readJsonl(file).map(r => r.id));
-  const list = [{ default: true }, ...candidates(N_CAND - 1)];
   for (const r of ranked) {
     if (done.has(r.id)) continue;
-    const d = drawsEval(toParams(list[r.id]), nDraws);
+    const d = drawsEval(fromSummary(r.design), nDraws);
     appendFileSync(file, JSON.stringify({ id: r.id, passedAllTests: r.pass, failed: r.failed, objective: r.objective, design: r.design, ...d }) + '\n');
     console.log(`draws #${r.id}: stabilization A ${d.accord.stabilizationProbability} C ${d.currentLaw.stabilizationProbability}; rni35 p50 ${d.accord.realNetInterestPctGdpYear35.p50}; past 259% by 35 A ${d.accord.past259Pct.byYear35} C ${d.currentLaw.past259Pct.byYear35} | ${d.ms} ms`);
   }
   writeFileSync(`${OUT}/summary-draws-${nDraws}.json`, JSON.stringify({ settings, shortlist: readJsonl(file) }, null, 1));
+} else if (STAGE === 'detail') {
+  // Full household measures for chosen designs (goal measure = NW_MEASURE).
+  const all = new Map(readdirJsonl().map(r => [r.id, r]));
+  const G4 = ['bottom50', 'p50p80', 'p80p99', 'top1'], YS = [1, 10, 35];
+  for (const id of argOf('--ids', '0').split(',').map(Number)) {
+    const r = all.get(id); if (!r) { console.log(`#${id} not screened`); continue; }
+    const p = fromSummary(r.design), t0 = Date.now();
+    const { report, api } = householdMeasures(M, p, { full: true });
+    const inc = Object.fromEntries(G4.map(g => { const s = api.dinaPostTaxByYear(g);
+      return [g, Object.fromEntries(YS.map(y => { const q = s[y - 1]; return [y, { accord: q.A, currentLaw: q.C, gainPct: r4((q.A / q.C - 1) * 100) }]; }))]; }));
+    const gaps = api.nwVariantGaps(NW_MEASURE, G4);
+    const nw = Object.fromEntries(['resorted', 'fixed'].map(b => [b, Object.fromEntries(G4.map(g => [g, {
+      byYear: Object.fromEntries(YS.map(y => [y, { accord: Math.round(gaps[b][g].A[y]), currentLaw: Math.round(gaps[b][g].C[y]), gainPct: r4((gaps[b][g].A[y] / gaps[b][g].C[y] - 1) * 100) }])),
+      catchUpYear: firstFrom(Object.fromEntries(Array.from({ length: H }, (_, i) => [i + 1, gaps[b][g].A[i + 1] - gaps[b][g].C[i + 1]]))) }]))]));
+    const out = { id, design: r.design, screen: { pass: r.pass, tests: r.tests, objective: r.objective, measures: r.measures, reported: r.reported },
+      postTaxIncomePerAdult: inc, goalNetWorthPerHousehold: nw, goalNetWorthByHeadAge: report.netWorth.goalNetWorthByHeadAge,
+      p50p80GoalGapByComponent: report.netWorth.p50p80GoalGapByComponent, ownerLossLimits: report.ownerLossMeasures.limits, ms: Date.now() - t0 };
+    writeFileSync(`${OUT}/detail-${id}.json`, JSON.stringify(out, null, 1));
+    console.log(`detail #${id} written (${out.ms} ms)`);
+  }
 }
 function readdirJsonl() {
   const out = [];
