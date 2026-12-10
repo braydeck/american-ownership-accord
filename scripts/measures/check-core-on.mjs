@@ -52,7 +52,15 @@
 // sample (Neveu and Schafer 2024, CBO WP 2024-05, Figure 3; macroDebtTermFloorGdp, null restores the
 // linear term), which the deterministic run never reaches; the homeowner-credit targeting variants
 // (homeownerCreditTarget, default 'all' as ruled); the perimeter hook's market rate and the credit's
-// present value (reporting only). Any other
+// present value (reporting only). Refreshed for the homeowner-credit rulings of 2026-12-09 (third
+// pass), after --params '{"homeownerCreditPrincipalOn":false}' reproduced the earlier debt paths
+// (Accord and current law debt/GDP equal to 3 decimals at Years 1/10/35/75; milestones identical; the
+// differing values are floating-point residue from setting each owner household's balance from its
+// own loss instead of the cell mean, and the new homeownerCredit.principal field): owners under
+// water after the land loss apply credit balance to mortgage principal at enactment, up to zero
+// equity, a Year-1 outlay (homeownerCreditPrincipalOn, default true), and the existing under-water
+// deferral and cover are scaled by the share of the under-water gap left after it: Accord debt/GDP
+// +0.618/+0.632/+1.611 points at Years 1/10/35, current law unchanged, milestones unchanged. Any other
 // refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.

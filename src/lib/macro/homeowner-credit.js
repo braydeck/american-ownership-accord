@@ -7,7 +7,9 @@
 // is used. It belongs to the owner: it carries to the next home bought and to a surviving spouse. An
 // owner aged 65 or over who sells and does not buy again receives the remaining balance in cash on
 // the schedule it would have been used, 60% of the last bill each year. Otherwise it lapses 3 years
-// after a sale with no new purchase, or at death with no spouse.
+// after a sale with no new purchase, or at death with no spouse. An owner under water after the land
+// loss applies balance to mortgage principal at enactment, up to zero equity (Brayden, 2026-12-09;
+// householdCredits below). The loss-share form ('lossShare') is the design the search sets.
 //
 // Owners at enactment: SCF 2025 owner households (HOUSES > 0) benchmarked to the DFA, collapsed into
 // cells (homeowner-credit-cells.json, scripts/measures/homeowner-credit-cells.mjs): head age at Year 0
@@ -17,7 +19,9 @@
 // A household's Year-1 loss is th x k x the engine's Year-1 owner-occupied land loss over the
 // population index, and its bill th x the owner-occupied land tax over the population index, the
 // household layer's convention (household-model.js homeLandLoss, household-report.mjs nwParts).
-// The balance is a fixed dollar amount set in Year 1 (not indexed) [U].
+// The balance is a fixed dollar amount set in Year 1 (not indexed) [U]. Balances are set per SCF owner
+// household (CELLS.households) and the households of a cell are followed in sub-cells by balance
+// (creditInit).
 //
 // Each cell is followed as expected values (shares of its households) by head age a = Year-0 age + t:
 //   death: CDC 2023 life table qx (age-profile.js AGE_QX), both spouses the head's age [U]; a couple
@@ -56,62 +60,114 @@ export const creditCellKey = (age, adults, houses, k) =>
   `${Math.min(19, Math.floor(Math.min(99, Math.max(18, age)) / 5))}|${adults >= 2 ? 1 : 0}|${Math.floor(Math.log(houses) / CREDIT_HOME_BIN)}|${k}`;
 export const CREDIT_CELLS = CELLS;
 
-// Targeted variants (sizing only; the ruled design is 'all'): p.homeownerCreditTarget
-//   'all' (default, as ruled): every owner at enactment;
-//   'bottom80': owners below the P80 Year-0 wealth line only;
-//   'phaseP80P90': the balance falls linearly from full at the P80 Year-0 wealth line to zero at the
-//     P90 line;
-//   'nwCap': the balance is also capped at p.homeownerCreditNwCapShare (0.25) of the household's
-//     Year-0 net worth (none with zero or negative net worth).
-// Wealth = SCF 2025 net worth benchmarked to the DFA 2025:Q3, households ranked with BILL and ELON
-// (homeowner-credit-cells.mjs); the lines are in CELLS.targeting.wealthLines. A cell whose households
-// differ in eligibility is split into sub-cells (CELLS.targeting.split[target][cell index]: [share of
-// the cell's households, multiplier, mean Year-0 net worth or null]), each followed on its own, so a
-// sub-cell's owners use their balances at their own pace [D: within a sub-cell the multiplier is the
-// mean of its households' phase-out factors, and net worth is binned in 5% steps].
-export const CREDIT_TARGETS = ['all', 'bottom80', 'phaseP80P90', 'nwCap'];
+// Who gets the credit and how much (p.homeownerCreditTarget). Balances are set per SCF owner household
+// (CELLS.households: [cell index, households, share of SCF owner-occupied home value (th), home value,
+// primary-residence mortgage and home-equity debt (SCF MRTHEL), SCF income, net worth], Year-0 $
+// benchmarked to the DFA), from the household's own Year-1 land loss L = th x k x the engine's loss
+// over the population index (nominal $, net of the existing land-tax credit's gain):
+//   'all' (default, as ruled 2026-12-09): min(cap, L);
+//   'lossShare' (Brayden, 2026-12-09, "homeowner credit design"): min(cap, s x max(0, L - kE x E0)) x
+//     phase(income), E0 = home value less mortgage at enactment, phase = 1 at or below the phase-out
+//     start, 0 at or above its end, linear between (SCF income, Year-0 $). Settings
+//     p.homeownerCreditLossShare (s), p.homeownerCreditEquityThreshold (kE), p.homeownerCreditCap (cap),
+//     p.homeownerCreditPhaseStart / p.homeownerCreditPhaseEnd; no defaults (the search sets them).
+//     Inputs are the ones an agency observes (assessment roll, Form 1098, returns); no wealth test.
+//   sizing variants of 2026-12-09 by Year-0 net worth (not administrable, kept for comparison):
+//     'bottom80' below the P80 wealth line only; 'phaseP80P90' linear from the P80 to the P90 line;
+//     'nwCap' also at most p.homeownerCreditNwCapShare (0.25) of Year-0 net worth.
+// Principal paydown (Brayden, 2026-12-09; p.homeownerCreditPrincipalOn, default on): an owner whose
+// equity after the land loss is below zero applies balance to mortgage principal at enactment, up to
+// the amount that restores zero equity (a lender values the house, not the credit). Home value and
+// mortgage at enactment are the SCF values times homeIdx (the engine's Year-1 GDP per person index
+// times its price level, the household layer's growth of home values and debt) [D]. The rest of the
+// balance stays portable as before. The principal is a federal outlay in Year 1.
+// Within a credit cell, households are grouped into sub-cells by the balance left after the principal
+// (bins of cap / 40, at least $250), each followed on its own with its members' mean balance and home
+// value share [D].
+export const CREDIT_TARGETS = ['all', 'lossShare', 'bottom80', 'phaseP80P90', 'nwCap'];
 export const CREDIT_NW_CAP_SHARE = 0.25;
 export const creditTargetOf = p => p.homeownerCreditTarget ?? 'all';
+export const CREDIT_HOUSEHOLDS = CELLS.households;
 // Phase-out factor at Year-0 net worth nw (1 at or below the P80 line, 0 at or above the P90 line).
 export const phaseFactor = (nw, lines) => Math.max(0, Math.min(1, (lines.p90 - nw) / (lines.p90 - lines.p80)));
-// Sub-cell of a household for a target, from its Year-0 net worth (shared with the cells script and
-// the household report): a string that groups households with the same multiplier and net worth bin.
-export const NW_BIN = 0.05, NW_CAP_MAX = 400_000;
-export function creditSubKey(target, nw, lines) {
-  if (target === 'bottom80') return nw < lines.p80 ? 'e' : 'x';
-  if (target === 'phaseP80P90') { const f = phaseFactor(nw, lines); return f >= 1 ? 'e' : f <= 0 ? 'x' : `f${Math.floor(f / NW_BIN)}`; }
-  if (target === 'nwCap') return nw >= NW_CAP_MAX ? 'e' : nw <= 0 ? 'z' : `n${Math.floor(Math.log(nw) / NW_BIN)}`;
-  return 'e';
-}
-// A household's own balance under a target (nominal Year-1 $): loss up to the cap, times the
-// multiplier, and under 'nwCap' at most the share of Year-0 net worth.
-export function householdGrant(p, target, loss, nw, lines, cap) {
-  const m = Math.max(0, Math.min(cap, loss));
+const incomePhase = (inc, a, b) => inc <= a ? 1 : inc >= b ? 0 : (b - inc) / (b - a);
+const LOSS_SHARE_KEYS = ['homeownerCreditLossShare', 'homeownerCreditEquityThreshold', 'homeownerCreditCap', 'homeownerCreditPhaseStart', 'homeownerCreditPhaseEnd'];
+// One owner household's balance at enactment, before the principal paydown (nominal Year-1 $).
+// L: its Year-1 land loss; e0: home value less mortgage at enactment (nominal); nw, income Year-0 $.
+export function householdGrant(p, target, L, e0, nw, income, cap) {
+  const lines = CELLS.targeting.wealthLines, m = Math.max(0, Math.min(cap, L));
+  if (target === 'lossShare') {
+    const s = p.homeownerCreditLossShare, kE = p.homeownerCreditEquityThreshold;
+    return Math.min(cap, s * Math.max(0, L - kE * e0)) * incomePhase(income, p.homeownerCreditPhaseStart, p.homeownerCreditPhaseEnd);
+  }
   if (target === 'bottom80') return nw < lines.p80 ? m : 0;
   if (target === 'phaseP80P90') return m * phaseFactor(nw, lines);
   if (target === 'nwCap') return Math.min(m, (p.homeownerCreditNwCapShare ?? CREDIT_NW_CAP_SHARE) * Math.max(0, nw));
   return m;
 }
-
-// lossPerTheta: Year-1 owner-occupied land loss over the population index (nominal $); cap in
-// Year-1 dollars.
-export function creditInit(p, lossPerTheta) {
-  const cap = p.homeownerCreditCap ?? HOMEOWNER_CREDIT.cap, target = creditTargetOf(p);
+// Every SCF owner household's balance, principal applied and balance left (nominal Year-1 $), in
+// CELLS.households order; shared by creditInit and the household report.
+export function householdCredits(p, lossPerTheta, homeIdx) {
+  const target = creditTargetOf(p);
   if (!CREDIT_TARGETS.includes(target)) throw new Error(`homeownerCreditTarget ${target}: one of ${CREDIT_TARGETS.join(', ')}`);
-  const nwShare = p.homeownerCreditNwCapShare ?? CREDIT_NW_CAP_SHARE;
-  const split = target === 'all' ? null : CELLS.targeting.split[target];
-  const cells = [];
-  CELLS.cells.forEach(([key, a0, couple, w, th, k], ci) => {
-    const m = Math.max(0, Math.min(cap, th * k * lossPerTheta));
-    const subs = split?.[ci] ?? [[1, 1, null, 'e']];
-    for (const [ws, mult, nw, sub] of subs) {
-      const b0 = mult * (nw == null ? m : Math.min(m, nwShare * Math.max(0, nw)));
-      cells.push({ key: split ? `${key}#${sub}` : key, cell: ci, a0, couple, w: w * ws, th, k, persona: key.split('|')[3], b0, b: b0, mC: couple, mS: 1 - couple, RC: 0, QC: 0, RS: 0, QS: 0 });
-    }
+  if (target === 'lossShare') for (const k of LOSS_SHARE_KEYS) if (!Number.isFinite(p[k])) throw new Error(`homeownerCreditTarget 'lossShare' needs ${k} (no default)`);
+  const cap = p.homeownerCreditCap ?? HOMEOWNER_CREDIT.cap, principalOn = p.homeownerCreditPrincipalOn !== false;
+  return CELLS.households.map(([ci, , th, houses, mort, income, nw]) => {
+    const L = th * CELLS.cells[ci][5] * lossPerTheta, home = houses * homeIdx, debt = mort * homeIdx;
+    const b0 = householdGrant(p, target, L, home - debt, nw, income, cap);
+    const under = Math.max(0, debt - (home - L));
+    const principal = principalOn ? Math.min(b0, under) : 0;
+    return { L, home, debt, b0, principal, b: b0 - principal, under };
   });
-  const granted = cells.reduce((t, c) => t + c.w * c.b0, 0);
-  return { p, cap, target, lossPerTheta, cells, granted, households: cells.reduce((t, c) => t + c.w, 0), hist: [], bills: [], paid: [],
-    cum: { onBills: 0, cash: 0, lapsedSale: 0, lapsedDeath: 0 } };
+}
+
+// lossPerTheta: Year-1 owner-occupied land loss over the population index (nominal $); homeIdx:
+// nominal Year-1 $ per Year-0 $ of home value and mortgage; cap in Year-1 dollars.
+export function creditInit(p, lossPerTheta, homeIdx) {
+  const cap = p.homeownerCreditCap ?? HOMEOWNER_CREDIT.cap, target = creditTargetOf(p);
+  const hh = householdCredits(p, lossPerTheta, homeIdx), bin = Math.max(250, cap / 40);
+  const subs = new Map(), subOf = new Int32Array(hh.length);
+  let granted = 0, principal = 0, principalOwners = 0, households = 0, under = 0;
+  CELLS.households.forEach(([ci, w, th], i) => {
+    const h = hh[i], key = `${ci}#${h.b > 0 ? Math.round(h.b / bin) : -1}`;
+    let s = subs.get(key);
+    if (!s) { s = { key, cell: ci, w: 0, wb: 0, wth: 0, idx: subs.size }; subs.set(key, s); }
+    s.w += w; s.wb += w * h.b; s.wth += w * th; subOf[i] = s.idx;
+    granted += w * h.b0; principal += w * h.principal; if (h.principal > 0) principalOwners += w; households += w; under += w * h.under;
+  });
+  const cells = [...subs.values()].map(s => {
+    const [ckey, a0, couple] = CELLS.cells[s.cell], b0 = s.wb / s.w;
+    return { key: s.key, cell: s.cell, a0, couple, w: s.w, th: s.wth / s.w, k: CELLS.cells[s.cell][5], persona: ckey.split('|')[3], b0, b: b0, mC: couple, mS: 1 - couple, RC: 0, QC: 0, RS: 0, QS: 0 };
+  });
+  // Share of the owners' under-water gap at enactment left after the principal paydown: scales the
+  // existing under-water relief (LVT deferral while under water and the cover of the shortfall at sale,
+  // land-credit.js), whose paths were built without the paydown [D].
+  const underwaterLeft = under > 0 ? 1 - principal / under : 1;
+  return { p, cap, target, lossPerTheta, homeIdx, cells, granted, principal, principalOwners, households, underwaterGap: under, underwaterLeft, householdCredits: hh, householdSubCell: subOf,
+    hist: [], bills: [], paid: [], cum: { onBills: 0, cash: 0, lapsedSale: 0, lapsedDeath: 0, principal: 0 } };
+}
+
+// Owners at enactment followed by head age (Year-0 age a0 + t), as stepCell follows a cell: deaths
+// (end of year; a couple exits when both die) and sales among survivors without buying again (AHS
+// 2023). Returns exit[t] for t = 1..years: the share of the Year-0 households leaving owning in year
+// t, split { death, sale }. Shared by the household report's expected realized loss (measure b).
+const exitCache = new Map();
+export function ownerExits(a0, couple, years) {
+  const key = `${Math.round(a0)}|${couple}|${years}`;
+  if (exitCache.has(key)) return exitCache.get(key);
+  let mC = couple, mS = 1 - couple;
+  const death = new Float64Array(years + 1), sale = new Float64Array(years + 1);
+  for (let t = 1; t <= years; t++) {
+    const a = Math.round(a0) + t, q = qx(a);
+    death[t] = mC * q * q + mS * q;
+    const nC = mC * (1 - q) * (1 - q), nS = mS * (1 - q) + mC * 2 * q * (1 - q);
+    const [, s, again] = bandOf(a), leave = s * (1 - again);
+    sale[t] = (nC + nS) * leave;
+    mC = nC * (1 - leave); mS = nS * (1 - leave);
+  }
+  const out = { death, sale };
+  exitCache.set(key, out);
+  return out;
 }
 
 // One cell, one year at head age a with the cell's bill (nominal $ per Year-0 household that owns):
@@ -154,7 +210,7 @@ export function creditYear(S, yr, billPerTheta) {
   // the land tax they come off is.
   if (!Number.isFinite(billPerTheta)) {
     S.bills[yr] = NaN; S.paid[yr] = NaN;
-    return { onBills: NaN, cash: NaN, lapsedSale: NaN, lapsedDeath: NaN, balance: NaN, holders: NaN, byPersona: Object.fromEntries(S.cells.map(c => [c.persona, NaN])) };
+    return { onBills: NaN, cash: NaN, principal: NaN, lapsedSale: NaN, lapsedDeath: NaN, balance: NaN, holders: NaN, byPersona: Object.fromEntries(S.cells.map(c => [c.persona, NaN])) };
   }
   const share = S.p.homeownerCreditShare ?? HOMEOWNER_CREDIT.billShare, cashAge = S.p.homeownerCreditCashAge ?? HOMEOWNER_CREDIT.cashAge;
   let onBills = 0, cash = 0, lapsedSale = 0, lapsedDeath = 0, balance = 0, holders = 0;
@@ -170,10 +226,12 @@ export function creditYear(S, yr, billPerTheta) {
     holders += c.w * (c.mC + c.mS);
     if (paid) paid[i] = f.own * f.use + f.payC + f.payS;
   });
-  S.cum.onBills += onBills; S.cum.cash += cash; S.cum.lapsedSale += lapsedSale; S.cum.lapsedDeath += lapsedDeath;
-  S.bills[yr] = billPerTheta; S.paid[yr] = onBills + cash; S.lastYear = yr;
+  // Principal paydown at enactment (creditInit), paid in Year 1.
+  const principal = yr === 1 ? S.principal : 0;
+  S.cum.onBills += onBills; S.cum.cash += cash; S.cum.lapsedSale += lapsedSale; S.cum.lapsedDeath += lapsedDeath; S.cum.principal += principal;
+  S.bills[yr] = billPerTheta; S.paid[yr] = onBills + cash + principal; S.lastYear = yr;
   if (paid) S.hist[yr] = { billPerTheta, paid };
-  return { onBills, cash, lapsedSale, lapsedDeath, balance, holders, byPersona };
+  return { onBills, cash, principal, lapsedSale, lapsedDeath, balance, holders, byPersona };
 }
 
 // Discount rates for t = 1..T with any non-finite year (a path past its crossing) held at the last

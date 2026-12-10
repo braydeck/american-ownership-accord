@@ -1,0 +1,291 @@
+// Tax-and-credit search under the framework measures (docs/framework.md section 2; Brayden's rulings of
+// 2026-12-09 in docs/handoffs/theory/DECISIONS.md, "homeowner credit design and optimizer objective",
+// and the coordinator's brief of the same day). Replaces scripts/optimize-below-p80.mjs (site engine,
+// macro core off, B10-P70 personas and debt-to-GDP tests), which is kept for the record.
+//
+// Every run: BASE_PARAMS with macroCoreOn and all current defaults, the top-end provisions pinned on
+// (gains taxed at the wage schedule, the interest charge on tax put off, the exit tax), and the
+// homeowner credit's loss-share form ('lossShare', homeowner-credit.js) with its settings searched.
+// Candidate 0 is the current default (the ruled flat credit) for reference.
+//
+// Levers (unit-cube Latin hypercube, seed 42; bounds in BOUNDS below, every one a parameter):
+//   income tax: a floor rate on all income; a smooth rise from a start income to the first top rate
+//     (income-tax.js risingSchedule, the default's form) with end / start of at least MIN_RISE (2.5, no
+//     near-jumps); a second smooth rise from the top-1% income line to the top rate, end / start of at
+//     least MIN_RISE. No tax jumps: both rises are continuous, steps of 1/24 of the rise.
+//   the top rate is capped so the combined top marginal rate (schedule + 12.4% Social Security on all
+//     income + health contribution + the average state top rate 5.86%, + Medicare 3.8% when not
+//     folded; the rate the engine's top income response uses, income-tax.js bracketIncomeTax) is at
+//     most the Diamond and Saez (2011) optimum 1 / (1 + a e) with a = 1.5: 81.6% at e = 0.15 (the
+//     model's top elasticity, central), 72.7% at 0.25 and 57.1% at 0.5 (--e; a sensitivity run also
+//     sets the engine's top elasticity incomeTaxEtiTop to e, so revenue and cap use the same e).
+//   top-1% income line: the 99th percentile of tax filers in the engine's IRS SOI income brackets
+//     (brackets.js BRACKETS, 2024 snapshot dollars, which the engine indexes to wages), Pareto-
+//     interpolated within the bracket from the tail above its lower bound [D].
+//   VAT, LVT, prebate per person; the credit's share s, equity threshold k, cap C and income phase-out
+//     (start, end; linear).
+//
+// Hard tests (a design passes only if all hold):
+//   1. real net interest of the consolidated public perimeter (public-sector.js realNetInterestGdp,
+//      the core and public reports' definition: nominal net interest less inflation times net
+//      interest-bearing debt at the start of the year) under 2% of GDP (Furman and Summers 2020) in
+//      every year of RNI_YEARS (default 20-35, the years the literature test applied it).
+//   2. the credit's 10% limit: no bottom-80%-of-income owner household loses more than 10% of its
+//      net worth after the credit, on LOSS_MEASURE ('b', expected realized loss on exit, ruled
+//      2026-12-09; 'a', Year-1 loss); households with zero or negative net worth have no share and
+//      are reported apart (household-measures.mjs ownerLoss.limits).
+//   3. no bottom-80%-of-income owner household pushed into negative home equity by the land loss after
+//      the principal paydown (ruled 2026-12-09).
+//   4. P50-P80 net worth at or above current law from P50P80_CATCHUP_BY on, on NW_MEASURE and NW_BASIS.
+//      No default year: unset, the catch-up year is reported, not tested.
+//   5. bottom-50% post-tax income per adult (distributional national accounts, health at the common
+//      value) at or above current law from BOTTOM50_AHEAD_FROM (default 3, the year the current family
+//      guard requires P10-P40 ahead; B10 is guarded from Year 1 there).
+// Reported, not tested: net financial worth / GDP (Years 10, 25, 35), debt held by the public / GDP,
+// the first year past the 259% market-access threshold (deterministic; and in the draws).
+// Objective among passing designs: the bottom 50%'s gain over current law, averaged over Years 1-35:
+//   OBJ_INCOME_WEIGHT x mean percent gain in post-tax income per adult + (1 - OBJ_INCOME_WEIGHT) x
+//   mean percent gain in net worth per household (NW_MEASURE, NW_BASIS). Default weight 0.5.
+//   Percent gains put the two on one scale [D: the weighting is Brayden's call].
+// Stage 2 (--stage draws): the stochastic draws (src/lib/macro/shocks.js, seed 42; draw d is the same
+// history for every design, so the comparison uses common random numbers) on the SHORTLIST best
+// designs: stabilization probability (net financial worth / GDP higher at Year 35 than Year 25 and
+// not past 259% by Year 35, share of all draws; and among measured paths, as the public report),
+// real net interest / GDP at Year 35, net financial worth / GDP at Years 10 and 35, the 259% crossing
+// by Years 20 and 35, for the Accord and current law.
+//
+// Deterministic, seed 42; shardable (--shard i/n evaluates candidates i, i+n, ...) and resumable
+// (each result is appended to a JSONL file as it finishes and skipped on restart).
+// Provenance: engine inputs in src/lib/ and src/lib/macro/; household inputs in
+// scripts/measures/data/ (household-sources.py, homeowner-credit-cells.mjs, owner-mobility.py);
+// threshold in scripts/measures/data/market-access.json.
+// Run:
+//   node scripts/measures/optimize.mjs --stage screen --candidates 2000 [--shard 0/4] [--e 0.15] [--out DIR]
+//   node scripts/measures/optimize.mjs --stage draws --shortlist 10 [--draws 1000] [--out DIR]
+//   env: LOSS_MEASURE=b|a  NW_MEASURE=landAtCurrentLaw|total|excludingHousing  NW_BASIS=resorted|fixed
+//        P50P80_CATCHUP_BY=<year>  BOTTOM50_AHEAD_FROM=3  OBJ_INCOME_WEIGHT=0.5  RNI_YEARS=20-35
+//        LOSS_LIMIT_TOL=0 (share of bottom-80% owners allowed over the limit)  MIN_RISE=2.5
+import { createServer } from 'vite';
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from 'node:fs';
+import { loadHouseholdModules, householdMeasures } from './lib/household-measures.mjs';
+
+const argOf = (name, d = null) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : d; };
+const STAGE = argOf('--stage', 'screen');
+const N_CAND = Number(argOf('--candidates', 2000));
+const [SHARD, SHARDS] = argOf('--shard', '0/1').split('/').map(Number);
+const SHORTLIST = Number(argOf('--shortlist', 10));
+const E = Number(argOf('--e', 0.15));
+const OUT = argOf('--out', `scripts/output/measures/optimize-e${E}`);
+const LOSS_MEASURE = process.env.LOSS_MEASURE ?? 'b';
+const NW_MEASURE = process.env.NW_MEASURE ?? 'landAtCurrentLaw';
+const NW_BASIS = process.env.NW_BASIS ?? 'resorted';
+const CATCHUP_BY = process.env.P50P80_CATCHUP_BY ? Number(process.env.P50P80_CATCHUP_BY) : null;
+const B50_FROM = Number(process.env.BOTTOM50_AHEAD_FROM ?? 3);
+const W_INC = Number(process.env.OBJ_INCOME_WEIGHT ?? 0.5);
+const [RNI_FROM, RNI_TO] = (process.env.RNI_YEARS ?? '20-35').split('-').map(Number);
+const LOSS_TOL = Number(process.env.LOSS_LIMIT_TOL ?? 0);
+const MIN_RISE = Number(process.env.MIN_RISE ?? 2.5);
+const RNI_MAX = 0.02, H = 35;
+if (!['a', 'b'].includes(LOSS_MEASURE)) throw new Error('LOSS_MEASURE: a or b');
+if (!['total', 'excludingHousing', 'landAtCurrentLaw'].includes(NW_MEASURE)) throw new Error('NW_MEASURE: total, excludingHousing or landAtCurrentLaw');
+if (!['resorted', 'fixed'].includes(NW_BASIS)) throw new Error('NW_BASIS: resorted or fixed');
+
+const server = await createServer({ root: process.cwd(), logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
+const M = await loadHouseholdModules(server);
+const { F, IT, PS } = M;
+const BR = (await server.ssrLoadModule('/src/lib/brackets.js')).BRACKETS;
+const SH = await server.ssrLoadModule('/src/lib/macro/shocks.js');
+const Dr = await server.ssrLoadModule('/src/lib/macro/driver.js');
+const { makeRng } = await server.ssrLoadModule('/src/lib/prng.js');
+const THR = JSON.parse(readFileSync('scripts/measures/data/market-access.json', 'utf8')).thresholdPctGdp;
+mkdirSync(OUT, { recursive: true });
+
+// ── Fixed settings ──
+const BASE = { ...F.BASE_PARAMS, macroCoreOn: true, interestChargeOn: true, exitTaxOn: true, ...(E !== 0.15 ? { incomeTaxEtiTop: E } : {}) };
+const otherTop = IT.SS_RATE + (BASE.healthSupplementOn ? BASE.healthContributionRate ?? 0 : 0) + IT.STATE_TOP_RATE + (BASE.medicareFolded ? 0 : IT.MEDICARE_CL_TOP);
+const DS_COMBINED = 1 / (1 + 1.5 * E), TOP_CAP = DS_COMBINED - otherTop;
+// Top-1% line of tax filers in BRACKETS (lower bounds from the labels), Pareto within the bracket.
+const LOWER = [0, 10e3, 15e3, 25e3, 40e3, 55e3, 75e3, 100e3, 150e3, 200e3, 500e3, 1e6, 2e6, 5e6, 15e6];
+const TOP1_LINE = (() => {
+  const total = BR.reduce((t, b) => t + b.filers, 0), target = 0.01 * total;
+  let above = 0;
+  for (let i = BR.length - 1; i >= 0; i--) {
+    if (above + BR[i].filers >= target) {
+      const nAbove = above + BR[i].filers, agiAbove = BR.slice(i).reduce((t, b) => t + b.agi, 0), lo = LOWER[i];
+      const alpha = (agiAbove / nAbove) / (agiAbove / nAbove - lo);
+      return Math.round(lo * Math.pow(nAbove / target, 1 / alpha));
+    }
+    above += BR[i].filers;
+  }
+  return null;
+})();
+const BOUNDS = {
+  floor: [0, 0.12], start: [20e3, 150e3], riseRatio: [MIN_RISE, 15], shape: [0.33, 3], high: [0.25, Math.min(0.65, TOP_CAP)],
+  top: [0.25, TOP_CAP], riseRatio2: [MIN_RISE, 20], shape2: [0.33, 3],
+  vat: [0.10, 0.20], lvt: [0.02, 0.10], prebate: [3000, 9000],
+  share: [0, 1.5], equityK: [0, 0.5], cap: [10e3, 150e3], phaseStart: [50e3, 400e3], phaseRatio: [1.25, 4],
+};
+const LOG = new Set(['start', 'riseRatio', 'shape', 'riseRatio2', 'shape2', 'cap', 'phaseStart', 'phaseRatio']);
+const DIMS = Object.keys(BOUNDS);
+const lever = (k, u) => { const [a, b] = BOUNDS[k]; return LOG.has(k) ? a * Math.pow(b / a, u) : a + (b - a) * u; };
+
+// Latin hypercube over all candidates, seed 42: candidate i takes stratum perm[d][i] in dimension d.
+function candidates(n) {
+  const rng = makeRng(42), perms = DIMS.map(() => { const p = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(rng.next() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } return p; });
+  return Array.from({ length: n }, (_, i) => Object.fromEntries(DIMS.map((d, j) => [d, lever(d, (perms[j][i] + rng.next()) / n)])));
+}
+const rnd = (v, s) => Math.round(v / s) * s;
+function toParams(x) {
+  if (x.default) return { ...BASE };
+  const start = rnd(x.start, 1000), end1 = Math.min(TOP1_LINE, rnd(start * x.riseRatio, 1000)), high = +x.high.toFixed(4), top = +Math.max(high, x.top).toFixed(4);
+  const first = IT.risingSchedule({ low: 0, top: high, start, end: Math.max(end1, start * MIN_RISE), shape: +x.shape.toFixed(3) });
+  // Flat at the first top rate up to the top-1% line, then the second rise.
+  const second = top > high ? IT.risingSchedule({ low: high, top, start: TOP1_LINE, end: rnd(TOP1_LINE * x.riseRatio2, 1000), shape: +x.shape2.toFixed(3) }) : [[Infinity, high]];
+  const brackets = [...first.slice(0, -1), ...second].map(([b, r]) => [b, Math.max(r, +x.floor.toFixed(4))]);
+  const phaseStart = rnd(x.phaseStart, 1000);
+  return { ...BASE, incomeTaxBrackets: brackets, incomeTaxFloorRate: +x.floor.toFixed(4), incomeTaxLow: brackets[0][1], incomeTaxHigh: brackets.at(-1)[1],
+    incomeTaxThreshold: start, incomeTaxRiseEnd: end1, incomeTaxRiseShape: +x.shape.toFixed(3), incomeTaxExemptSingle: 0, incomeTaxExemptJoint: 0,
+    vatRate: +x.vat.toFixed(4), lvtRate: +x.lvt.toFixed(4), prebatePerCapita: rnd(x.prebate, 50),
+    homeownerCreditTarget: 'lossShare', homeownerCreditLossShare: +x.share.toFixed(3), homeownerCreditEquityThreshold: +x.equityK.toFixed(3),
+    homeownerCreditCap: rnd(x.cap, 500), homeownerCreditPhaseStart: phaseStart, homeownerCreditPhaseEnd: rnd(phaseStart * x.phaseRatio, 1000) };
+}
+const summaryOf = p => ({ brackets: p.incomeTaxBrackets?.map(([b, r]) => [b === Infinity ? null : b, r]) ?? null, floor: p.incomeTaxFloorRate, start: p.incomeTaxThreshold, riseEnd: p.incomeTaxRiseEnd,
+  shape: p.incomeTaxRiseShape, top: p.incomeTaxHigh, combinedTop: +(p.incomeTaxHigh + otherTop).toFixed(4), vat: p.vatRate, lvt: p.lvtRate, prebate: p.prebatePerCapita,
+  credit: p.homeownerCreditTarget === 'lossShare' ? { target: 'lossShare', share: p.homeownerCreditLossShare, equityThreshold: p.homeownerCreditEquityThreshold, cap: p.homeownerCreditCap, phaseStart: p.homeownerCreditPhaseStart, phaseEnd: p.homeownerCreditPhaseEnd } : { target: p.homeownerCreditTarget ?? 'all', cap: p.homeownerCreditCap ?? 50000 } });
+
+const firstFrom = gap => { for (let y = 1; y <= H; y++) { let ok = true; for (let t = y; t <= H; t++) if (!(gap[t] >= 0)) { ok = false; break; } if (ok) return y; } return null; };
+const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+const r4 = v => v == null || !Number.isFinite(v) ? null : Math.round(v * 1e4) / 1e4;
+
+// ── Stage 1: one deterministic evaluation ──
+// The Year-0 top-0.1% calibration is on current law at Year 0 and is computed once and shared.
+// Current law's DINA post-tax values move slightly with the design (up to $95 per adult for the
+// bottom 50% in the smoke test, --check-shared), so by default they are recomputed for every design;
+// --share-current-law caches them across designs (faster, approximate).
+const SHARE_CL = process.argv.includes('--share-current-law');
+const SHARED = { topScale: null, clCache: {} };
+function evaluate(p) {
+  const t0 = Date.now();
+  const { api } = householdMeasures(M, p, { full: false, topScale: SHARED.topScale, clCache: SHARE_CL ? SHARED.clCache : null });
+  SHARED.topScale ??= api.topScale;
+  const { res0, rows, ownerLoss } = api;
+  const per = PS.publicPerimeter(res0, p).years;
+  const rni = per.map(y => y.accord.realNetInterestGdp), rniC = per.map(y => y.currentLaw.realNetInterestGdp);
+  const rniMax = Math.max(...rni.slice(RNI_FROM - 1, RNI_TO));
+  const nw = api.nwVariantGaps(NW_MEASURE, ['bottom50', 'p50p80'])[NW_BASIS];
+  const gapP = Object.fromEntries(Array.from({ length: H }, (_, i) => [i + 1, nw.p50p80.A[i + 1] - nw.p50p80.C[i + 1]]));
+  const p5080Year = firstFrom(gapP);
+  const inc = api.dinaPostTaxByYear('bottom50');
+  const b50IncGap = Object.fromEntries(inc.map(r => [r.year, r.A - r.C]));
+  const b50AheadFrom = firstFrom(b50IncGap);
+  const L = ownerLoss.limits, lim = L[LOSS_MEASURE];
+  const tests = {
+    realNetInterestUnder2Pct: rniMax < RNI_MAX,
+    creditLossLimit: lim.shareOver <= LOSS_TOL,
+    noOwnerUnderwaterAfterPrincipal: L.underwaterAfterPrincipal.passes,
+    p50p80CatchUp: CATCHUP_BY == null ? null : p5080Year != null && p5080Year <= CATCHUP_BY,
+    bottom50Ahead: inc.filter(r => r.year >= B50_FROM).every(r => r.A >= r.C),
+  };
+  const pass = Object.values(tests).every(v => v !== false);
+  const incPct = mean(inc.map(r => r.A / r.C - 1)), nwPct = mean(Array.from({ length: H }, (_, i) => nw.bottom50.A[i + 1] / nw.bottom50.C[i + 1] - 1));
+  const lv = y => rows[y - 1].macro.levels;
+  const cross = (key) => { const i = rows.findIndex(r => r.macro.levels[key] * 100 > THR); return i < 0 ? null : i + 1; };
+  return {
+    pass, tests, failed: Object.entries(tests).filter(([, v]) => v === false).map(([k]) => k),
+    objective: r4(W_INC * incPct + (1 - W_INC) * nwPct), bottom50PostTaxGainPct1to35: r4(incPct * 100), bottom50NetWorthGainPct1to35: r4(nwPct * 100),
+    measures: { realNetInterestPctGdp: { maxInTestYears: r4(rniMax * 100), year35: r4(rni[34] * 100), currentLawYear35: r4(rniC[34] * 100) },
+      creditLimit: { measure: LOSS_MEASURE, bottom80OwnersOverM: lim.ownersOverM, shareOver: r4(lim.shareOver), other: LOSS_MEASURE === 'b' ? { aShareOver: r4(L.a.shareOver) } : { bShareOver: r4(L.b.shareOver) }, nonPositiveNetWorthM: L.nonPositiveNetWorthM },
+      underwaterAfterPrincipalBottom80M: L.underwaterAfterPrincipal.ownersM,
+      p50p80NetWorthCatchUpYear: p5080Year, bottom50PostTaxAheadFromYear: b50AheadFrom,
+      bottom50PostTaxGapYear1: Math.round(b50IncGap[1]), p50p80NetWorthGapYear1: Math.round(gapP[1]) },
+    reported: { netFinancialWorthPctGdp: Object.fromEntries([10, 25, 35].map(y => [y, { accord: r4(per[y - 1].accord.nfwGdp * 100), currentLaw: r4(per[y - 1].currentLaw.nfwGdp * 100) }])),
+      debtHeldByPublicPctGdp: Object.fromEntries([10, 35].map(y => [y, { accord: r4(lv(y).debtGdpEnd * 100), currentLaw: r4(lv(y).clDebtGdpEnd * 100) }])),
+      past259PctYear: { accord: cross('debtGdpEnd'), currentLaw: cross('clDebtGdpEnd') },
+      creditGrantedT: res0.macroState.homeownerCredit ? r4(res0.macroState.homeownerCredit.granted / 1e12) : 0 },
+    ms: Date.now() - t0,
+  };
+}
+
+// ── Stage 2: draws with common random numbers ──
+function drawsEval(p, nDraws) {
+  const t0 = Date.now(), HZ = SH.SHOCK_YEARS;
+  const { exp } = Dr.macroExpectations(p, HZ, F.runFiscalSimulation);
+  const central = Dr.macroCentral(p, HZ, F.runFiscalSimulation, exp);
+  const acc = { A: { rni35: [], nfw10: [], nfw35: [], cross20: 0, cross35: 0, stab: 0, measured35: 0, higher35: 0, fail35: 0 }, C: { rni35: [], nfw10: [], nfw35: [], cross20: 0, cross35: 0, stab: 0, measured35: 0, higher35: 0, fail35: 0 } };
+  for (let d = 0; d < nDraws; d++) {
+    const res = F.runFiscalSimulation({ ...p, __macroExp: exp, __macroCentral: central, macroShockDraw: d }, HZ);
+    const LV = res.rows.map(r => r.macro.levels), stop = {};
+    for (const [k, key] of [['A', 'debtGdpEnd'], ['C', 'clDebtGdpEnd']]) {
+      const c = LV.findIndex(l => Number.isFinite(l[key]) && l[key] * 100 > THR), nf = LV.findIndex(l => !Number.isFinite(l[key]));
+      const ci = c < 0 ? null : c + 1, ni = nf < 0 ? null : nf + 1, failure = ni != null && (ci == null || ni <= ci);
+      stop[k] = failure ? ni : (ci ?? HZ + 1);
+      if (!failure && ci != null && ci <= 20) acc[k].cross20++;
+      if (stop[k] <= 35) { if (failure) acc[k].fail35++; else acc[k].cross35++; }
+    }
+    const last = Math.min(35, Math.max(stop.A, stop.C) - 1);
+    const B = last > 0 ? PS.publicPerimeter({ ...res, rows: res.rows.slice(0, last) }, p).years : [];
+    for (const [k, path] of [['A', 'accord'], ['C', 'currentLaw']]) {
+      const m = t => t < stop[k], a = acc[k];
+      a.nfw10.push(m(10) ? B[9][path].nfwGdp * 100 : -Infinity);
+      a.nfw35.push(m(35) ? B[34][path].nfwGdp * 100 : -Infinity);
+      a.rni35.push(m(35) ? B[34][path].realNetInterestGdp * 100 : Infinity);
+      if (m(35)) { a.measured35++; if (B[34][path].nfwGdp > B[24][path].nfwGdp) { a.higher35++; a.stab++; } }
+    }
+  }
+  const pctl = (arr, q) => { const s = arr.map(x => x === Infinity ? 1e300 : x === -Infinity ? -1e300 : x).sort((x, y) => x - y), h = (s.length - 1) * q, lo = Math.floor(h); const v = s[lo] + (s[Math.min(lo + 1, s.length - 1)] - s[lo]) * (h - lo); return Math.abs(v) > 1e299 ? 'crossed' : Math.round(v * 100) / 100; };
+  const dist = a => ({ p10: pctl(a, 0.1), p50: pctl(a, 0.5), p90: pctl(a, 0.9) });
+  const out = Object.fromEntries([['A', 'accord'], ['C', 'currentLaw']].map(([k, path]) => { const a = acc[k];
+    return [path, { stabilizationProbability: r4(a.stab / nDraws), stabilizedShareOfMeasured: a.measured35 ? r4(a.higher35 / a.measured35) : null,
+      realNetInterestPctGdpYear35: dist(a.rni35), shareRealNetInterestUnder2PctYear35: r4(a.rni35.filter(v => v < 2).length / nDraws),
+      netFinancialWorthPctGdp: { year10: dist(a.nfw10), year35: dist(a.nfw35) },
+      past259Pct: { byYear20: r4(a.cross20 / nDraws), byYear35: r4(a.cross35 / nDraws) }, failedBeforeCrossingByYear35: a.fail35 }]; }));
+  return { draws: nDraws, ...out, ms: Date.now() - t0 };
+}
+
+const readJsonl = f => existsSync(f) ? readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
+const settings = { E, dsCombinedCap: r4(DS_COMBINED), scheduleTopCap: r4(TOP_CAP), otherTopRates: r4(otherTop), top1Line: TOP1_LINE, LOSS_MEASURE, NW_MEASURE, NW_BASIS, P50P80_CATCHUP_BY: CATCHUP_BY,
+  BOTTOM50_AHEAD_FROM: B50_FROM, OBJ_INCOME_WEIGHT: W_INC, RNI_YEARS: [RNI_FROM, RNI_TO], LOSS_LIMIT_TOL: LOSS_TOL, MIN_RISE, bounds: BOUNDS, candidates: N_CAND };
+
+if (STAGE === 'screen') {
+  const file = `${OUT}/screen-${SHARD}of${SHARDS}.jsonl`, done = new Set(readJsonl(file).map(r => r.id));
+  const list = [{ default: true }, ...candidates(N_CAND - 1)];
+  writeFileSync(`${OUT}/settings.json`, JSON.stringify(settings, null, 1));
+  console.log(`screen: ${N_CAND} candidates, shard ${SHARD}/${SHARDS}, ${done.size} already done; DS cap ${(DS_COMBINED * 100).toFixed(1)}% combined, schedule top <= ${(TOP_CAP * 100).toFixed(2)}%, top-1% line $${TOP1_LINE}`);
+  if (process.argv.includes('--check-shared')) {
+    // Seed the shared values from the default, then recompute them for candidate 1 from scratch.
+    { const d0 = householdMeasures(M, toParams(list[0]), { full: false, clCache: SHARED.clCache }).api; SHARED.topScale = d0.topScale; d0.dinaPostTaxByYear('bottom50'); }
+    const p1 = toParams(list[1]), own = householdMeasures(M, p1, { full: false }).api, ownC = own.dinaPostTaxByYear('bottom50');
+    const maxDiff = Math.max(...ownC.map(r => Math.abs(r.C - SHARED.clCache['bottom50|' + r.year])));
+    console.log('shared check: topScale default ' + SHARED.topScale + ' vs candidate 1 ' + own.topScale + '; current-law bottom-50% post-tax max difference ' + maxDiff);
+    writeFileSync(OUT + '/shared-check.json', JSON.stringify({ topScaleDefault: SHARED.topScale, topScaleCandidate1: own.topScale, currentLawPostTaxMaxDiff: maxDiff }));
+  }
+  for (let i = SHARD; i < list.length; i += SHARDS) {
+    if (done.has(i)) continue;
+    const p = toParams(list[i]);
+    let r;
+    try { r = evaluate(p); } catch (e) { r = { pass: false, error: String(e.message ?? e) }; }
+    appendFileSync(file, JSON.stringify({ id: i, design: summaryOf(p), ...r }) + '\n');
+    console.log(`#${i} ${r.pass ? 'PASS' : 'fail'} [${(r.failed ?? [r.error]).join(',')}] obj ${r.objective} | rni35 ${r.measures?.realNetInterestPctGdp.year35} | ${r.ms} ms`);
+  }
+} else if (STAGE === 'draws') {
+  const nDraws = Number(argOf('--draws', SH.SHOCK_DRAWS));
+  const all = [...new Map(readdirJsonl().map(r => [r.id, r])).values()].filter(r => !r.error);
+  // Shortlist: passing designs by objective; if fewer than SHORTLIST pass, the rest by fewest failed
+  // tests, then objective (flagged passedAllTests false).
+  const ranked = [...all].sort((a, b) => (b.pass - a.pass) || (a.failed.length - b.failed.length) || (b.objective - a.objective)).slice(0, SHORTLIST);
+  const file = `${OUT}/draws-${nDraws}.jsonl`, done = new Set(readJsonl(file).map(r => r.id));
+  const list = [{ default: true }, ...candidates(N_CAND - 1)];
+  for (const r of ranked) {
+    if (done.has(r.id)) continue;
+    const d = drawsEval(toParams(list[r.id]), nDraws);
+    appendFileSync(file, JSON.stringify({ id: r.id, passedAllTests: r.pass, failed: r.failed, objective: r.objective, design: r.design, ...d }) + '\n');
+    console.log(`draws #${r.id}: stabilization A ${d.accord.stabilizationProbability} C ${d.currentLaw.stabilizationProbability}; rni35 p50 ${d.accord.realNetInterestPctGdpYear35.p50}; past 259% by 35 A ${d.accord.past259Pct.byYear35} C ${d.currentLaw.past259Pct.byYear35} | ${d.ms} ms`);
+  }
+  writeFileSync(`${OUT}/summary-draws-${nDraws}.json`, JSON.stringify({ settings, shortlist: readJsonl(file) }, null, 1));
+}
+function readdirJsonl() {
+  const out = [];
+  for (let s = 0; s < 64; s++) for (let n = 1; n <= 64; n++) out.push(...readJsonl(`${OUT}/screen-${s}of${n}.jsonl`));
+  return out;
+}
+await server.close();

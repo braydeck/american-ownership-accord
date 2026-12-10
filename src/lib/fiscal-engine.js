@@ -146,7 +146,10 @@ const BASE_PARAMS = {
   lvtLandElasticity:      LAND_GROWTH_ELASTICITY,
   lvtAssessmentBasis:     'capitalized',
   homeownerCreditOn:      true,          // macro core only: owners at enactment get a credit for their Year-1 land loss, up to $50K, paying 60% of each year's land tax (ruled card 1, 2026-12-09; macro/homeowner-credit.js); false restores no credit
-  homeownerCreditTarget:  'all',         // macro core only: who gets the credit; 'all' as ruled; sizing variants 'bottom80', 'phaseP80P90', 'nwCap' (macro/homeowner-credit.js)
+  homeownerCreditTarget:  'all',         // macro core only: who gets the credit; 'all' as ruled; 'lossShare' (share x (loss - threshold x equity), capped, income phase-out; settings below, no defaults); sizing variants 'bottom80', 'phaseP80P90', 'nwCap' (macro/homeowner-credit.js)
+  healthAddedResidentValue: 'ageWeighted', // household report (macro core): added residents' health at current law's age-weighted cost per insured person under 65 (fix 2026-12-09); 'mean' = the under-65 mean for every added resident
+  homeownerCreditPrincipalOn: true,      // macro core only: owners under water after the land loss apply balance to mortgage principal at enactment, up to zero equity (Brayden, 2026-12-09)
+  homeownerCreditLossShare: null, homeownerCreditEquityThreshold: null, homeownerCreditPhaseStart: null, homeownerCreditPhaseEnd: null, // 'lossShare' settings (set by the search; homeownerCreditCap is the cap)
   // Income tax: 6.1% on all income, no exemption; above $47K a smooth rise that passes 6.1% near
   // $76K and reaches 41.78% at $244K (thresholds rise with average wages). The health contribution
   // is folded into this schedule. riseEnd at or below the threshold gives two rates.
@@ -1177,17 +1180,21 @@ function runFiscalSimulation(p, horizon = 35) {
     // up to $50K, that pays 60% of each year's land tax; 65+ sellers who do not buy again are paid
     // the rest in cash on the same schedule. Both reduce owner-occupied land-tax receipts.
     const creditOn = !!M && p.homeownerCreditOn !== false && p.lvtRate > 0;
-    if (creditOn && hCredit == null) { hCredit = creditInit(p, landLossOwner / popScale); hCredit.keepHistory = !M.shock; }
+    if (creditOn && hCredit == null) { hCredit = creditInit(p, landLossOwner / popScale, gdpPcIdx * priceLevel); hCredit.keepHistory = !M.shock; }
     const hc = creditOn ? creditYear(hCredit, yr, lvtOwnerOcc / popScale) : null;
     const creditOnBills = hc ? hc.onBills : 0, creditCash = hc ? hc.cash : 0;
+    // Credit balance applied to underwater owners' mortgage principal at enactment: a Year-1 outlay.
+    const creditPrincipal = hc ? hc.principal : 0;
     // Deferral by owners 65+: the deferred tax becomes a lien at last year's Treasury rate; a share of
     // the liens is collected each year as owners die or sell without replacing the home. Only the
     // bill left after the homeowner credit can be deferred.
     const lvtDeferrable = lvtOwnerOcc - creditOnBills;
     const lvtDeferred65 = p.lvtDeferralOn ? lvtDeferrable * OWNER65_LAND_SHARE * DEFERRAL_TAKEUP : 0;
-    const lvtDeferredUw = p.lvtUnderwaterReliefOn ? lvtDeferrable * underwaterDeferShareAt(p.lvtRate, yr) : 0;
+    // The homeowner credit's principal paydown leaves this share of the under-water gap (homeowner-credit.js).
+    const uwLeft = hCredit && creditOn ? hCredit.underwaterLeft : 1;
+    const lvtDeferredUw = p.lvtUnderwaterReliefOn ? lvtDeferrable * underwaterDeferShareAt(p.lvtRate, yr) * uwLeft : 0;
     const lvtDeferred = lvtDeferred65 + lvtDeferredUw;
-    const lvtUnderwaterCover = p.lvtUnderwaterReliefOn ? underwaterCoverPerLandAt(p.lvtRate, yr) * lvt.ownerP0 * resFactor : 0;
+    const lvtUnderwaterCover = p.lvtUnderwaterReliefOn ? underwaterCoverPerLandAt(p.lvtRate, yr) * lvt.ownerP0 * resFactor * uwLeft : 0;
     const lienGrown = lienStock * (1 + prevEffRate);
     const lvtLienCollected = lienGrown * LIEN_EXIT_RATE;
     lienStock = lienGrown - lvtLienCollected + lvtDeferred;
@@ -1330,7 +1337,7 @@ function runFiscalSimulation(p, horizon = 35) {
     const federalCarbonSpend = FEDERAL_CARBON_SHARE * (carbonRev + pollutionFeeRev);
     const healthcareAMCF = cashT * HEALTHCARE_RESERVE_SHARE; // spent on new health commitments
     const totalSpend = baseSpend + prebateSpend + childcareSpend + familyLeaveSpend + carbonDividendSpend + ceocSpend + zoningSpend
-      + immigrantServiceSpend + immigrantCapitalSpend + ssImmigrantSpend + federalCarbonSpend + (hlthSpend ? hlthSpend.netOutlays : 0) + lvtBackfill + lvtBuildingCredit + lvtUnderwaterCover
+      + immigrantServiceSpend + immigrantCapitalSpend + ssImmigrantSpend + federalCarbonSpend + (hlthSpend ? hlthSpend.netOutlays : 0) + lvtBackfill + lvtBuildingCredit + lvtUnderwaterCover + creditPrincipal
       - (hlth && p.healthReserveToFund ? healthcareAMCF : 0);
 
     // ── Interest ──
@@ -1546,7 +1553,7 @@ function runFiscalSimulation(p, horizon = 35) {
       ...(M ? { topEnd: { interestCharge: T(interestChargeRev), borrowingTax: T(borrowingTaxRev), exitTax: T(exitTaxRev),
         trustRealization: T(trustRealizationRev), likeKind: T(likeKindRev), deferredTaxOwed: T(deferredTaxOwed) } } : {}),
       // Homeowner credit ($T nominal, 5 decimals), core on only.
-      ...(hc ? { homeownerCredit: { onBills: T5(hc.onBills), cash: T5(hc.cash), lapsedSale: T5(hc.lapsedSale), lapsedDeath: T5(hc.lapsedDeath),
+      ...(hc ? { homeownerCredit: { onBills: T5(hc.onBills), cash: T5(hc.cash), principal: T5(hc.principal), lapsedSale: T5(hc.lapsedSale), lapsedDeath: T5(hc.lapsedDeath),
         balance: T5(hc.balance), granted: T5(hCredit.granted), holdersM: +(hc.holders / 1e6).toFixed(4),
         byPersona: Object.fromEntries(Object.entries(hc.byPersona).map(([k, v]) => [k, T5(v)])) } } : {}),
     });
