@@ -1,0 +1,1 @@
+Optimizer smoke test after the 2026-12-10 follow-up fixes (scheduled exit payout default, mortgage amortization, VAT in the taxable-income response, SOI TY2023 brackets on the FY2025 base): node scripts/measures/optimize.mjs --stage screen --candidates 36 --shard i/3 (seed 42), e = 0.15, default options.
