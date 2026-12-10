@@ -10,14 +10,14 @@ export async function loadHouseholdModules(server) {
   return { F: await L('/src/lib/fiscal-engine.js'), H: await L('/src/lib/household-model.js'), D: await L('/src/lib/demographics.js'),
     W: await L('/src/lib/worker-equity.js'), HL: await L('/src/lib/health.js'), IT: await L('/src/lib/income-tax.js'), B: await L('/src/lib/brackets.js'),
     MI: await L('/src/lib/macro/inputs.js'), CB: await L('/src/lib/cbo-baseline.js'), IR: await L('/src/lib/macro/interest-rate.js'), TE: await L('/src/lib/top-end.js'),
-    HC: await L('/src/lib/macro/homeowner-credit.js'), IN: await L('/src/lib/inheritance.js'), PS: await L('/src/lib/macro/public-sector.js'),
+    HC: await L('/src/lib/macro/homeowner-credit.js'), IN: await L('/src/lib/inheritance.js'), PS: await L('/src/lib/macro/public-sector.js'), LD: await L('/src/lib/land.js'),
     S: JSON.parse(readFileSync('scripts/measures/data/household-sources.json', 'utf8')) };
 }
 
 // P: engine params (macroCoreOn true). opts.full (default true): every report section; false: only
 // what the optimizer needs (net worth, DINA post-tax by year, the credit's loss measures).
 export function householdMeasures(M, P, opts = {}) {
-const { F, H, D, W, HL, IT, B, MI, CB, IR, TE, HC, IN, S } = M;
+const { F, H, D, W, HL, IT, B, MI, CB, IR, TE, HC, IN, LD, S } = M;
 const full = opts.full !== false;
 const res0 = F.runFiscalSimulation(P, 35), { rows } = res0;
 const fx = { ...P, grants: F.realGrantSeries(P), hh: F.householdFiscalSeries(P, 35) };
@@ -995,11 +995,11 @@ const decompNw3035 = !full ? null : (() => {
 //       into long-term care (a first long nursing-home stay, Hurd, Michaud and Rohwedder 2017, age
 //       profile proportional to the CDC 2023 death rate [D]); downsizing, only the land given up
 //       (P.ownerDownsizeLandShare of the land of sellers who buy again with lower housing costs, AHS
-//       2023; no source for the share, null counts none [U29]). Discounted to Year 1 at the Accord's
-//       real market Treasury rate, through head age 110; less the credit's value at enactment
+//       2023; no source for the share, null counts none [U29]). Discounted to Year 1 at the land module's
+//       capitalization rate (owner-occupied ground-rent yield plus real land growth), through head age 110; less the credit's value at enactment
 //       (principal paid, underwater relief, the Year-1 payment and the present value of the rest);
 //       over current-law Year-1 net worth. After Year 35 the loss per dollar of home value grows at
-//       its Year 34-35 rate and is discounted at the Year-35 real rate [U27]. The measure as first
+//       its Year 34-35 rate and is discounted at the Year-35 land rate [U27]. The measure as first
 //       built (deaths and sales, no care) is reported beside it (bOld).
 //   (c) owners pushed to negative home equity by the land loss: equity at enactment (home value less
 //       mortgage, the engine's enactment values, homeowner-credit.js householdCredits) at or above
@@ -1008,12 +1008,22 @@ const decompNw3035 = !full ? null : (() => {
 //       after the paydown means by more than $1 (rounding).
 // Groups: all households ranked by SCF income and, separately, by benchmarked Year-0 net worth (BILL
 // and ELON included in the ranking), fractional at the edges; head age at Year 0.
-U('U27', 'Expected realized exit loss after Year 35: the land loss per dollar of home value grows at its Year 34-35 rate and is discounted at the Year-35 real Treasury rate; exits follow the AHS 2023 sale rates and the CDC 2023 life table at every later age.');
+U('U27', 'Expected realized exit loss after Year 35: the land loss per dollar of home value grows at its Year 34-35 rate and is discounted at the Year-35 land capitalization rate (ground-rent yield plus real land growth); exits follow the AHS 2023 sale rates and the CDC 2023 life table at every later age.');
 U('U28', 'An owner who sells and buys again within the AHS window replaces the home at the same lower land price, so no loss is realized beyond the land a downsizer gives up; a move into care is a long nursing-home stay, with the age profile of entry proportional to the death rate (Claude\'s construction from the lifetime total) and every single entrant selling during life.');
 U('U29', 'Downsizing: the share of land a downsizer gives up has no source (the AHS has no previous-home value or lot size; HRS and PSID microdata need a registered login); ownerDownsizeLandShare null counts none. Downsizers are sellers who buy again and report lower housing costs (AHS 2023 MVG1COST).');
 const realRateAt = t => (1 + lv(t).rateMarket) / (rows[t - 1].priceLevel / (t > 1 ? rows[t - 2].priceLevel : 1)) - 1;
 const DISC = [1, 1];
 for (let t = 2; t <= 35; t++) DISC[t] = DISC[t - 1] / (1 + realRateAt(t));
+// Exit losses are valued at the rate the land module capitalizes owner-occupied land with, so they are
+// on the same footing as the Year-1 land loss: price = rent / (i + tax) (land.js sectorPriceFactor), i the
+// ground-rent yield net of land-value growth, fixed, not tied to the Treasury path. A loss realized in
+// year t is discounted in real terms at (1 + i)(1 + g_t), g_t the land module's real land-value growth
+// (nominal GDP to the land elasticity, lvtFiscalBreakdown, over inflation).
+const LAND_YIELD = P.lvtGroundRentYield ?? LD.LAND_SECTORS.find(s => s.key === 'ownerOcc').yield;
+const landRealGrowthAt = t => Math.pow(rows[t - 1].nominalGdp / rows[t - 2].nominalGdp, P.lvtLandElasticity ?? LD.LAND_GROWTH_ELASTICITY) / (rows[t - 1].priceLevel / rows[t - 2].priceLevel) - 1;
+const landRateAt = t => (1 + LAND_YIELD) * (1 + landRealGrowthAt(t)) - 1;
+const LAND_DISC = [1, 1];
+for (let t = 2; t <= 35; t++) LAND_DISC[t] = LAND_DISC[t - 1] / (1 + landRateAt(t));
 // Home price loss per dollar of SCF home value by persona and year (real Year-0 $).
 const priceLossCache = {};
 const priceLossPerHouse = (k, t) => (priceLossCache[`${k}|${t}`] ??= (fx.hh[t].ownerLandLoss ?? 0) / HOUSES_TOTAL - (meanHouses[k] > 0 ? H.landCreditGain(k, t, fx) / meanHouses[k] : 0));
@@ -1023,10 +1033,10 @@ const exitPvCache = {};
 const DOWNSIZE_SHARE = P.ownerDownsizeLandShare ?? 0;
 const exitPvParts = (age, couple, k, opts = { downsizeLandShare: DOWNSIZE_SHARE }) => (exitPvCache[`${Math.round(age)}|${couple}|${k}|${opts.care !== false}|${opts.downsizeLandShare ?? 0}`] ??= (() => {
   const n = Math.max(1, 110 - Math.round(age)), e = HC.ownerExits(age, couple, n, opts);
-  const l34 = priceLossPerHouse(k, 34), l35 = priceLossPerHouse(k, 35), g = l34 > 0 && l35 > 0 ? l35 / l34 : 1, r35 = realRateAt(35);
+  const l34 = priceLossPerHouse(k, 34), l35 = priceLossPerHouse(k, 35), g = l34 > 0 && l35 > 0 ? l35 / l34 : 1, r35 = landRateAt(35);
   const pv = { sale: 0, care: 0, downsize: 0, death: 0 };
   for (let t = 1; t <= n; t++) {
-    const loss = t <= 35 ? priceLossPerHouse(k, t) : l35 * Math.pow(g, t - 35), d = t <= 35 ? DISC[t] : DISC[35] / Math.pow(1 + r35, t - 35);
+    const loss = t <= 35 ? priceLossPerHouse(k, t) : l35 * Math.pow(g, t - 35), d = t <= 35 ? LAND_DISC[t] : LAND_DISC[35] / Math.pow(1 + r35, t - 35);
     for (const key of Object.keys(pv)) pv[key] += e[key][t] * loss * d;
   }
   return pv;
@@ -1150,15 +1160,22 @@ const ownerLoss = (() => {
     expectedUseB: r2(recs.reduce((t, r, i) => t + r.w * clearing[i].use, 0) / 1e9), expectedUseBottom80IncomeB: r2(recs.reduce((t, r, i) => t + W80r(r) * clearing[i].use, 0) / 1e9),
     ownersWithShortfallAnyYearM: r2(recs.reduce((t, r, i) => t + (clearing[i].any ? r.w : 0), 0) / 1e6),
     note: 'real Year-1 $ present value of expected balance paid to lenders at sales, Years 1-35; reported, not in the engine budget' };
-  return { byIncome, byWealth, byHeadAge, allOwners: cell(() => 1), limits, reliefEquity, saleClearing, exitLossOf: x => exitLossOf(x),
-    method: 'SCF 2025 owner households (HOUSES > 0) benchmarked to DFA 2025:Q3; BILL and ELON excluded. Income groups: all households ranked by SCF income; wealth groups by benchmarked Year-0 net worth; fractional at the edges. Net worth = current-law Year-1 net worth; shares of net worth over households with positive net worth (nonPositiveNetWorthM counted apart). Dollars real Year-1 (Year-0 prices) except principal (nominal Year-1). (b) discounts at the Accord real market Treasury rate (U27, U28).' };
+  // Expected exit loss against the Year-1 land loss, owner by owner (both gross of the credit, valued
+  // at the land capitalization rate): exits during life cannot realize more than the whole loss.
+  const overLand = recs.filter(r => r.exitLoss > r.loss + 1), Wall = recs.reduce((t, r) => t + r.w, 0);
+  const exitVsLandLoss = { ownersWithExitAboveLandLoss: Math.round(overLand.reduce((t, r) => t + r.w, 0)), holdsForEveryOwner: overLand.length === 0,
+    maxExitOverLandLoss: r4(Math.max(...recs.filter(r => r.loss > 0).map(r => r.exitLoss / r.loss))),
+    meanExitOverLandLoss: r4(recs.reduce((t, r) => t + r.w * r.exitLoss, 0) / recs.reduce((t, r) => t + r.w * r.loss, 0)), ownerHouseholdsM: r2(Wall / 1e6),
+    landYield: LAND_YIELD, landRealRateYears: Object.fromEntries([2, 10, 20, 35].map(t => [t, r4(landRateAt(t))])) };
+  return { byIncome, byWealth, byHeadAge, allOwners: cell(() => 1), limits, reliefEquity, saleClearing, exitVsLandLoss, exitLossOf: x => exitLossOf(x),
+    method: 'SCF 2025 owner households (HOUSES > 0) benchmarked to DFA 2025:Q3; BILL and ELON excluded. Income groups: all households ranked by SCF income; wealth groups by benchmarked Year-0 net worth; fractional at the edges. Net worth = current-law Year-1 net worth; shares of net worth over households with positive net worth (nonPositiveNetWorthM counted apart). Dollars real Year-1 (Year-0 prices) except principal (nominal Year-1). (b) discounts at the land capitalization rate, the owner-occupied ground-rent yield plus real land growth (U27, U28).' };
 })();
 
 // Net worth reported three ways (framework 2.1, Brayden 2026-12-09): total; excluding owner-occupied
 // housing equity (home value, the home land component and the mortgage, Accord net of the principal
 // paydown; the homeowner credit balance stays, it is a claim on the Treasury); and owner-occupied land
 // at current law's land price on both paths less each owner's expected realized exit loss (measure
-// (b), gross of the credit, carried from Year 1 at the real Treasury rate), which removes only the
+// (b), gross of the credit, carried from Year 1 at the land capitalization rate), which removes only the
 // uniform revaluation of owner-occupied land and keeps mortgage paydown, structures (the building-tax
 // shift's gain on home values), the deferral lien, new homeownership and rental and investment land at
 // market. BILL and ELON: home equity at the persona's home share; no exit loss.
@@ -1173,7 +1190,7 @@ const nwVariantPoints = (y, variant) => variant === 'total' ? nwPoints(y) : (nwV
       ac.push({ w: x.wgt, v: base.ac[i].v - x.houses * c.g.A * drag(x.k, y) + mortgageAt(x, y, true) - homeLand });
       cl.push({ w: x.wgt, v: base.cl[i].v - x.houses * c.g.C + mortgageAt(x, y, false) });
     } else {
-      ac.push({ w: x.wgt, v: base.ac[i].v + landLoss - (x.houses > 0 ? exitLossOf(x) / (y <= 35 ? DISC[y] : 1) : 0) });
+      ac.push({ w: x.wgt, v: base.ac[i].v + landLoss - (x.houses > 0 ? exitLossOf(x) / (y <= 35 ? LAND_DISC[y] : 1) : 0) });
       cl.push(base.cl[i]);
     }
   });
@@ -1348,7 +1365,7 @@ const report = !full ? null : {
     note: 'Total compensation per hour moves with the core marginal product of labor per native hour; the index is common to every group.' },
   consumptionTax,
   netWorth: { year0: nw0, years: netWorthYears, fixedGroups, transitions, addedResidentsPerPerson: Object.fromEntries(YEARS.map(y => [y, addedNW[y]])),
-    catchUpByMeasure: { measures: { total: 'net worth as in years', excludingHousing: 'without owner-occupied home value, home land component and mortgage (the homeowner credit balance kept)', landAtCurrentLaw: 'owner-occupied land at current law\'s land price on both paths, less the expected realized exit loss (measure b, gross of the credit, carried at the real Treasury rate)' }, resortedAndFixed: netWorthCatchUp },
+    catchUpByMeasure: { measures: { total: 'net worth as in years', excludingHousing: 'without owner-occupied home value, home land component and mortgage (the homeowner credit balance kept)', landAtCurrentLaw: 'owner-occupied land at current law\'s land price on both paths, less the expected realized exit loss (measure b, gross of the credit, carried at the land capitalization rate)' }, resortedAndFixed: netWorthCatchUp },
     method: 'SCF 2025 households benchmarked to DFA 2025:Q3 wealth-group counts and net worth; Gini by the Lorenz trapezoid on household-level points, negatives kept; median = weighted 50th percentile household.' },
   dina: { year0: dina0, widPretaxShares2025: S.widPretax['2025'], widTopPt1Share2025: S.widTopPt1['2025'], topPt1KeyScale: r4(topScale), years: dinaYears,
     method: 'Piketty-Saez-Zucman (2018) items and incidence (appendix sections in household-report.mjs); equal-split adults; national income net of depreciation; national income deflator; theory calls 2026-12-07 (Claude interpretation, Brayden may reverse). preTax is the PSZ market-price series (comparable with WID); preTaxFactorCost leaves out sales and excise taxes (incl. VAT and FAT) and is deflated by the producer price level, the headline for the ownership pillars (framework 2.2). State and local taxes and spending other than Medicaid are outside post-tax income (U18; accepted 2026-12-07 for now).' },
