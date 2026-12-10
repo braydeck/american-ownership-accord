@@ -68,7 +68,12 @@
 // enactment, a Year-1 outlay of $39.5B to 2.96M owners; Accord debt/GDP +0.11/+0.15/+0.45 points at
 // Years 1/10/35, current law unchanged, milestones unchanged. New options default off
 // (homeownerCreditExitCash) or household-report only (homeownerCreditSaleClearing,
-// ownerDownsizeLandShare) and leave the engine unchanged. Any other
+// ownerDownsizeLandShare) and leave the engine unchanged. Refreshed 2026-12-10 (second pass) for the
+// scheduled exit payout (Brayden ruled; homeownerCreditExitCash default true under the core), after
+// --params '{"homeownerCreditExitCash":false}' reproduced the previous snapshot: sellers who do not buy
+// again are paid the rest of the balance on the bill schedule at any age instead of losing it under
+// 65; credit lapses at sale go from $0.188T to 0 over 35 years and cash payouts from $0.070T to
+// $0.247T; Accord debt/GDP +0.13/+0.34/+0.71 points at Years 10/20/35, current law unchanged. Any other
 // refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.

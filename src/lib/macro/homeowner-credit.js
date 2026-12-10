@@ -232,12 +232,12 @@ export function ownerExits(a0, couple, years, opts = {}) {
   return out;
 }
 
-// Scheduled payout after an exit during life (p.homeownerCreditExitCash, Brayden 2026-12-10; default
-// false, not ruled): the credit's schedule does not depend on ownership. While owning it offsets 60% of
+// Scheduled payout after an exit during life (p.homeownerCreditExitCash, ruled by Brayden 2026-12-10;
+// default on under the core): the credit's schedule does not depend on ownership. While owning it offsets 60% of
 // the land-tax bill; after a sale without buying again, at any age, the remaining balance is paid in
 // cash on the same schedule (60% of the last bill each year) until used, and resumes as a bill offset
 // on buying again (the payout pool carries the same yearly amount, so a later purchase does not change
-// the flows). It removes the lapse at a sale; death with no spouse still ends it. Off: the current
+// the flows). It removes the lapse at a sale; death with no spouse still ends it. Off: the earlier
 // design, cash only to sellers 65 and over. Moves into care and downsizing are not followed in the
 // cells: under either design a care entrant's balance keeps its schedule (cash at 65 and over, where
 // nearly all long stays begin [D]), and a downsizer's next bill is taken equal to the last [U], which

@@ -152,7 +152,7 @@ const BASE_PARAMS = {
   homeownerCreditLossShare: null, homeownerCreditEquityThreshold: null, homeownerCreditPhaseStart: null, homeownerCreditPhaseEnd: null, // 'lossShare' settings (set by the search; homeownerCreditCap is the cap)
   homeownerUnderwaterRelief: true,      // macro core only: bottom-80%-of-income owners still under water after the principal paydown get the rest of the gap paid to principal at enactment (ruled yes, Brayden 2026-12-10; homeowner-credit.js)
   homeownerUnderwaterTarget: 'zero',    // macro core only: relief restores equity to 'zero' or to 'sellingCost' (selling cost of the home); 'zero' until ruled
-  homeownerCreditExitCash: false,       // macro core only: scheduled cash payout of the remaining balance after any sale without buying again, at any age (Brayden 2026-12-10; not ruled); false = cash only to sellers 65+
+  homeownerCreditExitCash: true,        // macro core only: scheduled cash payout of the remaining balance after any sale without buying again, at any age (ruled, Brayden 2026-12-10); false = cash only to sellers 65+
   homeownerCreditSaleClearing: false,   // household report only: at a sale, remaining balance pays the lender's shortfall after selling costs (not ruled; reported, not in the budget)
   ownerDownsizeLandShare: null,         // household report only: share of land given up by a downsizer (measure (b)); no source, null counts no downsizing
   // Income tax: 6.1% on all income, no exemption; above $47K a smooth rise that passes 6.1% near
