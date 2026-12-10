@@ -1,7 +1,7 @@
 {
  "generated": "scripts/measures/sale-outlays.mjs",
  "unit": "share of nominal GDP, index = engine year (0 unused)",
- "path": "default macro-core parameters, both options off",
+ "path": "default macro-core parameters (sale cover on, sale clearing off)",
  "cover": {
   "zero": [
    0,
