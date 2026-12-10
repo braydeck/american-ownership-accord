@@ -247,6 +247,23 @@ const householdLayers = (x, y) => {
   return (L.rest - L.tax) * incRatio(x) + L.tax * taxRatio(x) + L.amcf * x.adults / Math.min(D.DEMOS[x.k].hhSz, 2) + land + creditValueOf(x, y);
 };
 const drag = (k, y) => Math.pow(1 - (D.DEMOS[k].nwG - H.computeAccordNWG(k)), y);
+// Mortgages amortize on both paths (U30 fix, 2026-12-10): each SCF household's first, second and third
+// mortgages on the primary residence (SCF 2025 full public file X805/X802/X806/X816, matched on Y1;
+// scripts/measures/scf-mortgage-terms.py) give the share of MRTHEL that amortizes, its balance-weighted
+// rate and remaining years. That share pays down on its nominal schedule, deflated by each path's
+// price level; the rest (home-equity lines, loans without a usable term) keeps the earlier convention,
+// growing with GDP per person. The Accord's principal paydown and relief at enactment come off both
+// parts in proportion and the amortizing part keeps its remaining term [D].
+const MORT_TERMS = JSON.parse(readFileSync('scripts/measures/data/scf-mortgage-terms.json', 'utf8')).rows;
+const amortLeft = (r, n, t) => t >= n ? 0 : r > 0 ? (Math.pow(1 + r, n) - Math.pow(1 + r, t)) / (Math.pow(1 + r, n) - 1) : 1 - t / n;
+const pathPrice = (y, A) => y < 1 ? 1 : A ? rows[y - 1].priceLevel : lv(y).clNomGdp / lv(y).clRealGdp;
+// Primary-residence mortgage in year y, real Year-0 $ (positive), on the Accord (A) or current law.
+const mortgageAt = (x, y, A) => {
+  if (!(x.mrthel > 0)) return 0;
+  const [sh, r, n] = MORT_TERMS[x.row] ?? [0, 0, 0], m0 = Math.max(0, x.mrthel - (A ? x.principal0 : 0));
+  const grow = y < 1 ? 1 : A ? core(y).g.A * drag(x.k, y) : core(y).g.C;
+  return sh * m0 * amortLeft(r, n, y) / pathPrice(y, A) + (1 - sh) * m0 * grow;
+};
 const nwStats = (pts, totalPop) => {
   const s = [...pts].sort((a, b) => a.v - b.v), Wt = s.reduce((t, p) => t + p.w, 0), V = s.reduce((t, p) => t + p.w * p.v, 0);
   let cw = 0, cv = 0, area = 0, median = null;
@@ -269,9 +286,9 @@ const nwPoints = y => (nwPointsCache[y] ??= (() => {
   const own = 1 - h.fundOwn - h.workerOwn;
   const cl = [], ac = [];
   for (const x of scf) {
-    const other = x.nw - x.eq - x.bus;
-    cl.push({ w: x.wgt, v: x.eq * c.price.C + x.bus * c.passPrice.C + other * c.g.C });
-    ac.push({ w: x.wgt, v: (x.eq * c.price.A * own + x.bus * c.passPrice.A * (1 - 0.7 * h.fundOwn) + (other + x.principal0) * c.g.A) * drag(x.k, y) + householdLayers(x, y) });
+    const other = x.nw - x.eq - x.bus + x.mrthel;
+    cl.push({ w: x.wgt, v: x.eq * c.price.C + x.bus * c.passPrice.C + other * c.g.C - mortgageAt(x, y, false) });
+    ac.push({ w: x.wgt, v: (x.eq * c.price.A * own + x.bus * c.passPrice.A * (1 - 0.7 * h.fundOwn) + other * c.g.A) * drag(x.k, y) - mortgageAt(x, y, true) + householdLayers(x, y) });
   }
   for (const sy of synth) {
     cl.push({ w: sy.households, v: H.getNW(sy.k, y, H.BASE_ONLY, fx).total });
@@ -908,13 +925,13 @@ const NW_COMPONENTS = ['homeValue', 'homeLand', 'homeownerCredit', 'otherEquity'
 const nwParts = (x, y, A) => {
   const c = core(y), h = fx.hh[y];
   if (!A) return { homeValue: x.houses * c.g.C, homeLand: 0, homeownerCredit: 0, otherEquity: x.eq * c.price.C + x.bus * c.passPrice.C, citizenUnits: 0, workerFundUnits: 0, savedTaxChange: 0, savedPrebate: 0, savedWorkerDividends: 0,
-    mortgageDebt: -x.mrthel * c.g.C, otherDebt: -(x.debt - x.mrthel) * c.g.C, other: (x.nw - x.eq - x.bus - x.houses + x.debt) * c.g.C };
+    mortgageDebt: -mortgageAt(x, y, false), otherDebt: -(x.debt - x.mrthel) * c.g.C, other: (x.nw - x.eq - x.bus - x.houses + x.debt) * c.g.C };
   const dr = drag(x.k, y), own = 1 - h.fundOwn - h.workerOwn, Lk = layers(x.k, y);
   const homeLand = -(h.ownerLandLoss ?? 0) * x.houses / HOUSES_TOTAL + (meanHouses[x.k] > 0 ? Lk.credit * x.houses / meanHouses[x.k] : 0);
   const nonRes = -(h.nonResLandLoss ?? 0) * 0.7 * Math.max(0, x.eq + x.bus) / HOLDINGS_TOTAL;
   return { homeValue: x.houses * c.g.A * dr, homeLand, homeownerCredit: creditValueOf(x, y), otherEquity: (x.eq * c.price.A * own + x.bus * c.passPrice.A * (1 - 0.7 * h.fundOwn)) * dr + nonRes,
     citizenUnits: Lk.amcf * x.adults / Math.min(D.DEMOS[x.k].hhSz, 2), workerFundUnits: Lk.psuC * incRatio(x), savedTaxChange: Lk.tax * taxRatio(x), savedPrebate: Lk.pre * incRatio(x), savedWorkerDividends: Lk.psuD * incRatio(x),
-    mortgageDebt: -(x.mrthel - x.principal0) * c.g.A * dr, otherDebt: -(x.debt - x.mrthel) * c.g.A * dr, other: (x.nw - x.eq - x.bus - x.houses + x.debt) * c.g.A * dr };
+    mortgageDebt: -mortgageAt(x, y, true), otherDebt: -(x.debt - x.mrthel) * c.g.A * dr, other: (x.nw - x.eq - x.bus - x.houses + x.debt) * c.g.A * dr };
 };
 const nwGroupParts = (y, A, lo, hi, byPersona) => {
   const pts = scf.map(x => { const p = nwParts(x, y, A); return { w: x.wgt, k: x.k, own: x.houses > 0 ? 1 : 0, p, v: Object.values(p).reduce((a, b) => a + b, 0) }; })
@@ -1088,12 +1105,11 @@ const ownerLoss = (() => {
   // Owners who received underwater relief: home equity net of selling costs (HC.SELLING_COST_SHARE of
   // the home's price) at Years 1, 2, 3 and 5 on the deterministic path, from section 4's home value,
   // home land component and mortgage (real Year-0 $); unable to sell = below zero by more than 0.1% of
-  // the price (the relief is set on the engine's nominal enactment values, rounding). The household layer grows the mortgage with GDP
-  // per person like the home and does not amortize it: the SCF summary extract has no mortgage rate or
-  // term and the engine has none [U30]. The draws carry no house- or land-price shock (shocks.js draws
+  // the price (the relief is set on the engine's nominal enactment values, rounding). Mortgages amortize
+  // on each owner's own SCF rate and remaining term (mortgageAt) [U30 for the rest]. The draws carry no house- or land-price shock (shocks.js draws
   // growth, rates, inflation and equity valuation), and the household layer runs on the central path
   // only, so there is no draws percentile.
-  U('U30', 'Mortgages are not amortized in the household layer: the balance grows with GDP per person like the home (SCF summary extract has no mortgage rate or term; the engine has none).');
+  U('U30', 'Mortgage balances not in a first, second or third primary-residence mortgage with a usable SCF term (home-equity lines, about 2% of MRTHEL) grow with GDP per person; amortizing loans keep their remaining term after the Accord paydown; no new borrowing or refinancing after Year 0.');
   const SC = HC.SELLING_COST_SHARE, EQ_YEARS = [1, 2, 3, 5];
   const equityNet = (x, y) => { const q = nwParts(x, y, true), price = q.homeValue + q.homeLand; return { net: price + q.mortgageDebt - SC * price, price, mort: -q.mortgageDebt }; };
   const reliefRecs = recs.filter(r => r.relief > 0);
@@ -1107,7 +1123,7 @@ const ownerLoss = (() => {
       meanEquityNetOfSellingCost: Object.fromEntries(EQ_YEARS.map(y => [y, r0(rs.reduce((t, q) => t + q.w * equityNet(q.r.x, y).net, 0) / W)])) }; };
   const reliefEquity = { sellingCostShare: SC, target: P.homeownerUnderwaterTarget ?? 'zero', all: eqCell(() => 1),
     byIncome: Object.fromEntries(LOSS_EDGES.map(([g]) => [g, eqCell(r => r.inc[g])])), byHeadAge: Object.fromEntries(LOSS_AGE.map(([g, lo, hi]) => [g, eqCell(r => r.age >= lo && r.age < hi ? 1 : 0)])),
-    drawsPercentile: null, note: 'deterministic path only: the draws carry no house- or land-price shock and the household layer does not run on them; mortgages not amortized (U30)' };
+    drawsPercentile: null, note: 'deterministic path only: the draws carry no house- or land-price shock and the household layer does not run on them; mortgages amortize on each owner\'s SCF rate and remaining term (U30 for home-equity lines)' };
   // Sale clearing (p.homeownerCreditSaleClearing, not ruled): at a sale, the remaining balance pays the
   // lender any shortfall of the sale price net of selling costs below the mortgage; no cash to the
   // owner. Its use is reported whether or not the option is set; it is not in the engine's budget.
@@ -1154,8 +1170,8 @@ const nwVariantPoints = (y, variant) => variant === 'total' ? nwPoints(y) : (nwV
     const landLoss = (h.ownerLandLoss ?? 0) * x.houses / HOUSES_TOTAL;
     if (variant === 'excludingHousing') {
       const homeLand = -landLoss + (meanHouses[x.k] > 0 ? layers(x.k, y).credit * x.houses / meanHouses[x.k] : 0);
-      ac.push({ w: x.wgt, v: base.ac[i].v - (x.houses - x.mrthel + x.principal0) * c.g.A * drag(x.k, y) - homeLand });
-      cl.push({ w: x.wgt, v: base.cl[i].v - (x.houses - x.mrthel) * c.g.C });
+      ac.push({ w: x.wgt, v: base.ac[i].v - x.houses * c.g.A * drag(x.k, y) + mortgageAt(x, y, true) - homeLand });
+      cl.push({ w: x.wgt, v: base.cl[i].v - x.houses * c.g.C + mortgageAt(x, y, false) });
     } else {
       ac.push({ w: x.wgt, v: base.ac[i].v + landLoss - (x.houses > 0 ? exitLossOf(x) / (y <= 35 ? DISC[y] : 1) : 0) });
       cl.push(base.cl[i]);
@@ -1249,7 +1265,7 @@ const compOverlay = !full ? null : (() => {
   const homeownerIncidence = (() => {
     const c1 = core(1), dr1 = x => drag(x.k, 1);
     const owners = scf.filter(x => x.houses > 0).map(x => {
-      const pA = nwParts(x, 1, true), loss = -pA.homeLand, home = pA.homeValue + pA.homeLand, mort = Math.max(0, x.mrthel - x.principal0) * c1.g.A * dr1(x);
+      const pA = nwParts(x, 1, true), loss = -pA.homeLand, home = pA.homeValue + pA.homeLand, mort = mortgageAt(x, 1, true);
       const ltv = mort <= 0 ? null : home > 0 ? mort / home : Infinity;
       return { w: x.wgt, age: x.age, loss, income: x.income, nwCl: Object.values(nwParts(x, 1, false)).reduce((a, b) => a + b, 0), ltv, under: mort > home };
     });

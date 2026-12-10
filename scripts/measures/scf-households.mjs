@@ -16,9 +16,10 @@ const DFA_GROUPS = [['Bottom50', 0.5], ['Next40', 0.9], ['Next9', 0.99], ['Remai
 const WEALTH_FIELDS = ['nw', 'eq', 'bus', 'houses', 'fin', 'retq', 'oresre', 'nnresre', 'mrthel', 'debt'];
 
 export function loadScfHouseholds(D, S) {
-  const scf = readFileSync('scripts/measures/data/scf2025-households.csv', 'utf8').trim().split('\n').slice(1).map(l => {
+  // row: position in the CSV (the summary extract's order), kept through the sorts below.
+  const scf = readFileSync('scripts/measures/data/scf2025-households.csv', 'utf8').trim().split('\n').slice(1).map((l, row) => {
     const [imp, wgt, income, nw, eq, bus, houses, adults, kids, wageinc, businc, intdiv, kginc, ssret, transf, age, fin, retq, oresre, nnresre, mrthel, debt] = l.split(',').map(Number);
-    return { imp, wgt, income, nw, eq, bus, houses, adults, kids, wageinc, businc, intdiv, kginc, ssret, transf, age, fin, retq, oresre, nnresre, mrthel, debt };
+    return { row, imp, wgt, income, nw, eq, bus, houses, adults, kids, wageinc, businc, intdiv, kginc, ssret, transf, age, fin, retq, oresre, nnresre, mrthel, debt };
   });
   const dfa = S.dfa2025q3.byWealth;
   const synth = ['BILL', 'ELON'].map(k => ({ k, households: D.POP[k] * HOUSEHOLDS, nw: D.DEMOS[k].nw }));

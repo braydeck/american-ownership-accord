@@ -21,6 +21,7 @@
 // Provenance (fetched 2026-12-07; extraction in scripts/measures/household-sources.py):
 //   Fed Distributional Financial Accounts, 2025:Q3 (net worth by wealth group, household counts).
 //   Federal Reserve SCF 2025 public extract (households: weight, income, net worth, equity, business).
+//   Federal Reserve SCF 2025 full public file (mortgage rate, year and term; scf-mortgage-terms.py).
 //   EPI State of Working America Data Library v2026.11.17, hourly wage percentiles 2025 (CPS-ORG).
 //   BLS ECEC, civilian workers, 2025 Q3 (wages, benefits, health insurance as % of compensation).
 //   WID.world US, sptinc992j (Piketty-Saez-Zucman 2018 updated by Blanchet-Saez-Zucman), 2025.

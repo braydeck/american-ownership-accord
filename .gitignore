@@ -19,3 +19,5 @@ scripts/measures/data/60314-DSIR-WP.pdf
 scripts/measures/data/top-end/
 # Raw download for scripts/measures/owner-mobility.py (URL and hash in data/owner-mobility.json)
 scripts/measures/data/ahs/
+# Fed SCF 2025 full public data (Stata), fetched by scripts/measures/scf-mortgage-terms.py; URL and hash in data/scf-mortgage-terms.json
+scripts/measures/data/scf-full/
