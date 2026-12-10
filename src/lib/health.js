@@ -335,18 +335,21 @@ export const convertedWagePerFiler = (bi, medicareFolded = false) => employerCon
 // Accord income tax and the Social Security contribution above the cap on converted wages, as a
 // share of those wages, plus the share of converted wages under the payroll cap. Computed at the
 // income snapshot, which the engine scales with GDP.
-export function convertedWageTaxRates(schedule, exemptSingle, exemptJoint, ssUncapOn) {
+// core: the SOI FY2025 rows (income-tax.js CORE_BRACKETS), their converted wages
+// (coreConvertedWagePerFiler) and the 2025 Social Security cap (macro core, fix 2026-12-10).
+export function convertedWageTaxRates(schedule, exemptSingle, exemptJoint, ssUncapOn, { core = false } = {}) {
   let wages = 0, incTax = 0, ssTax = 0, belowCap = 0;
-  BRACKETS.forEach((b, bi) => {
-    const cw = convertedWagePerFiler(bi);
+  (core ? CORE_BRACKETS : BRACKETS).forEach((b, bi) => {
+    const cw = core ? coreConvertedWagePerFiler(bi) : convertedWagePerFiler(bi);
+    const cap = core ? b.ssCap : SS_CAP_SNAPSHOT;
     const ded = b.jFrac * exemptJoint + (1 - b.jFrac) * exemptSingle;
-    const pts = bracketPoints(bi);
+    const pts = core ? b.corePts : bracketPoints(bi);
     for (const agi of pts) {
       const w = b.filers / pts.length;
       incTax += w * (accordScheduleTax(agi + cw, ded, schedule) - accordScheduleTax(agi, ded, schedule));
-      if (ssUncapOn) ssTax += w * SS_RATE * (ssAboveCapBase(agi + cw, b.jFrac) - ssAboveCapBase(agi, b.jFrac));
+      if (ssUncapOn) ssTax += w * SS_RATE * (ssAboveCapBase(agi + cw, b.jFrac, cap) - ssAboveCapBase(agi, b.jFrac, cap));
       const e = earnersPerFiler(b.jFrac);
-      const room = Math.max(0, SS_CAP_SNAPSHOT * e - agi);
+      const room = Math.max(0, cap * e - agi);
       belowCap += w * Math.min(cw, room);
       wages += w * cw;
     }

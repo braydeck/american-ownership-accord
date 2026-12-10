@@ -703,7 +703,8 @@ function runFiscalSimulation(p, horizon = 35) {
   const arrivals = []; // millions admitted each year, for the health bar and Medicare aging
   const convertedRates = convertedWageTaxRates(accordSchedule({ brackets: p.incomeTaxBrackets ?? undefined,
     lowRate: p.incomeTaxLow, highRate: p.incomeTaxHigh, threshold: p.incomeTaxThreshold,
-    riseEnd: p.incomeTaxRiseEnd, riseShape: p.incomeTaxRiseShape, floorRate: p.incomeTaxFloorRate }), p.incomeTaxExemptSingle, p.incomeTaxExemptJoint, p.ssUncapOn);
+    riseEnd: p.incomeTaxRiseEnd, riseShape: p.incomeTaxRiseShape, floorRate: p.incomeTaxFloorRate }), p.incomeTaxExemptSingle, p.incomeTaxExemptJoint, p.ssUncapOn,
+    { core: !!p.macroCoreOn && p.incomeBracketBase === 'soiFy2025' });
   let housing = initialHousingState(p);
   let deferredBalance = 0; // top earners' postponed income not yet realized (3.9)
   let histInc = [ev0], histEnt = [0];

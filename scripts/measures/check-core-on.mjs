@@ -98,7 +98,12 @@
 // rows is the 2025 base, $176,100, in place of 2024's $168,600; no parameter isolates it): labor
 // level 0.9962/0.9900 to 0.9964/0.9904 at Years 1/10; Social Security income $2.115T to $2.105T in
 // Year 1; Accord debt/GDP 101.1/108.8/96.9/59.2 to 101.1/108.9/97.3/59.4 at Years 1/10/20/35, current
-// law unchanged, milestones unchanged. Any other
+// law unchanged, milestones unchanged. Refreshed 2026-12-10 (seventh pass) for the tax on converted
+// health wages on the SOI rows (health.js convertedWageTaxRates with core: CORE_BRACKETS, their
+// converted wages and the 2025 cap; no parameter isolates it): income tax on converted wages 16.8% to
+// 18.4% of those wages, Social Security above the cap 1.28% to 1.60%, share under the cap 89.7% to
+// 87.1%; Accord debt/GDP 101.1/108.9/97.3/59.4 to 101.1/108.3/95.9/57.8 at Years 1/10/20/35, current
+// law unchanged; fiscal goal Year 25 to 24, crossover 38 to 37, debt floor 45 to 44. Any other
 // refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.
