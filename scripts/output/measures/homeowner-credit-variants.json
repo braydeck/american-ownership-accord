@@ -38,11 +38,11 @@
    "11": 0.1365,
    "12": 0.1294,
    "13": 0.122,
-   "14": 0.1105,
-   "15": 0.1029,
+   "14": 0.1106,
+   "15": 0.103,
    "16": 0.0932,
    "17": 0.0845,
-   "18": 0.0756,
+   "18": 0.0757,
    "19": 0.067,
    "20": 0.0596,
    "21": 0.0519,
@@ -55,7 +55,7 @@
    "28": 0.0165,
    "29": 0.0144,
    "30": 0.0129,
-   "31": 0.0064,
+   "31": 0.0062,
    "32": 0.0027,
    "33": 0.0023,
    "34": 0.002,
@@ -125,8 +125,8 @@
    }
   },
   "accordDebtPctGdp": {
-   "year10": 108.89,
-   "year35": 59.44
+   "year10": 108.31,
+   "year35": 57.79
   },
   "currentLawDebtPctGdp": {
    "year10": 116.84,
@@ -134,8 +134,8 @@
   },
   "crossedMarketAccessThreshold": {
    "accord": {
-    "byYear20": 0.005,
-    "byYear35": 0.051
+    "byYear20": 0.004,
+    "byYear35": 0.05
    },
    "currentLaw": {
     "byYear20": 0.033,
@@ -150,23 +150,23 @@
    "resorted": {
     "bottom50": {
      "gapByYear": {
-      "1": -10869,
-      "5": 4005,
-      "10": 37650,
-      "15": 76850,
-      "20": 125829,
-      "35": 329997
+      "1": -10863,
+      "5": 4016,
+      "10": 37694,
+      "15": 76926,
+      "20": 126033,
+      "35": 331195
      },
      "firstYearAtOrAboveThereafter": 5
     },
     "p50p80": {
      "gapByYear": {
-      "1": -76929,
-      "5": -90940,
-      "10": -53288,
-      "15": -15002,
-      "20": 44992,
-      "35": 378605
+      "1": -76914,
+      "5": -90881,
+      "10": -52971,
+      "15": -14493,
+      "20": 46295,
+      "35": 381832
      },
      "firstYearAtOrAboveThereafter": 17
     }
@@ -174,23 +174,23 @@
    "fixedHousehold": {
     "bottom50": {
      "gapByYear": {
-      "1": -10599,
-      "5": 2761,
-      "10": 36136,
-      "15": 75779,
-      "20": 126474,
-      "35": 354767
+      "1": -10592,
+      "5": 2773,
+      "10": 36181,
+      "15": 75861,
+      "20": 126685,
+      "35": 355437
      },
      "firstYearAtOrAboveThereafter": 5
     },
     "p50p80": {
      "gapByYear": {
-      "1": -76154,
-      "5": -88785,
-      "10": -51567,
-      "15": -14001,
-      "20": 44227,
-      "35": 369178
+      "1": -76138,
+      "5": -88728,
+      "10": -51259,
+      "15": -13506,
+      "20": 45482,
+      "35": 372142
      },
      "firstYearAtOrAboveThereafter": 17
     }
@@ -200,16 +200,16 @@
    "under35": {
     "ownerHouseholdsM": 9.45,
     "meanLoss": 84606,
-    "meanCreditValue": 34194,
-    "meanLossAfterCredit": 50412,
-    "lossAfterCreditShareOfNetWorth": 0.1445,
+    "meanCreditValue": 34214,
+    "meanLossAfterCredit": 50392,
+    "lossAfterCreditShareOfNetWorth": 0.1444,
     "shareStillLosing": 1
    },
    "65plus": {
     "ownerHouseholdsM": 32.55,
     "meanLoss": 117704,
-    "meanCreditValue": 22231,
-    "meanLossAfterCredit": 95473,
+    "meanCreditValue": 22240,
+    "meanLossAfterCredit": 95464,
     "lossAfterCreditShareOfNetWorth": 0.0424,
     "shareStillLosing": 1
    }
@@ -230,7 +230,7 @@
    "5": 0.1039,
    "6": 0.0999,
    "7": 0.0957,
-   "8": 0.0953,
+   "8": 0.0954,
    "9": 0.0952,
    "10": 0.0949,
    "11": 0.0935,
@@ -240,11 +240,11 @@
    "15": 0.0792,
    "16": 0.0751,
    "17": 0.0702,
-   "18": 0.0652,
+   "18": 0.0653,
    "19": 0.0589,
-   "20": 0.0533,
+   "20": 0.0534,
    "21": 0.047,
-   "22": 0.0413,
+   "22": 0.0414,
    "23": 0.0371,
    "24": 0.0306,
    "25": 0.0267,
@@ -253,7 +253,7 @@
    "28": 0.0157,
    "29": 0.0138,
    "30": 0.0125,
-   "31": 0.0057,
+   "31": 0.0055,
    "32": 0.0026,
    "33": 0.0023,
    "34": 0.002,
@@ -323,8 +323,8 @@
    }
   },
   "accordDebtPctGdp": {
-   "year10": 106.32,
-   "year35": 56.39
+   "year10": 105.74,
+   "year35": 54.09
   },
   "currentLawDebtPctGdp": {
    "year10": 116.84,
@@ -333,7 +333,7 @@
   "crossedMarketAccessThreshold": {
    "accord": {
     "byYear20": 0.003,
-    "byYear35": 0.044
+    "byYear35": 0.042
    },
    "currentLaw": {
     "byYear20": 0.033,
@@ -348,23 +348,23 @@
    "resorted": {
     "bottom50": {
      "gapByYear": {
-      "1": -10907,
-      "5": 3788,
-      "10": 37377,
-      "15": 76558,
-      "20": 125521,
-      "35": 330818
+      "1": -10900,
+      "5": 3805,
+      "10": 37419,
+      "15": 76674,
+      "20": 125731,
+      "35": 331924
      },
      "firstYearAtOrAboveThereafter": 5
     },
     "p50p80": {
      "gapByYear": {
-      "1": -77594,
-      "5": -91681,
-      "10": -53458,
-      "15": -14553,
-      "20": 46455,
-      "35": 381328
+      "1": -77579,
+      "5": -91558,
+      "10": -53143,
+      "15": -13810,
+      "20": 47710,
+      "35": 384952
      },
      "firstYearAtOrAboveThereafter": 17
     }
@@ -372,23 +372,23 @@
    "fixedHousehold": {
     "bottom50": {
      "gapByYear": {
-      "1": -10635,
-      "5": 2548,
-      "10": 35879,
-      "15": 75509,
-      "20": 126222,
-      "35": 354349
+      "1": -10628,
+      "5": 2565,
+      "10": 35922,
+      "15": 75631,
+      "20": 126437,
+      "35": 354763
      },
      "firstYearAtOrAboveThereafter": 5
     },
     "p50p80": {
      "gapByYear": {
-      "1": -76299,
-      "5": -89213,
-      "10": -51513,
-      "15": -13398,
-      "20": 45766,
-      "35": 371861
+      "1": -76284,
+      "5": -89092,
+      "10": -51207,
+      "15": -12682,
+      "20": 46974,
+      "35": 375197
      },
      "firstYearAtOrAboveThereafter": 17
     }
@@ -398,16 +398,16 @@
    "under35": {
     "ownerHouseholdsM": 9.45,
     "meanLoss": 84636,
-    "meanCreditValue": 32892,
-    "meanLossAfterCredit": 51745,
-    "lossAfterCreditShareOfNetWorth": 0.1483,
+    "meanCreditValue": 32912,
+    "meanLossAfterCredit": 51725,
+    "lossAfterCreditShareOfNetWorth": 0.1482,
     "shareStillLosing": 1
    },
    "65plus": {
     "ownerHouseholdsM": 32.55,
     "meanLoss": 117756,
-    "meanCreditValue": 11234,
-    "meanLossAfterCredit": 106522,
+    "meanCreditValue": 11241,
+    "meanLossAfterCredit": 106515,
     "lossAfterCreditShareOfNetWorth": 0.0474,
     "shareStillLosing": 1
    }
@@ -433,7 +433,7 @@
    "10": 0.1075,
    "11": 0.104,
    "12": 0.1005,
-   "13": 0.0956,
+   "13": 0.0957,
    "14": 0.0902,
    "15": 0.0845,
    "16": 0.0791,
@@ -442,7 +442,7 @@
    "19": 0.0607,
    "20": 0.0545,
    "21": 0.0478,
-   "22": 0.0418,
+   "22": 0.0419,
    "23": 0.0375,
    "24": 0.0309,
    "25": 0.027,
@@ -451,7 +451,7 @@
    "28": 0.0158,
    "29": 0.0139,
    "30": 0.0125,
-   "31": 0.0058,
+   "31": 0.0057,
    "32": 0.0027,
    "33": 0.0023,
    "34": 0.002,
@@ -521,8 +521,8 @@
    }
   },
   "accordDebtPctGdp": {
-   "year10": 107.12,
-   "year35": 57.01
+   "year10": 106.54,
+   "year35": 55.41
   },
   "currentLawDebtPctGdp": {
    "year10": 116.84,
@@ -531,7 +531,7 @@
   "crossedMarketAccessThreshold": {
    "accord": {
     "byYear20": 0.003,
-    "byYear35": 0.047
+    "byYear35": 0.044
    },
    "currentLaw": {
     "byYear20": 0.033,
@@ -546,23 +546,23 @@
    "resorted": {
     "bottom50": {
      "gapByYear": {
-      "1": -10882,
-      "5": 3891,
-      "10": 37499,
-      "15": 76684,
-      "20": 125670,
-      "35": 330566
+      "1": -10875,
+      "5": 3912,
+      "10": 37557,
+      "15": 76808,
+      "20": 125863,
+      "35": 331778
      },
      "firstYearAtOrAboveThereafter": 5
     },
     "p50p80": {
      "gapByYear": {
-      "1": -77016,
-      "5": -91203,
-      "10": -53266,
-      "15": -14667,
-      "20": 46164,
-      "35": 380755
+      "1": -77001,
+      "5": -91081,
+      "10": -52931,
+      "15": -13923,
+      "20": 47296,
+      "35": 383950
      },
      "firstYearAtOrAboveThereafter": 17
     }
@@ -570,23 +570,23 @@
    "fixedHousehold": {
     "bottom50": {
      "gapByYear": {
-      "1": -10610,
-      "5": 2652,
-      "10": 36003,
-      "15": 75643,
-      "20": 126378,
-      "35": 354463
+      "1": -10603,
+      "5": 2673,
+      "10": 36063,
+      "15": 75773,
+      "20": 126579,
+      "35": 355164
      },
      "firstYearAtOrAboveThereafter": 5
     },
     "p50p80": {
      "gapByYear": {
-      "1": -76218,
-      "5": -89021,
-      "10": -51495,
-      "15": -13592,
-      "20": 45433,
-      "35": 371329
+      "1": -76203,
+      "5": -88901,
+      "10": -51169,
+      "15": -12873,
+      "20": 46534,
+      "35": 374273
      },
      "firstYearAtOrAboveThereafter": 17
     }
@@ -596,16 +596,16 @@
    "under35": {
     "ownerHouseholdsM": 9.45,
     "meanLoss": 84623,
-    "meanCreditValue": 33348,
-    "meanLossAfterCredit": 51275,
-    "lossAfterCreditShareOfNetWorth": 0.147,
+    "meanCreditValue": 33368,
+    "meanLossAfterCredit": 51256,
+    "lossAfterCreditShareOfNetWorth": 0.1469,
     "shareStillLosing": 1
    },
    "65plus": {
     "ownerHouseholdsM": 32.55,
     "meanLoss": 117734,
-    "meanCreditValue": 13970,
-    "meanLossAfterCredit": 103764,
+    "meanCreditValue": 13977,
+    "meanLossAfterCredit": 103757,
     "lossAfterCreditShareOfNetWorth": 0.0461,
     "shareStillLosing": 1
    }
@@ -627,14 +627,14 @@
    "6": 0.1824,
    "7": 0.1652,
    "8": 0.1566,
-   "9": 0.1484,
+   "9": 0.1485,
    "10": 0.1423,
-   "11": 0.1327,
+   "11": 0.1328,
    "12": 0.1253,
-   "13": 0.1174,
+   "13": 0.1175,
    "14": 0.1053,
-   "15": 0.0965,
-   "16": 0.0869,
+   "15": 0.0966,
+   "16": 0.087,
    "17": 0.0779,
    "18": 0.0683,
    "19": 0.0596,
@@ -649,7 +649,7 @@
    "28": 0.0122,
    "29": 0.0104,
    "30": 0.0089,
-   "31": 0.0041,
+   "31": 0.004,
    "32": 0.0017,
    "33": 0.0014,
    "34": 0.0013,
@@ -719,8 +719,8 @@
    }
   },
   "accordDebtPctGdp": {
-   "year10": 108.74,
-   "year35": 59.04
+   "year10": 108.16,
+   "year35": 57.4
   },
   "currentLawDebtPctGdp": {
    "year10": 116.84,
@@ -728,8 +728,8 @@
   },
   "crossedMarketAccessThreshold": {
    "accord": {
-    "byYear20": 0.005,
-    "byYear35": 0.051
+    "byYear20": 0.004,
+    "byYear35": 0.049
    },
    "currentLaw": {
     "byYear20": 0.033,
@@ -744,23 +744,23 @@
    "resorted": {
     "bottom50": {
      "gapByYear": {
-      "1": -12324,
-      "5": 2709,
-      "10": 36538,
-      "15": 75986,
-      "20": 125267,
-      "35": 330045
+      "1": -12320,
+      "5": 2720,
+      "10": 36585,
+      "15": 76069,
+      "20": 125479,
+      "35": 331213
      },
      "firstYearAtOrAboveThereafter": 5
     },
     "p50p80": {
      "gapByYear": {
-      "1": -76939,
-      "5": -90971,
-      "10": -53326,
-      "15": -15078,
-      "20": 45018,
-      "35": 378944
+      "1": -76924,
+      "5": -90903,
+      "10": -53004,
+      "15": -14564,
+      "20": 46268,
+      "35": 382112
      },
      "firstYearAtOrAboveThereafter": 17
     }
@@ -768,23 +768,23 @@
    "fixedHousehold": {
     "bottom50": {
      "gapByYear": {
-      "1": -12054,
-      "5": 1460,
-      "10": 34987,
-      "15": 74832,
-      "20": 125835,
-      "35": 354651
+      "1": -12049,
+      "5": 1471,
+      "10": 35036,
+      "15": 74921,
+      "20": 126052,
+      "35": 355296
      },
      "firstYearAtOrAboveThereafter": 5
     },
     "p50p80": {
      "gapByYear": {
-      "1": -76164,
-      "5": -88808,
-      "10": -51547,
-      "15": -13944,
-      "20": 44369,
-      "35": 369489
+      "1": -76148,
+      "5": -88743,
+      "10": -51234,
+      "15": -13443,
+      "20": 45574,
+      "35": 372402
      },
      "firstYearAtOrAboveThereafter": 17
     }
@@ -794,16 +794,16 @@
    "under35": {
     "ownerHouseholdsM": 9.45,
     "meanLoss": 84610,
-    "meanCreditValue": 29646,
-    "meanLossAfterCredit": 54964,
+    "meanCreditValue": 29660,
+    "meanLossAfterCredit": 54950,
     "lossAfterCreditShareOfNetWorth": 0.1575,
     "shareStillLosing": 1
    },
    "65plus": {
     "ownerHouseholdsM": 32.55,
     "meanLoss": 117711,
-    "meanCreditValue": 22094,
-    "meanLossAfterCredit": 95618,
+    "meanCreditValue": 22103,
+    "meanLossAfterCredit": 95608,
     "lossAfterCreditShareOfNetWorth": 0.0425,
     "shareStillLosing": 1
    }
@@ -820,8 +820,8 @@
   "grantedByYear0Wealth": null,
   "grantedByHeadAge": null,
   "accordDebtPctGdp": {
-   "year10": 102.76,
-   "year35": 50.91
+   "year10": 102.18,
+   "year35": 48.73
   },
   "currentLawDebtPctGdp": {
    "year10": 116.84,
@@ -830,7 +830,7 @@
   "crossedMarketAccessThreshold": {
    "accord": {
     "byYear20": 0.002,
-    "byYear35": 0.036
+    "byYear35": 0.034
    },
    "currentLaw": {
     "byYear20": 0.033,
@@ -846,22 +846,22 @@
     "bottom50": {
      "gapByYear": {
       "1": -19508,
-      "5": -2972,
-      "10": 32245,
-      "15": 72856,
-      "20": 123081,
-      "35": 331857
+      "5": -2962,
+      "10": 32296,
+      "15": 72961,
+      "20": 123243,
+      "35": 332886
      },
      "firstYearAtOrAboveThereafter": 6
     },
     "p50p80": {
      "gapByYear": {
-      "1": -100421,
-      "5": -109145,
-      "10": -64571,
-      "15": -19472,
-      "20": 46484,
-      "35": 386787
+      "1": -100422,
+      "5": -109042,
+      "10": -64252,
+      "15": -18800,
+      "20": 47525,
+      "35": 390167
      },
      "firstYearAtOrAboveThereafter": 17
     }
@@ -869,23 +869,23 @@
    "fixedHousehold": {
     "bottom50": {
      "gapByYear": {
-      "1": -18791,
-      "5": -4437,
-      "10": 30164,
-      "15": 71175,
-      "20": 123240,
-      "35": 352759
+      "1": -18792,
+      "5": -4427,
+      "10": 30216,
+      "15": 71283,
+      "20": 123408,
+      "35": 353108
      },
      "firstYearAtOrAboveThereafter": 6
     },
     "p50p80": {
      "gapByYear": {
-      "1": -100206,
-      "5": -106672,
-      "10": -61919,
-      "15": -17455,
-      "20": 46454,
-      "35": 376938
+      "1": -100207,
+      "5": -106571,
+      "10": -61609,
+      "15": -16808,
+      "20": 47466,
+      "35": 380080
      },
      "firstYearAtOrAboveThereafter": 17
     }
@@ -893,5 +893,5 @@
   },
   "year1LossAfterCredit": null
  },
- "runSeconds": 314.619
+ "runSeconds": 843.103
 }

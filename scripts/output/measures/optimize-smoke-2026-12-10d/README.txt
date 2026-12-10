@@ -1,0 +1,1 @@
+Optimizer smoke test after the 2026-12-10 round-4 fixes (converted-wage tax on the SOI rows, top-1% line by AGI per return $749,700, sale cover and sale clearing as budget outlay series, both off): node scripts/measures/optimize.mjs --stage screen --candidates 36 --shard i/3 --out scripts/output/measures/optimize-smoke-2026-12-10d (seed 42), e = 0.15, default options.
