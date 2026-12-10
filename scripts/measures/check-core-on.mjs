@@ -86,7 +86,12 @@
 // $2.651T; Accord debt/GDP 103.07/130.58/150.08/164.13 to 101.02/107.65/94.29/55.49 at Years
 // 1/10/20/35, current law unchanged; fiscal goal Year 62 to 24, crossover 62 to 37, debt floor 69 to
 // 44. Check: today's tax on the new rows (brackets.js effCL) is $2.40T against SOI TY2023 total income
-// tax $2.148T x 1.091 = $2.34T; on the old rows $2.04T. Any other
+// tax $2.148T x 1.091 = $2.34T; on the old rows $2.04T. Refreshed 2026-12-10 (fifth pass) for the
+// SOI rows' return counts grown from TY2023 to FY2025 by the Census adult population (1.0193; 160.6M
+// to 163.7M returns, AGI unchanged at $16.84T, so AGI per return grows by nominal GDP per adult; a
+// data change, no parameter reproduces the old rows): Year-1 Accord income tax $2.651T to $2.631T;
+// Accord debt/GDP 101.0/107.7/94.3/55.5 to 101.1/108.8/96.9/59.2 at Years 1/10/20/35, current law
+// unchanged; fiscal goal Year 24 to 25, crossover 37 to 38, debt floor 44 to 45. Any other
 // refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.

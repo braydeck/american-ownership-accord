@@ -111,7 +111,8 @@ export const bracketPoints = bi => POINTS[bi];
 // with no table behind them ($13.55T over 175.1M filers). Under the core the income tax uses IRS SOI
 // Table 1.1, tax year 2023, on the engine's FY2025 base (src/lib/macro/soi-brackets.json,
 // scripts/measures/soi-brackets.py): the same 15 rows and bounds, read as FY2025 dollars, $16.84T of
-// AGI over 160.6M returns, scaled from Year 0 by nominal GDP over the FY2025 GDP (CORE_REF_GDP). The
+// AGI (TY2023 AGI by nominal GDP) over 163.7M returns (TY2023's 160.6M grown by the Census adult
+// population to FY2025's midpoint, 1.0193), scaled from Year 0 by nominal GDP over the FY2025 GDP (CORE_REF_GDP). The
 // rows' other fields (joint share, gains share, household size, ...) stay as in BRACKETS; untaxed Social
 // Security per filer is rescaled to this AGI as UNTAXED_SS_PER_FILER is to BRACKETS'.
 export const CORE_REF_GDP = SOI_BRACKETS.refGdp;
