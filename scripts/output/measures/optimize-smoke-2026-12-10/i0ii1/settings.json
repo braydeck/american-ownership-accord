@@ -1,0 +1,121 @@
+{
+ "E": 0.15,
+ "dsCombinedCap": 0.8163,
+ "scheduleTopCap": {
+  "atVat10": 0.6154,
+  "atVat20": 0.597,
+  "atDefaultVat": 0.597
+ },
+ "otherTopRates": 0.1826,
+ "top1Line": 772600,
+ "top1LineSource": {
+  "fetched": "2026-12-10",
+  "url": "https://www.irs.gov/pub/irs-soi/22in41ts.xls",
+  "xls": {
+   "bytes": 82944,
+   "sha256": "6d5cfbd6dc87021311dd93b8379a0144db5201b302e7cd441b09c5999bf30891"
+  },
+  "source": "IRS SOI Table 4.1 (Publication 1304, October 2024), AGI floor on percentiles, current dollars, top 1 percent, all returns excluding dependents",
+  "taxYear": 2022,
+  "top1AgiFloor": 663164,
+  "recentYears": {
+   "2018": 540009,
+   "2019": 546434,
+   "2020": 548336,
+   "2021": 682577,
+   "2022": 663164
+  },
+  "scaling": {
+   "method": "nominal GDP, CY of the tax year to FY2025 (engine startingGdp)",
+   "nominalGdpTaxYear": 26059709000000,
+   "startingGdpFy2025": 30360000000000,
+   "factor": 1.165017
+  },
+  "top1LineFy2025": 772600
+ },
+ "top1LineParetoFormer": 514067,
+ "p80IncomeLine": 174595,
+ "options": {
+  "homeownerCreditExitCash": false,
+  "homeownerUnderwaterRelief": true
+ },
+ "LOSS_MEASURE": "b",
+ "NW_MEASURE": "landAtCurrentLaw",
+ "NW_BASIS": "later",
+ "P50P80_CATCHUP_BY": null,
+ "BOTTOM50_AHEAD_FROM": 3,
+ "OBJ_INCOME_WEIGHT": 0.5,
+ "RNI_YEARS": [
+  20,
+  35
+ ],
+ "LOSS_LIMIT_TOL": 0,
+ "MIN_RISE": 2.5,
+ "bounds": {
+  "floor": [
+   0,
+   0.12
+  ],
+  "start": [
+   20000,
+   150000
+  ],
+  "riseRatio": [
+   2.5,
+   15
+  ],
+  "shape": [
+   0.33,
+   3
+  ],
+  "high": [
+   0,
+   1
+  ],
+  "top": [
+   0,
+   1
+  ],
+  "riseRatio2": [
+   2.5,
+   20
+  ],
+  "shape2": [
+   0.33,
+   3
+  ],
+  "vat": [
+   0.1,
+   0.2
+  ],
+  "lvt": [
+   0.02,
+   0.1
+  ],
+  "prebate": [
+   3000,
+   9000
+  ],
+  "share": [
+   0,
+   1.5
+  ],
+  "equityK": [
+   0,
+   0.5
+  ],
+  "cap": [
+   10000,
+   150000
+  ],
+  "phaseStart": [
+   174595,
+   400000
+  ],
+  "phaseRatio": [
+   1.25,
+   4
+  ]
+ },
+ "candidates": 36
+}
