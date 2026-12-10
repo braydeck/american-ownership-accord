@@ -259,6 +259,7 @@ export function bracketIncomeTax(b, {
   ssBenefitTaxShare = 0,    // Germany model: share of today's untaxed Social Security benefits brought into the income-tax base as retirees with deductible careers replace current retirees
   gainsBaselineCL = false,  // the gains share (cgShare) of top income responds from the current-law gains rate, the rest from the ordinary rate (red-team 3.9); false: all income from the ordinary rate
   cgShares = null,          // gains share of AGI by BRACKETS row; null: brackets.js cgShare
+  etiVat = 0,               // VAT rate in the Accord's net-of-tax rate at the top (macro core; see below)
 } = {}) {
   const meanAgi = b.agi / b.filers;
   const sd = bracketDeduction(b, exemptSingle, exemptJoint);
@@ -285,7 +286,10 @@ export function bracketIncomeTax(b, {
     const top = agi > floor;
     const cwC = top ? STATE_TOP_RATE + MEDICARE_CL_TOP : 0;
     const cwA = top ? STATE_TOP_RATE + (medicareFolded ? 0 : MEDICARE_CL_TOP) : 0;
-    const respond = mc => Math.pow(Math.max(0.01, 1 - m - cwA) / Math.max(0.05, 1 - mc - cwC), top ? etiTop : etiMid);
+    // The net-of-tax rate counts consumption taxes as Diamond and Saez (2011) do: 1 - t = (1 - t_income
+    // - t_payroll - t_state) / (1 + v). Current law has no federal VAT and state sales taxes are not
+    // carried, so only the Accord side has v (etiVat, set by the engine under the macro core only).
+    const respond = mc => Math.pow(Math.max(0.01, 1 - m - cwA) / (1 + etiVat) / Math.max(0.05, 1 - mc - cwC), top ? etiTop : etiMid);
     // With gainsBaselineCL the gains share of income responds from today's gains rate and the rest
     // from today's ordinary rate; each part shrinks by its own factor.
     const mcG = gainsBaselineCL ? clGainsMarginalRate(agi, b.jFrac) : mcOrd;

@@ -73,7 +73,12 @@
 // --params '{"homeownerCreditExitCash":false}' reproduced the previous snapshot: sellers who do not buy
 // again are paid the rest of the balance on the bill schedule at any age instead of losing it under
 // 65; credit lapses at sale go from $0.188T to 0 over 35 years and cash payouts from $0.070T to
-// $0.247T; Accord debt/GDP +0.13/+0.34/+0.71 points at Years 10/20/35, current law unchanged. Any other
+// $0.247T; Accord debt/GDP +0.13/+0.34/+0.71 points at Years 10/20/35, current law unchanged.
+// Refreshed 2026-12-10 (third pass) for the VAT in the top earners' net-of-tax rate (income-tax.js
+// etiVat, set to the VAT rate under the core; Diamond and Saez 2011 count consumption taxes): more
+// reported income at the top shrinks, Year-1 Accord income tax $2.203T to $2.150T; Accord debt/GDP
+// +0.13/+1.39/+3.62/+9.55 points at Years 1/10/20/35, current law unchanged; milestones move
+// (fiscal goal Year 58 to 62, crossover 60 to 62, debt floor 67 to 69). Any other
 // refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.

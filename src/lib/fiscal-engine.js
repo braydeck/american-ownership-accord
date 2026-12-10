@@ -1225,6 +1225,8 @@ function runFiscalSimulation(p, horizon = 35) {
       ssEmployeeDeduct: !!p.ssEmployeeDeductOn, ssEmployeeRelief: p.ssEmployeeRelief, ssBenefitTaxShare: p.ssEmployeeDeductOn ? ssBenefitPhase(yr) : 0,
       healthRate: p.healthSupplementOn ? p.healthContributionRate : 0, healthExempt: p.healthExemptFpl > 0 ? b => healthExemptFor(p, b.hhSz) : p.healthContribExempt,
       gainsBaselineCL: topFixes, cgShares: cgSharesFor(p),
+      // Macro core: the VAT enters the top earners' net-of-tax rate (Diamond and Saez 2011; fix 2026-12-10).
+      etiVat: M ? p.vatRate : 0,
     });
     // Postponed income (3.9): part of the top earners' income drop is held in companies or unsold
     // shares and taxed at sale, on large loans or at death under carryover basis (Canonical 4.1-4.4).
