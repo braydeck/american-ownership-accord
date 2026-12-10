@@ -107,7 +107,10 @@
 // 2026-12-10 (eighth pass) for two new zero fields, homeownerCredit.saleCover and saleClearing (the
 // relief sale cover and sale clearing enter the budget as household-layer outlay series when their
 // options are on; both default off): the 150 differing values were those fields, every other value
-// identical. Any other
+// identical. Refreshed 2026-12-10 (ninth pass) for the relief sale cover made the default (Brayden
+// ruled zero-equity relief plus the sale cover; homeownerReliefSaleCover true), after --params
+// '{"homeownerReliefSaleCover":false}' reproduced the previous snapshot: $0.73B nominal over Years
+// 1-4; Accord debt/GDP +0.004 points at Year 35, current law unchanged. Any other
 // refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.

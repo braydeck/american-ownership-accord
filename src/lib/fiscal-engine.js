@@ -155,7 +155,7 @@ const BASE_PARAMS = {
   homeownerUnderwaterTarget: 'zero',    // macro core only: relief restores equity to 'zero' or to 'sellingCost' (selling cost of the home); 'zero' until ruled
   homeownerCreditExitCash: true,        // macro core only: scheduled cash payout of the remaining balance after any sale without buying again, at any age (ruled, Brayden 2026-12-10); false = cash only to sellers 65+
   homeownerCreditSaleClearing: false,   // at a sale, remaining balance pays the lender's shortfall after selling costs (not ruled); budget: expected net outlay series from the household layer (sale-outlays.json)
-  homeownerReliefSaleCover: false,      // relief recipients selling in Years 1-5 have the lender's shortfall after selling costs paid by the government, owner gets nothing (not ruled; off until Brayden rules); budget: expected outlay series from the household layer (sale-outlays.json)
+  homeownerReliefSaleCover: true,       // relief recipients selling in Years 1-5 have the lender's shortfall after selling costs paid by the government, owner gets nothing (Brayden ruled 2026-12-10, with zero-equity relief; macro core only); budget: expected outlay series from the household layer (sale-outlays.json)
   ownerDownsizeLandShare: null,         // household report only: share of land given up by a downsizer (measure (b)); no source, null counts no downsizing
   // Income tax: 6.1% on all income, no exemption; above $47K a smooth rise that passes 6.1% near
   // $76K and reaches 41.78% at $244K (thresholds rise with average wages). The health contribution
