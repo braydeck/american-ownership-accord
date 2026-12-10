@@ -1284,6 +1284,80 @@ const catchUpOf = gaps => Object.fromEntries(Object.entries(gaps).map(([basis, g
   const gap = Object.fromEntries(allYears.map(y => [y, s.A[y] - s.C[y]]));
   return [g, { firstYearAtOrAboveThereafter: firstYearThereafter(gap), gapByYear: Object.fromEntries([1, 5, 10, 15, 20, 25, 30, 35].map(y => [y, r0(gap[y])])) }]; }))]));
 const netWorthCatchUp = full ? Object.fromEntries(NW_VARIANTS.map(v => [v, catchUpOf(nwVariantGaps(v))])) : null;
+// Goal measure (landAtCurrentLaw, the optimizer's NW_MEASURE) by head age (Brayden request
+// 2026-12-10): bottom 50% and P50-P80 net worth gap per household, Accord minus current law in the same
+// year, and the first year the gap is at or above zero thereafter, within each head-age band (SCF head
+// age at Year 0; the cross-section does not age, U14). Groups are ranked on the whole population
+// (BILL and ELON included in the ranking, no age, left out of the bands): re-sorted (each path ranked
+// on the measure each year) and fixed (Year-0 net worth groups).
+const GOAL_NW = 'landAtCurrentLaw', AGE_BANDS = [['under35', 0, 35], ['35to54', 35, 55], ['55to64', 55, 65], ['65plus', 65, Infinity]];
+const goalCatchUpByAge = !full ? null : (() => {
+  const bandOf = i => i < scf.length ? AGE_BANDS.find(([, lo, hi]) => scf[i].age >= lo && scf[i].age < hi)[0] : null;
+  const bands = nw0Points.map((_, i) => bandOf(i)), groups = ['bottom50', 'p50p80'];
+  const series = { resorted: {}, fixed: {} };
+  for (const b of Object.keys(series)) for (const g of groups) for (const [a] of AGE_BANDS) series[b][`${g}|${a}`] = { gap: {}, households: {} };
+  const meanOf = (pts, fr, g, a) => { let w = 0, v = 0; pts.forEach((p, i) => { if (bands[i] !== a) return; const wi = p.w * fr[i][g]; w += wi; v += wi * p.v; }); return { mean: w > 0 ? v / w : null, w }; };
+  for (const y of allYears) {
+    const { ac, cl } = nwVariantPoints(y, GOAL_NW), fa = groupFracs(ac), fc = groupFracs(cl);
+    for (const g of groups) for (const [a] of AGE_BANDS) {
+      const rA = meanOf(ac, fa, g, a), rC = meanOf(cl, fc, g, a), xA = meanOf(ac, frac0, g, a), xC = meanOf(cl, frac0, g, a);
+      const R = series.resorted[`${g}|${a}`], F = series.fixed[`${g}|${a}`];
+      R.gap[y] = rA.mean != null && rC.mean != null ? rA.mean - rC.mean : null; R.households[y] = { accord: rA.w, currentLaw: rC.w };
+      F.gap[y] = xA.mean != null ? xA.mean - xC.mean : null; F.households[y] = { both: xA.w };
+    }
+  }
+  const out = {};
+  for (const [b, cells] of Object.entries(series)) {
+    out[b] = {};
+    for (const g of groups) out[b][g] = Object.fromEntries(AGE_BANDS.map(([a]) => { const c = cells[`${g}|${a}`];
+      const ok = allYears.every(y => c.gap[y] != null);
+      return [a, { firstYearAtOrAboveThereafter: ok ? firstYearThereafter(c.gap) : null,
+        gapByYear: Object.fromEntries([1, 5, 10, 15, 20, 25, 30, 35].map(y => [y, c.gap[y] == null ? null : r0(c.gap[y])])),
+        householdsMYear1: b === 'fixed' ? r2(c.households[1].both / 1e6) : { accord: r2(c.households[1].accord / 1e6), currentLaw: r2(c.households[1].currentLaw / 1e6) },
+        householdsMYear10: b === 'fixed' ? r2(c.households[10].both / 1e6) : { accord: r2(c.households[10].accord / 1e6), currentLaw: r2(c.households[10].currentLaw / 1e6) } }]; }));
+  }
+  return { measure: GOAL_NW, ...out, note: 'per household, real Year-0 $; re-sorted groups can hold different households on the two paths, so a band\'s household count differs by path' };
+})();
+// P50-P80 goal-measure gap by component at Years 1, 5 and 10 (re-sorted and fixed groups). Components
+// (section 4 nwParts, with the home land component replaced as the goal measure does):
+//   stockUnderGrowthTax: listed and pass-through equity after the public fund's and worker trusts'
+//     stakes and nonresidential land loss (otherEquity); citizenUnits; workerFundUnits;
+//   exitLossNetOfCredit: minus the expected realized exit loss carried to the year, plus the homeowner
+//     credit balance's value and the land-tax credit's gain on the home (Accord only);
+//   savingFromIncome: saved tax change, prebate and worker dividends; otherAssets: other financial and
+//     nonfinancial assets (SCF residual) at the path's growth;
+//   homeAndMortgage: home value (structures and land at current law's land price) less mortgage;
+//   otherDebt. BILL and ELON count whole in otherAssets (no parts).
+const goalPartsOf = (x, y, A) => {
+  const q = nwParts(x, y, A);
+  const landLoss = A ? (fx.hh[y].ownerLandLoss ?? 0) * x.houses / HOUSES_TOTAL : 0;
+  const exitCarried = A && x.houses > 0 ? exitLossOf(x) / (y <= 35 ? LAND_DISC[y] : 1) : 0;
+  return { stockUnderGrowthTax: q.otherEquity, citizenUnits: q.citizenUnits, workerFundUnits: q.workerFundUnits,
+    exitLossNetOfCredit: q.homeLand + landLoss - exitCarried + q.homeownerCredit,
+    savingFromIncome: q.savedTaxChange + q.savedPrebate + q.savedWorkerDividends, otherAssets: q.other,
+    homeAndMortgage: q.homeValue + q.mortgageDebt, otherDebt: q.otherDebt,
+    _exit: -exitCarried, _credit: q.homeownerCredit + q.homeLand + landLoss };
+};
+const GOAL_COMPONENTS = ['stockUnderGrowthTax', 'citizenUnits', 'workerFundUnits', 'exitLossNetOfCredit', 'savingFromIncome', 'otherAssets', 'homeAndMortgage', 'otherDebt'];
+const p5080GoalDecomp = !full ? null : (() => {
+  const partsAt = (y, A) => [...scf.map(x => goalPartsOf(x, y, A)), ...synth.map((sy, j) => ({ otherAssets: nwVariantPoints(y, GOAL_NW)[A ? 'ac' : 'cl'][scf.length + j].v }))];
+  const groupMean = (parts, pts, fr) => { let w = 0; const acc = Object.fromEntries([...GOAL_COMPONENTS, '_exit', '_credit', 'total'].map(k => [k, 0]));
+    pts.forEach((p, i) => { const wi = p.w * fr[i].p50p80; if (!(wi > 0)) return; w += wi; for (const k of [...GOAL_COMPONENTS, '_exit', '_credit']) acc[k] += wi * (parts[i][k] ?? 0); acc.total += wi * p.v; });
+    return Object.fromEntries(Object.entries(acc).map(([k, v]) => [k, v / w])); };
+  const out = { resorted: {}, fixed: {} };
+  let maxMismatch = 0;
+  for (const y of [1, 5, 10]) {
+    const { ac, cl } = nwVariantPoints(y, GOAL_NW), pa = partsAt(y, true), pc = partsAt(y, false);
+    scf.forEach((x, i) => { maxMismatch = Math.max(maxMismatch, Math.abs(GOAL_COMPONENTS.reduce((t, k) => t + pa[i][k], 0) - ac[i].v), Math.abs(GOAL_COMPONENTS.reduce((t, k) => t + pc[i][k], 0) - cl[i].v)); });
+    for (const [b, fA, fC] of [['resorted', groupFracs(ac), groupFracs(cl)], ['fixed', frac0, frac0]]) {
+      const A = groupMean(pa, ac, fA), C = groupMean(pc, cl, fC);
+      out[b][y] = { gap: r0(A.total - C.total), byComponent: Object.fromEntries(GOAL_COMPONENTS.map(k => [k, r0(A[k] - C[k])])),
+        exitLossNetOfCreditParts: { expectedExitLossCarried: r0(A._exit), creditBalanceAndLandCreditGain: r0(A._credit) },
+        accord: rowOf(Object.fromEntries(GOAL_COMPONENTS.map(k => [k, A[k]]))), currentLaw: rowOf(Object.fromEntries(GOAL_COMPONENTS.map(k => [k, C[k]]))) };
+    }
+  }
+  return { measure: GOAL_NW, ...out, partsSumCheckMaxAbsDollars: r2(maxMismatch), note: 'per P50-P80 household, real Year-0 $; Accord minus current law, same year' };
+})();
 // DINA post-tax income per adult (health at the common value) by year, both paths, for one group.
 // opts.clCache (an object shared across designs) keeps current law's values, which no Accord lever moves.
 const dinaPostTaxByYear = (group = 'bottom50') => allYears.map(y => { const a = dinaYear(y, 'A'), key = `${group}|${y}`;
@@ -1431,6 +1505,7 @@ const report = !full ? null : {
     note: 'Total compensation per hour moves with the core marginal product of labor per native hour; the index is common to every group.' },
   consumptionTax,
   netWorth: { year0: nw0, years: netWorthYears, fixedGroups, transitions, addedResidentsPerPerson: Object.fromEntries(YEARS.map(y => [y, addedNW[y]])),
+    goalNetWorthByHeadAge: goalCatchUpByAge, p50p80GoalGapByComponent: p5080GoalDecomp,
     catchUpByMeasure: { measures: { total: 'net worth as in years', excludingHousing: 'without owner-occupied home value, home land component and mortgage (the homeowner credit balance kept)', landAtCurrentLaw: 'owner-occupied land at current law\'s land price on both paths, less the expected realized exit loss (measure b, gross of the credit, carried at the land capitalization rate)' }, resortedAndFixed: netWorthCatchUp },
     method: 'SCF 2025 households benchmarked to DFA 2025:Q3 wealth-group counts and net worth; Gini by the Lorenz trapezoid on household-level points, negatives kept; median = weighted 50th percentile household.' },
   dina: { year0: dina0, widPretaxShares2025: S.widPretax['2025'], widTopPt1Share2025: S.widTopPt1['2025'], topPt1KeyScale: r4(topScale), years: dinaYears,
