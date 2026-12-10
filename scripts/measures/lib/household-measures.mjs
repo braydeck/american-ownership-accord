@@ -996,7 +996,7 @@ const decompNw3035 = !full ? null : (() => {
 //       profile proportional to the CDC 2023 death rate [D]); downsizing, only the land given up
 //       (P.ownerDownsizeLandShare of the land of sellers who buy again with lower housing costs, AHS
 //       2023; no source for the share, null counts none [U29]). Discounted to Year 1 at the land module's
-//       capitalization rate (owner-occupied ground-rent yield plus real land growth), through head age 110; less the credit's value at enactment
+//       capitalization rate net of local property tax (2.7% plus real land growth per house), through head age 110; less the credit's value at enactment
 //       (principal paid, underwater relief, the Year-1 payment and the present value of the rest);
 //       over current-law Year-1 net worth. After Year 35 the loss per dollar of home value grows at
 //       its Year 34-35 rate and is discounted at the Year-35 land rate [U27]. The measure as first
@@ -1008,21 +1008,24 @@ const decompNw3035 = !full ? null : (() => {
 //       after the paydown means by more than $1 (rounding).
 // Groups: all households ranked by SCF income and, separately, by benchmarked Year-0 net worth (BILL
 // and ELON included in the ranking), fractional at the edges; head age at Year 0.
-U('U27', 'Expected realized exit loss after Year 35: the land loss per dollar of home value grows at its Year 34-35 rate and is discounted at the Year-35 land capitalization rate (ground-rent yield plus real land growth); exits follow the AHS 2023 sale rates and the CDC 2023 life table at every later age.');
+U('U27', 'Expected realized exit loss after Year 35: the land loss per dollar of home value grows at its Year 34-35 rate and is discounted at the Year-35 land rate (2.7% plus real land growth per house); exits follow the AHS 2023 sale rates and the CDC 2023 life table at every later age.');
 U('U28', 'An owner who sells and buys again within the AHS window replaces the home at the same lower land price, so no loss is realized beyond the land a downsizer gives up; a move into care is a long nursing-home stay, with the age profile of entry proportional to the death rate (Claude\'s construction from the lifetime total) and every single entrant selling during life.');
 U('U29', 'Downsizing: the share of land a downsizer gives up has no source (the AHS has no previous-home value or lot size; HRS and PSID microdata need a registered login); ownerDownsizeLandShare null counts none. Downsizers are sellers who buy again and report lower housing costs (AHS 2023 MVG1COST).');
 const realRateAt = t => (1 + lv(t).rateMarket) / (rows[t - 1].priceLevel / (t > 1 ? rows[t - 2].priceLevel : 1)) - 1;
 const DISC = [1, 1];
 for (let t = 2; t <= 35; t++) DISC[t] = DISC[t - 1] / (1 + realRateAt(t));
-// Exit losses are valued at the rate the land module capitalizes owner-occupied land with, so they are
-// on the same footing as the Year-1 land loss: price = rent / (i + tax) (land.js sectorPriceFactor), i the
-// ground-rent yield net of land-value growth, fixed, not tied to the Treasury path. A loss realized in
-// year t is discounted in real terms at (1 + i)(1 + g_t), g_t the land module's real land-value growth
-// (nominal GDP to the land elasticity, lvtFiscalBreakdown, over inflation).
-// Sensitivities (opts): exitDiscountYield replaces the yield in that rate; exitDiscountReal discounts at
-// a flat real rate instead.
-const LAND_YIELD = opts.exitDiscountYield ?? P.lvtGroundRentYield ?? LD.LAND_SECTORS.find(s => s.key === 'ownerOcc').yield;
-const landRealGrowthAt = t => Math.pow(rows[t - 1].nominalGdp / rows[t - 2].nominalGdp, P.lvtLandElasticity ?? LD.LAND_GROWTH_ELASTICITY) / (rows[t - 1].priceLevel / rows[t - 2].priceLevel) - 1;
+// Exit losses are valued on the same footing as the Year-1 land loss. The land module prices land at
+// rent / (i + tax) (land.js sectorPriceFactor), i = rho + tau0: rho the net housing discount rate less
+// land-value growth (r - g), tau0 the local property tax on land (land.js LOCAL_LAND_TAX_RATE), which
+// lowers net rent and is not part of the owner's discount rate. A loss realized in year t is discounted
+// in real terms at (1 + rho)(1 + g_t), rho = 3.5% - 0.8% = 2.7%, g_t the real growth of land value per
+// house: nominal GDP to the land elasticity (lvtFiscalBreakdown), per person, over inflation, the path
+// the loss per dollar of home value follows (the engine's ownerLandLoss is per Year-0 population,
+// fiscal-engine.js householdFiscalSeries).
+// Sensitivities (opts): exitDiscountYield replaces rho; exitDiscountReal discounts at a flat real rate.
+const LAND_YIELD = opts.exitDiscountYield ?? (P.lvtGroundRentYield ?? LD.LAND_SECTORS.find(s => s.key === 'ownerOcc').yield) - LD.LOCAL_LAND_TAX_RATE;
+const landRealGrowthAt = t => Math.pow(rows[t - 1].nominalGdp / rows[t - 2].nominalGdp, P.lvtLandElasticity ?? LD.LAND_GROWTH_ELASTICITY)
+  / (rows[t - 1].population / rows[t - 2].population) / (rows[t - 1].priceLevel / rows[t - 2].priceLevel) - 1;
 const landRateAt = t => opts.exitDiscountReal != null ? opts.exitDiscountReal : (1 + LAND_YIELD) * (1 + landRealGrowthAt(t)) - 1;
 const LAND_DISC = [1, 1];
 for (let t = 2; t <= 35; t++) LAND_DISC[t] = LAND_DISC[t - 1] / (1 + landRateAt(t));
@@ -1231,7 +1234,7 @@ const ownerLoss = (() => {
   const gdpN = t => rows[t - 1].nominalGdp * 1e12;
   const saleOutlaySeries = { cover: Array.from(coverByYear, (v, t) => t ? v / gdpN(t) : 0), clearing: Array.from(clearingByYear, (v, t) => t ? v / gdpN(t) : 0) };
   return { byIncome, byWealth, byHeadAge, allOwners: cell(() => 1), limits, reliefEquity, saleClearing, reliefSaleCover, exitVsLandLoss, saleOutlaySeries, exitLossOf: x => exitLossOf(x),
-    method: 'SCF 2025 owner households (HOUSES > 0) benchmarked to DFA 2025:Q3; BILL and ELON excluded. Income groups: all households ranked by SCF income; wealth groups by benchmarked Year-0 net worth; fractional at the edges. Net worth = current-law Year-1 net worth; shares of net worth over households with positive net worth (nonPositiveNetWorthM counted apart). Dollars real Year-1 (Year-0 prices) except principal (nominal Year-1). (b) discounts at the land capitalization rate, the owner-occupied ground-rent yield plus real land growth (U27, U28).' };
+    method: 'SCF 2025 owner households (HOUSES > 0) benchmarked to DFA 2025:Q3; BILL and ELON excluded. Income groups: all households ranked by SCF income; wealth groups by benchmarked Year-0 net worth; fractional at the edges. Net worth = current-law Year-1 net worth; shares of net worth over households with positive net worth (nonPositiveNetWorthM counted apart). Dollars real Year-1 (Year-0 prices) except principal (nominal Year-1). (b) discounts at the land capitalization rate net of local property tax, 2.7% plus real land growth per house (U27, U28).' };
 })();
 
 // Net worth reported three ways (framework 2.1, Brayden 2026-12-09): total; excluding owner-occupied
