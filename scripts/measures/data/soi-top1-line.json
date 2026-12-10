@@ -16,10 +16,19 @@
     "2022": 663164
   },
   "scaling": {
-    "method": "nominal GDP, CY of the tax year to FY2025 (engine startingGdp)",
+    "method": "AGI per return: nominal GDP per adult (18+), CY of the tax year to FY2025 (engine startingGdp; Census adults at FY2025 midpoint)",
     "nominalGdpTaxYear": 26059709000000.0,
     "startingGdpFy2025": 30360000000000.0,
-    "factor": 1.165017
+    "gdpFactor": 1.165017,
+    "adults": {
+      "taxYearJuly": 261211607,
+      "july2024": 267454918,
+      "july2025": 269763509,
+      "fy2025Midpoint": 269186361,
+      "growth": 1.03053,
+      "source": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/national/asrh/nc-est2025-agesex-res.csv"
+    },
+    "factor": 1.130503
   },
-  "top1LineFy2025": 772600.0
+  "top1LineFy2025": 749700.0
 }
