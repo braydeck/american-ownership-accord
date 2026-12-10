@@ -1019,9 +1019,11 @@ for (let t = 2; t <= 35; t++) DISC[t] = DISC[t - 1] / (1 + realRateAt(t));
 // ground-rent yield net of land-value growth, fixed, not tied to the Treasury path. A loss realized in
 // year t is discounted in real terms at (1 + i)(1 + g_t), g_t the land module's real land-value growth
 // (nominal GDP to the land elasticity, lvtFiscalBreakdown, over inflation).
-const LAND_YIELD = P.lvtGroundRentYield ?? LD.LAND_SECTORS.find(s => s.key === 'ownerOcc').yield;
+// Sensitivities (opts): exitDiscountYield replaces the yield in that rate; exitDiscountReal discounts at
+// a flat real rate instead.
+const LAND_YIELD = opts.exitDiscountYield ?? P.lvtGroundRentYield ?? LD.LAND_SECTORS.find(s => s.key === 'ownerOcc').yield;
 const landRealGrowthAt = t => Math.pow(rows[t - 1].nominalGdp / rows[t - 2].nominalGdp, P.lvtLandElasticity ?? LD.LAND_GROWTH_ELASTICITY) / (rows[t - 1].priceLevel / rows[t - 2].priceLevel) - 1;
-const landRateAt = t => (1 + LAND_YIELD) * (1 + landRealGrowthAt(t)) - 1;
+const landRateAt = t => opts.exitDiscountReal != null ? opts.exitDiscountReal : (1 + LAND_YIELD) * (1 + landRealGrowthAt(t)) - 1;
 const LAND_DISC = [1, 1];
 for (let t = 2; t <= 35; t++) LAND_DISC[t] = LAND_DISC[t - 1] / (1 + landRateAt(t));
 // Home price loss per dollar of SCF home value by persona and year (real Year-0 $).
@@ -1183,7 +1185,8 @@ const ownerLoss = (() => {
   const exitVsLandLoss = { ownersWithExitAboveLandLoss: Math.round(overLand.reduce((t, r) => t + r.w, 0)), holdsForEveryOwner: overLand.length === 0,
     maxExitOverLandLoss: r4(Math.max(...recs.filter(r => r.loss > 0).map(r => r.exitLoss / r.loss))),
     meanExitOverLandLoss: r4(recs.reduce((t, r) => t + r.w * r.exitLoss, 0) / recs.reduce((t, r) => t + r.w * r.loss, 0)), ownerHouseholdsM: r2(Wall / 1e6),
-    landYield: LAND_YIELD, landRealRateYears: Object.fromEntries([2, 10, 20, 35].map(t => [t, r4(landRateAt(t))])) };
+    landYield: LAND_YIELD, flatRealRate: opts.exitDiscountReal ?? null, landRealRateYears: Object.fromEntries([2, 10, 20, 35].map(t => [t, r4(landRateAt(t))])),
+    realLandGrowthYears: Object.fromEntries([2, 5, 10, 20, 35].map(t => [t, r4(landRealGrowthAt(t))])), realLandGrowthMean2to35: r4([...Array(34)].reduce((a, _, j) => a + landRealGrowthAt(j + 2), 0) / 34) };
   // Sale cover for relief recipients (p.homeownerReliefSaleCover, not ruled): an owner who received
   // underwater relief and sells in Years 1-5 has the lender's shortfall, the mortgage less the price net
   // of selling costs (HC.SELLING_COST_SHARE), paid by the government; the owner gets nothing, so selling

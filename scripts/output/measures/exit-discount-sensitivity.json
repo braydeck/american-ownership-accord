@@ -1,0 +1,302 @@
+{
+ "landRate": {
+  "meanLand": 120130,
+  "meanExit": 19160,
+  "exitVsLand": {
+   "ownersWithExitAboveLandLoss": 0,
+   "holdsForEveryOwner": true,
+   "maxExitOverLandLoss": 0.265,
+   "meanExitOverLandLoss": 0.1595,
+   "ownerHouseholdsM": 88.72,
+   "landYield": 0.035,
+   "flatRealRate": null,
+   "landRealRateYears": {
+    "2": 0.0628,
+    "10": 0.0677,
+    "20": 0.0692,
+    "35": 0.0698
+   },
+   "realLandGrowthYears": {
+    "2": 0.0268,
+    "5": 0.0264,
+    "10": 0.0316,
+    "20": 0.033,
+    "35": 0.0336
+   },
+   "realLandGrowthMean2to35": 0.0318
+  },
+  "b80": {
+   "ownersOverM": 0,
+   "shareOver": 0,
+   "maxShareOfNetWorth": 0.0758,
+   "passes": true
+  },
+  "inc": {
+   "bottom50": [
+    0,
+    0
+   ],
+   "p50p80": [
+    0,
+    0
+   ],
+   "p80p99": [
+    0,
+    0
+   ],
+   "top1": [
+    0,
+    0
+   ]
+  },
+  "age": {
+   "under35": [
+    0,
+    0
+   ],
+   "35to54": [
+    0,
+    0
+   ],
+   "55to64": [
+    0,
+    0
+   ],
+   "65plus": [
+    0,
+    0
+   ]
+  },
+  "all": {
+   "ofGroupTotal": -0.0052,
+   "medianHousehold": -0.0158,
+   "shareOver10PctOfNetWorth": 0,
+   "ownersOver10PctM": 0
+  }
+ },
+ "rho27": {
+  "meanLand": 120130,
+  "meanExit": 20984,
+  "exitVsLand": {
+   "ownersWithExitAboveLandLoss": 0,
+   "holdsForEveryOwner": true,
+   "maxExitOverLandLoss": 0.2863,
+   "meanExitOverLandLoss": 0.1747,
+   "ownerHouseholdsM": 88.72,
+   "landYield": 0.027,
+   "flatRealRate": null,
+   "landRealRateYears": {
+    "2": 0.0546,
+    "10": 0.0595,
+    "20": 0.0609,
+    "35": 0.0615
+   },
+   "realLandGrowthYears": {
+    "2": 0.0268,
+    "5": 0.0264,
+    "10": 0.0316,
+    "20": 0.033,
+    "35": 0.0336
+   },
+   "realLandGrowthMean2to35": 0.0318
+  },
+  "b80": {
+   "ownersOverM": 0,
+   "shareOver": 0,
+   "maxShareOfNetWorth": 0.0774,
+   "passes": true
+  },
+  "inc": {
+   "bottom50": [
+    0,
+    0
+   ],
+   "p50p80": [
+    0,
+    0
+   ],
+   "p80p99": [
+    0.03,
+    0.0015
+   ],
+   "top1": [
+    0,
+    0
+   ]
+  },
+  "age": {
+   "under35": [
+    0,
+    0
+   ],
+   "35to54": [
+    0.03,
+    0.0012
+   ],
+   "55to64": [
+    0,
+    0
+   ],
+   "65plus": [
+    0,
+    0
+   ]
+  },
+  "all": {
+   "ofGroupTotal": -0.0042,
+   "medianHousehold": -0.0137,
+   "shareOver10PctOfNetWorth": 0.0004,
+   "ownersOver10PctM": 0.03
+  }
+ },
+ "flat3": {
+  "meanLand": 120130,
+  "meanExit": 31180,
+  "exitVsLand": {
+   "ownersWithExitAboveLandLoss": 0,
+   "holdsForEveryOwner": true,
+   "maxExitOverLandLoss": 0.4248,
+   "meanExitOverLandLoss": 0.2596,
+   "ownerHouseholdsM": 88.72,
+   "landYield": 0.035,
+   "flatRealRate": 0.03,
+   "landRealRateYears": {
+    "2": 0.03,
+    "10": 0.03,
+    "20": 0.03,
+    "35": 0.03
+   },
+   "realLandGrowthYears": {
+    "2": 0.0268,
+    "5": 0.0264,
+    "10": 0.0316,
+    "20": 0.033,
+    "35": 0.0336
+   },
+   "realLandGrowthMean2to35": 0.0318
+  },
+  "b80": {
+   "ownersOverM": 0,
+   "shareOver": 0,
+   "maxShareOfNetWorth": 0.0961,
+   "passes": true
+  },
+  "inc": {
+   "bottom50": [
+    0,
+    0
+   ],
+   "p50p80": [
+    0,
+    0
+   ],
+   "p80p99": [
+    0.08,
+    0.0035
+   ],
+   "top1": [
+    0,
+    0
+   ]
+  },
+  "age": {
+   "under35": [
+    0.02,
+    0.0023
+   ],
+   "35to54": [
+    0.06,
+    0.002
+   ],
+   "55to64": [
+    0,
+    0
+   ],
+   "65plus": [
+    0,
+    0
+   ]
+  },
+  "all": {
+   "ofGroupTotal": 0.0015,
+   "medianHousehold": -0.0034,
+   "shareOver10PctOfNetWorth": 0.0009,
+   "ownersOver10PctM": 0.08
+  }
+ },
+ "flat45": {
+  "meanLand": 120130,
+  "meanExit": 24889,
+  "exitVsLand": {
+   "ownersWithExitAboveLandLoss": 0,
+   "holdsForEveryOwner": true,
+   "maxExitOverLandLoss": 0.3354,
+   "meanExitOverLandLoss": 0.2072,
+   "ownerHouseholdsM": 88.72,
+   "landYield": 0.035,
+   "flatRealRate": 0.045,
+   "landRealRateYears": {
+    "2": 0.045,
+    "10": 0.045,
+    "20": 0.045,
+    "35": 0.045
+   },
+   "realLandGrowthYears": {
+    "2": 0.0268,
+    "5": 0.0264,
+    "10": 0.0316,
+    "20": 0.033,
+    "35": 0.0336
+   },
+   "realLandGrowthMean2to35": 0.0318
+  },
+  "b80": {
+   "ownersOverM": 0,
+   "shareOver": 0,
+   "maxShareOfNetWorth": 0.0794,
+   "passes": true
+  },
+  "inc": {
+   "bottom50": [
+    0,
+    0
+   ],
+   "p50p80": [
+    0,
+    0
+   ],
+   "p80p99": [
+    0.06,
+    0.0026
+   ],
+   "top1": [
+    0,
+    0
+   ]
+  },
+  "age": {
+   "under35": [
+    0,
+    0
+   ],
+   "35to54": [
+    0.06,
+    0.002
+   ],
+   "55to64": [
+    0,
+    0
+   ],
+   "65plus": [
+    0,
+    0
+   ]
+  },
+  "all": {
+   "ofGroupTotal": -0.002,
+   "medianHousehold": -0.0092,
+   "shareOver10PctOfNetWorth": 0.0007,
+   "ownersOver10PctM": 0.06
+  }
+ }
+}
