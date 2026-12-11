@@ -69,8 +69,8 @@
   "deterministic": {
     "year1": {
       "accord": {
-        "netFinancialWorthPctGdp": -114.38,
-        "netWorthInclNhcNtcNonfinancialPctGdp": -113.97,
+        "netFinancialWorthPctGdp": -114.37,
+        "netWorthInclNhcNtcNonfinancialPctGdp": -113.96,
         "marketAccessDebtPctGdp": 99.29,
         "debtHeldByPublicPctGdp": 98.89,
         "realNetInterestPctGdp": 1.08,
@@ -104,7 +104,7 @@
             "citizenReserve": 0,
             "lvtLiens": 0.04,
             "homeownerCreditLiability": 8.49,
-            "netFinancialWorth": -105.88
+            "netFinancialWorth": -105.87
           },
           "stateLocal": {
             "baseline": -8.21,
@@ -136,9 +136,9 @@
     },
     "year10": {
       "accord": {
-        "netFinancialWorthPctGdp": -97.5,
-        "netWorthInclNhcNtcNonfinancialPctGdp": -87.49,
-        "marketAccessDebtPctGdp": 98.45,
+        "netFinancialWorthPctGdp": -97.49,
+        "netWorthInclNhcNtcNonfinancialPctGdp": -87.48,
+        "marketAccessDebtPctGdp": 98.44,
         "debtHeldByPublicPctGdp": 86.9,
         "realNetInterestPctGdp": 1.94,
         "realNetInterestPartsPctGdp": {
@@ -171,7 +171,7 @@
             "citizenReserve": 0,
             "lvtLiens": 0.24,
             "homeownerCreditLiability": 4.04,
-            "netFinancialWorth": -80.27
+            "netFinancialWorth": -80.26
           },
           "stateLocal": {
             "baseline": -8.21,
@@ -203,8 +203,8 @@
     },
     "year20": {
       "accord": {
-        "netFinancialWorthPctGdp": -51.82,
-        "netWorthInclNhcNtcNonfinancialPctGdp": -40.61,
+        "netFinancialWorthPctGdp": -51.81,
+        "netWorthInclNhcNtcNonfinancialPctGdp": -40.6,
         "marketAccessDebtPctGdp": 68.3,
         "debtHeldByPublicPctGdp": 56.71,
         "realNetInterestPctGdp": 1,
@@ -403,54 +403,165 @@
       }
     }
   },
+  "fiscalGap": {
+    "deterministic": {
+      "accord": {
+        "standard": {
+          "gapPctGdp": null,
+          "gapAfterHorizonPctGdp": null,
+          "gapThroughHorizonPctGdp": 0.43,
+          "tailRatePct": 2.04,
+          "tailGrowthPct": 5.88,
+          "rMinusGPct": -3.62,
+          "primaryBalanceHeldPctGdp": -0.16,
+          "undefinedReason": "r <= g after the horizon: the present value of GDP diverges"
+        },
+        "extendMean5": {
+          "gapPctGdp": null,
+          "gapAfterHorizonPctGdp": null,
+          "gapThroughHorizonPctGdp": 0.43,
+          "tailRatePct": 2.04,
+          "tailGrowthPct": 5.88,
+          "rMinusGPct": -3.62,
+          "primaryBalanceHeldPctGdp": -0.08,
+          "undefinedReason": "r <= g after the horizon: the present value of GDP diverges"
+        },
+        "tailMean10": {
+          "gapPctGdp": null,
+          "gapAfterHorizonPctGdp": null,
+          "gapThroughHorizonPctGdp": 0.43,
+          "tailRatePct": 2.48,
+          "tailGrowthPct": 6.03,
+          "rMinusGPct": -3.35,
+          "primaryBalanceHeldPctGdp": -0.16,
+          "undefinedReason": "r <= g after the horizon: the present value of GDP diverges"
+        },
+        "tailCurrentLaw": {
+          "gapPctGdp": 0.19,
+          "gapAfterHorizonPctGdp": 0.22,
+          "gapThroughHorizonPctGdp": 0.43,
+          "tailRatePct": 4.71,
+          "tailGrowthPct": 4.02,
+          "rMinusGPct": 0.66,
+          "primaryBalanceHeldPctGdp": -0.16,
+          "undefinedReason": null
+        },
+        "discountMarket": {
+          "gapPctGdp": null,
+          "gapAfterHorizonPctGdp": null,
+          "gapThroughHorizonPctGdp": 0.46,
+          "tailRatePct": 1.67,
+          "tailGrowthPct": 5.88,
+          "rMinusGPct": -3.97,
+          "primaryBalanceHeldPctGdp": -0.19,
+          "undefinedReason": "r <= g after the horizon: the present value of GDP diverges"
+        }
+      },
+      "currentLaw": {
+        "standard": {
+          "gapPctGdp": 2.75,
+          "gapAfterHorizonPctGdp": 3.43,
+          "gapThroughHorizonPctGdp": 5.13,
+          "tailRatePct": 4.71,
+          "tailGrowthPct": 4.02,
+          "rMinusGPct": 0.66,
+          "primaryBalanceHeldPctGdp": -2.15,
+          "undefinedReason": null
+        },
+        "extendMean5": {
+          "gapPctGdp": 2.75,
+          "gapAfterHorizonPctGdp": 3.44,
+          "gapThroughHorizonPctGdp": 5.13,
+          "tailRatePct": 4.71,
+          "tailGrowthPct": 4.02,
+          "rMinusGPct": 0.66,
+          "primaryBalanceHeldPctGdp": -2.16,
+          "undefinedReason": null
+        },
+        "tailMean10": {
+          "gapPctGdp": 2.67,
+          "gapAfterHorizonPctGdp": 3.23,
+          "gapThroughHorizonPctGdp": 5.13,
+          "tailRatePct": 4.64,
+          "tailGrowthPct": 4.06,
+          "rMinusGPct": 0.56,
+          "primaryBalanceHeldPctGdp": -2.15,
+          "undefinedReason": null
+        },
+        "tailCurrentLaw": {
+          "gapPctGdp": 2.75,
+          "gapAfterHorizonPctGdp": 3.43,
+          "gapThroughHorizonPctGdp": 5.13,
+          "tailRatePct": 4.71,
+          "tailGrowthPct": 4.02,
+          "rMinusGPct": 0.66,
+          "primaryBalanceHeldPctGdp": -2.15,
+          "undefinedReason": null
+        },
+        "discountMarket": {
+          "gapPctGdp": 2.68,
+          "gapAfterHorizonPctGdp": 3.44,
+          "gapThroughHorizonPctGdp": 5.12,
+          "tailRatePct": 4.8,
+          "tailGrowthPct": 4.02,
+          "rMinusGPct": 0.75,
+          "primaryBalanceHeldPctGdp": -1.98,
+          "undefinedReason": null
+        }
+      }
+    },
+    "unit": "% of each path's GDP, a permanent change in the primary balance from Year 1 (positive: tightening needed)",
+    "method": "src/lib/macro/fiscal-gap.js: the perimeter's primary balance is every change in net financial worth other than the Treasury-rate return on the net position; discounted at the path's effective Treasury rate; horizon 35 years, then the Year-35 primary balance share, growth and rate held (standard); alternatives: extendMean5 (primary balance share averaged over Years 31-35), tailMean10 (growth and rate averaged over Years 26-35), tailCurrentLaw (current law's Year-35 growth and rate on both paths), discountMarket (the path's market rate); undefined when r <= g after the horizon",
+    "framework": "docs/framework.md section 2.3 names the measure (Auerbach, Gokhale and Kotlikoff 1991) but not its horizon, discount rate or extension; the standard version is the default and each alternative is reported"
+  },
   "homeownerCreditLiability": {
     "unit": "nominal $T and % of Accord GDP, end of year",
-    "atEnactmentT": 3.006,
+    "atEnactmentT": 3.004,
     "years": {
       "year1": {
-        "usdT": 2.714,
+        "usdT": 2.712,
         "pctGdp": 8.49,
-        "netFinancialWorthPctGdp": -114.38,
-        "netFinancialWorthBeforeCreditPctGdp": -105.89
+        "netFinancialWorthPctGdp": -114.37,
+        "netFinancialWorthBeforeCreditPctGdp": -105.88
       },
       "year5": {
-        "usdT": 2.42,
+        "usdT": 2.418,
         "pctGdp": 6.16,
         "netFinancialWorthPctGdp": -112.45,
         "netFinancialWorthBeforeCreditPctGdp": -106.29
       },
       "year10": {
-        "usdT": 2.112,
+        "usdT": 2.11,
         "pctGdp": 4.04,
-        "netFinancialWorthPctGdp": -97.5,
+        "netFinancialWorthPctGdp": -97.49,
         "netFinancialWorthBeforeCreditPctGdp": -93.46
       },
       "year15": {
-        "usdT": 1.68,
+        "usdT": 1.677,
         "pctGdp": 2.4,
-        "netFinancialWorthPctGdp": -76.3,
-        "netFinancialWorthBeforeCreditPctGdp": -73.9
+        "netFinancialWorthPctGdp": -76.29,
+        "netFinancialWorthBeforeCreditPctGdp": -73.89
       },
       "year20": {
-        "usdT": 1.12,
+        "usdT": 1.117,
         "pctGdp": 1.19,
-        "netFinancialWorthPctGdp": -51.82,
-        "netFinancialWorthBeforeCreditPctGdp": -50.63
+        "netFinancialWorthPctGdp": -51.81,
+        "netFinancialWorthBeforeCreditPctGdp": -50.62
       },
       "year25": {
-        "usdT": 0.526,
-        "pctGdp": 0.42,
-        "netFinancialWorthPctGdp": -27.67,
-        "netFinancialWorthBeforeCreditPctGdp": -27.25
+        "usdT": 0.523,
+        "pctGdp": 0.41,
+        "netFinancialWorthPctGdp": -27.66,
+        "netFinancialWorthBeforeCreditPctGdp": -27.24
       },
       "year30": {
-        "usdT": 0.11,
+        "usdT": 0.109,
         "pctGdp": 0.06,
         "netFinancialWorthPctGdp": -10.87,
         "netFinancialWorthBeforeCreditPctGdp": -10.8
       },
       "year35": {
-        "usdT": 0.024,
+        "usdT": 0.023,
         "pctGdp": 0.01,
         "netFinancialWorthPctGdp": -9.47,
         "netFinancialWorthBeforeCreditPctGdp": -9.46
@@ -474,13 +585,13 @@
       "netFinancialWorthPctGdp": {
         "year10": {
           "p10": -136.97,
-          "p50": -92.9,
-          "p90": -49.16,
-          "deterministic": -97.5,
+          "p50": -92.89,
+          "p90": -49.15,
+          "deterministic": -97.49,
           "censoredShare": 0
         },
         "year35": {
-          "p10": -46.51,
+          "p10": -46.5,
           "p50": -14.27,
           "p90": 18,
           "deterministic": -9.47,
@@ -492,13 +603,13 @@
           "p10": 65.4,
           "p50": 100.12,
           "p90": 137.71,
-          "deterministic": 98.45,
+          "deterministic": 98.44,
           "censoredShare": 0
         },
         "year35": {
           "p10": 29.94,
           "p50": 33.8,
-          "p90": 66.52,
+          "p90": 66.51,
           "deterministic": 33.08,
           "censoredShare": 0.003
         }
@@ -515,6 +626,24 @@
         "atDebtFloorYear35": 713,
         "nfwHigherShareOfDraws": 0.759,
         "rule": "net financial worth / GDP higher at Year 35 than Year 25, or debt held by the public within 1e-6 of the debt floor in Year 35; not past the threshold by Year 35"
+      },
+      "fiscalGapPctGdp": {
+        "standard": {
+          "p10": -6.33,
+          "p50": -0.92,
+          "p90": 6.93,
+          "undefinedShare": 0.843,
+          "crossedShare": 0.003,
+          "shareAtOrBelowZero": 0.097
+        },
+        "tailCurrentLaw": {
+          "p10": -4.34,
+          "p50": -0.3,
+          "p90": 2.9,
+          "undefinedShare": 0.377,
+          "crossedShare": 0.003,
+          "shareAtOrBelowZero": 0.347
+        }
       },
       "realNetInterestPctGdpYear35": {
         "p10": -0.53,
@@ -601,6 +730,24 @@
         "nfwHigherShareOfDraws": 0.228,
         "rule": "net financial worth / GDP higher at Year 35 than Year 25, or debt held by the public within 1e-6 of the debt floor in Year 35; not past the threshold by Year 35"
       },
+      "fiscalGapPctGdp": {
+        "standard": {
+          "p10": 2.38,
+          "p50": "crossed",
+          "p90": "crossed",
+          "undefinedShare": 0.333,
+          "crossedShare": 0.338,
+          "shareAtOrBelowZero": 0.003
+        },
+        "tailCurrentLaw": {
+          "p10": 2.38,
+          "p50": "crossed",
+          "p90": "crossed",
+          "undefinedShare": 0.333,
+          "crossedShare": 0.338,
+          "shareAtOrBelowZero": 0.003
+        }
+      },
       "realNetInterestPctGdpYear35": {
         "p10": -0.53,
         "p50": 5.48,
@@ -617,7 +764,7 @@
         "year35": 0
       }
     },
-    "runSeconds": 47.541
+    "runSeconds": 43.794
   },
   "stateLocalFlows": {
     "year1": {
@@ -1091,7 +1238,7 @@
             "pctGdp": -0.17
           },
           "operatingNetCash": {
-            "usdT": 0.333,
+            "usdT": 0.334,
             "pctGdp": 0.15
           },
           "constructionNetOfSales": {
@@ -1177,7 +1324,7 @@
   },
   "checks": {
     "sectorSumMaxRelErr": 0,
-    "nhcNetFinancialWorthFromFlowsMaxRelErr": 4.4327296334585765e-16,
+    "nhcNetFinancialWorthFromFlowsMaxRelErr": 2.435794247255357e-15,
     "shockFreeFinalRunMatchesDefault": true,
     "note": "scripts/measures/check-core-on.mjs compares every core-on row field to the stored snapshot; scripts/measures/check-switch-off.mjs covers the core off, including that the perimeter hook adds nothing there"
   }
