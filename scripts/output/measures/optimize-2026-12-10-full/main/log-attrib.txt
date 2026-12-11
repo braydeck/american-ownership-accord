@@ -1,0 +1,12 @@
+WebSocket server error: Port 24678 is already in use
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-attrib-1-model.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#1 fail [creditLossLimit,p50p80CatchUp] obj 0.6328 (screen 0.6328) | catch-up all bands 26 | deepest {"dollars":-67467,"year":5} | 15001 ms (by age 804 ms)
+WebSocket server error: Port 24678 is already in use
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-attrib-1-revert-yield.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {"exitDiscountYield":0.035}
+#1 fail [creditLossLimit,p50p80CatchUp] obj 0.6308 (screen 0.6328) | catch-up all bands 26 | deepest {"dollars":-65299,"year":5} | 16116 ms (by age 852 ms)
+WebSocket server error: Port 24678 is already in use
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-attrib-1-revert-growth.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {"exitDiscountGrowth":"aggregate"}
+#1 fail [p50p80CatchUp] obj 0.6279 (screen 0.6328) | catch-up all bands 26 | deepest {"dollars":-63613,"year":6} | 16852 ms (by age 862 ms)
+WebSocket server error: Port 24678 is already in use
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-attrib-1-revert-both.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {"exitDiscountYield":0.035,"exitDiscountGrowth":"aggregate"}
+#1 fail [p50p80CatchUp] obj 0.6239 (screen 0.6328) | catch-up all bands 27 | deepest {"dollars":-62261,"year":6} | 17491 ms (by age 884 ms)

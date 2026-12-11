@@ -1,0 +1,8 @@
+rescore: 7 designs -> scripts/output/measures/optimize-2026-12-10-full/variant-e025/rescore-per-age-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#78 fail [p50p80CatchUp] obj 0.7134 (screen 0.7134) | catch-up all bands 12 | deepest {"dollars":-21621,"year":5} | 17061 ms (by age 829 ms)
+#512 PASS [] obj 0.6902 (screen 0.6902) | catch-up all bands 5 | deepest null | 13620 ms (by age 857 ms)
+#662 fail [p50p80CatchUp] obj 0.6875 (screen 0.6875) | catch-up all bands 12 | deepest {"dollars":-24388,"year":5} | 13549 ms (by age 825 ms)
+#985 PASS [] obj 0.6813 (screen 0.6813) | catch-up all bands 8 | deepest {"dollars":-9163,"year":4} | 13165 ms (by age 817 ms)
+#354 PASS [] obj 0.6721 (screen 0.6721) | catch-up all bands 9 | deepest {"dollars":-9075,"year":5} | 13250 ms (by age 849 ms)
+#275 fail [p50p80CatchUp] obj 0.6435 (screen 0.6435) | catch-up all bands 13 | deepest {"dollars":-21654,"year":5} | 15415 ms (by age 946 ms)
+#742 fail [p50p80CatchUp] obj 0.6327 (screen 0.6327) | catch-up all bands 13 | deepest {"dollars":-26542,"year":5} | 14653 ms (by age 967 ms)
