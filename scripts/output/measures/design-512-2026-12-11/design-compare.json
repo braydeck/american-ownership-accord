@@ -1,0 +1,793 @@
+{
+ "generated": "2026-12-11",
+ "record": "scripts/output/measures/optimize-2026-12-10-full/variant-catchup8/rescore-robust-pp05-2026-12-11.jsonl",
+ "id": 512,
+ "prebate": {
+  "design": 3300,
+  "default": 5850
+ },
+ "check": {
+  "record": {
+   "objective": 0.711,
+   "bottom50PostTaxGainPct1to35": 36.7863,
+   "bottom50NetWorthGainPct1to35": 105.4235
+  },
+  "rebuilt": {
+   "objective": 0.711,
+   "bottom50PostTaxGainPct1to35": 36.7862,
+   "bottom50NetWorthGainPct1to35": 105.4235
+  },
+  "default": {
+   "objective": 0.7245,
+   "bottom50PostTaxGainPct1to35": 40.9462,
+   "bottom50NetWorthGainPct1to35": 103.9578
+  },
+  "topScale": {
+   "design": 2.9140168763597103,
+   "default": 2.9139966647982876
+  },
+  "saleOutlayIterations": {
+   "design": 3,
+   "default": 1
+  }
+ },
+ "netFinancialWorthPctGdp": {
+  "design": {
+   "10": {
+    "accord": -99.14,
+    "currentLaw": -124.77
+   },
+   "25": {
+    "accord": -41.6,
+    "currentLaw": -161.74
+   },
+   "35": {
+    "accord": -10.04,
+    "currentLaw": -192.95
+   }
+  },
+  "default": {
+   "10": {
+    "accord": -96.18,
+    "currentLaw": -124.77
+   },
+   "25": {
+    "accord": -30.81,
+    "currentLaw": -161.74
+   },
+   "35": {
+    "accord": -10.42,
+    "currentLaw": -192.95
+   }
+  }
+ },
+ "p50p80PostTaxByHeadAge": {
+  "note": "post-tax income per adult (DINA, health at the common value), real Year-0 $, Accord minus current law; re-sorted: each path's own P50-P80 by post-tax income per adult; fixed: Year-0 current-law P50-P80. designMinusDefault: the design's Accord level less the default's (current law is the same path)",
+  "design": {
+   "1": {
+    "year": 1,
+    "group": "p50p80",
+    "unit": "post-tax income per adult, real Year-0 $",
+    "resorted": {
+     "under35": {
+      "accord": 87362,
+      "currentLaw": 81065,
+      "gain": 6296,
+      "gainPct": 7.77,
+      "adultsM": {
+       "accord": 15.67,
+       "currentLaw": 16.12
+      }
+     },
+     "35to54": {
+      "accord": 88348,
+      "currentLaw": 80972,
+      "gain": 7376,
+      "gainPct": 9.11,
+      "adultsM": {
+       "accord": 34.15,
+       "currentLaw": 33.86
+      }
+     },
+     "55to64": {
+      "accord": 88612,
+      "currentLaw": 83814,
+      "gain": 4798,
+      "gainPct": 5.72,
+      "adultsM": {
+       "accord": 11.98,
+       "currentLaw": 12.01
+      }
+     },
+     "65plus": {
+      "accord": 86473,
+      "currentLaw": 80771,
+      "gain": 5702,
+      "gainPct": 7.06,
+      "adultsM": {
+       "accord": 18.04,
+       "currentLaw": 17.85
+      }
+     }
+    },
+    "fixed": {
+     "under35": {
+      "accord": 87438,
+      "currentLaw": 81001,
+      "gain": 6437,
+      "gainPct": 7.95,
+      "adultsM": {
+       "accord": 16.1,
+       "currentLaw": 16.1
+      }
+     },
+     "35to54": {
+      "accord": 88883,
+      "currentLaw": 80990,
+      "gain": 7894,
+      "gainPct": 9.75,
+      "adultsM": {
+       "accord": 33.78,
+       "currentLaw": 33.78
+      }
+     },
+     "55to64": {
+      "accord": 87711,
+      "currentLaw": 83423,
+      "gain": 4288,
+      "gainPct": 5.14,
+      "adultsM": {
+       "accord": 12.14,
+       "currentLaw": 12.14
+      }
+     },
+     "65plus": {
+      "accord": 85321,
+      "currentLaw": 81041,
+      "gain": 4280,
+      "gainPct": 5.28,
+      "adultsM": {
+       "accord": 17.82,
+       "currentLaw": 17.82
+      }
+     }
+    }
+   },
+   "10": {
+    "year": 10,
+    "group": "p50p80",
+    "unit": "post-tax income per adult, real Year-0 $",
+    "resorted": {
+     "under35": {
+      "accord": 109331,
+      "currentLaw": 91996,
+      "gain": 17334,
+      "gainPct": 18.84,
+      "adultsM": {
+       "accord": 15.66,
+       "currentLaw": 16.18
+      }
+     },
+     "35to54": {
+      "accord": 110435,
+      "currentLaw": 92329,
+      "gain": 18105,
+      "gainPct": 19.61,
+      "adultsM": {
+       "accord": 34.85,
+       "currentLaw": 34.9
+      }
+     },
+     "55to64": {
+      "accord": 110653,
+      "currentLaw": 94861,
+      "gain": 15792,
+      "gainPct": 16.65,
+      "adultsM": {
+       "accord": 12.09,
+       "currentLaw": 12.29
+      }
+     },
+     "65plus": {
+      "accord": 108165,
+      "currentLaw": 92558,
+      "gain": 15608,
+      "gainPct": 16.86,
+      "adultsM": {
+       "accord": 20.15,
+       "currentLaw": 19.38
+      }
+     }
+    },
+    "fixed": {
+     "under35": {
+      "accord": 108489,
+      "currentLaw": 90054,
+      "gain": 18435,
+      "gainPct": 20.47,
+      "adultsM": {
+       "accord": 16.69,
+       "currentLaw": 16.69
+      }
+     },
+     "35to54": {
+      "accord": 110367,
+      "currentLaw": 90852,
+      "gain": 19515,
+      "gainPct": 21.48,
+      "adultsM": {
+       "accord": 35.01,
+       "currentLaw": 35.01
+      }
+     },
+     "55to64": {
+      "accord": 108719,
+      "currentLaw": 94217,
+      "gain": 14502,
+      "gainPct": 15.39,
+      "adultsM": {
+       "accord": 12.59,
+       "currentLaw": 12.59
+      }
+     },
+     "65plus": {
+      "accord": 109203,
+      "currentLaw": 97207,
+      "gain": 11997,
+      "gainPct": 12.34,
+      "adultsM": {
+       "accord": 18.47,
+       "currentLaw": 18.47
+      }
+     }
+    }
+   },
+   "35": {
+    "year": 35,
+    "group": "p50p80",
+    "unit": "post-tax income per adult, real Year-0 $",
+    "resorted": {
+     "under35": {
+      "accord": 186386,
+      "currentLaw": 124163,
+      "gain": 62222,
+      "gainPct": 50.11,
+      "adultsM": {
+       "accord": 16.21,
+       "currentLaw": 15.89
+      }
+     },
+     "35to54": {
+      "accord": 189377,
+      "currentLaw": 126084,
+      "gain": 63293,
+      "gainPct": 50.2,
+      "adultsM": {
+       "accord": 36.79,
+       "currentLaw": 36.87
+      }
+     },
+     "55to64": {
+      "accord": 192492,
+      "currentLaw": 130795,
+      "gain": 61697,
+      "gainPct": 47.17,
+      "adultsM": {
+       "accord": 13.13,
+       "currentLaw": 13.39
+      }
+     },
+     "65plus": {
+      "accord": 186234,
+      "currentLaw": 123895,
+      "gain": 62338,
+      "gainPct": 50.32,
+      "adultsM": {
+       "accord": 25.32,
+       "currentLaw": 25.29
+      }
+     }
+    },
+    "fixed": {
+     "under35": {
+      "accord": 179487,
+      "currentLaw": 115137,
+      "gain": 64351,
+      "gainPct": 55.89,
+      "adultsM": {
+       "accord": 18.44,
+       "currentLaw": 18.44
+      }
+     },
+     "35to54": {
+      "accord": 185836,
+      "currentLaw": 118542,
+      "gain": 67294,
+      "gainPct": 56.77,
+      "adultsM": {
+       "accord": 38.69,
+       "currentLaw": 38.69
+      }
+     },
+     "55to64": {
+      "accord": 182775,
+      "currentLaw": 125202,
+      "gain": 57573,
+      "gainPct": 45.98,
+      "adultsM": {
+       "accord": 13.91,
+       "currentLaw": 13.91
+      }
+     },
+     "65plus": {
+      "accord": 198978,
+      "currentLaw": 146999,
+      "gain": 51979,
+      "gainPct": 35.36,
+      "adultsM": {
+       "accord": 20.41,
+       "currentLaw": 20.41
+      }
+     }
+    }
+   }
+  },
+  "default": {
+   "1": {
+    "year": 1,
+    "group": "p50p80",
+    "unit": "post-tax income per adult, real Year-0 $",
+    "resorted": {
+     "under35": {
+      "accord": 89020,
+      "currentLaw": 81080,
+      "gain": 7940,
+      "gainPct": 9.79,
+      "adultsM": {
+       "accord": 16.6,
+       "currentLaw": 16.12
+      }
+     },
+     "35to54": {
+      "accord": 90849,
+      "currentLaw": 80976,
+      "gain": 9873,
+      "gainPct": 12.19,
+      "adultsM": {
+       "accord": 33.75,
+       "currentLaw": 33.86
+      }
+     },
+     "55to64": {
+      "accord": 90841,
+      "currentLaw": 83806,
+      "gain": 7035,
+      "gainPct": 8.39,
+      "adultsM": {
+       "accord": 11.77,
+       "currentLaw": 12.01
+      }
+     },
+     "65plus": {
+      "accord": 88500,
+      "currentLaw": 80765,
+      "gain": 7735,
+      "gainPct": 9.58,
+      "adultsM": {
+       "accord": 17.72,
+       "currentLaw": 17.85
+      }
+     }
+    },
+    "fixed": {
+     "under35": {
+      "accord": 89381,
+      "currentLaw": 81007,
+      "gain": 8373,
+      "gainPct": 10.34,
+      "adultsM": {
+       "accord": 16.1,
+       "currentLaw": 16.1
+      }
+     },
+     "35to54": {
+      "accord": 91678,
+      "currentLaw": 80994,
+      "gain": 10684,
+      "gainPct": 13.19,
+      "adultsM": {
+       "accord": 33.78,
+       "currentLaw": 33.78
+      }
+     },
+     "55to64": {
+      "accord": 89257,
+      "currentLaw": 83424,
+      "gain": 5833,
+      "gainPct": 6.99,
+      "adultsM": {
+       "accord": 12.14,
+       "currentLaw": 12.14
+      }
+     },
+     "65plus": {
+      "accord": 86252,
+      "currentLaw": 81035,
+      "gain": 5217,
+      "gainPct": 6.44,
+      "adultsM": {
+       "accord": 17.82,
+       "currentLaw": 17.82
+      }
+     }
+    }
+   },
+   "10": {
+    "year": 10,
+    "group": "p50p80",
+    "unit": "post-tax income per adult, real Year-0 $",
+    "resorted": {
+     "under35": {
+      "accord": 109603,
+      "currentLaw": 92038,
+      "gain": 17565,
+      "gainPct": 19.08,
+      "adultsM": {
+       "accord": 16.53,
+       "currentLaw": 16.18
+      }
+     },
+     "35to54": {
+      "accord": 111175,
+      "currentLaw": 92307,
+      "gain": 18869,
+      "gainPct": 20.44,
+      "adultsM": {
+       "accord": 34.65,
+       "currentLaw": 34.96
+      }
+     },
+     "55to64": {
+      "accord": 112264,
+      "currentLaw": 94872,
+      "gain": 17392,
+      "gainPct": 18.33,
+      "adultsM": {
+       "accord": 11.48,
+       "currentLaw": 12.29
+      }
+     },
+     "65plus": {
+      "accord": 108786,
+      "currentLaw": 92545,
+      "gain": 16241,
+      "gainPct": 17.55,
+      "adultsM": {
+       "accord": 20.1,
+       "currentLaw": 19.32
+      }
+     }
+    },
+    "fixed": {
+     "under35": {
+      "accord": 108997,
+      "currentLaw": 90096,
+      "gain": 18902,
+      "gainPct": 20.98,
+      "adultsM": {
+       "accord": 16.69,
+       "currentLaw": 16.69
+      }
+     },
+     "35to54": {
+      "accord": 111808,
+      "currentLaw": 90886,
+      "gain": 20922,
+      "gainPct": 23.02,
+      "adultsM": {
+       "accord": 35.01,
+       "currentLaw": 35.01
+      }
+     },
+     "55to64": {
+      "accord": 108681,
+      "currentLaw": 94230,
+      "gain": 14451,
+      "gainPct": 15.34,
+      "adultsM": {
+       "accord": 12.59,
+       "currentLaw": 12.59
+      }
+     },
+     "65plus": {
+      "accord": 108631,
+      "currentLaw": 97089,
+      "gain": 11542,
+      "gainPct": 11.89,
+      "adultsM": {
+       "accord": 18.47,
+       "currentLaw": 18.47
+      }
+     }
+    }
+   },
+   "35": {
+    "year": 35,
+    "group": "p50p80",
+    "unit": "post-tax income per adult, real Year-0 $",
+    "resorted": {
+     "under35": {
+      "accord": 188390,
+      "currentLaw": 124299,
+      "gain": 64091,
+      "gainPct": 51.56,
+      "adultsM": {
+       "accord": 16.4,
+       "currentLaw": 15.91
+      }
+     },
+     "35to54": {
+      "accord": 191445,
+      "currentLaw": 125827,
+      "gain": 65618,
+      "gainPct": 52.15,
+      "adultsM": {
+       "accord": 36.81,
+       "currentLaw": 37.1
+      }
+     },
+     "55to64": {
+      "accord": 194620,
+      "currentLaw": 130829,
+      "gain": 63791,
+      "gainPct": 48.76,
+      "adultsM": {
+       "accord": 13.06,
+       "currentLaw": 13.39
+      }
+     },
+     "65plus": {
+      "accord": 187489,
+      "currentLaw": 124036,
+      "gain": 63452,
+      "gainPct": 51.16,
+      "adultsM": {
+       "accord": 25.17,
+       "currentLaw": 25.04
+      }
+     }
+    },
+    "fixed": {
+     "under35": {
+      "accord": 181454,
+      "currentLaw": 115309,
+      "gain": 66145,
+      "gainPct": 57.36,
+      "adultsM": {
+       "accord": 18.44,
+       "currentLaw": 18.44
+      }
+     },
+     "35to54": {
+      "accord": 189170,
+      "currentLaw": 118684,
+      "gain": 70485,
+      "gainPct": 59.39,
+      "adultsM": {
+       "accord": 38.69,
+       "currentLaw": 38.69
+      }
+     },
+     "55to64": {
+      "accord": 183659,
+      "currentLaw": 125262,
+      "gain": 58397,
+      "gainPct": 46.62,
+      "adultsM": {
+       "accord": 13.91,
+       "currentLaw": 13.91
+      }
+     },
+     "65plus": {
+      "accord": 198007,
+      "currentLaw": 146466,
+      "gain": 51541,
+      "gainPct": 35.19,
+      "adultsM": {
+       "accord": 20.41,
+       "currentLaw": 20.41
+      }
+     }
+    }
+   }
+  },
+  "vsDefault": {
+   "1": {
+    "resorted": {
+     "under35": {
+      "designGain": 6296,
+      "defaultGain": 7940,
+      "designGainPct": 7.77,
+      "defaultGainPct": 9.79,
+      "designMinusDefault": -1658
+     },
+     "35to54": {
+      "designGain": 7376,
+      "defaultGain": 9873,
+      "designGainPct": 9.11,
+      "defaultGainPct": 12.19,
+      "designMinusDefault": -2501
+     },
+     "55to64": {
+      "designGain": 4798,
+      "defaultGain": 7035,
+      "designGainPct": 5.72,
+      "defaultGainPct": 8.39,
+      "designMinusDefault": -2229
+     },
+     "65plus": {
+      "designGain": 5702,
+      "defaultGain": 7735,
+      "designGainPct": 7.06,
+      "defaultGainPct": 9.58,
+      "designMinusDefault": -2027
+     }
+    },
+    "fixed": {
+     "under35": {
+      "designGain": 6437,
+      "defaultGain": 8373,
+      "designGainPct": 7.95,
+      "defaultGainPct": 10.34,
+      "designMinusDefault": -1943
+     },
+     "35to54": {
+      "designGain": 7894,
+      "defaultGain": 10684,
+      "designGainPct": 9.75,
+      "defaultGainPct": 13.19,
+      "designMinusDefault": -2795
+     },
+     "55to64": {
+      "designGain": 4288,
+      "defaultGain": 5833,
+      "designGainPct": 5.14,
+      "defaultGainPct": 6.99,
+      "designMinusDefault": -1546
+     },
+     "65plus": {
+      "designGain": 4280,
+      "defaultGain": 5217,
+      "designGainPct": 5.28,
+      "defaultGainPct": 6.44,
+      "designMinusDefault": -931
+     }
+    }
+   },
+   "10": {
+    "resorted": {
+     "under35": {
+      "designGain": 17334,
+      "defaultGain": 17565,
+      "designGainPct": 18.84,
+      "defaultGainPct": 19.08,
+      "designMinusDefault": -272
+     },
+     "35to54": {
+      "designGain": 18105,
+      "defaultGain": 18869,
+      "designGainPct": 19.61,
+      "defaultGainPct": 20.44,
+      "designMinusDefault": -740
+     },
+     "55to64": {
+      "designGain": 15792,
+      "defaultGain": 17392,
+      "designGainPct": 16.65,
+      "defaultGainPct": 18.33,
+      "designMinusDefault": -1611
+     },
+     "65plus": {
+      "designGain": 15608,
+      "defaultGain": 16241,
+      "designGainPct": 16.86,
+      "defaultGainPct": 17.55,
+      "designMinusDefault": -621
+     }
+    },
+    "fixed": {
+     "under35": {
+      "designGain": 18435,
+      "defaultGain": 18902,
+      "designGainPct": 20.47,
+      "defaultGainPct": 20.98,
+      "designMinusDefault": -508
+     },
+     "35to54": {
+      "designGain": 19515,
+      "defaultGain": 20922,
+      "designGainPct": 21.48,
+      "defaultGainPct": 23.02,
+      "designMinusDefault": -1441
+     },
+     "55to64": {
+      "designGain": 14502,
+      "defaultGain": 14451,
+      "designGainPct": 15.39,
+      "defaultGainPct": 15.34,
+      "designMinusDefault": 38
+     },
+     "65plus": {
+      "designGain": 11997,
+      "defaultGain": 11542,
+      "designGainPct": 12.34,
+      "defaultGainPct": 11.89,
+      "designMinusDefault": 572
+     }
+    }
+   },
+   "35": {
+    "resorted": {
+     "under35": {
+      "designGain": 62222,
+      "defaultGain": 64091,
+      "designGainPct": 50.11,
+      "defaultGainPct": 51.56,
+      "designMinusDefault": -2004
+     },
+     "35to54": {
+      "designGain": 63293,
+      "defaultGain": 65618,
+      "designGainPct": 50.2,
+      "defaultGainPct": 52.15,
+      "designMinusDefault": -2068
+     },
+     "55to64": {
+      "designGain": 61697,
+      "defaultGain": 63791,
+      "designGainPct": 47.17,
+      "defaultGainPct": 48.76,
+      "designMinusDefault": -2128
+     },
+     "65plus": {
+      "designGain": 62338,
+      "defaultGain": 63452,
+      "designGainPct": 50.32,
+      "defaultGainPct": 51.16,
+      "designMinusDefault": -1255
+     }
+    },
+    "fixed": {
+     "under35": {
+      "designGain": 64351,
+      "defaultGain": 66145,
+      "designGainPct": 55.89,
+      "defaultGainPct": 57.36,
+      "designMinusDefault": -1967
+     },
+     "35to54": {
+      "designGain": 67294,
+      "defaultGain": 70485,
+      "designGainPct": 56.77,
+      "defaultGainPct": 59.39,
+      "designMinusDefault": -3334
+     },
+     "55to64": {
+      "designGain": 57573,
+      "defaultGain": 58397,
+      "designGainPct": 45.98,
+      "defaultGainPct": 46.62,
+      "designMinusDefault": -884
+     },
+     "65plus": {
+      "designGain": 51979,
+      "defaultGain": 51541,
+      "designGainPct": 35.36,
+      "defaultGainPct": 35.19,
+      "designMinusDefault": 971
+     }
+    }
+   }
+  }
+ }
+}
