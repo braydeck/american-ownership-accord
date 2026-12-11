@@ -33,9 +33,10 @@
 //     (start, end; linear). The phase-out start may not be below the P80 household income line
 //     (homeowner-credit-cells.json incomeLines.p80, SCF income, Year-0 $), since the credit's rules
 //     protect bottom-80% owners (2026-12-10).
-// Size check, not a ruled setting: GROWTH_RATE_COEF=c [GROWTH_RATE_MEASURE=perPerson|total] adds c x the
-//   Accord's smoothed real growth gap over current law to its real Treasury rate (BASE_PARAMS
-//   macroGrowthRateCoef; growth-core.js growthRateTerm).
+// Growth-gap term in the Accord's Treasury rate: every run carries the core-on default, 0.5 x the
+//   per-person gap, trailing 5-year mean (fiscal-engine.js CORE_MODEL; Brayden 2026-12-11).
+//   GROWTH_RATE_COEF=c [GROWTH_RATE_MEASURE=perPerson|total] overrides it for cautious cases
+//   (growth-core.js growthRateTerm).
 // Credit options (env, default as BASE_PARAMS): EXIT_CASH=1 sets homeownerCreditExitCash (scheduled
 //   payout after any exit during life); UNDERWATER_RELIEF=0 turns off homeownerUnderwaterRelief
 //   (ruled yes 2026-12-10, default on); UNDERWATER_TARGET=zero|sellingCost.
@@ -140,12 +141,12 @@ const OPTIONS = { ...(process.env.EXIT_CASH ? { homeownerCreditExitCash: process
   ...(process.env.UNDERWATER_RELIEF ? { homeownerUnderwaterRelief: process.env.UNDERWATER_RELIEF === '1' } : {}),
   ...(process.env.UNDERWATER_TARGET ? { homeownerUnderwaterTarget: process.env.UNDERWATER_TARGET } : {}),
   ...(process.env.GROWTH_RATE_COEF ? { macroGrowthRateCoef: Number(process.env.GROWTH_RATE_COEF), macroGrowthRateMeasure: process.env.GROWTH_RATE_MEASURE ?? 'perPerson' } : {}) };
-// LEGACY_BASE: the site's design (BASE_PARAMS) under the core, the default of searches before 2026-12-11
+// LEGACY_BASE: the site's design (BASE_PARAMS) under the core, with the core-on model settings (CORE_MODEL), the default of searches before 2026-12-11
 // (screen records with brackets null). BASE: the core-on default design (CORE_BASE_PARAMS, #2044 of
 // optimize-2026-12-10-full), candidate 0 of new screens; every other candidate overwrites each design field.
 const SETTINGS_OVER = { macroCoreOn: true, interestChargeOn: true, exitTaxOn: true, ...(E !== 0.15 ? { incomeTaxEtiTop: E } : {}), ...OPTIONS };
-const LEGACY_BASE = { ...F.BASE_PARAMS, ...SETTINGS_OVER };
-const BASE = { ...LEGACY_BASE, ...F.CORE_DESIGN };
+const LEGACY_BASE = { ...F.BASE_PARAMS, ...F.CORE_MODEL, ...SETTINGS_OVER };
+const BASE = { ...F.CORE_BASE_PARAMS, ...SETTINGS_OVER, ...F.CORE_DESIGN };
 const otherTop = IT.SS_RATE + (BASE.healthSupplementOn ? BASE.healthContributionRate ?? 0 : 0) + IT.STATE_TOP_RATE + (BASE.medicareFolded ? 0 : IT.MEDICARE_CL_TOP);
 const DS_COMBINED = 1 / (1 + 1.5 * E);
 // Schedule top-rate cap at VAT rate v (Diamond and Saez 2011 count consumption taxes in the combined rate).
