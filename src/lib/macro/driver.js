@@ -44,7 +44,7 @@ export function macroCentral(p, horizon, run, exp) {
     clEquityReturn: [null, ...lv.map((_, i) => (o.Vn[i + 1] + o.D[i + 1]) / o.Vn[i] / (o.Pl[i + 1] / o.Pl[i]) - 1)],
     trend: [p.startingGdp, ...lv.map(l => l.clYPot)],
     // q's driver inputs by path: marginal product of capital, required return, debt term of the rate.
-    accordQ: { mpk: oA.mpk, rE: oA.rE, debtTerm: [null, ...lv.map(l => l.rateTerms.debtTerm)] },
+    accordQ: { mpk: oA.mpk, rE: oA.rE, debtTerm: [null, ...lv.map(l => l.rateTerms.debtTerm)], growthTerm: [null, ...lv.map(l => l.rateTerms.growthTerm ?? 0)] },
     clQ: { mpk: o.mpk, rE: o.rE, debtTerm: [null, ...lv.map(l => l.clRateTerms.debtTerm)] },
   };
 }

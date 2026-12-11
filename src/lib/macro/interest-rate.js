@@ -107,8 +107,11 @@ export function rolloverShare(stock, prevStock, maturity) {
 //     s x (own debt/GDP - CBO's). CBO's average rate on debt held by the public is already an average
 //     over the stock, so it passes through as published.
 //   'all': the whole world real rate plus the debt term.
+// The Accord's growth term (closureRate growthTerm, a size check) is a path-specific market-rate
+// addition like the debt term, so it reaches the stock the same way.
 export function rolloverComponent(p, yr, terms) {
-  return p.macroRolloverScope === 'all' ? terms.worldReal + terms.debtTerm : terms.debtTerm - worldDebtAdjustment(p, yr);
+  const own = terms.growthTerm != null ? terms.debtTerm + terms.growthTerm : terms.debtTerm;
+  return p.macroRolloverScope === 'all' ? terms.worldReal + own : own - worldDebtAdjustment(p, yr);
 }
 // Rate on the stock of debt from the market rate (closureRate) and the path's rolled-over
 // component (the previous year's, blended with this year's at the rollover share). Clamped as the
@@ -132,17 +135,20 @@ export const debtTermOf = (p, debtGdp, debtGdp0) => {
   const floor = debtTermFloor(p);
   return debtRateSlope(p) * ((floor != null ? Math.max(debtGdp, floor) : debtGdp) - debtGdp0);
 };
-export function closureRate(p, yr, debtGdp, debtGdp0, shock = null) {
+// growthTerm (growth-core.js growthRateTerm; null unless p.macroGrowthRateCoef is set): the Accord's
+// growth-gap addition to the real rate, a size check outside the framework's rule.
+export function closureRate(p, yr, debtGdp, debtGdp0, shock = null, growthTerm = null) {
   const world = worldRealRate(p, yr), debtTerm = debtTermOf(p, debtGdp, debtGdp0);
+  const own = growthTerm != null ? debtTerm + growthTerm : debtTerm, g = growthTerm != null ? { growthTerm } : {};
   if (shock) {
     const infl = p.inflationRate + shock.inflation;
-    const unclampedS = world + shock.real + debtTerm + infl;
+    const unclampedS = world + shock.real + own + infl;
     const nominalS = Math.max(STOCHASTIC_RATE_FLOOR, unclampedS);
     return { nominal: nominalS, real: nominalS - infl,
-      terms: { worldReal: world, worldRealShock: shock.real, debtTerm, inflation: infl, clamp: nominalS - unclampedS } };
+      terms: { worldReal: world, worldRealShock: shock.real, debtTerm, ...g, inflation: infl, clamp: nominalS - unclampedS } };
   }
-  const unclamped = world + debtTerm + p.inflationRate;
+  const unclamped = world + own + p.inflationRate;
   const nominal = Math.min(RATE_CEILING, Math.max(RATE_FLOOR, unclamped));
   return { nominal, real: nominal - p.inflationRate,
-    terms: { worldReal: world, debtTerm, inflation: p.inflationRate, clamp: nominal - unclamped } };
+    terms: { worldReal: world, debtTerm, ...g, inflation: p.inflationRate, clamp: nominal - unclamped } };
 }

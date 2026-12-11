@@ -263,6 +263,13 @@ const BASE_PARAMS = {
   macroDeficitCrowding:   null,      // direct crowding of the capital target per dollar of cumulated added borrowing; null: DEFICIT_CROWDING
   macroDebtRateBp:        null,      // bp of Treasury rate per point of debt/GDP above Year 0; null: DEBT_RATE_BP.central (2)
   macroDebtTermFloorGdp:  undefined, // debt/GDP below which the debt term is held at its value there; undefined: the 2 bp estimate's lowest sample debt, 7.3% (inputs.js DEBT_RATE_SAMPLE_GDP); null restores the linear term
+  // Size check, not a ruled default (framework.md section 3 sets the Accord's rate with no growth term):
+  // adds coef x (Accord's smoothed real growth - current law's, same year) to the Accord's real
+  // Treasury rate. Smoothing: trailing mean of the yearly gap over the window, Years <= 0 counted as a
+  // zero gap (the two paths share their history before enactment). null: no growth term.
+  macroGrowthRateCoef:    null,
+  macroGrowthRateMeasure: 'perPerson', // 'perPerson' (real GDP per resident; current law per native resident) or 'total' (real GDP)
+  macroGrowthRateWindow:  5,
   macroEquityTarget:      'avg2015_2025', // Year-0 Z.1 nonfinancial equity: 2015-2025 average or 'q3_2025'
   macroShockDraw:         null,      // shock draw index 0-999 (src/lib/macro/shocks.js, BUILD-BRIEF piece 4), applied to both paths; null: the deterministic run. Needs macroCoreOn
 };
@@ -859,8 +866,8 @@ function runFiscalSimulation(p, horizon = 35) {
     // company value from payouts instead of nominal GDP. Ownership is measured on equity.
     let macroCl = null, macroCorp = null, macroValCl = null, macroVal = null, poolGrowth = nomGrowth;
     if (M) {
-      macroCl = corporateYear(M, 'C', yr, { realGdp: clRealGdp, priceLevel: clPriceLevel, labor: nativePop, tauFed: FEDERAL_CORP_TAX_RATE, federalDebt: clDebt });
-      macroCorp = corporateYear(M, 'A', yr, { realGdp, priceLevel, labor: macroLaborPeople * macroHours, tauFed: 0, sExpPath: M.exp?.A?.s, federalDebt: debt });
+      macroCl = corporateYear(M, 'C', yr, { realGdp: clRealGdp, priceLevel: clPriceLevel, labor: nativePop, tauFed: FEDERAL_CORP_TAX_RATE, federalDebt: clDebt, pop: nativePop });
+      macroCorp = corporateYear(M, 'A', yr, { realGdp, priceLevel, labor: macroLaborPeople * macroHours, tauFed: 0, sExpPath: M.exp?.A?.s, federalDebt: debt, pop });
       macroValCl = valuesYear(M, 'C', yr, macroCl);
       macroVal = valuesYear(M, 'A', yr, macroCorp, lvtFactor);
       poolGrowth = macroVal.ev / prevCoreEv - 1;

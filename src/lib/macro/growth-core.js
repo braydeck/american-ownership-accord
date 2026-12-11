@@ -203,8 +203,26 @@ export function outputAccord(M, yr, laborPeople, hours, channels) {
   return tfpAt(M, yr) * Math.pow(M.A.K, ALPHA) * Math.pow(laborPeople * hours, 1 - ALPHA) * channels;
 }
 
+// Size check (p.macroGrowthRateCoef; null: none): coef x the trailing window-year mean of the gap
+// between the Accord's and current law's real growth (per resident or total) in the same year, added to
+// the Accord's real rate. Years <= 0 count as a zero gap, since both paths share the pre-enactment
+// history. In a draw, each path's own drawn growth. Current law: none. Called for 'C' before 'A'.
+function growthRateTerm(M, key, yr, q) {
+  const p = M.p, S = M[key];
+  if (p.macroGrowthRateCoef == null) return null;
+  const perPerson = (p.macroGrowthRateMeasure ?? 'perPerson') === 'perPerson';
+  if (S.gLevelPrev == null) S.gLevelPrev = perPerson ? p.startingGdp / p.startingPopulation : p.startingGdp;
+  const level = perPerson ? q.realGdp / q.pop : q.realGdp;
+  S.gNow = level / S.gLevelPrev - 1; S.gLevelPrev = level;
+  if (key === 'C') return null;
+  (S.gapHist ??= []).push(S.gNow - M.C.gNow);
+  const w = p.macroGrowthRateWindow ?? 5, recent = S.gapHist.slice(-w);
+  S.gapTrendNow = recent.reduce((t, x) => t + x, 0) / w;
+  return p.macroGrowthRateCoef * S.gapTrendNow;
+}
+
 // Investment, profits and payouts for one path in year yr. Sets capital for yr + 1.
-// q: { realGdp, priceLevel, labor (incl. hours), tauFed, sExpPath, federalDebt (start of year) }
+// q: { realGdp, priceLevel, labor (incl. hours), tauFed, sExpPath, federalDebt (start of year), pop }
 export function corporateYear(M, key, yr, q) {
   const S = M[key], p = M.p;
   if (M.lnc == null) {
@@ -213,15 +231,16 @@ export function corporateYear(M, key, yr, q) {
   }
   // This year's Treasury rate, from federal debt at the start of the year.
   const debtGdp = q.federalDebt / S.yPrevNom;
+  const growthTerm = growthRateTerm(M, key, yr, q);
   let rate;
   if (M.shock) {
     // Each path: world real rate + the drawn real-rate deviation (the same on both paths) + the path's
     // own debt effect, so the two paths are independent given the draw. Theory-session call; Brayden
     // may reverse.
     const s = M.shock, d = shockAt(M, yr);
-    rate = closureRate(p, yr, debtGdp, M.d0, { real: d.real, inflation: d.inflation });
+    rate = closureRate(p, yr, debtGdp, M.d0, { real: d.real, inflation: d.inflation }, growthTerm);
     if (rate.terms.clamp > 0) s.inv[key === 'C' ? 'rateFloorCL' : 'rateFloorAccord'][yr] = true;
-  } else rate = closureRate(p, yr, debtGdp, M.d0);
+  } else rate = closureRate(p, yr, debtGdp, M.d0, null, growthTerm);
   // Rate on the stock of debt (card 6): the rolled-over component reaches the stock as it matures,
   // along the MSPD maturity profile ('profile') or at 1/maturity a year ('average'); without the
   // rollover it is the market rate.
@@ -229,11 +248,13 @@ export function corporateYear(M, key, yr, q) {
   let debt = null;
   if (mat > 0) {
     const comp = rolloverComponent(p, yr, rate.terms), prevStock = S.debtStockPrev ?? q.federalDebt;
+    // Debt issued before enactment carries no growth term (size check).
+    const init = rate.terms.growthTerm != null ? comp - rate.terms.growthTerm : comp;
     if (debtRolloverMode(p) === 'average') {
       const w = rolloverShare(q.federalDebt, prevStock, mat);
-      S.rollL = S.rollL == null ? comp : (1 - w) * S.rollL + w * comp;
+      S.rollL = S.rollL == null ? init : (1 - w) * S.rollL + w * comp;
     } else {
-      if (S.rollHist == null) { S.rollHist = []; S.rollInit = comp; }
+      if (S.rollHist == null) { S.rollHist = []; S.rollInit = init; }
       S.rollHist.push({ dPrev: prevStock, comp });
       S.rollL = profileRolledComponent(S.rollHist, q.federalDebt, S.rollInit, debtProfileCum(p));
     }
@@ -300,7 +321,9 @@ export function valuesYear(M, key, yr, c, lvtFactor = 1) {
   let x;
   if (M.shock) {
     const cen = M.shock.central, own = key === 'A' ? cen.accordQ : cen.clQ;
-    x = qDriver(own.mpk[yr], own.rE[yr] + (S.rateNow.terms.debtTerm - own.debtTerm[yr]));
+    // The growth term (size check), like the debt term, is the path's own rate deviation.
+    const gDev = S.rateNow.terms.growthTerm != null ? S.rateNow.terms.growthTerm - own.growthTerm[yr] : 0;
+    x = qDriver(own.mpk[yr], own.rE[yr] + (S.rateNow.terms.debtTerm - own.debtTerm[yr]) + gDev);
   } else x = qDriver(c.mpk, c.rE);
   S.beta = (1 - theta) * S.beta + Math.log(x / S.xPrev); S.xPrev = x;
   if ((p.macroQRepealPath ?? 'decay') === 'decay') S.b *= 1 - theta;

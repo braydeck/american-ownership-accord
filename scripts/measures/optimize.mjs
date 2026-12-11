@@ -33,6 +33,9 @@
 //     (start, end; linear). The phase-out start may not be below the P80 household income line
 //     (homeowner-credit-cells.json incomeLines.p80, SCF income, Year-0 $), since the credit's rules
 //     protect bottom-80% owners (2026-12-10).
+// Size check, not a ruled setting: GROWTH_RATE_COEF=c [GROWTH_RATE_MEASURE=perPerson|total] adds c x the
+//   Accord's smoothed real growth gap over current law to its real Treasury rate (BASE_PARAMS
+//   macroGrowthRateCoef; growth-core.js growthRateTerm).
 // Credit options (env, default as BASE_PARAMS): EXIT_CASH=1 sets homeownerCreditExitCash (scheduled
 //   payout after any exit during life); UNDERWATER_RELIEF=0 turns off homeownerUnderwaterRelief
 //   (ruled yes 2026-12-10, default on); UNDERWATER_TARGET=zero|sellingCost.
@@ -135,7 +138,8 @@ mkdirSync(OUT, { recursive: true });
 // ── Fixed settings ──
 const OPTIONS = { ...(process.env.EXIT_CASH ? { homeownerCreditExitCash: process.env.EXIT_CASH === '1' } : {}),
   ...(process.env.UNDERWATER_RELIEF ? { homeownerUnderwaterRelief: process.env.UNDERWATER_RELIEF === '1' } : {}),
-  ...(process.env.UNDERWATER_TARGET ? { homeownerUnderwaterTarget: process.env.UNDERWATER_TARGET } : {}) };
+  ...(process.env.UNDERWATER_TARGET ? { homeownerUnderwaterTarget: process.env.UNDERWATER_TARGET } : {}),
+  ...(process.env.GROWTH_RATE_COEF ? { macroGrowthRateCoef: Number(process.env.GROWTH_RATE_COEF), macroGrowthRateMeasure: process.env.GROWTH_RATE_MEASURE ?? 'perPerson' } : {}) };
 // LEGACY_BASE: the site's design (BASE_PARAMS) under the core, the default of searches before 2026-12-11
 // (screen records with brackets null). BASE: the core-on default design (CORE_BASE_PARAMS, #2044 of
 // optimize-2026-12-10-full), candidate 0 of new screens; every other candidate overwrites each design field.
@@ -302,7 +306,18 @@ function evaluate(p0) {
       p50p80NetWorthGapByYear: Object.fromEntries(['resorted', 'fixed'].map(b => [b, Object.fromEntries([1, 5, 10].map(y => [y, Math.round(gapOf(b)[y])]))])),
       bottom50PostTaxGapYear1: Math.round(b50IncGap[1]), p50p80NetWorthGapYear1: Math.round(gapP[1]) },
     reported: { netFinancialWorthPctGdp: Object.fromEntries([10, 25, 35].map(y => [y, { accord: r4(per[y - 1].accord.nfwGdp * 100), currentLaw: r4(per[y - 1].currentLaw.nfwGdp * 100) }])),
-      debtHeldByPublicPctGdp: Object.fromEntries([10, 35].map(y => [y, { accord: r4(lv(y).debtGdpEnd * 100), currentLaw: r4(lv(y).clDebtGdpEnd * 100) }])),
+      debtHeldByPublicPctGdp: Object.fromEntries([1, 10, 20, 35].map(y => [y, { accord: r4(lv(y).debtGdpEnd * 100), currentLaw: r4(lv(y).clDebtGdpEnd * 100) }])),
+      debtFloorFirstYear: p.debtFloorOn ? (() => { const i = rows.findIndex(r => Math.abs(r.macro.levels.debtGdpEnd - p.prebateIndexFloor) <= FLOOR_TOL); return i < 0 ? null : i + 1; })() : null,
+      realNetInterestPctGdpByYear: Object.fromEntries([1, 10, 15, 20, 25, 30, 35].map(y => [y, { accord: r4(rni[y - 1] * 100), currentLaw: r4(rniC[y - 1] * 100) }])),
+      // Accord less current law real growth (points): per resident (current law per native resident)
+      // and total, the year's and the trailing five-year mean (Years <= 0 a zero gap); the rate's growth term.
+      growthGapPts: Object.fromEntries([10, 20, 35].map(y => { const g = (t, pp) => { const l = lv(t), q = t > 1 ? lv(t - 1) : null;
+          const a = pp ? l.realGdp / l.pop / (q ? q.realGdp / q.pop : p.startingGdp / p.startingPopulation) : l.realGdp / (q ? q.realGdp : p.startingGdp);
+          const c = pp ? l.clRealGdp / l.nativePop / (q ? q.clRealGdp / q.nativePop : p.startingGdp / p.startingPopulation) : l.clRealGdp / (q ? q.clRealGdp : p.startingGdp);
+          return (a - c) * 100; };
+        const trail = pp => { let t = 0; for (let k = y - 4; k <= y; k++) if (k >= 1) t += g(k, pp); return t / 5; };
+        return [y, { perPerson: r4(g(y, true)), perPersonTrend5: r4(trail(true)), total: r4(g(y, false)), totalTrend5: r4(trail(false)),
+          rateGrowthTermPts: lv(y).rateTerms.growthTerm != null ? r4(lv(y).rateTerms.growthTerm * 100) : null }]; })),
       past259PctYear: { accord: cross('debtGdpEnd'), currentLaw: cross('clDebtGdpEnd') },
       fiscalGapPctGdp: Object.fromEntries(['accord', 'currentLaw'].map(k => [k, Object.fromEntries(['standard', 'tailCurrentLaw'].map(c => { const g = FG.fiscalGap(res0, per, k, FG.FISCAL_GAP_CASES[c]).gap; return [c, g == null ? null : r4(g * 100)]; }))])),
       creditGrantedT: res0.macroState.homeownerCredit ? r4(res0.macroState.homeownerCredit.granted / 1e12) : 0,
