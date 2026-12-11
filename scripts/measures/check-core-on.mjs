@@ -131,7 +131,11 @@
 // --params '{"macroGrowthRateCoef":null}' reproduced the previous snapshot (40,200 values, 0 differ):
 // the term is -0.24/+0.16/+0.28/+0.38 points at Years 5/10/20/35; Accord debt/GDP 98.885/86.896/
 // 56.710/25.000 to 98.862/85.303/57.413/25.000 at Years 1/10/20/35, current law unchanged; fiscal
-// crossover Year 21 to 22, debt floor 29 to 30. Any other
+// crossover Year 21 to 22, debt floor 29 to 30. Refreshed 2026-12-11 (fourth pass) for sale-outlays.json
+// recomputed as the fixed point of the default path with the growth-gap term, after --params giving the
+// previous series reproduced the previous snapshot (40,350 values, 0 differ): sale-cover shares of GDP
+// summed over Years 1-4 8.083e-6 to 8.044e-6; Accord debt/GDP unchanged at 3 decimals, milestones
+// unchanged. Any other
 // refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.
