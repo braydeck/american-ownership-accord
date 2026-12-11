@@ -1764,7 +1764,7 @@
         }
       }
     },
-    "runSeconds": 269.483
+    "runSeconds": 251.084
   },
   "card6Channels": {
     "note": "same 1,000 draws (seed 42); both = the default run above; crossing = debt held by the public past the market-access threshold",
@@ -2716,7 +2716,7 @@
         }
       }
     },
-    "runSeconds": 350.364
+    "runSeconds": 338.876
   },
   "card6LowStartTest": {
     "method": "current-law two-thirds bands of debt held by the public / GDP (16.67th-83.33rd percentiles) over the same 1,000 draws, with startingDebt set to the window average ratio x startingGdp; each start takes its own expectations and central path",
@@ -2868,9 +2868,9 @@
       "year6FromToday": 1.67,
       "year11FromToday": 1.99
     },
-    "runSeconds": 89.211
+    "runSeconds": 84.459
   },
-  "runSeconds": 46.628,
+  "runSeconds": 43.262,
   "growthRateCautiousCases": {
     "note": "growth-gap term in the Accord Treasury rate: default 0.5 x per-person gap (trailing 5-year mean); cautious cases 1.0 per person and 0.5 on total growth; report-only, not tests",
     "default": {
@@ -2882,6 +2882,7 @@
         "35": 25
       },
       "debtFloorFirstYear": 30,
+      "netFinancialWorthPctGdpYear35": -10.4161,
       "fiscalGap35PctGdp": {
         "accord": {
           "gap35ToYear0Share": -4.1822,
@@ -2944,6 +2945,7 @@
         "35": 25
       },
       "debtFloorFirstYear": 31,
+      "netFinancialWorthPctGdpYear35": -11.3276,
       "fiscalGap35PctGdp": {
         "accord": {
           "gap35ToYear0Share": -3.9931,
@@ -3006,6 +3008,7 @@
         "35": 25
       },
       "debtFloorFirstYear": 34,
+      "netFinancialWorthPctGdpYear35": -12.0916,
       "fiscalGap35PctGdp": {
         "accord": {
           "gap35ToYear0Share": -3.7017,

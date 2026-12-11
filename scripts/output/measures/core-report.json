@@ -4149,6 +4149,7 @@
         "35": 25
       },
       "debtFloorFirstYear": 30,
+      "netFinancialWorthPctGdpYear35": -10.4161,
       "fiscalGap35PctGdp": {
         "accord": {
           "gap35ToYear0Share": -4.1822,
@@ -4169,6 +4170,7 @@
         "35": 25
       },
       "debtFloorFirstYear": 31,
+      "netFinancialWorthPctGdpYear35": -11.3276,
       "fiscalGap35PctGdp": {
         "accord": {
           "gap35ToYear0Share": -3.9931,
@@ -4189,6 +4191,7 @@
         "35": 25
       },
       "debtFloorFirstYear": 34,
+      "netFinancialWorthPctGdpYear35": -12.0916,
       "fiscalGap35PctGdp": {
         "accord": {
           "gap35ToYear0Share": -3.7017,
@@ -4200,6 +4203,51 @@
         }
       }
     }
+  },
+  "citizenFundPool": {
+    "1": {
+      "citizensSellUnitsT": 0.102,
+      "boughtWithCitizensDividendCashT": 0.012,
+      "citizensBuyTreasurySalesT": 0,
+      "boughtByPrivateBuyersT": 0.078,
+      "boughtByTreasuryT": 0.012,
+      "poolT": 0,
+      "poolPctGdp": 0,
+      "poolShareOfFundHoldings": 0
+    },
+    "10": {
+      "citizensSellUnitsT": 0.135,
+      "boughtWithCitizensDividendCashT": 0.129,
+      "citizensBuyTreasurySalesT": 0,
+      "boughtByPrivateBuyersT": 0.006,
+      "boughtByTreasuryT": 0,
+      "poolT": 0,
+      "poolPctGdp": 0,
+      "poolShareOfFundHoldings": 0
+    },
+    "20": {
+      "citizensSellUnitsT": 0.274,
+      "boughtWithCitizensDividendCashT": 0.274,
+      "citizensBuyTreasurySalesT": 0.219,
+      "boughtByPrivateBuyersT": 0,
+      "boughtByTreasuryT": 0,
+      "poolT": 0,
+      "poolPctGdp": 0,
+      "poolShareOfFundHoldings": 0
+    },
+    "35": {
+      "citizensSellUnitsT": 0.668,
+      "boughtWithCitizensDividendCashT": 0.668,
+      "citizensBuyTreasurySalesT": 0.829,
+      "boughtByPrivateBuyersT": 0,
+      "boughtByTreasuryT": 0,
+      "poolT": 0,
+      "poolPctGdp": 0,
+      "poolShareOfFundHoldings": 0
+    },
+    "note": "citizens' dividend cash buys units other citizens sell, then Treasury unit sales; the rest is reinvested in the diversified pool (a developed ex-US equity index in the macro core); units citizens' cash leaves unbought go to private buyers up to their cap, then the Treasury; $T nominal",
+    "firstYearPoolAboveZero": 66,
+    "horizonYears": 75
   },
   "fiscalGap35": {
     "headline": "gap35ToYear0Share",
