@@ -1,6 +1,6 @@
 // Macro core report (BUILD-BRIEF pieces 1-3; closure ruled 2026-12-07, fourth ruling; deficit offsets,
 // Tobin's q and the equity premium, sixth ruling): checks against sources, the core-on vs core-off
-// comparison at the site defaults (BASE_PARAMS), the cases, the per-person and gap diagnostics, debt
+// comparison (core off at the site defaults, BASE_PARAMS; core on at CORE_BASE_PARAMS, the core-on default design #2044), the cases, the per-person and gap diagnostics, debt
 // dynamics, the current-law check against CBO and the validation targets. Cases that change current
 // law (debt effect, equity premium, world rate) re-calibrate the deficit-offset coefficients
 // (calibrate-crowding.mjs). Writes scripts/output/measures/core-report.json.
@@ -18,10 +18,10 @@ const I = await server.ssrLoadModule('/src/lib/macro/inputs.js');
 const G = await server.ssrLoadModule('/src/lib/macro/growth-core.js');
 const { calibrateOffsets, measureSplit } = await import('./calibrate-crowding.mjs');
 
-const P = F.BASE_PARAMS;
+const P = F.BASE_PARAMS, CP = F.CORE_BASE_PARAMS;
 const off = F.runFiscalSimulation(P, 75);
-const on = F.runFiscalSimulation({ ...P, macroCoreOn: true }, 75);
-const on35 = F.runFiscalSimulation({ ...P, macroCoreOn: true }, 35);
+const on = F.runFiscalSimulation(CP, 75);
+const on35 = F.runFiscalSimulation(CP, 35);
 const r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100, r3 = v => Math.round(v * 1000) / 1000;
 const YEARS = [1, 10, 30, 35];
 const row = (res, y) => res.rows[y - 1];
@@ -81,7 +81,7 @@ const holdings = YEARS.map(y => { const r = row(on, y); return { year: y, treasu
 // Cases (sixth ruling): central = world rate B ('cbo'), s = 2 bp, Damodaran premium 4.01%, q +10%
 // at enactment, reverting toward the pre-enactment level. Debt effect 1 and 3 bp, premium 1 point either side and world rate A
 // re-calibrate the deficit offsets on their own current law; the q cases leave current law as it is.
-const run = extra => F.runFiscalSimulation({ ...P, macroCoreOn: true, ...extra }, 75);
+const run = extra => F.runFiscalSimulation({ ...CP, ...extra }, 75);
 const ERP = I.EQUITY_PREMIUM_DAMODARAN_2025_10, SPREAD = I.EQUITY_PREMIUM_CASE_SPREAD;
 const CASE_DEFS = {
   B: {}, B_s1: { macroDebtRateBp: I.DEBT_RATE_BP.low }, B_s3: { macroDebtRateBp: I.DEBT_RATE_BP.high },

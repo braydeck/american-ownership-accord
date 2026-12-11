@@ -39,7 +39,7 @@ const M = await loadHouseholdModules(server);
 // writes the two reports there instead of scripts/output/measures.
 const argOf = name => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
 const OVERRIDES = JSON.parse(argOf('--params') ?? '{}'), OUT_DIR = argOf('--out') ?? 'scripts/output/measures';
-const P = { ...M.F.BASE_PARAMS, macroCoreOn: true, ...OVERRIDES };
+const P = { ...M.F.CORE_BASE_PARAMS, ...OVERRIDES };
 const { report, compOverlay } = householdMeasures(M, P);
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(`${OUT_DIR}/household-report.json`, JSON.stringify(report, null, 1));

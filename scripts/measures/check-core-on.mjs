@@ -1,5 +1,5 @@
 // Core-on check for the macro core (src/lib/macro/). With params.macroCoreOn true and no shock draw
-// (macroShockDraw null), runFiscalSimulation(BASE_PARAMS, 75) must reproduce the stored deterministic
+// (macroShockDraw null), runFiscalSimulation(CORE_BASE_PARAMS, 75) must reproduce the stored deterministic
 // core. Snapshot history: commit 78c17ad (pieces 1-3); refreshed when worker-trust equity began to
 // move with equity value rather than enterprise value (Accord debt/GDP +0.000/+0.006/+0.014/+0.018
 // points at Years 1/10/30/35, current law unchanged); refreshed when q's reversion speed became
@@ -110,7 +110,14 @@
 // identical. Refreshed 2026-12-10 (ninth pass) for the relief sale cover made the default (Brayden
 // ruled zero-equity relief plus the sale cover; homeownerReliefSaleCover true), after --params
 // '{"homeownerReliefSaleCover":false}' reproduced the previous snapshot: $0.73B nominal over Years
-// 1-4; Accord debt/GDP +0.004 points at Year 35, current law unchanged. Any other
+// 1-4; Accord debt/GDP +0.004 points at Year 35, current law unchanged. Refreshed 2026-12-11 for the
+// core-on default design (Brayden ruled search design #2044 the default; the run now starts from
+// CORE_BASE_PARAMS = BASE_PARAMS + macroCoreOn + CORE_DESIGN, BASE_PARAMS and the core-off engine
+// unchanged), after --params restoring the site design (incomeTaxBrackets null, 6.1% floor, 47,000 /
+// 243,930 / 1.457 / 41.78%, VAT 20%, LVT 5%, prebate 5,700, credit target 'all', loss-share settings
+// null) reproduced the previous snapshot (40,200 values, 0 differ): Accord debt/GDP 101.1/108.3/95.9/
+// 57.8 to 98.9/86.9/56.7/25.0 at Years 1/10/20/35, current law unchanged; fiscal goal Year 24 to 11,
+// crossover 37 to 21, debt floor 44 to 29. Any other
 // refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.
@@ -125,7 +132,7 @@ const F = await server.ssrLoadModule('/src/lib/fiscal-engine.js');
 // stored snapshot before a refresh (compare only; never combined with --write).
 const pi = process.argv.indexOf('--params'), over = pi > 0 ? JSON.parse(process.argv[pi + 1]) : {};
 if (pi > 0 && process.argv.includes('--write')) throw new Error('--params is for comparison only');
-const { rows, milestones } = F.runFiscalSimulation({ ...F.BASE_PARAMS, macroCoreOn: true, ...over }, 75);
+const { rows, milestones } = F.runFiscalSimulation({ ...F.CORE_BASE_PARAMS, ...over }, 75);
 const flat = (o, pre = '', out = {}) => {
   for (const [k, v] of Object.entries(o)) {
     if (typeof v === 'number' || typeof v === 'boolean') out[pre + k] = v;

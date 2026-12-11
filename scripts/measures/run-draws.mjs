@@ -1,5 +1,5 @@
 // Shock draws through the macro core (BUILD-BRIEF piece 4). Runs the Accord and current law at the
-// site defaults with the core on (BASE_PARAMS + macroCoreOn) over the same SHOCK_DRAWS draws of
+// core-on defaults (CORE_BASE_PARAMS: BASE_PARAMS, macroCoreOn, design #2044) over the same SHOCK_DRAWS draws of
 // src/lib/macro/shocks.js, and writes scripts/output/measures/draws-report.json:
 //   - draw checks: reproducibility (two generations from seed 42, and one draw run twice), pooled
 //     means, SDs, lag-1 autocorrelations and pairwise correlations of the draws against the
@@ -43,7 +43,7 @@ const Dr = await server.ssrLoadModule('/src/lib/macro/driver.js');
 const RI = await server.ssrLoadModule('/src/lib/macro/interest-rate.js');
 
 const HORIZON = S.SHOCK_YEARS;
-const P = { ...F.BASE_PARAMS, macroCoreOn: true };
+const P = F.CORE_BASE_PARAMS;
 const r4 = v => v == null || Number.isNaN(v) ? null : Math.round(v * 1e4) / 1e4;
 const r2 = v => Math.round(v * 100) / 100;
 const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
@@ -441,7 +441,7 @@ const diagnosis = { groups: { accordCrossesByYear75: diagGroup(grp.crossed), acc
 const histG = H.SHOCK_HISTORY.realGdpGrowth, histE = H.SHOCK_HISTORY.realEquityReturn;
 const report = {
   generated: new Date().toISOString().slice(0, 10),
-  params: 'BASE_PARAMS with macroCoreOn: true (site defaults, CBO-consistent world rate, 2 bp debt effect reaching the stock along the MSPD 2025-09-30 maturity profile, rigid spending following Accord-created and shocked GDP by the horizon response of spending-gdp-response.py, the TFP link cut past current law\'s crossing, top-end core defaults)',
+  params: 'CORE_BASE_PARAMS (BASE_PARAMS with macroCoreOn: true and the core-on default design, search #2044, ruled 2026-12-11; CBO-consistent world rate, 2 bp debt effect reaching the stock along the MSPD 2025-09-30 maturity profile, rigid spending following Accord-created and shocked GDP by the horizon response of spending-gdp-response.py, the TFP link cut past current law\'s crossing, top-end core defaults)',
   draws: { count: N, years: HORIZON, seed: S.SHOCK_SEED, prng: 'src/lib/prng.js makeRng (LCG)', method: 'stationary bootstrap (Politis and Romano 1994), joint years for all four series, with the valuation innovation and the ex-US real equity return drawn in the same block years, series demeaned to 1950-2025 means',
     blockLengthMethod: 'Politis and White (2004) automatic selection with the Patton, Politis and White (2009) correction, per series (matches the Python arch package optimal_block_length to 6 decimals); joint mean block length = the largest of the four [U: combining rule]',
     jointMeanBlockLength: r2(S.BLOCK_LENGTH), indicesSha256: hashIdx(idxC), reproducibleFromSeed: reproducible, sameDrawRunTwiceIdentical },

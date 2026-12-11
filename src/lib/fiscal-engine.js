@@ -266,6 +266,26 @@ const BASE_PARAMS = {
   macroShockDraw:         null,      // shock draw index 0-999 (src/lib/macro/shocks.js, BUILD-BRIEF piece 4), applied to both paths; null: the deterministic run. Needs macroCoreOn
 };
 
+// Default design with the macro core on (Brayden, 2026-12-11): design #2044 of the framework-measures
+// search (scripts/measures/optimize.mjs, folder optimize-2026-12-10-full/main), mapped exactly as the
+// search's fromSummary maps a screened design. BASE_PARAMS keeps the site's design, so the engine with
+// the core off is unchanged; core-on runs start from CORE_BASE_PARAMS. Income tax: 11.65% on all
+// income from the first dollar, a smooth rise from $73,000 to 56.94% at the top-1% line ($749,700),
+// 57.78% above it; homeowner credit 1.208 x (land loss - 6.7% of home equity), capped at $145,000,
+// phasing out linearly between $228,000 and $445,000 of income.
+const CORE_DESIGN = {
+  incomeTaxBrackets: [[73000, 0.1165], [80440, 0.1165], [88638, 0.1165], [97672, 0.12], [107626, 0.1516], [118595, 0.1805], [130681, 0.2075],
+    [144000, 0.2331], [158676, 0.2575], [174848, 0.2809], [192667, 0.3034], [212303, 0.3253], [233940, 0.3465], [257783, 0.3672], [284055, 0.3874],
+    [313005, 0.4071], [344905, 0.4264], [380056, 0.4453], [418790, 0.4639], [461471, 0.4822], [508503, 0.5002], [560327, 0.5178], [617434, 0.5353],
+    [680360, 0.5525], [749700, 0.5694], [Infinity, 0.5778]],
+  incomeTaxFloorRate: 0.1165, incomeTaxLow: 0.1165, incomeTaxHigh: 0.5778, incomeTaxThreshold: 73000, incomeTaxRiseEnd: 749700, incomeTaxRiseShape: 0.695,
+  incomeTaxExemptSingle: 0, incomeTaxExemptJoint: 0,
+  vatRate: 0.1816, lvtRate: 0.0391, prebatePerCapita: 5850,
+  homeownerCreditTarget: 'lossShare', homeownerCreditLossShare: 1.208, homeownerCreditEquityThreshold: 0.067, homeownerCreditCap: 145000,
+  homeownerCreditPhaseStart: 228000, homeownerCreditPhaseEnd: 445000,
+};
+const CORE_BASE_PARAMS = { ...BASE_PARAMS, macroCoreOn: true, ...CORE_DESIGN };
+
 // Economic-assumption scenarios (canonical §11.0). Policy parameters are unchanged; only the
 // macro, market and growth assumptions move.
 const SCENARIO_PRESETS = {
@@ -1619,7 +1639,7 @@ function runFiscalSimulation(p, horizon = 35) {
 }
 
 export {
-  BASE_PARAMS, SCENARIO_PRESETS, RECESSION_SCENARIOS, REV_ELASTICITY, CL_REV_MIX,
+  BASE_PARAMS, CORE_DESIGN, CORE_BASE_PARAMS, SCENARIO_PRESETS, RECESSION_SCENARIOS, REV_ELASTICITY, CL_REV_MIX,
   CL_STABILIZER_ELASTICITY, GROWTH_TAX_HWM_YEARS, AMCF_OWNERSHIP_CAP, WORKER_EQUITY_CAP,
   GROWTH_CHANNELS, runFiscalSimulation, abundanceImmigrants, growthLevelFactor,
   CEOC_DEPOSIT, CEOC_FTE, CEOC_EXTRA_GRANTS, PUBLIC_EMPLOYEES,
