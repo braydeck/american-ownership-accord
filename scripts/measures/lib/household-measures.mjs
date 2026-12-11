@@ -1372,6 +1372,34 @@ const dinaPostTaxByYear = (group = 'bottom50') => allYears.map(y => { const a = 
   const C = opts.clCache?.[key] ?? (() => { const c = dinaYear(y, 'C'); return dinaStats(c, c.post).perAdult[group]; })();
   if (opts.clCache) opts.clCache[key] = C;
   return { year: y, A: dinaStats(a, a.post).perAdult[group], C }; });
+// DINA post-tax income per adult for one group (health at the common value), split by SCF head-age band
+// (AGE_BANDS; BILL, ELON and the added residents are ranked but sit in no band). Re-sorted: each path's
+// own group, ranked by post-tax income per adult that year, as dinaStats. Fixed: the Year-0 current-law
+// group, the same households on both paths. Real Year-0 $.
+const bandOfUnit = units.map((u, i) => i < scf.length ? AGE_BANDS.find(([, lo, hi]) => scf[i].age >= lo && scf[i].age < hi)[0] : null);
+const DINA_EDGES = { bottom50: [0, 0.5], p50p80: [0.5, 0.8], p80p99: [0.8, 0.99], top1: [0.99, 1] };
+const groupFracOfUnits = (d, arr, [a, b]) => {
+  const f = new Float64Array(units.length);
+  const pts = d.all.filter(u => !u.added).map(u => ({ i: u.i, w: u.w * u.ea, v: arr[u.i] / (u.w * u.ea) })).sort((x, z) => x.v - z.v);
+  const Wt = pts.reduce((t, p) => t + p.w, 0);
+  let cw = 0;
+  for (const p of pts) { const lo = cw / Wt; cw += p.w; const hi = cw / Wt; if (hi > lo) f[p.i] = Math.max(0, Math.min(hi, b) - Math.max(lo, a)) / (hi - lo); }
+  return f;
+};
+const bandMeans = (d, arr, f) => Object.fromEntries(AGE_BANDS.map(([band]) => {
+  let w = 0, v = 0;
+  for (const u of d.all) { if (u.added || bandOfUnit[u.i] !== band || !f[u.i]) continue; w += f[u.i] * u.w * u.ea; v += f[u.i] * arr[u.i]; }
+  return [band, { perAdult: w > 0 ? v / w : null, adults: w }];
+}));
+const dinaPostTaxByAge = (y, group = 'p50p80') => {
+  const e = DINA_EDGES[group], a = dinaYear(y, 'A'), c = dinaYear(y, 'C'), d0 = dinaYear(0, 'C'), f0 = groupFracOfUnits(d0, d0.post, e);
+  const cells = (A, C) => Object.fromEntries(AGE_BANDS.map(([band]) => { const x = A[band], z = C[band];
+    return [band, { accord: r0(x.perAdult), currentLaw: r0(z.perAdult), gain: r0(x.perAdult - z.perAdult), gainPct: r2(100 * (x.perAdult / z.perAdult - 1)),
+      adultsM: { accord: r2(x.adults / 1e6), currentLaw: r2(z.adults / 1e6) } }]; }));
+  return { year: y, group, unit: 'post-tax income per adult, real Year-0 $',
+    resorted: cells(bandMeans(a, a.post, groupFracOfUnits(a, a.post, e)), bandMeans(c, c.post, groupFracOfUnits(c, c.post, e))),
+    fixed: cells(bandMeans(a, a.post, f0), bandMeans(c, c.post, f0)) };
+};
 
 // ── Homeowner credit (ruled card 1, 2026-12-09; default under the core) ──────
 // The credit is in the engine (src/lib/macro/homeowner-credit.js; lower owner-occupied land-tax
@@ -1523,7 +1551,7 @@ const report = !full ? null : {
   decompositions: { dinaItemGapsPerAdult: dinaItemGaps, wageGap: decompWage, netWorthByComponent: decompNetWorth, netWorthYear30To35: decompNw3035, netWorthP50P80: p5080 },
   unsourced,
 };
-return { report, compOverlay, api: { P, res0, rows, ownerLoss, nwVariantGaps, goalGapsByAge, AGE_BANDS, catchUpOf, dinaPostTaxByYear, NW_VARIANTS, topScale } };
+return { report, compOverlay, api: { P, res0, rows, ownerLoss, nwVariantGaps, goalGapsByAge, AGE_BANDS, catchUpOf, dinaPostTaxByYear, dinaPostTaxByAge, NW_VARIANTS, topScale } };
 }
 
 // Sale cover and sale clearing priced on the design's own relief recipients and path. The engine books
