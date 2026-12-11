@@ -1764,7 +1764,7 @@
         }
       }
     },
-    "runSeconds": 253.676
+    "runSeconds": 269.483
   },
   "card6Channels": {
     "note": "same 1,000 draws (seed 42); both = the default run above; crossing = debt held by the public past the market-access threshold",
@@ -2716,7 +2716,7 @@
         }
       }
     },
-    "runSeconds": 344.357
+    "runSeconds": 350.364
   },
   "card6LowStartTest": {
     "method": "current-law two-thirds bands of debt held by the public / GDP (16.67th-83.33rd percentiles) over the same 1,000 draws, with startingDebt set to the window average ratio x startingGdp; each start takes its own expectations and central path",
@@ -2868,9 +2868,9 @@
       "year6FromToday": 1.67,
       "year11FromToday": 1.99
     },
-    "runSeconds": 86.551
+    "runSeconds": 89.211
   },
-  "runSeconds": 43.073,
+  "runSeconds": 46.628,
   "growthRateCautiousCases": {
     "note": "growth-gap term in the Accord Treasury rate: default 0.5 x per-person gap (trailing 5-year mean); cautious cases 1.0 per person and 0.5 on total growth; report-only, not tests",
     "default": {
@@ -2882,10 +2882,58 @@
         "35": 25
       },
       "debtFloorFirstYear": 30,
+      "fiscalGap35PctGdp": {
+        "accord": {
+          "gap35ToYear0Share": -4.1822,
+          "gap35ToZero": 0.4496
+        },
+        "currentLaw": {
+          "gap35ToYear0Share": 2.276,
+          "gap35ToZero": 5.1277
+        }
+      },
       "draws": 1000,
       "shareRealNetInterestUnder2PctYear35": 0.926,
       "stabilizationProbability": 0.946,
-      "past259PctByYear35": 0.003
+      "past259PctByYear35": 0.003,
+      "fiscalGap35DrawsPctGdp": {
+        "accord": {
+          "gap35ToYear0Share": {
+            "p10": -5.95,
+            "p50": -3.93,
+            "p90": -1.77,
+            "undefinedShare": 0,
+            "crossedShare": 0.003,
+            "shareAtOrBelowZero": 0.966
+          },
+          "gap35ToZero": {
+            "p10": -0.79,
+            "p50": 0.67,
+            "p90": 2.12,
+            "undefinedShare": 0,
+            "crossedShare": 0.003,
+            "shareAtOrBelowZero": 0.251
+          }
+        },
+        "currentLaw": {
+          "gap35ToYear0Share": {
+            "p10": -0.74,
+            "p50": 2.52,
+            "p90": "crossed",
+            "undefinedShare": 0,
+            "crossedShare": 0.338,
+            "shareAtOrBelowZero": 0.161
+          },
+          "gap35ToZero": {
+            "p10": 3.28,
+            "p50": 5.34,
+            "p90": "crossed",
+            "undefinedShare": 0,
+            "crossedShare": 0.338,
+            "shareAtOrBelowZero": 0
+          }
+        }
+      }
     },
     "perPerson10": {
       "peakRealNetInterestPctGdpYears20to35": 1.2383,
@@ -2896,10 +2944,58 @@
         "35": 25
       },
       "debtFloorFirstYear": 31,
+      "fiscalGap35PctGdp": {
+        "accord": {
+          "gap35ToYear0Share": -3.9931,
+          "gap35ToZero": 0.4713
+        },
+        "currentLaw": {
+          "gap35ToYear0Share": 2.276,
+          "gap35ToZero": 5.1277
+        }
+      },
       "draws": 1000,
       "shareRealNetInterestUnder2PctYear35": 0.908,
       "stabilizationProbability": 0.933,
-      "past259PctByYear35": 0.003
+      "past259PctByYear35": 0.003,
+      "fiscalGap35DrawsPctGdp": {
+        "accord": {
+          "gap35ToYear0Share": {
+            "p10": -5.79,
+            "p50": -3.74,
+            "p90": -1.36,
+            "undefinedShare": 0,
+            "crossedShare": 0.003,
+            "shareAtOrBelowZero": 0.956
+          },
+          "gap35ToZero": {
+            "p10": -0.73,
+            "p50": 0.71,
+            "p90": 2.35,
+            "undefinedShare": 0,
+            "crossedShare": 0.003,
+            "shareAtOrBelowZero": 0.227
+          }
+        },
+        "currentLaw": {
+          "gap35ToYear0Share": {
+            "p10": -0.74,
+            "p50": 2.52,
+            "p90": "crossed",
+            "undefinedShare": 0,
+            "crossedShare": 0.338,
+            "shareAtOrBelowZero": 0.161
+          },
+          "gap35ToZero": {
+            "p10": 3.28,
+            "p50": 5.34,
+            "p90": "crossed",
+            "undefinedShare": 0,
+            "crossedShare": 0.338,
+            "shareAtOrBelowZero": 0
+          }
+        }
+      }
     },
     "total05": {
       "peakRealNetInterestPctGdpYears20to35": 1.7301,
@@ -2910,10 +3006,110 @@
         "35": 25
       },
       "debtFloorFirstYear": 34,
+      "fiscalGap35PctGdp": {
+        "accord": {
+          "gap35ToYear0Share": -3.7017,
+          "gap35ToZero": 0.4701
+        },
+        "currentLaw": {
+          "gap35ToYear0Share": 2.276,
+          "gap35ToZero": 5.1277
+        }
+      },
       "draws": 1000,
       "shareRealNetInterestUnder2PctYear35": 0.828,
       "stabilizationProbability": 0.902,
-      "past259PctByYear35": 0.022
+      "past259PctByYear35": 0.022,
+      "fiscalGap35DrawsPctGdp": {
+        "accord": {
+          "gap35ToYear0Share": {
+            "p10": -5.2,
+            "p50": -3.32,
+            "p90": -0.07,
+            "undefinedShare": 0,
+            "crossedShare": 0.022,
+            "shareAtOrBelowZero": 0.908
+          },
+          "gap35ToZero": {
+            "p10": -0.49,
+            "p50": 0.91,
+            "p90": 3.16,
+            "undefinedShare": 0,
+            "crossedShare": 0.022,
+            "shareAtOrBelowZero": 0.195
+          }
+        },
+        "currentLaw": {
+          "gap35ToYear0Share": {
+            "p10": -0.74,
+            "p50": 2.52,
+            "p90": "crossed",
+            "undefinedShare": 0,
+            "crossedShare": 0.338,
+            "shareAtOrBelowZero": 0.161
+          },
+          "gap35ToZero": {
+            "p10": 3.28,
+            "p50": 5.34,
+            "p90": "crossed",
+            "undefinedShare": 0,
+            "crossedShare": 0.338,
+            "shareAtOrBelowZero": 0
+          }
+        }
+      }
+    }
+  },
+  "fiscalGap35": {
+    "headline": "gap35ToYear0Share",
+    "note": "the permanent change in the primary balance, % of each path's GDP from Year 1, that brings perimeter net financial worth to its Year-0 share of GDP by Year 35 (headline, gap35ToYear0Share) or to zero (gap35ToZero); positive: tightening needed; src/lib/macro/fiscal-gap.js fiscalGap35, framework section 2.3; draws: a path past the threshold or failed before Year 35 ranks worst (crossed)",
+    "deterministic": {
+      "accord": {
+        "gap35ToYear0Share": -4.1822,
+        "gap35ToZero": 0.4496
+      },
+      "currentLaw": {
+        "gap35ToYear0Share": 2.276,
+        "gap35ToZero": 5.1277
+      }
+    },
+    "draws": {
+      "accord": {
+        "gap35ToYear0Share": {
+          "p10": -5.95,
+          "p50": -3.93,
+          "p90": -1.77,
+          "undefinedShare": 0,
+          "crossedShare": 0.003,
+          "shareAtOrBelowZero": 0.966
+        },
+        "gap35ToZero": {
+          "p10": -0.79,
+          "p50": 0.67,
+          "p90": 2.12,
+          "undefinedShare": 0,
+          "crossedShare": 0.003,
+          "shareAtOrBelowZero": 0.251
+        }
+      },
+      "currentLaw": {
+        "gap35ToYear0Share": {
+          "p10": -0.74,
+          "p50": 2.52,
+          "p90": "crossed",
+          "undefinedShare": 0,
+          "crossedShare": 0.338,
+          "shareAtOrBelowZero": 0.161
+        },
+        "gap35ToZero": {
+          "p10": 3.28,
+          "p50": 5.34,
+          "p90": "crossed",
+          "undefinedShare": 0,
+          "crossedShare": 0.338,
+          "shareAtOrBelowZero": 0
+        }
+      }
     }
   }
 }

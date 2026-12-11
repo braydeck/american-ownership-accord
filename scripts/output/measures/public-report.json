@@ -404,115 +404,24 @@
     }
   },
   "fiscalGap": {
+    "headline": "gap35ToYear0SharePctGdp",
     "deterministic": {
       "accord": {
-        "standard": {
-          "gapPctGdp": null,
-          "gapAfterHorizonPctGdp": null,
-          "gapThroughHorizonPctGdp": 0.45,
-          "tailRatePct": 2.4,
-          "tailGrowthPct": 5.86,
-          "rMinusGPct": -3.27,
-          "primaryBalanceHeldPctGdp": -0.13,
-          "undefinedReason": "r <= g after the horizon: the present value of GDP diverges"
-        },
-        "extendMean5": {
-          "gapPctGdp": null,
-          "gapAfterHorizonPctGdp": null,
-          "gapThroughHorizonPctGdp": 0.45,
-          "tailRatePct": 2.4,
-          "tailGrowthPct": 5.86,
-          "rMinusGPct": -3.27,
-          "primaryBalanceHeldPctGdp": -0.06,
-          "undefinedReason": "r <= g after the horizon: the present value of GDP diverges"
-        },
-        "tailMean10": {
-          "gapPctGdp": null,
-          "gapAfterHorizonPctGdp": null,
-          "gapThroughHorizonPctGdp": 0.45,
-          "tailRatePct": 2.8,
-          "tailGrowthPct": 5.97,
-          "rMinusGPct": -3,
-          "primaryBalanceHeldPctGdp": -0.13,
-          "undefinedReason": "r <= g after the horizon: the present value of GDP diverges"
-        },
-        "tailCurrentLaw": {
-          "gapPctGdp": 0.17,
-          "gapAfterHorizonPctGdp": 0.2,
-          "gapThroughHorizonPctGdp": 0.45,
-          "tailRatePct": 4.71,
-          "tailGrowthPct": 4.02,
-          "rMinusGPct": 0.66,
-          "primaryBalanceHeldPctGdp": -0.13,
-          "undefinedReason": null
-        },
-        "discountMarket": {
-          "gapPctGdp": null,
-          "gapAfterHorizonPctGdp": null,
-          "gapThroughHorizonPctGdp": 0.48,
-          "tailRatePct": 2.05,
-          "tailGrowthPct": 5.86,
-          "rMinusGPct": -3.6,
-          "primaryBalanceHeldPctGdp": -0.16,
-          "undefinedReason": "r <= g after the horizon: the present value of GDP diverges"
-        }
+        "gap35ToYear0SharePctGdp": -4.18,
+        "gap35ToZeroPctGdp": 0.45,
+        "netFinancialWorthPctGdpYear35": -10.42,
+        "netFinancialWorthPctGdpYear0": -107.31
       },
       "currentLaw": {
-        "standard": {
-          "gapPctGdp": 2.75,
-          "gapAfterHorizonPctGdp": 3.43,
-          "gapThroughHorizonPctGdp": 5.13,
-          "tailRatePct": 4.71,
-          "tailGrowthPct": 4.02,
-          "rMinusGPct": 0.66,
-          "primaryBalanceHeldPctGdp": -2.15,
-          "undefinedReason": null
-        },
-        "extendMean5": {
-          "gapPctGdp": 2.75,
-          "gapAfterHorizonPctGdp": 3.44,
-          "gapThroughHorizonPctGdp": 5.13,
-          "tailRatePct": 4.71,
-          "tailGrowthPct": 4.02,
-          "rMinusGPct": 0.66,
-          "primaryBalanceHeldPctGdp": -2.16,
-          "undefinedReason": null
-        },
-        "tailMean10": {
-          "gapPctGdp": 2.67,
-          "gapAfterHorizonPctGdp": 3.23,
-          "gapThroughHorizonPctGdp": 5.13,
-          "tailRatePct": 4.64,
-          "tailGrowthPct": 4.06,
-          "rMinusGPct": 0.56,
-          "primaryBalanceHeldPctGdp": -2.15,
-          "undefinedReason": null
-        },
-        "tailCurrentLaw": {
-          "gapPctGdp": 2.75,
-          "gapAfterHorizonPctGdp": 3.43,
-          "gapThroughHorizonPctGdp": 5.13,
-          "tailRatePct": 4.71,
-          "tailGrowthPct": 4.02,
-          "rMinusGPct": 0.66,
-          "primaryBalanceHeldPctGdp": -2.15,
-          "undefinedReason": null
-        },
-        "discountMarket": {
-          "gapPctGdp": 2.68,
-          "gapAfterHorizonPctGdp": 3.44,
-          "gapThroughHorizonPctGdp": 5.12,
-          "tailRatePct": 4.8,
-          "tailGrowthPct": 4.02,
-          "rMinusGPct": 0.75,
-          "primaryBalanceHeldPctGdp": -1.98,
-          "undefinedReason": null
-        }
+        "gap35ToYear0SharePctGdp": 2.28,
+        "gap35ToZeroPctGdp": 5.13,
+        "netFinancialWorthPctGdpYear35": -192.95,
+        "netFinancialWorthPctGdpYear0": -107.31
       }
     },
     "unit": "% of each path's GDP, a permanent change in the primary balance from Year 1 (positive: tightening needed)",
-    "method": "src/lib/macro/fiscal-gap.js: the perimeter's primary balance is every change in net financial worth other than the Treasury-rate return on the net position; discounted at the path's effective Treasury rate; horizon 35 years, then the Year-35 primary balance share, growth and rate held (standard); alternatives: extendMean5 (primary balance share averaged over Years 31-35), tailMean10 (growth and rate averaged over Years 26-35), tailCurrentLaw (current law's Year-35 growth and rate on both paths), discountMarket (the path's market rate); undefined when r <= g after the horizon",
-    "framework": "docs/framework.md section 2.3 names the measure (Auerbach, Gokhale and Kotlikoff 1991) but not its horizon, discount rate or extension; the standard version is the default and each alternative is reported"
+    "method": "src/lib/macro/fiscal-gap.js fiscalGap35: the permanent change in the primary balance, as a share of GDP from Year 1, that brings the perimeter's net financial worth at Year 35 to a target; gap = (target - N_35) D_35 / PV_1..35(GDP), discounted at each path's own effective Treasury rate. gap35ToYear0Share (headline): target = the Year-0 share of GDP (end FY2025, Z.1, the same on both paths) times Year-35 GDP; gap35ToZero: target zero. Draws: a path past the market-access threshold (or failed) before Year 35 ranks worst and a percentile landing on one reads crossed",
+    "framework": "docs/framework.md section 2.3 (Brayden, 2026-12-11): the Year-0-share version is the measure (Treasury Financial Report convention on the scored horizon), the version to zero beside it; the infinite-horizon gap stays in fiscal-gap.js but is out of the reports"
   },
   "homeownerCreditLiability": {
     "unit": "nominal $T and % of Accord GDP, end of year",
@@ -628,21 +537,22 @@
         "rule": "net financial worth / GDP higher at Year 35 than Year 25, or debt held by the public within 1e-6 of the debt floor in Year 35; not past the threshold by Year 35"
       },
       "fiscalGapPctGdp": {
-        "standard": {
-          "p10": -5.71,
-          "p50": -0.78,
-          "p90": 5.83,
-          "undefinedShare": 0.815,
+        "headline": "gap35ToYear0Share",
+        "gap35ToYear0Share": {
+          "p10": -5.95,
+          "p50": -3.93,
+          "p90": -1.77,
+          "undefinedShare": 0,
           "crossedShare": 0.003,
-          "shareAtOrBelowZero": 0.112
+          "shareAtOrBelowZero": 0.966
         },
-        "tailCurrentLaw": {
-          "p10": -4.31,
-          "p50": -0.22,
-          "p90": 2.85,
-          "undefinedShare": 0.377,
+        "gap35ToZero": {
+          "p10": -0.79,
+          "p50": 0.67,
+          "p90": 2.12,
+          "undefinedShare": 0,
           "crossedShare": 0.003,
-          "shareAtOrBelowZero": 0.343
+          "shareAtOrBelowZero": 0.251
         }
       },
       "realNetInterestPctGdpYear35": {
@@ -731,21 +641,22 @@
         "rule": "net financial worth / GDP higher at Year 35 than Year 25, or debt held by the public within 1e-6 of the debt floor in Year 35; not past the threshold by Year 35"
       },
       "fiscalGapPctGdp": {
-        "standard": {
-          "p10": 2.38,
-          "p50": "crossed",
+        "headline": "gap35ToYear0Share",
+        "gap35ToYear0Share": {
+          "p10": -0.74,
+          "p50": 2.52,
           "p90": "crossed",
-          "undefinedShare": 0.333,
+          "undefinedShare": 0,
           "crossedShare": 0.338,
-          "shareAtOrBelowZero": 0.003
+          "shareAtOrBelowZero": 0.161
         },
-        "tailCurrentLaw": {
-          "p10": 2.38,
-          "p50": "crossed",
+        "gap35ToZero": {
+          "p10": 3.28,
+          "p50": 5.34,
           "p90": "crossed",
-          "undefinedShare": 0.333,
+          "undefinedShare": 0,
           "crossedShare": 0.338,
-          "shareAtOrBelowZero": 0.003
+          "shareAtOrBelowZero": 0
         }
       },
       "realNetInterestPctGdpYear35": {
@@ -764,7 +675,7 @@
         "year35": 0
       }
     },
-    "runSeconds": 44.482
+    "runSeconds": 46.503
   },
   "stateLocalFlows": {
     "year1": {
@@ -1338,7 +1249,17 @@
         "20": 57.4135,
         "35": 25
       },
-      "debtFloorFirstYear": 30
+      "debtFloorFirstYear": 30,
+      "fiscalGap35PctGdp": {
+        "accord": {
+          "gap35ToYear0Share": -4.1822,
+          "gap35ToZero": 0.4496
+        },
+        "currentLaw": {
+          "gap35ToYear0Share": 2.276,
+          "gap35ToZero": 5.1277
+        }
+      }
     },
     "perPerson10": {
       "peakRealNetInterestPctGdpYears20to35": 1.2383,
@@ -1348,7 +1269,17 @@
         "20": 58.485,
         "35": 25
       },
-      "debtFloorFirstYear": 31
+      "debtFloorFirstYear": 31,
+      "fiscalGap35PctGdp": {
+        "accord": {
+          "gap35ToYear0Share": -3.9931,
+          "gap35ToZero": 0.4713
+        },
+        "currentLaw": {
+          "gap35ToYear0Share": 2.276,
+          "gap35ToZero": 5.1277
+        }
+      }
     },
     "total05": {
       "peakRealNetInterestPctGdpYears20to35": 1.7301,
@@ -1358,7 +1289,17 @@
         "20": 68.8876,
         "35": 25
       },
-      "debtFloorFirstYear": 34
+      "debtFloorFirstYear": 34,
+      "fiscalGap35PctGdp": {
+        "accord": {
+          "gap35ToYear0Share": -3.7017,
+          "gap35ToZero": 0.4701
+        },
+        "currentLaw": {
+          "gap35ToYear0Share": 2.276,
+          "gap35ToZero": 5.1277
+        }
+      }
     }
   }
 }
