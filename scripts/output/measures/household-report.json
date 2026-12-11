@@ -10575,6 +10575,16 @@
     "35": 25
    },
    "debtFloorFirstYear": 30,
+   "fiscalGap35PctGdp": {
+    "accord": {
+     "gap35ToYear0Share": -4.1822,
+     "gap35ToZero": 0.4496
+    },
+    "currentLaw": {
+     "gap35ToYear0Share": 2.276,
+     "gap35ToZero": 5.1277
+    }
+   },
    "p50p80CatchUpLatestBand": 8,
    "p50p80CatchUpByBand": {
     "overall": 6,
@@ -10598,6 +10608,16 @@
     "35": 25
    },
    "debtFloorFirstYear": 31,
+   "fiscalGap35PctGdp": {
+    "accord": {
+     "gap35ToYear0Share": -3.9931,
+     "gap35ToZero": 0.4713
+    },
+    "currentLaw": {
+     "gap35ToYear0Share": 2.276,
+     "gap35ToZero": 5.1277
+    }
+   },
    "p50p80CatchUpLatestBand": 7,
    "p50p80CatchUpByBand": {
     "overall": 6,
@@ -10621,6 +10641,16 @@
     "35": 25
    },
    "debtFloorFirstYear": 34,
+   "fiscalGap35PctGdp": {
+    "accord": {
+     "gap35ToYear0Share": -3.7017,
+     "gap35ToZero": 0.4701
+    },
+    "currentLaw": {
+     "gap35ToYear0Share": 2.276,
+     "gap35ToZero": 5.1277
+    }
+   },
    "p50p80CatchUpLatestBand": 12,
    "p50p80CatchUpByBand": {
     "overall": 9,
