@@ -263,10 +263,11 @@ const BASE_PARAMS = {
   macroDeficitCrowding:   null,      // direct crowding of the capital target per dollar of cumulated added borrowing; null: DEFICIT_CROWDING
   macroDebtRateBp:        null,      // bp of Treasury rate per point of debt/GDP above Year 0; null: DEBT_RATE_BP.central (2)
   macroDebtTermFloorGdp:  undefined, // debt/GDP below which the debt term is held at its value there; undefined: the 2 bp estimate's lowest sample debt, 7.3% (inputs.js DEBT_RATE_SAMPLE_GDP); null restores the linear term
-  // Size check, not a ruled default (framework.md section 3 sets the Accord's rate with no growth term):
-  // adds coef x (Accord's smoothed real growth - current law's, same year) to the Accord's real
-  // Treasury rate. Smoothing: trailing mean of the yearly gap over the window, Years <= 0 counted as a
-  // zero gap (the two paths share their history before enactment). null: no growth term.
+  // Growth-gap term in the Accord's Treasury rate: coef x (Accord's smoothed real growth - current
+  // law's, same year) added to the Accord's real Treasury rate. Smoothing: trailing mean of the yearly
+  // gap over the window, Years <= 0 counted as a zero gap (the two paths share their history before
+  // enactment). null: no growth term (the site path). Core-on default 0.5 per person, window 5
+  // (CORE_MODEL below; Brayden 2026-12-11, framework section 3); cautious cases 1.0 per person and 0.5 total.
   macroGrowthRateCoef:    null,
   macroGrowthRateMeasure: 'perPerson', // 'perPerson' (real GDP per resident; current law per native resident) or 'total' (real GDP)
   macroGrowthRateWindow:  5,
@@ -292,7 +293,15 @@ const CORE_DESIGN = {
   homeownerCreditTarget: 'lossShare', homeownerCreditLossShare: 1.208, homeownerCreditEquityThreshold: 0.067, homeownerCreditCap: 145000,
   homeownerCreditPhaseStart: 228000, homeownerCreditPhaseEnd: 445000,
 };
-const CORE_BASE_PARAMS = { ...BASE_PARAMS, macroCoreOn: true, ...CORE_DESIGN };
+// Core-on model settings ruled for the macro core only (not design levers): the growth-gap term in the
+// Accord's Treasury rate at half the per-person gap, trailing 5-year mean (Brayden 2026-12-11).
+const CORE_MODEL = { macroGrowthRateCoef: 0.5, macroGrowthRateMeasure: 'perPerson', macroGrowthRateWindow: 5 };
+// Cautious cases for the growth-gap term, reported beside the core-on default (not tests).
+const GROWTH_RATE_CAUTIOUS = {
+  perPerson10: { macroGrowthRateCoef: 1.0, macroGrowthRateMeasure: 'perPerson', macroGrowthRateWindow: 5 },
+  total05: { macroGrowthRateCoef: 0.5, macroGrowthRateMeasure: 'total', macroGrowthRateWindow: 5 },
+};
+const CORE_BASE_PARAMS = { ...BASE_PARAMS, macroCoreOn: true, ...CORE_MODEL, ...CORE_DESIGN };
 // The site's design (BASE_PARAMS) on the same fields, unset ones as null, so { ...CORE_BASE_PARAMS,
 // ...SITE_DESIGN } is the core-on run of the site design (and survives a JSON round trip).
 const SITE_DESIGN = Object.fromEntries(Object.keys(CORE_DESIGN).map(k => [k, BASE_PARAMS[k] ?? null]));
@@ -1656,7 +1665,7 @@ function runFiscalSimulation(p, horizon = 35) {
 }
 
 export {
-  BASE_PARAMS, CORE_DESIGN, CORE_BASE_PARAMS, SITE_DESIGN, SCENARIO_PRESETS, RECESSION_SCENARIOS, REV_ELASTICITY, CL_REV_MIX,
+  BASE_PARAMS, CORE_DESIGN, CORE_MODEL, GROWTH_RATE_CAUTIOUS, CORE_BASE_PARAMS, SITE_DESIGN, SCENARIO_PRESETS, RECESSION_SCENARIOS, REV_ELASTICITY, CL_REV_MIX,
   CL_STABILIZER_ELASTICITY, GROWTH_TAX_HWM_YEARS, AMCF_OWNERSHIP_CAP, WORKER_EQUITY_CAP,
   GROWTH_CHANNELS, runFiscalSimulation, abundanceImmigrants, growthLevelFactor,
   CEOC_DEPOSIT, CEOC_FTE, CEOC_EXTRA_GRANTS, PUBLIC_EMPLOYEES,

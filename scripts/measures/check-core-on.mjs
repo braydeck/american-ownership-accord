@@ -125,7 +125,13 @@
 // 3.91% instead of 5%; k 0.9855-0.9893 to 0.9838-0.9881; no parameter reproduces the old file): sale
 // cover $0.73B to $0.27B nominal over Years 1-4, credit granted $6.041T to $6.033T; Accord debt/GDP
 // 98.889/86.900/56.715/25.000 to 98.886/86.896/56.710/25.000 at Years 1/10/20/35, current law and
-// milestones unchanged. Any other
+// milestones unchanged. Refreshed 2026-12-11 (third pass) for the growth-gap term in the Accord's
+// Treasury rate made the core-on default (Brayden ruled c = 0.5 on the per-person growth gap, trailing
+// 5-year mean; framework section 3; CORE_MODEL in CORE_BASE_PARAMS, BASE_PARAMS unchanged), after
+// --params '{"macroGrowthRateCoef":null}' reproduced the previous snapshot (40,200 values, 0 differ):
+// the term is -0.24/+0.16/+0.28/+0.38 points at Years 5/10/20/35; Accord debt/GDP 98.885/86.896/
+// 56.710/25.000 to 98.862/85.303/57.413/25.000 at Years 1/10/20/35, current law unchanged; fiscal
+// crossover Year 21 to 22, debt floor 29 to 30. Any other
 // refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.
