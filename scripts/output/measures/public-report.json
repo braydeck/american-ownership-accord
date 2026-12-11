@@ -69,13 +69,13 @@
   "deterministic": {
     "year1": {
       "accord": {
-        "netFinancialWorthPctGdp": -114.37,
-        "netWorthInclNhcNtcNonfinancialPctGdp": -113.96,
-        "marketAccessDebtPctGdp": 99.29,
-        "debtHeldByPublicPctGdp": 98.89,
-        "realNetInterestPctGdp": 1.08,
+        "netFinancialWorthPctGdp": -114.13,
+        "netWorthInclNhcNtcNonfinancialPctGdp": -113.72,
+        "marketAccessDebtPctGdp": 99.27,
+        "debtHeldByPublicPctGdp": 98.86,
+        "realNetInterestPctGdp": 1.05,
         "realNetInterestPartsPctGdp": {
-          "federal": 0.72,
+          "federal": 0.7,
           "lvtLiens": 0,
           "stateLocalBaseline": 0.36,
           "stateLocalAccord": 0,
@@ -97,14 +97,14 @@
       "sectorsPctGdp": {
         "accord": {
           "federal": {
-            "debtHeldByPublic": 98.89,
+            "debtHeldByPublic": 98.86,
             "otherLiabilities": 17.94,
             "otherFinancialAssets": 18.21,
-            "treasuryTranche": 1.19,
+            "treasuryTranche": 1.39,
             "citizenReserve": 0,
             "lvtLiens": 0.04,
-            "homeownerCreditLiability": 8.49,
-            "netFinancialWorth": -105.87
+            "homeownerCreditLiability": 8.47,
+            "netFinancialWorth": -105.63
           },
           "stateLocal": {
             "baseline": -8.21,
@@ -136,13 +136,13 @@
     },
     "year10": {
       "accord": {
-        "netFinancialWorthPctGdp": -97.49,
-        "netWorthInclNhcNtcNonfinancialPctGdp": -87.48,
-        "marketAccessDebtPctGdp": 98.44,
-        "debtHeldByPublicPctGdp": 86.9,
-        "realNetInterestPctGdp": 1.94,
+        "netFinancialWorthPctGdp": -96.18,
+        "netWorthInclNhcNtcNonfinancialPctGdp": -86.21,
+        "marketAccessDebtPctGdp": 96.78,
+        "debtHeldByPublicPctGdp": 85.3,
+        "realNetInterestPctGdp": 1.93,
         "realNetInterestPartsPctGdp": {
-          "federal": 1.41,
+          "federal": 1.4,
           "lvtLiens": 0,
           "stateLocalBaseline": 0.36,
           "stateLocalAccord": -0.03,
@@ -164,23 +164,23 @@
       "sectorsPctGdp": {
         "accord": {
           "federal": {
-            "debtHeldByPublic": 86.9,
+            "debtHeldByPublic": 85.3,
             "otherLiabilities": 17.94,
             "otherFinancialAssets": 18.21,
-            "treasuryTranche": 10.16,
+            "treasuryTranche": 9.73,
             "citizenReserve": 0,
             "lvtLiens": 0.24,
-            "homeownerCreditLiability": 4.04,
-            "netFinancialWorth": -80.26
+            "homeownerCreditLiability": 3.94,
+            "netFinancialWorth": -79.01
           },
           "stateLocal": {
             "baseline": -8.21,
-            "accordBalance": 2,
-            "netFinancialWorth": -6.21
+            "accordBalance": 1.99,
+            "netFinancialWorth": -6.22
           },
           "nhc": {
-            "netFinancialWorth": -11.03,
-            "nonfinancialAssets": 10.01
+            "netFinancialWorth": -10.96,
+            "nonfinancialAssets": 9.98
           },
           "ntc": {
             "netFinancialWorth": 0,
@@ -203,17 +203,17 @@
     },
     "year20": {
       "accord": {
-        "netFinancialWorthPctGdp": -51.81,
-        "netWorthInclNhcNtcNonfinancialPctGdp": -40.6,
-        "marketAccessDebtPctGdp": 68.3,
-        "debtHeldByPublicPctGdp": 56.71,
-        "realNetInterestPctGdp": 1,
+        "netFinancialWorthPctGdp": -53.27,
+        "netWorthInclNhcNtcNonfinancialPctGdp": -42.03,
+        "marketAccessDebtPctGdp": 69.16,
+        "debtHeldByPublicPctGdp": 57.41,
+        "realNetInterestPctGdp": 1.13,
         "realNetInterestPartsPctGdp": {
-          "federal": 0.56,
+          "federal": 0.68,
           "lvtLiens": 0,
           "stateLocalBaseline": 0.36,
-          "stateLocalAccord": -0.04,
-          "nhc": 0.12,
+          "stateLocalAccord": -0.05,
+          "nhc": 0.15,
           "ntc": 0
         }
       },
@@ -231,29 +231,29 @@
       "sectorsPctGdp": {
         "accord": {
           "federal": {
-            "debtHeldByPublic": 56.71,
+            "debtHeldByPublic": 57.41,
             "otherLiabilities": 17.94,
             "otherFinancialAssets": 18.21,
-            "treasuryTranche": 19.5,
+            "treasuryTranche": 18.81,
             "citizenReserve": 0,
-            "lvtLiens": 0.37,
-            "homeownerCreditLiability": 1.19,
-            "netFinancialWorth": -37.76
+            "lvtLiens": 0.38,
+            "homeownerCreditLiability": 1.17,
+            "netFinancialWorth": -39.13
           },
           "stateLocal": {
             "baseline": -8.21,
-            "accordBalance": 4.39,
-            "netFinancialWorth": -3.81
+            "accordBalance": 4.45,
+            "netFinancialWorth": -3.76
           },
           "nhc": {
-            "netFinancialWorth": -10.24,
-            "nonfinancialAssets": 11.21
+            "netFinancialWorth": -10.39,
+            "nonfinancialAssets": 11.24
           },
           "ntc": {
             "netFinancialWorth": 0,
             "nonfinancialAssets": 0
           },
-          "memoTreasuriesHeldByNhcPctGdp": 1.34
+          "memoTreasuriesHeldByNhcPctGdp": 1.36
         },
         "currentLaw": {
           "federal": {
@@ -270,17 +270,17 @@
     },
     "year30": {
       "accord": {
-        "netFinancialWorthPctGdp": -10.87,
-        "netWorthInclNhcNtcNonfinancialPctGdp": 0.76,
-        "marketAccessDebtPctGdp": 34.52,
+        "netFinancialWorthPctGdp": -11.87,
+        "netWorthInclNhcNtcNonfinancialPctGdp": -0.14,
+        "marketAccessDebtPctGdp": 34.96,
         "debtHeldByPublicPctGdp": 25,
-        "realNetInterestPctGdp": 0.4,
+        "realNetInterestPctGdp": 0.48,
         "realNetInterestPartsPctGdp": {
-          "federal": 0.01,
+          "federal": 0.09,
           "lvtLiens": 0,
           "stateLocalBaseline": 0.36,
-          "stateLocalAccord": 0,
-          "nhc": 0.03,
+          "stateLocalAccord": -0.02,
+          "nhc": 0.05,
           "ntc": 0
         }
       },
@@ -301,26 +301,26 @@
             "debtHeldByPublic": 25,
             "otherLiabilities": 17.94,
             "otherFinancialAssets": 18.21,
-            "treasuryTranche": 23.49,
+            "treasuryTranche": 22.64,
             "citizenReserve": 0,
-            "lvtLiens": 0.45,
-            "homeownerCreditLiability": 0.06,
-            "netFinancialWorth": -0.85
+            "lvtLiens": 0.46,
+            "homeownerCreditLiability": 0.07,
+            "netFinancialWorth": -1.7
           },
           "stateLocal": {
             "baseline": -8.21,
-            "accordBalance": 5.85,
-            "netFinancialWorth": -2.36
+            "accordBalance": 6.07,
+            "netFinancialWorth": -2.13
           },
           "nhc": {
-            "netFinancialWorth": -7.67,
-            "nonfinancialAssets": 11.63
+            "netFinancialWorth": -8.04,
+            "nonfinancialAssets": 11.73
           },
           "ntc": {
             "netFinancialWorth": 0,
             "nonfinancialAssets": 0
           },
-          "memoTreasuriesHeldByNhcPctGdp": 1.85
+          "memoTreasuriesHeldByNhcPctGdp": 1.92
         },
         "currentLaw": {
           "federal": {
@@ -337,17 +337,17 @@
     },
     "year35": {
       "accord": {
-        "netFinancialWorthPctGdp": -9.47,
-        "netWorthInclNhcNtcNonfinancialPctGdp": 2.26,
-        "marketAccessDebtPctGdp": 33.08,
+        "netFinancialWorthPctGdp": -10.42,
+        "netWorthInclNhcNtcNonfinancialPctGdp": 1.42,
+        "marketAccessDebtPctGdp": 33.62,
         "debtHeldByPublicPctGdp": 25,
-        "realNetInterestPctGdp": 0.27,
+        "realNetInterestPctGdp": 0.36,
         "realNetInterestPartsPctGdp": {
-          "federal": -0.11,
+          "federal": -0.02,
           "lvtLiens": 0,
           "stateLocalBaseline": 0.36,
-          "stateLocalAccord": 0.03,
-          "nhc": -0.01,
+          "stateLocalAccord": 0.01,
+          "nhc": 0.01,
           "ntc": 0
         }
       },
@@ -368,26 +368,26 @@
             "debtHeldByPublic": 25,
             "otherLiabilities": 17.94,
             "otherFinancialAssets": 18.21,
-            "treasuryTranche": 22.89,
+            "treasuryTranche": 22.05,
             "citizenReserve": 0,
-            "lvtLiens": 0.48,
+            "lvtLiens": 0.49,
             "homeownerCreditLiability": 0.01,
-            "netFinancialWorth": -1.38
+            "netFinancialWorth": -2.2
           },
           "stateLocal": {
             "baseline": -8.21,
-            "accordBalance": 6.21,
-            "netFinancialWorth": -2
+            "accordBalance": 6.52,
+            "netFinancialWorth": -1.68
           },
           "nhc": {
-            "netFinancialWorth": -6.1,
-            "nonfinancialAssets": 11.73
+            "netFinancialWorth": -6.54,
+            "nonfinancialAssets": 11.84
           },
           "ntc": {
             "netFinancialWorth": 0,
             "nonfinancialAssets": 0
           },
-          "memoTreasuriesHeldByNhcPctGdp": 1.98
+          "memoTreasuriesHeldByNhcPctGdp": 2.08
         },
         "currentLaw": {
           "federal": {
@@ -409,51 +409,51 @@
         "standard": {
           "gapPctGdp": null,
           "gapAfterHorizonPctGdp": null,
-          "gapThroughHorizonPctGdp": 0.43,
-          "tailRatePct": 2.04,
-          "tailGrowthPct": 5.88,
-          "rMinusGPct": -3.62,
-          "primaryBalanceHeldPctGdp": -0.16,
+          "gapThroughHorizonPctGdp": 0.45,
+          "tailRatePct": 2.4,
+          "tailGrowthPct": 5.86,
+          "rMinusGPct": -3.27,
+          "primaryBalanceHeldPctGdp": -0.13,
           "undefinedReason": "r <= g after the horizon: the present value of GDP diverges"
         },
         "extendMean5": {
           "gapPctGdp": null,
           "gapAfterHorizonPctGdp": null,
-          "gapThroughHorizonPctGdp": 0.43,
-          "tailRatePct": 2.04,
-          "tailGrowthPct": 5.88,
-          "rMinusGPct": -3.62,
-          "primaryBalanceHeldPctGdp": -0.08,
+          "gapThroughHorizonPctGdp": 0.45,
+          "tailRatePct": 2.4,
+          "tailGrowthPct": 5.86,
+          "rMinusGPct": -3.27,
+          "primaryBalanceHeldPctGdp": -0.06,
           "undefinedReason": "r <= g after the horizon: the present value of GDP diverges"
         },
         "tailMean10": {
           "gapPctGdp": null,
           "gapAfterHorizonPctGdp": null,
-          "gapThroughHorizonPctGdp": 0.43,
-          "tailRatePct": 2.48,
-          "tailGrowthPct": 6.03,
-          "rMinusGPct": -3.35,
-          "primaryBalanceHeldPctGdp": -0.16,
+          "gapThroughHorizonPctGdp": 0.45,
+          "tailRatePct": 2.8,
+          "tailGrowthPct": 5.97,
+          "rMinusGPct": -3,
+          "primaryBalanceHeldPctGdp": -0.13,
           "undefinedReason": "r <= g after the horizon: the present value of GDP diverges"
         },
         "tailCurrentLaw": {
-          "gapPctGdp": 0.19,
-          "gapAfterHorizonPctGdp": 0.22,
-          "gapThroughHorizonPctGdp": 0.43,
+          "gapPctGdp": 0.17,
+          "gapAfterHorizonPctGdp": 0.2,
+          "gapThroughHorizonPctGdp": 0.45,
           "tailRatePct": 4.71,
           "tailGrowthPct": 4.02,
           "rMinusGPct": 0.66,
-          "primaryBalanceHeldPctGdp": -0.16,
+          "primaryBalanceHeldPctGdp": -0.13,
           "undefinedReason": null
         },
         "discountMarket": {
           "gapPctGdp": null,
           "gapAfterHorizonPctGdp": null,
-          "gapThroughHorizonPctGdp": 0.46,
-          "tailRatePct": 1.67,
-          "tailGrowthPct": 5.88,
-          "rMinusGPct": -3.97,
-          "primaryBalanceHeldPctGdp": -0.19,
+          "gapThroughHorizonPctGdp": 0.48,
+          "tailRatePct": 2.05,
+          "tailGrowthPct": 5.86,
+          "rMinusGPct": -3.6,
+          "primaryBalanceHeldPctGdp": -0.16,
           "undefinedReason": "r <= g after the horizon: the present value of GDP diverges"
         }
       },
@@ -516,55 +516,55 @@
   },
   "homeownerCreditLiability": {
     "unit": "nominal $T and % of Accord GDP, end of year",
-    "atEnactmentT": 3.004,
+    "atEnactmentT": 2.999,
     "years": {
       "year1": {
-        "usdT": 2.712,
-        "pctGdp": 8.49,
-        "netFinancialWorthPctGdp": -114.37,
-        "netFinancialWorthBeforeCreditPctGdp": -105.88
+        "usdT": 2.705,
+        "pctGdp": 8.47,
+        "netFinancialWorthPctGdp": -114.13,
+        "netFinancialWorthBeforeCreditPctGdp": -105.66
       },
       "year5": {
-        "usdT": 2.418,
-        "pctGdp": 6.16,
-        "netFinancialWorthPctGdp": -112.45,
-        "netFinancialWorthBeforeCreditPctGdp": -106.29
+        "usdT": 2.385,
+        "pctGdp": 6.05,
+        "netFinancialWorthPctGdp": -110.93,
+        "netFinancialWorthBeforeCreditPctGdp": -104.88
       },
       "year10": {
-        "usdT": 2.11,
-        "pctGdp": 4.04,
-        "netFinancialWorthPctGdp": -97.49,
-        "netFinancialWorthBeforeCreditPctGdp": -93.46
+        "usdT": 2.067,
+        "pctGdp": 3.94,
+        "netFinancialWorthPctGdp": -96.18,
+        "netFinancialWorthBeforeCreditPctGdp": -92.24
       },
       "year15": {
-        "usdT": 1.677,
-        "pctGdp": 2.4,
-        "netFinancialWorthPctGdp": -76.29,
-        "netFinancialWorthBeforeCreditPctGdp": -73.89
+        "usdT": 1.641,
+        "pctGdp": 2.35,
+        "netFinancialWorthPctGdp": -76.04,
+        "netFinancialWorthBeforeCreditPctGdp": -73.69
       },
       "year20": {
-        "usdT": 1.117,
-        "pctGdp": 1.19,
-        "netFinancialWorthPctGdp": -51.81,
-        "netFinancialWorthBeforeCreditPctGdp": -50.62
+        "usdT": 1.096,
+        "pctGdp": 1.17,
+        "netFinancialWorthPctGdp": -53.27,
+        "netFinancialWorthBeforeCreditPctGdp": -52.1
       },
       "year25": {
-        "usdT": 0.523,
+        "usdT": 0.518,
         "pctGdp": 0.41,
-        "netFinancialWorthPctGdp": -27.66,
-        "netFinancialWorthBeforeCreditPctGdp": -27.24
+        "netFinancialWorthPctGdp": -30.81,
+        "netFinancialWorthBeforeCreditPctGdp": -30.4
       },
       "year30": {
         "usdT": 0.109,
-        "pctGdp": 0.06,
-        "netFinancialWorthPctGdp": -10.87,
-        "netFinancialWorthBeforeCreditPctGdp": -10.8
+        "pctGdp": 0.07,
+        "netFinancialWorthPctGdp": -11.87,
+        "netFinancialWorthBeforeCreditPctGdp": -11.8
       },
       "year35": {
         "usdT": 0.023,
         "pctGdp": 0.01,
-        "netFinancialWorthPctGdp": -9.47,
-        "netFinancialWorthBeforeCreditPctGdp": -9.46
+        "netFinancialWorthPctGdp": -10.42,
+        "netFinancialWorthBeforeCreditPctGdp": -10.41
       }
     },
     "definition": "present value of the credit payments still to come on outstanding balances (60% of each land-tax bill until used; cash to 65+ sellers who do not buy again), net of expected lapses at a sale without a purchase or a death without a spouse, at the Accord's market Treasury rate; the value owners' net worth counts in household-report.mjs"
@@ -584,72 +584,72 @@
     "accord": {
       "netFinancialWorthPctGdp": {
         "year10": {
-          "p10": -136.97,
-          "p50": -92.89,
-          "p90": -49.15,
-          "deterministic": -97.49,
+          "p10": -134.65,
+          "p50": -91.6,
+          "p90": -49.12,
+          "deterministic": -96.18,
           "censoredShare": 0
         },
         "year35": {
-          "p10": -46.5,
-          "p50": -14.27,
-          "p90": 18,
-          "deterministic": -9.47,
+          "p10": -56.81,
+          "p50": -16.07,
+          "p90": 17.27,
+          "deterministic": -10.42,
           "censoredShare": 0.003
         }
       },
       "marketAccessDebtPctGdp": {
         "year10": {
-          "p10": 65.4,
-          "p50": 100.12,
-          "p90": 137.71,
-          "deterministic": 98.44,
+          "p10": 64.31,
+          "p50": 98.53,
+          "p90": 135.43,
+          "deterministic": 96.78,
           "censoredShare": 0
         },
         "year35": {
-          "p10": 29.94,
-          "p50": 33.8,
-          "p90": 66.51,
-          "deterministic": 33.08,
+          "p10": 30.1,
+          "p50": 34.56,
+          "p90": 77.18,
+          "deterministic": 33.62,
           "censoredShare": 0.003
         }
       },
       "nfwGdpHigherYear35ThanYear25": {
-        "share": 0.7613,
-        "higher": 759,
+        "share": 0.7773,
+        "higher": 775,
         "measuredThroughYear35": 997
       },
       "stabilized": {
-        "shareOfDraws": 0.95,
-        "shareOfMeasured": 0.9529,
-        "stabilized": 950,
-        "atDebtFloorYear35": 713,
-        "nfwHigherShareOfDraws": 0.759,
+        "shareOfDraws": 0.946,
+        "shareOfMeasured": 0.9488,
+        "stabilized": 946,
+        "atDebtFloorYear35": 672,
+        "nfwHigherShareOfDraws": 0.775,
         "rule": "net financial worth / GDP higher at Year 35 than Year 25, or debt held by the public within 1e-6 of the debt floor in Year 35; not past the threshold by Year 35"
       },
       "fiscalGapPctGdp": {
         "standard": {
-          "p10": -6.33,
-          "p50": -0.92,
-          "p90": 6.93,
-          "undefinedShare": 0.843,
+          "p10": -5.71,
+          "p50": -0.78,
+          "p90": 5.83,
+          "undefinedShare": 0.815,
           "crossedShare": 0.003,
-          "shareAtOrBelowZero": 0.097
+          "shareAtOrBelowZero": 0.112
         },
         "tailCurrentLaw": {
-          "p10": -4.34,
-          "p50": -0.3,
-          "p90": 2.9,
+          "p10": -4.31,
+          "p50": -0.22,
+          "p90": 2.85,
           "undefinedShare": 0.377,
           "crossedShare": 0.003,
-          "shareAtOrBelowZero": 0.347
+          "shareAtOrBelowZero": 0.343
         }
       },
       "realNetInterestPctGdpYear35": {
-        "p10": -0.53,
-        "p50": 0.38,
-        "p90": 1.34,
-        "deterministic": 0.27,
+        "p10": -0.43,
+        "p50": 0.45,
+        "p90": 1.54,
+        "deterministic": 0.36,
         "censoredShare": 0.003
       },
       "crossedThresholdBy": {
@@ -663,24 +663,24 @@
       "citizenReservePctGdp": {
         "year10": {
           "p10": 0,
-          "p50": 0.32,
-          "p90": 6.75,
+          "p50": 0.08,
+          "p90": 6.45,
           "deterministic": 0,
           "nMeasured": 1000
         },
         "year35": {
           "p10": 0,
           "p50": 0,
-          "p90": 1.84,
+          "p90": 1.66,
           "deterministic": 0,
           "nMeasured": 997
         }
       },
       "nhcBondsPctGdpYear35": {
-        "p10": 4.94,
-        "p50": 8.5,
-        "p90": 13.9,
-        "deterministic": 8.08,
+        "p10": 5.09,
+        "p50": 9.05,
+        "p90": 15.34,
+        "deterministic": 8.62,
         "nMeasured": 997
       }
     },
@@ -764,7 +764,7 @@
         "year35": 0
       }
     },
-    "runSeconds": 43.794
+    "runSeconds": 44.482
   },
   "stateLocalFlows": {
     "year1": {
@@ -832,18 +832,18 @@
     "year10": {
       "unit": "$T nominal (and % of Accord GDP)",
       "landTaxBackfill": {
-        "transferFederalToStateLocal": 0.195,
-        "federalSide": -0.195,
+        "transferFederalToStateLocal": 0.196,
+        "federalSide": -0.196,
         "stateLocalSide": 0,
-        "perimeter": -0.195,
+        "perimeter": -0.196,
         "stateLocalSidePctGdp": 0,
         "note": "localities lose property tax on the land value the LVT capitalizes away (0.8% of the loss); the federal side pays it to them"
       },
       "localBuildingTaxCredit": {
         "transferFederalToStateLocal": 0,
-        "federalSide": -0.252,
+        "federalSide": -0.253,
         "stateLocalSide": 0,
-        "perimeter": -0.252,
+        "perimeter": -0.253,
         "stateLocalSidePctGdp": 0,
         "note": "localities cut building tax and raise land tax by the same amount, and the land tax is credited against the federal LVT; reading it as a federal payment to localities that cut building tax gives the same sides"
       },
@@ -868,7 +868,7 @@
         "federalSide": 0.447,
         "stateLocalSide": -0.447,
         "perimeter": 0,
-        "stateLocalSidePctGdp": -0.86,
+        "stateLocalSidePctGdp": -0.85,
         "note": "the state payment (clawback) to the Health Fund, engine revenue"
       },
       "zoningGrants": {
@@ -887,25 +887,25 @@
         "stateLocalSidePctGdp": -0.03,
         "note": "employer half of the 12.4% on newly covered state and local payroll (engine revenue); the worker half is households'"
       },
-      "stateLocalNetPctGdp": 0.31,
+      "stateLocalNetPctGdp": 0.3,
       "stateLocalInterestPctGdp": 0.07,
-      "stateLocalAccordBalancePctGdp": 2
+      "stateLocalAccordBalancePctGdp": 1.99
     },
     "year35": {
       "unit": "$T nominal (and % of Accord GDP)",
       "landTaxBackfill": {
-        "transferFederalToStateLocal": 0.865,
-        "federalSide": -0.865,
+        "transferFederalToStateLocal": 0.853,
+        "federalSide": -0.853,
         "stateLocalSide": 0,
-        "perimeter": -0.865,
+        "perimeter": -0.853,
         "stateLocalSidePctGdp": 0,
         "note": "localities lose property tax on the land value the LVT capitalizes away (0.8% of the loss); the federal side pays it to them"
       },
       "localBuildingTaxCredit": {
         "transferFederalToStateLocal": 0,
-        "federalSide": -1.096,
+        "federalSide": -1.08,
         "stateLocalSide": 0,
-        "perimeter": -1.096,
+        "perimeter": -1.08,
         "stateLocalSidePctGdp": 0,
         "note": "localities cut building tax and raise land tax by the same amount, and the land tax is credited against the federal LVT; reading it as a federal payment to localities that cut building tax gives the same sides"
       },
@@ -922,7 +922,7 @@
         "federalSide": null,
         "stateLocalSide": 2.143,
         "perimeter": null,
-        "stateLocalSidePctGdp": 0.94,
+        "stateLocalSidePctGdp": 0.96,
         "note": "states stop paying their current-law Medicaid share; the Health Fund pays it, inside the engine's health net outlays (not separated there), so federalOwn is not reported"
       },
       "healthStatePayment": {
@@ -930,7 +930,7 @@
         "federalSide": 1.367,
         "stateLocalSide": -1.367,
         "perimeter": 0,
-        "stateLocalSidePctGdp": -0.6,
+        "stateLocalSidePctGdp": -0.61,
         "note": "the state payment (clawback) to the Health Fund, engine revenue"
       },
       "zoningGrants": {
@@ -942,16 +942,16 @@
         "note": "spent by the recipient in the year received [U]"
       },
       "stateLocalSocialSecurity": {
-        "transferFederalToStateLocal": -0.138,
-        "federalSide": 0.138,
-        "stateLocalSide": -0.138,
+        "transferFederalToStateLocal": -0.136,
+        "federalSide": 0.136,
+        "stateLocalSide": -0.136,
         "perimeter": 0,
         "stateLocalSidePctGdp": -0.06,
         "note": "employer half of the 12.4% on newly covered state and local payroll (engine revenue); the worker half is households'"
       },
-      "stateLocalNetPctGdp": 0.28,
-      "stateLocalInterestPctGdp": 0.12,
-      "stateLocalAccordBalancePctGdp": 6.21
+      "stateLocalNetPctGdp": 0.29,
+      "stateLocalInterestPctGdp": 0.15,
+      "stateLocalAccordBalancePctGdp": 6.52
     }
   },
   "publicCorporations": {
@@ -962,17 +962,17 @@
         "rentalHomesM": 8.87,
         "structureCostPerHomeNominal": 461649,
         "rentPerHomeNominal": 29786,
-        "carryOnCostPct": -2.41,
+        "carryOnCostPct": -2.42,
         "canonicalCarryClaimPct": "+2 to +3 (Canonical 9.10)",
         "carryDefinition": "(rents - operating costs - reserve contribution + land payments) / (rental structures + land at book) - bond rate; Canonical 9.10 states 2-3% positive carry",
         "assets": {
           "structures": {
             "usdT": 3.848,
-            "pctGdp": 7.36
+            "pctGdp": 7.34
           },
           "land": {
-            "usdT": 1.383,
-            "pctGdp": 2.65
+            "usdT": 1.382,
+            "pctGdp": 2.64
           },
           "capitalReserve": {
             "usdT": 0.273,
@@ -989,8 +989,8 @@
         },
         "liabilities": {
           "bonds": {
-            "usdT": 6.034,
-            "pctGdp": 11.55
+            "usdT": 6.016,
+            "pctGdp": 11.48
           },
           "treasuryBorrowing": {
             "usdT": 0,
@@ -1002,21 +1002,21 @@
           "pctGdp": 0.52
         },
         "nonfinancialAssets": {
-          "usdT": 5.231,
-          "pctGdp": 10.01
+          "usdT": 5.23,
+          "pctGdp": 9.98
         },
         "netFinancialWorth": {
-          "usdT": -5.761,
-          "pctGdp": -11.03
+          "usdT": -5.743,
+          "pctGdp": -10.96
         },
         "netWorth": {
-          "usdT": -0.531,
-          "pctGdp": -1.02
+          "usdT": -0.513,
+          "pctGdp": -0.98
         },
         "cashFlows": {
           "rents": {
             "usdT": 0.233,
-            "pctGdp": 0.45
+            "pctGdp": 0.44
           },
           "opex": {
             "usdT": 0.085,
@@ -1052,7 +1052,7 @@
           },
           "netCash": {
             "usdT": -0.406,
-            "pctGdp": -0.78
+            "pctGdp": -0.77
           },
           "operatingNetCash": {
             "usdT": -0.143,
@@ -1145,21 +1145,21 @@
         "rentalHomesM": 22.52,
         "structureCostPerHomeNominal": 873454,
         "rentPerHomeNominal": 68543,
-        "carryOnCostPct": 0.5,
+        "carryOnCostPct": 0.15,
         "canonicalCarryClaimPct": "+2 to +3 (Canonical 9.10)",
         "carryDefinition": "(rents - operating costs - reserve contribution + land payments) / (rental structures + land at book) - bond rate; Canonical 9.10 states 2-3% positive carry",
         "assets": {
           "structures": {
             "usdT": 15.341,
-            "pctGdp": 6.74
+            "pctGdp": 6.84
           },
           "land": {
-            "usdT": 11.359,
-            "pctGdp": 4.99
+            "usdT": 11.205,
+            "pctGdp": 5
           },
           "capitalReserve": {
-            "usdT": 4.515,
-            "pctGdp": 1.98
+            "usdT": 4.666,
+            "pctGdp": 2.08
           },
           "developmentFund": {
             "usdT": 0,
@@ -1172,8 +1172,8 @@
         },
         "liabilities": {
           "bonds": {
-            "usdT": 18.389,
-            "pctGdp": 8.08
+            "usdT": 19.323,
+            "pctGdp": 8.62
           },
           "treasuryBorrowing": {
             "usdT": 0,
@@ -1181,32 +1181,32 @@
           }
         },
         "financialAssets": {
-          "usdT": 4.515,
-          "pctGdp": 1.98
+          "usdT": 4.666,
+          "pctGdp": 2.08
         },
         "nonfinancialAssets": {
-          "usdT": 26.7,
-          "pctGdp": 11.73
+          "usdT": 26.546,
+          "pctGdp": 11.84
         },
         "netFinancialWorth": {
-          "usdT": -13.874,
-          "pctGdp": -6.1
+          "usdT": -14.657,
+          "pctGdp": -6.54
         },
         "netWorth": {
-          "usdT": 12.826,
-          "pctGdp": 5.64
+          "usdT": 11.889,
+          "pctGdp": 5.3
         },
         "cashFlows": {
           "rents": {
             "usdT": 1.393,
-            "pctGdp": 0.61
+            "pctGdp": 0.62
           },
           "opex": {
             "usdT": 0.51,
-            "pctGdp": 0.22
+            "pctGdp": 0.23
           },
           "landPayments": {
-            "usdT": 0.073,
+            "usdT": 0.072,
             "pctGdp": 0.03
           },
           "sales": {
@@ -1215,31 +1215,31 @@
           },
           "construction": {
             "usdT": 1.284,
-            "pctGdp": 0.56
+            "pctGdp": 0.57
           },
           "reserveContribution": {
             "usdT": 0.21,
             "pctGdp": 0.09
           },
           "bondInterest": {
-            "usdT": 0.412,
-            "pctGdp": 0.18
+            "usdT": 0.5,
+            "pctGdp": 0.22
           },
           "fundInterest": {
             "usdT": 0,
             "pctGdp": 0
           },
           "reserveInterest": {
-            "usdT": 0.086,
-            "pctGdp": 0.04
+            "usdT": 0.105,
+            "pctGdp": 0.05
           },
           "netCash": {
-            "usdT": -0.389,
-            "pctGdp": -0.17
+            "usdT": -0.478,
+            "pctGdp": -0.21
           },
           "operatingNetCash": {
-            "usdT": 0.334,
-            "pctGdp": 0.15
+            "usdT": 0.245,
+            "pctGdp": 0.11
           },
           "constructionNetOfSales": {
             "usdT": 0.722,
@@ -1324,8 +1324,41 @@
   },
   "checks": {
     "sectorSumMaxRelErr": 0,
-    "nhcNetFinancialWorthFromFlowsMaxRelErr": 2.435794247255357e-15,
+    "nhcNetFinancialWorthFromFlowsMaxRelErr": 2.005860750228403e-15,
     "shockFreeFinalRunMatchesDefault": true,
     "note": "scripts/measures/check-core-on.mjs compares every core-on row field to the stored snapshot; scripts/measures/check-switch-off.mjs covers the core off, including that the perimeter hook adds nothing there"
+  },
+  "growthRateCautiousCases": {
+    "note": "growth-gap term in the Accord Treasury rate: default 0.5 x per-person gap (trailing 5-year mean); cautious cases 1.0 per person and 0.5 on total growth; report-only, not tests",
+    "default": {
+      "peakRealNetInterestPctGdpYears20to35": 1.1294,
+      "debtHeldByPublicPctGdp": {
+        "1": 98.863,
+        "10": 85.303,
+        "20": 57.4135,
+        "35": 25
+      },
+      "debtFloorFirstYear": 30
+    },
+    "perPerson10": {
+      "peakRealNetInterestPctGdpYears20to35": 1.2383,
+      "debtHeldByPublicPctGdp": {
+        "1": 98.8408,
+        "10": 84.6143,
+        "20": 58.485,
+        "35": 25
+      },
+      "debtFloorFirstYear": 31
+    },
+    "total05": {
+      "peakRealNetInterestPctGdpYears20to35": 1.7301,
+      "debtHeldByPublicPctGdp": {
+        "1": 98.8945,
+        "10": 91.0463,
+        "20": 68.8876,
+        "35": 25
+      },
+      "debtFloorFirstYear": 34
+    }
   }
 }
