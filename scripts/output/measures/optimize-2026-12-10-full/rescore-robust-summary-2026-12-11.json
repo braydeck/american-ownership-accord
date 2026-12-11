@@ -1,0 +1,489 @@
+{
+ "generated": "2026-12-11",
+ "what": "robustness rescreen of the 26 designs passing all five hard tests under the per-age-band rule (rescore-per-age-2026-12-11): (a) growth-gap rate term 0.5 x per-person gap (the core-on default), (b) 0.5 x total-growth gap; optimizer rescore stage, P50P80_CATCHUP_BY=10, NW_BASIS=later as the per-age rescore (variant-e025 at e = 0.25); tests unchanged",
+ "files": "rescore-robust-pp05-2026-12-11.jsonl and rescore-robust-tot05-2026-12-11.jsonl in each run folder",
+ "deepestShortfall": "deepA: deepest P50-P80 shortfall before catch-up over the overall group and the four head-age bands, later basis; deepAoverall: overall group only",
+ "passBoth": [
+  {
+   "run": "variant-catchup8",
+   "id": 512,
+   "objA": 0.711,
+   "passA": true,
+   "passB": true,
+   "failA": [],
+   "failB": [],
+   "catchA": 4,
+   "catchB": 7,
+   "rniA": 1.2765,
+   "rniB": 1.9808,
+   "deepA": -47,
+   "deepAoverall": null
+  }
+ ],
+ "all": [
+  {
+   "run": "variant-catchup8",
+   "id": 512,
+   "objA": 0.711,
+   "passA": true,
+   "passB": true,
+   "failA": [],
+   "failB": [],
+   "catchA": 4,
+   "catchB": 7,
+   "rniA": 1.2765,
+   "rniB": 1.9808,
+   "deepA": -47,
+   "deepAoverall": null
+  },
+  {
+   "run": "main",
+   "id": 1519,
+   "objA": 0.7317,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "catch"
+   ],
+   "catchA": 10,
+   "catchB": 14,
+   "rniA": 1.0361,
+   "rniB": 1.5907,
+   "deepA": -16182,
+   "deepAoverall": -8585
+  },
+  {
+   "run": "variant-catchup8",
+   "id": 287,
+   "objA": 0.7253,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "RNI",
+    "catch"
+   ],
+   "catchA": 8,
+   "catchB": 13,
+   "rniA": 1.4045,
+   "rniB": 2.1868,
+   "deepA": -13088,
+   "deepAoverall": -5460
+  },
+  {
+   "run": "main",
+   "id": 2044,
+   "objA": 0.7245,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "catch"
+   ],
+   "catchA": 8,
+   "catchB": 12,
+   "rniA": 1.1294,
+   "rniB": 1.7301,
+   "deepA": -9844,
+   "deepAoverall": -4642
+  },
+  {
+   "run": "variant-catchup8",
+   "id": 985,
+   "objA": 0.7104,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "RNI"
+   ],
+   "catchA": 8,
+   "catchB": 10,
+   "rniA": 1.3065,
+   "rniB": 2.0279,
+   "deepA": -13708,
+   "deepAoverall": -7915
+  },
+  {
+   "run": "main",
+   "id": 240,
+   "objA": 0.7084,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "RNI",
+    "loss",
+    "catch"
+   ],
+   "catchA": 9,
+   "catchB": 14,
+   "rniA": 1.3618,
+   "rniB": 2.1051,
+   "deepA": -15758,
+   "deepAoverall": -9120
+  },
+  {
+   "run": "main",
+   "id": 854,
+   "objA": 0.7077,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "RNI"
+   ],
+   "catchA": 1,
+   "catchB": 7,
+   "rniA": 1.5433,
+   "rniB": 2.4525,
+   "deepA": 0,
+   "deepAoverall": null
+  },
+  {
+   "run": "main",
+   "id": 425,
+   "objA": 0.7021,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "catch"
+   ],
+   "catchA": 8,
+   "catchB": 12,
+   "rniA": 0.8456,
+   "rniB": 1.2709,
+   "deepA": -10057,
+   "deepAoverall": -2154
+  },
+  {
+   "run": "main",
+   "id": 2772,
+   "objA": 0.7004,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "RNI"
+   ],
+   "catchA": 7,
+   "catchB": 10,
+   "rniA": 1.8785,
+   "rniB": 2.964,
+   "deepA": -10408,
+   "deepAoverall": -1783
+  },
+  {
+   "run": "main",
+   "id": 1721,
+   "objA": 0.6993,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "RNI",
+    "catch"
+   ],
+   "catchA": 9,
+   "catchB": 12,
+   "rniA": 1.4266,
+   "rniB": 2.2337,
+   "deepA": -13047,
+   "deepAoverall": -7578
+  },
+  {
+   "run": "variant-catchup8",
+   "id": 354,
+   "objA": 0.697,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "catch"
+   ],
+   "catchA": 10,
+   "catchB": 14,
+   "rniA": 1.2016,
+   "rniB": 1.8407,
+   "deepA": -15910,
+   "deepAoverall": -7784
+  },
+  {
+   "run": "main",
+   "id": 342,
+   "objA": 0.6897,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "RNI",
+    "catch"
+   ],
+   "catchA": 8,
+   "catchB": 11,
+   "rniA": 1.7788,
+   "rniB": 2.8195,
+   "deepA": -11367,
+   "deepAoverall": -4193
+  },
+  {
+   "run": "variant-catchup8",
+   "id": 498,
+   "objA": 0.689,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "RNI"
+   ],
+   "catchA": 6,
+   "catchB": 10,
+   "rniA": 1.7755,
+   "rniB": 2.8017,
+   "deepA": -7153,
+   "deepAoverall": -763
+  },
+  {
+   "run": "main",
+   "id": 427,
+   "objA": 0.6864,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "catch"
+   ],
+   "catchA": 8,
+   "catchB": 12,
+   "rniA": 0.982,
+   "rniB": 1.5015,
+   "deepA": -11130,
+   "deepAoverall": -3851
+  },
+  {
+   "run": "variant-catchup8",
+   "id": 110,
+   "objA": 0.6844,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "RNI",
+    "catch"
+   ],
+   "catchA": 9,
+   "catchB": 13,
+   "rniA": 1.9508,
+   "rniB": 3.0756,
+   "deepA": -13752,
+   "deepAoverall": -7784
+  },
+  {
+   "run": "main",
+   "id": 1749,
+   "objA": 0.6804,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "catch"
+   ],
+   "catchA": 9,
+   "catchB": 13,
+   "rniA": 1.2264,
+   "rniB": 1.8917,
+   "deepA": -13522,
+   "deepAoverall": -8006
+  },
+  {
+   "run": "main",
+   "id": 2582,
+   "objA": 0.6802,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "RNI",
+    "catch"
+   ],
+   "catchA": 8,
+   "catchB": 11,
+   "rniA": 1.9741,
+   "rniB": 3.1053,
+   "deepA": -14009,
+   "deepAoverall": -8012
+  },
+  {
+   "run": "variant-e025",
+   "id": 512,
+   "objA": 0.6789,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "RNI"
+   ],
+   "catchA": 4,
+   "catchB": 8,
+   "rniA": 1.9074,
+   "rniB": 3.0045,
+   "deepA": -445,
+   "deepAoverall": null
+  },
+  {
+   "run": "main",
+   "id": 2629,
+   "objA": 0.676,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "RNI"
+   ],
+   "catchA": 8,
+   "catchB": 10,
+   "rniA": 1.4827,
+   "rniB": 2.3479,
+   "deepA": -5127,
+   "deepAoverall": -536
+  },
+  {
+   "run": "main",
+   "id": 2512,
+   "objA": 0.6757,
+   "passA": false,
+   "passB": false,
+   "failA": [
+    "RNI"
+   ],
+   "failB": [
+    "RNI",
+    "loss"
+   ],
+   "catchA": 4,
+   "catchB": 8,
+   "rniA": 2.1134,
+   "rniB": 3.3106,
+   "deepA": -970,
+   "deepAoverall": null
+  },
+  {
+   "run": "main",
+   "id": 1844,
+   "objA": 0.673,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "RNI",
+    "catch"
+   ],
+   "catchA": 8,
+   "catchB": 11,
+   "rniA": 1.3669,
+   "rniB": 2.1373,
+   "deepA": -10882,
+   "deepAoverall": -8166
+  },
+  {
+   "run": "main",
+   "id": 2427,
+   "objA": 0.6715,
+   "passA": false,
+   "passB": false,
+   "failA": [
+    "RNI"
+   ],
+   "failB": [
+    "RNI",
+    "catch"
+   ],
+   "catchA": 10,
+   "catchB": 15,
+   "rniA": 2.0033,
+   "rniB": 3.1517,
+   "deepA": -18054,
+   "deepAoverall": -9102
+  },
+  {
+   "run": "variant-e025",
+   "id": 985,
+   "objA": 0.6708,
+   "passA": false,
+   "passB": false,
+   "failA": [
+    "RNI"
+   ],
+   "failB": [
+    "RNI",
+    "catch"
+   ],
+   "catchA": 8,
+   "catchB": 11,
+   "rniA": 2.1266,
+   "rniB": 3.3307,
+   "deepA": -13746,
+   "deepAoverall": -7843
+  },
+  {
+   "run": "variant-e025",
+   "id": 354,
+   "objA": 0.6619,
+   "passA": false,
+   "passB": false,
+   "failA": [
+    "RNI"
+   ],
+   "failB": [
+    "RNI",
+    "catch"
+   ],
+   "catchA": 9,
+   "catchB": 15,
+   "rniA": 2.0335,
+   "rniB": 3.1946,
+   "deepA": -14769,
+   "deepAoverall": -6605
+  },
+  {
+   "run": "main",
+   "id": 1339,
+   "objA": 0.6597,
+   "passA": true,
+   "passB": false,
+   "failA": [],
+   "failB": [
+    "RNI",
+    "catch"
+   ],
+   "catchA": 10,
+   "catchB": 13,
+   "rniA": 1.8385,
+   "rniB": 2.905,
+   "deepA": -20250,
+   "deepAoverall": -13986
+  },
+  {
+   "run": "variant-catchup8",
+   "id": 38,
+   "objA": 0.6584,
+   "passA": false,
+   "passB": false,
+   "failA": [
+    "RNI"
+   ],
+   "failB": [
+    "RNI",
+    "catch"
+   ],
+   "catchA": 10,
+   "catchB": 13,
+   "rniA": 2.1326,
+   "rniB": 3.3375,
+   "deepA": -18946,
+   "deepAoverall": -10668
+  }
+ ]
+}

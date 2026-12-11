@@ -1,0 +1,9 @@
+WebSocket server error: Port 24678 is already in use
+rescore: 7 designs -> scripts/output/measures/optimize-2026-12-10-full/variant-catchup8/rescore-rescore-robust-tot05-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#287 fail [realNetInterestUnder2Pct,p50p80CatchUp] obj 0.6856 (screen 0.7388) | catch-up all bands 13 | deepest {"dollars":-16844,"year":5} | 25825 ms (by age 830 ms)
+#512 PASS [] obj 0.6743 (screen 0.726) | catch-up all bands 7 | deepest {"dollars":-2836,"year":4} | 19609 ms (by age 813 ms)
+#985 fail [realNetInterestUnder2Pct] obj 0.6714 (screen 0.7256) | catch-up all bands 10 | deepest {"dollars":-15840,"year":4} | 18456 ms (by age 807 ms)
+#354 fail [p50p80CatchUp] obj 0.6598 (screen 0.7112) | catch-up all bands 14 | deepest {"dollars":-18708,"year":5} | 18580 ms (by age 862 ms)
+#498 fail [realNetInterestUnder2Pct] obj 0.6413 (screen 0.702) | catch-up all bands 10 | deepest {"dollars":-9540,"year":5} | 17205 ms (by age 798 ms)
+#110 fail [realNetInterestUnder2Pct,p50p80CatchUp] obj 0.6244 (screen 0.6963) | catch-up all bands 13 | deepest {"dollars":-17977,"year":5} | 17948 ms (by age 806 ms)
+#38 fail [realNetInterestUnder2Pct,p50p80CatchUp] obj 0.616 (screen 0.6689) | catch-up all bands 13 | deepest {"dollars":-19515,"year":5} | 20059 ms (by age 822 ms)

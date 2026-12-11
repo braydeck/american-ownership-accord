@@ -1,0 +1,5 @@
+WebSocket server error: Port 24678 is already in use
+rescore: 3 designs -> scripts/output/measures/optimize-2026-12-10-full/variant-e025/rescore-rescore-robust-tot05-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#512 fail [realNetInterestUnder2Pct] obj 0.6399 (screen 0.6902) | catch-up all bands 8 | deepest {"dollars":-3432,"year":4} | 26298 ms (by age 796 ms)
+#985 fail [realNetInterestUnder2Pct,p50p80CatchUp] obj 0.628 (screen 0.6813) | catch-up all bands 11 | deepest {"dollars":-15739,"year":4} | 18694 ms (by age 814 ms)
+#354 fail [realNetInterestUnder2Pct,p50p80CatchUp] obj 0.6187 (screen 0.6721) | catch-up all bands 15 | deepest {"dollars":-17292,"year":5} | 18176 ms (by age 807 ms)

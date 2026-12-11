@@ -1,0 +1,4 @@
+rescore: 3 designs -> scripts/output/measures/optimize-2026-12-10-full/variant-e025/rescore-rescore-robust-pp05-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#512 PASS [] obj 0.6789 (screen 0.6902) | catch-up all bands 4 | deepest null | 26319 ms (by age 829 ms)
+#985 fail [realNetInterestUnder2Pct] obj 0.6708 (screen 0.6813) | catch-up all bands 8 | deepest {"dollars":-7843,"year":4} | 18369 ms (by age 807 ms)
+#354 fail [realNetInterestUnder2Pct] obj 0.6619 (screen 0.6721) | catch-up all bands 9 | deepest {"dollars":-6605,"year":4} | 18643 ms (by age 798 ms)

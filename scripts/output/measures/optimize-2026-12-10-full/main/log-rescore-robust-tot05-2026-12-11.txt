@@ -1,0 +1,18 @@
+WebSocket server error: Port 24678 is already in use
+rescore: 16 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-rescore-robust-tot05-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#1519 fail [p50p80CatchUp] obj 0.6993 (screen 0.7449) | catch-up all bands 14 | deepest {"dollars":-19763,"year":5} | 23506 ms (by age 834 ms)
+#2044 fail [p50p80CatchUp] obj 0.6907 (screen 0.7369) | catch-up all bands 12 | deepest {"dollars":-16536,"year":5} | 17546 ms (by age 849 ms)
+#240 fail [realNetInterestUnder2Pct,creditLossLimit,p50p80CatchUp] obj 0.6691 (screen 0.7221) | catch-up all bands 14 | deepest {"dollars":-20307,"year":5} | 17193 ms (by age 802 ms)
+#854 fail [realNetInterestUnder2Pct] obj 0.6694 (screen 0.7215) | catch-up all bands 7 | deepest {"dollars":-3048,"year":4} | 18506 ms (by age 869 ms)
+#425 fail [p50p80CatchUp] obj 0.6698 (screen 0.7162) | catch-up all bands 12 | deepest {"dollars":-13300,"year":5} | 18110 ms (by age 844 ms)
+#1721 fail [realNetInterestUnder2Pct,p50p80CatchUp] obj 0.6632 (screen 0.7122) | catch-up all bands 12 | deepest {"dollars":-18268,"year":5} | 17829 ms (by age 836 ms)
+#2772 fail [realNetInterestUnder2Pct] obj 0.6578 (screen 0.7111) | catch-up all bands 10 | deepest {"dollars":-10824,"year":5} | 18011 ms (by age 801 ms)
+#342 fail [realNetInterestUnder2Pct,p50p80CatchUp] obj 0.6423 (screen 0.702) | catch-up all bands 11 | deepest {"dollars":-14714,"year":5} | 17183 ms (by age 853 ms)
+#427 fail [p50p80CatchUp] obj 0.6608 (screen 0.6978) | catch-up all bands 12 | deepest {"dollars":-15065,"year":5} | 18183 ms (by age 843 ms)
+#1749 fail [p50p80CatchUp] obj 0.6513 (screen 0.6921) | catch-up all bands 13 | deepest {"dollars":-18687,"year":5} | 17965 ms (by age 806 ms)
+#2582 fail [realNetInterestUnder2Pct,p50p80CatchUp] obj 0.639 (screen 0.69) | catch-up all bands 11 | deepest {"dollars":-16733,"year":5} | 18088 ms (by age 805 ms)
+#2629 fail [realNetInterestUnder2Pct] obj 0.6407 (screen 0.6888) | catch-up all bands 10 | deepest {"dollars":-11201,"year":5} | 18578 ms (by age 798 ms)
+#1844 fail [realNetInterestUnder2Pct,p50p80CatchUp] obj 0.6353 (screen 0.6886) | catch-up all bands 11 | deepest {"dollars":-16718,"year":5} | 18759 ms (by age 801 ms)
+#2512 fail [realNetInterestUnder2Pct,creditLossLimit] obj 0.6187 (screen 0.688) | catch-up all bands 8 | deepest {"dollars":-3131,"year":4} | 18019 ms (by age 801 ms)
+#2427 fail [realNetInterestUnder2Pct,p50p80CatchUp] obj 0.6325 (screen 0.6803) | catch-up all bands 15 | deepest {"dollars":-19936,"year":5} | 17600 ms (by age 801 ms)
+#1339 fail [realNetInterestUnder2Pct,p50p80CatchUp] obj 0.6235 (screen 0.6709) | catch-up all bands 13 | deepest {"dollars":-22909,"year":5} | 18295 ms (by age 815 ms)
