@@ -1,0 +1,10 @@
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-growthrate-default-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#2044 PASS [] obj 0.7369 (screen 0.7369) | catch-up all bands 8 | deepest {"dollars":-9658,"year":5} | 19393 ms (by age 798 ms)
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-growthrate-pp05-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#2044 PASS [] obj 0.7245 (screen 0.7369) | catch-up all bands 8 | deepest {"dollars":-4642,"year":5} | 24776 ms (by age 791 ms)
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-growthrate-pp10-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#2044 PASS [] obj 0.7151 (screen 0.7369) | catch-up all bands 7 | deepest {"dollars":-703,"year":5} | 25131 ms (by age 797 ms)
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-growthrate-tot10-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#2044 fail [realNetInterestUnder2Pct,p50p80CatchUp] obj 0.6333 (screen 0.7369) | catch-up all bands 15 | deepest {"dollars":-22164,"year":5} | 25299 ms (by age 806 ms)
+draws #2044: stabilization A 0.95 C 0.228; rni35 p50 0.38; past 259% by 35 A 0.003 C 0.338 | 44469 ms
+draws #2044: stabilization A 0.946 C 0.228; rni35 p50 0.45; past 259% by 35 A 0.003 C 0.338 | 44175 ms

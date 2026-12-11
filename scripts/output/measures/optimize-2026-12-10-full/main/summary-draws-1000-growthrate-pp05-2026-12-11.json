@@ -1,0 +1,368 @@
+{
+ "settings": {
+  "E": 0.15,
+  "dsCombinedCap": 0.8163,
+  "scheduleTopCap": {
+   "atVat10": 0.6154,
+   "atVat20": 0.597,
+   "atDefaultVat": 0.6004
+  },
+  "otherTopRates": 0.1826,
+  "top1Line": 749700,
+  "top1LineSource": {
+   "fetched": "2026-12-10",
+   "url": "https://www.irs.gov/pub/irs-soi/22in41ts.xls",
+   "xls": {
+    "bytes": 82944,
+    "sha256": "6d5cfbd6dc87021311dd93b8379a0144db5201b302e7cd441b09c5999bf30891"
+   },
+   "source": "IRS SOI Table 4.1 (Publication 1304, October 2024), AGI floor on percentiles, current dollars, top 1 percent, all returns excluding dependents",
+   "taxYear": 2022,
+   "top1AgiFloor": 663164,
+   "recentYears": {
+    "2018": 540009,
+    "2019": 546434,
+    "2020": 548336,
+    "2021": 682577,
+    "2022": 663164
+   },
+   "scaling": {
+    "method": "AGI per return: nominal GDP per adult (18+), CY of the tax year to FY2025 (engine startingGdp; Census adults at FY2025 midpoint)",
+    "nominalGdpTaxYear": 26059709000000,
+    "startingGdpFy2025": 30360000000000,
+    "gdpFactor": 1.165017,
+    "adults": {
+     "taxYearJuly": 261211607,
+     "july2024": 267454918,
+     "july2025": 269763509,
+     "fy2025Midpoint": 269186361,
+     "growth": 1.03053,
+     "source": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/national/asrh/nc-est2025-agesex-res.csv"
+    },
+    "factor": 1.130503
+   },
+   "top1LineFy2025": 749700
+  },
+  "top1LineParetoFormer": 514067,
+  "p80IncomeLine": 174595,
+  "options": {
+   "macroGrowthRateCoef": 0.5,
+   "macroGrowthRateMeasure": "perPerson"
+  },
+  "LOSS_MEASURE": "b",
+  "NW_MEASURE": "landAtCurrentLaw",
+  "NW_BASIS": "later",
+  "P50P80_CATCHUP_BY": 10,
+  "BOTTOM50_AHEAD_FROM": 3,
+  "OBJ_INCOME_WEIGHT": 0.5,
+  "RNI_YEARS": [
+   20,
+   35
+  ],
+  "LOSS_LIMIT_TOL": 0,
+  "MIN_RISE": 2.5,
+  "bounds": {
+   "floor": [
+    0,
+    0.12
+   ],
+   "start": [
+    20000,
+    150000
+   ],
+   "riseRatio": [
+    2.5,
+    15
+   ],
+   "shape": [
+    0.33,
+    3
+   ],
+   "high": [
+    0,
+    1
+   ],
+   "top": [
+    0,
+    1
+   ],
+   "riseRatio2": [
+    2.5,
+    20
+   ],
+   "shape2": [
+    0.33,
+    3
+   ],
+   "vat": [
+    0.1,
+    0.2
+   ],
+   "lvt": [
+    0.02,
+    0.1
+   ],
+   "prebate": [
+    3000,
+    9000
+   ],
+   "share": [
+    0,
+    1.5
+   ],
+   "equityK": [
+    0,
+    0.5
+   ],
+   "cap": [
+    10000,
+    150000
+   ],
+   "phaseStart": [
+    174595,
+    400000
+   ],
+   "phaseRatio": [
+    1.25,
+    4
+   ]
+  },
+  "candidates": 2000,
+  "debtFloorTolerance": 0.000001
+ },
+ "shortlist": [
+  {
+   "id": 2044,
+   "passedAllTests": true,
+   "failed": [],
+   "objective": 0.7369,
+   "design": {
+    "brackets": [
+     [
+      73000,
+      0.1165
+     ],
+     [
+      80440,
+      0.1165
+     ],
+     [
+      88638,
+      0.1165
+     ],
+     [
+      97672,
+      0.12
+     ],
+     [
+      107626,
+      0.1516
+     ],
+     [
+      118595,
+      0.1805
+     ],
+     [
+      130681,
+      0.2075
+     ],
+     [
+      144000,
+      0.2331
+     ],
+     [
+      158676,
+      0.2575
+     ],
+     [
+      174848,
+      0.2809
+     ],
+     [
+      192667,
+      0.3034
+     ],
+     [
+      212303,
+      0.3253
+     ],
+     [
+      233940,
+      0.3465
+     ],
+     [
+      257783,
+      0.3672
+     ],
+     [
+      284055,
+      0.3874
+     ],
+     [
+      313005,
+      0.4071
+     ],
+     [
+      344905,
+      0.4264
+     ],
+     [
+      380056,
+      0.4453
+     ],
+     [
+      418790,
+      0.4639
+     ],
+     [
+      461471,
+      0.4822
+     ],
+     [
+      508503,
+      0.5002
+     ],
+     [
+      560327,
+      0.5178
+     ],
+     [
+      617434,
+      0.5353
+     ],
+     [
+      680360,
+      0.5525
+     ],
+     [
+      749700,
+      0.5694
+     ],
+     [
+      null,
+      0.5778
+     ]
+    ],
+    "floor": 0.1165,
+    "start": 73000,
+    "riseEnd": 749700,
+    "shape": 0.695,
+    "top": 0.5778,
+    "combinedTop": 0.7604,
+    "combinedTopWithVat": 0.7972,
+    "scheduleTopCap": 0.6004,
+    "vat": 0.1816,
+    "lvt": 0.0391,
+    "prebate": 5850,
+    "credit": {
+     "target": "lossShare",
+     "share": 1.208,
+     "equityThreshold": 0.067,
+     "cap": 145000,
+     "phaseStart": 228000,
+     "phaseEnd": 445000
+    }
+   },
+   "draws": 1000,
+   "accord": {
+    "stabilizationProbability": 0.946,
+    "stabilizedShareOfMeasured": 0.9488,
+    "stabilizationProbabilityNfwHigherOnly": 0.775,
+    "stabilizedShareOfMeasuredNfwHigherOnly": 0.7773,
+    "atDebtFloorYear35": 0.672,
+    "stabilizedByFloorOnly": 0.171,
+    "fiscalGapPctGdp": {
+     "standard": {
+      "p10": -5.71,
+      "p50": -0.78,
+      "p90": 5.83,
+      "undefinedShare": 0.815,
+      "crossedShare": 0.003,
+      "shareAtOrBelowZero": 0.112
+     },
+     "tailCurrentLaw": {
+      "p10": -4.31,
+      "p50": -0.22,
+      "p90": 2.85,
+      "undefinedShare": 0.377,
+      "crossedShare": 0.003,
+      "shareAtOrBelowZero": 0.343
+     }
+    },
+    "realNetInterestPctGdpYear35": {
+     "p10": -0.43,
+     "p50": 0.45,
+     "p90": 1.54
+    },
+    "shareRealNetInterestUnder2PctYear35": 0.926,
+    "netFinancialWorthPctGdp": {
+     "year10": {
+      "p10": -134.65,
+      "p50": -91.6,
+      "p90": -49.12
+     },
+     "year35": {
+      "p10": -56.81,
+      "p50": -16.07,
+      "p90": 17.27
+     }
+    },
+    "past259Pct": {
+     "byYear20": 0,
+     "byYear35": 0.003
+    },
+    "failedBeforeCrossingByYear35": 0
+   },
+   "currentLaw": {
+    "stabilizationProbability": 0.228,
+    "stabilizedShareOfMeasured": 0.3444,
+    "stabilizationProbabilityNfwHigherOnly": 0.228,
+    "stabilizedShareOfMeasuredNfwHigherOnly": 0.3444,
+    "atDebtFloorYear35": 0,
+    "stabilizedByFloorOnly": 0,
+    "fiscalGapPctGdp": {
+     "standard": {
+      "p10": 2.38,
+      "p50": "crossed",
+      "p90": "crossed",
+      "undefinedShare": 0.333,
+      "crossedShare": 0.338,
+      "shareAtOrBelowZero": 0.003
+     },
+     "tailCurrentLaw": {
+      "p10": 2.38,
+      "p50": "crossed",
+      "p90": "crossed",
+      "undefinedShare": 0.333,
+      "crossedShare": 0.338,
+      "shareAtOrBelowZero": 0.003
+     }
+    },
+    "realNetInterestPctGdpYear35": {
+     "p10": -0.53,
+     "p50": 5.48,
+     "p90": "crossed"
+    },
+    "shareRealNetInterestUnder2PctYear35": 0.314,
+    "netFinancialWorthPctGdp": {
+     "year10": {
+      "p10": -161.99,
+      "p50": -125.26,
+      "p90": -94.43
+     },
+     "year35": {
+      "p10": "crossed",
+      "p50": -205.04,
+      "p90": -87.77
+     }
+    },
+    "past259Pct": {
+     "byYear20": 0.033,
+     "byYear35": 0.338
+    },
+    "failedBeforeCrossingByYear35": 0
+   },
+   "ms": 44175
+  }
+ ]
+}
