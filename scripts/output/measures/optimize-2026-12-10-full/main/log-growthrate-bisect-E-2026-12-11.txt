@@ -1,0 +1,12 @@
+WebSocket server error: Port 24678 is already in use
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-growthrate-bisect-tot0.30-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#2044 PASS [] obj 0.7097 (screen 0.7369) | catch-up all bands 10 | deepest {"dollars":-13932,"year":5} | 24502 ms (by age 780 ms)
+WebSocket server error: Port 24678 is already in use
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-growthrate-bisect-tot0.40-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#2044 fail [p50p80CatchUp] obj 0.7003 (screen 0.7369) | catch-up all bands 11 | deepest {"dollars":-15285,"year":5} | 25628 ms (by age 836 ms)
+WebSocket server error: Port 24678 is already in use
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-growthrate-bisect-tot0.55-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#2044 fail [p50p80CatchUp] obj 0.6857 (screen 0.7369) | catch-up all bands 12 | deepest {"dollars":-17178,"year":5} | 24085 ms (by age 781 ms)
+WebSocket server error: Port 24678 is already in use
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-growthrate-bisect-tot0.65-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#2044 fail [p50p80CatchUp] obj 0.6752 (screen 0.7369) | catch-up all bands 13 | deepest {"dollars":-18285,"year":5} | 24311 ms (by age 823 ms)

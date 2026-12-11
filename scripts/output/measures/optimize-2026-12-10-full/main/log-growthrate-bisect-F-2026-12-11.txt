@@ -1,0 +1,8 @@
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-growthrate-bisect-tot0.35-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#2044 PASS [] obj 0.7051 (screen 0.7369) | catch-up all bands 10 | deepest {"dollars":-14615,"year":5} | 24135 ms (by age 781 ms)
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-growthrate-bisect-tot0.45-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#2044 fail [p50p80CatchUp] obj 0.6956 (screen 0.7369) | catch-up all bands 11 | deepest {"dollars":-15891,"year":5} | 25827 ms (by age 835 ms)
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-growthrate-bisect-tot0.60-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#2044 fail [p50p80CatchUp] obj 0.6805 (screen 0.7369) | catch-up all bands 12 | deepest {"dollars":-17669,"year":5} | 23871 ms (by age 837 ms)
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-growthrate-bisect-tot0.70-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#2044 fail [realNetInterestUnder2Pct,p50p80CatchUp] obj 0.6698 (screen 0.7369) | catch-up all bands 13 | deepest {"dollars":-18888,"year":5} | 24430 ms (by age 819 ms)

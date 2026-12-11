@@ -1,0 +1,5 @@
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-growthrate-tot025-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#2044 PASS [] obj 0.7142 (screen 0.7369) | catch-up all bands 10 | deepest {"dollars":-13229,"year":5} | 23520 ms (by age 781 ms)
+WebSocket server error: Port 24678 is already in use
+rescore: 1 designs -> scripts/output/measures/optimize-2026-12-10-full/main/rescore-growthrate-tot075-2026-12-11.jsonl (0 done); P50P80_CATCHUP_BY 10; household options {}
+#2044 fail [realNetInterestUnder2Pct,p50p80CatchUp] obj 0.6642 (screen 0.7369) | catch-up all bands 14 | deepest {"dollars":-19480,"year":5} | 23272 ms (by age 842 ms)
