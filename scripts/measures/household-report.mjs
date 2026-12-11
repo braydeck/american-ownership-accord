@@ -31,6 +31,7 @@
 // Run: node scripts/measures/household-report.mjs
 import { createServer } from 'vite';
 import { writeFileSync, mkdirSync } from 'node:fs';
+import { reportArgs } from './lib/report-args.mjs';
 import { casesOf, engineCase, householdCase, CASE_NOTE } from './lib/cautious-cases.mjs';
 import { loadHouseholdModules, householdMeasures, withOwnSaleOutlays } from './lib/household-measures.mjs';
 
@@ -38,8 +39,7 @@ const server = await createServer({ root: process.cwd(), logLevel: 'error', serv
 const M = await loadHouseholdModules(server);
 // --params '{json}': overrides merged into the run (for one-change-at-a-time comparisons); --out DIR
 // writes the two reports there instead of scripts/output/measures.
-const argOf = name => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
-const OVERRIDES = JSON.parse(argOf('--params') ?? '{}'), OUT_DIR = argOf('--out') ?? 'scripts/output/measures';
+const { overrides: OVERRIDES, outDir: OUT_DIR } = reportArgs();
 // The run books its own sale-cover and sale-clearing outlays (withOwnSaleOutlays; for the default design
 // these equal sale-outlays.json).
 const P = withOwnSaleOutlays(M, { ...M.F.CORE_BASE_PARAMS, ...OVERRIDES }).P;

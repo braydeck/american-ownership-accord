@@ -33,6 +33,7 @@
 // Run: node scripts/measures/run-draws.mjs
 import { createServer } from 'vite';
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { reportArgs } from './lib/report-args.mjs';
 import { casesOf, engineCase, drawsCase, CASE_NOTE } from './lib/cautious-cases.mjs';
 import { createHash } from 'node:crypto';
 
@@ -44,7 +45,8 @@ const Dr = await server.ssrLoadModule('/src/lib/macro/driver.js');
 const RI = await server.ssrLoadModule('/src/lib/macro/interest-rate.js');
 
 const HORIZON = S.SHOCK_YEARS;
-const P = F.CORE_BASE_PARAMS;
+const { overrides, outDir, custom } = reportArgs();   // --params / --out (lib/report-args.mjs)
+const P = { ...F.CORE_BASE_PARAMS, ...overrides };
 const r4 = v => v == null || Number.isNaN(v) ? null : Math.round(v * 1e4) / 1e4;
 const r2 = v => Math.round(v * 100) / 100;
 const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
@@ -496,7 +498,8 @@ const report = {
 // Growth-gap rate term: the default and the two cautious cases over the same draws (lib/cautious-cases.mjs).
 { const PSm = await server.ssrLoadModule('/src/lib/macro/public-sector.js');
   report.growthRateCautiousCases = { note: CASE_NOTE, ...Object.fromEntries(Object.entries(casesOf(F)).map(([k, o]) => [k, { ...engineCase(F, PSm, { ...P, ...o }), ...drawsCase(F, PSm, S, Dr, { ...P, ...o }) }])) }; }
-mkdirSync('scripts/output/measures', { recursive: true });
-writeFileSync('scripts/output/measures/draws-report.json', JSON.stringify(report, null, 2));
+if (custom) report.paramOverrides = overrides;
+mkdirSync(outDir, { recursive: true });
+writeFileSync(`${outDir}/draws-report.json`, JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));
 await server.close();

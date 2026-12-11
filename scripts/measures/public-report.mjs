@@ -22,6 +22,7 @@
 // Run: node scripts/measures/public-report.mjs
 import { createServer } from 'vite';
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { reportArgs } from './lib/report-args.mjs';
 import { casesOf, engineCase, CASE_NOTE } from './lib/cautious-cases.mjs';
 
 const server = await createServer({ root: process.cwd(), logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom' });
@@ -32,7 +33,8 @@ const PS = await server.ssrLoadModule('/src/lib/macro/public-sector.js');
 const FG = await server.ssrLoadModule('/src/lib/macro/fiscal-gap.js');
 
 const HORIZON = S.SHOCK_YEARS, W = 35, N = S.SHOCK_DRAWS;
-const P = F.CORE_BASE_PARAMS;
+const { overrides, outDir, custom } = reportArgs();   // --params / --out (lib/report-args.mjs)
+const P = { ...F.CORE_BASE_PARAMS, ...overrides };
 const pct = v => v == null ? null : Math.round(v * 1e4) / 100;      // share -> % with 2 decimals
 const tn = v => Math.round(v / 1e9) / 1e3;                           // $ -> $T with 3 decimals
 const pctl = (a, q) => { const s = [...a].sort((x, y) => x - y), h = (s.length - 1) * q, lo = Math.floor(h); return s[lo] + (s[Math.min(lo + 1, s.length - 1)] - s[lo]) * (h - lo); };
@@ -249,7 +251,8 @@ const report = {
 };
 // Growth-gap rate term: the default and the two cautious cases (lib/cautious-cases.mjs).
 report.growthRateCautiousCases = { note: CASE_NOTE, ...Object.fromEntries(Object.entries(casesOf(F)).map(([k, o]) => [k, engineCase(F, PS, { ...P, ...o })])) };
-mkdirSync('scripts/output/measures', { recursive: true });
-writeFileSync('scripts/output/measures/public-report.json', JSON.stringify(report, null, 2));
+if (custom) report.paramOverrides = overrides;
+mkdirSync(outDir, { recursive: true });
+writeFileSync(`${outDir}/public-report.json`, JSON.stringify(report, null, 2));
 console.log(JSON.stringify({ deterministic: Object.fromEntries(Object.entries(deterministic).map(([k, v]) => [k, { accord: { nfw: v.accord.netFinancialWorthPctGdp, mad: v.accord.marketAccessDebtPctGdp, rni: v.accord.realNetInterestPctGdp }, currentLaw: { nfw: v.currentLaw.netFinancialWorthPctGdp, mad: v.currentLaw.marketAccessDebtPctGdp, rni: v.currentLaw.realNetInterestPctGdp } }])), draws: report.draws, checks: report.checks }, null, 2));
 await server.close();
