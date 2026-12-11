@@ -156,6 +156,7 @@ const BASE_PARAMS = {
   homeownerCreditExitCash: true,        // macro core only: scheduled cash payout of the remaining balance after any sale without buying again, at any age (ruled, Brayden 2026-12-10); false = cash only to sellers 65+
   homeownerCreditSaleClearing: false,   // at a sale, remaining balance pays the lender's shortfall after selling costs (not ruled); budget: expected net outlay series from the household layer (sale-outlays.json)
   homeownerReliefSaleCover: true,       // relief recipients selling in Years 1-5 have the lender's shortfall after selling costs paid by the government, owner gets nothing (Brayden ruled 2026-12-10, with zero-equity relief; macro core only); budget: expected outlay series from the household layer (sale-outlays.json)
+  saleOutlaySeries:       null,         // macro core only: { cover, clearing }, the design's own sale-cover and sale-clearing outlays as shares of nominal GDP by year (household-measures.mjs withOwnSaleOutlays); null: sale-outlays.json, computed on the core-on default design
   ownerDownsizeLandShare: null,         // household report only: share of land given up by a downsizer (measure (b)); no source, null counts no downsizing
   // Income tax: 6.1% on all income, no exemption; above $47K a smooth rise that passes 6.1% near
   // $76K and reaches 41.78% at $244K (thresholds rise with average wages). The health contribution
@@ -285,6 +286,13 @@ const CORE_DESIGN = {
   homeownerCreditPhaseStart: 228000, homeownerCreditPhaseEnd: 445000,
 };
 const CORE_BASE_PARAMS = { ...BASE_PARAMS, macroCoreOn: true, ...CORE_DESIGN };
+// The site's design (BASE_PARAMS) on the same fields, unset ones as null, so { ...CORE_BASE_PARAMS,
+// ...SITE_DESIGN } is the core-on run of the site design (and survives a JSON round trip).
+const SITE_DESIGN = Object.fromEntries(Object.keys(CORE_DESIGN).map(k => [k, BASE_PARAMS[k] ?? null]));
+// Sale-cover and sale-clearing outlay series a run books (shares of nominal GDP by year): the design's
+// own (params.saleOutlaySeries, from the household layer) or, unset, sale-outlays.json, which is the
+// fixed point on the core-on default design (scripts/measures/sale-outlays.mjs).
+export const saleOutlaysOf = p => p.saleOutlaySeries ?? { cover: SALE_OUTLAYS.cover[p.homeownerUnderwaterTarget ?? 'zero'], clearing: SALE_OUTLAYS.clearing };
 
 // Economic-assumption scenarios (canonical §11.0). Policy parameters are unchanged; only the
 // macro, market and growth assumptions move.
@@ -1224,10 +1232,12 @@ function runFiscalSimulation(p, horizon = 35) {
     // Underwater relief beyond the credit balance (homeownerUnderwaterRelief): a Year-1 outlay.
     const creditRelief = hc ? hc.relief : 0;
     // Relief sale cover and sale clearing (household-report options): expected outlays by year from the
-    // household layer, as shares of nominal GDP (src/lib/macro/sale-outlays.json, scripts/measures/sale-outlays.mjs).
+    // household layer, as shares of nominal GDP: the design's own (params.saleOutlaySeries) or the default
+    // design's (src/lib/macro/sale-outlays.json, scripts/measures/sale-outlays.mjs); saleOutlaysOf above.
     const saleSeries = (arr) => hc && arr && yr < arr.length ? arr[yr] * nominalGdp : 0;
-    const creditSaleCover = p.homeownerReliefSaleCover ? saleSeries(SALE_OUTLAYS.cover[p.homeownerUnderwaterTarget ?? 'zero']) : 0;
-    const creditSaleClearing = p.homeownerCreditSaleClearing ? saleSeries(SALE_OUTLAYS.clearing) : 0;
+    const SO = saleOutlaysOf(p);
+    const creditSaleCover = p.homeownerReliefSaleCover ? saleSeries(SO.cover) : 0;
+    const creditSaleClearing = p.homeownerCreditSaleClearing ? saleSeries(SO.clearing) : 0;
     // Deferral by owners 65+: the deferred tax becomes a lien at last year's Treasury rate; a share of
     // the liens is collected each year as owners die or sell without replacing the home. Only the
     // bill left after the homeowner credit can be deferred.
@@ -1639,7 +1649,7 @@ function runFiscalSimulation(p, horizon = 35) {
 }
 
 export {
-  BASE_PARAMS, CORE_DESIGN, CORE_BASE_PARAMS, SCENARIO_PRESETS, RECESSION_SCENARIOS, REV_ELASTICITY, CL_REV_MIX,
+  BASE_PARAMS, CORE_DESIGN, CORE_BASE_PARAMS, SITE_DESIGN, SCENARIO_PRESETS, RECESSION_SCENARIOS, REV_ELASTICITY, CL_REV_MIX,
   CL_STABILIZER_ELASTICITY, GROWTH_TAX_HWM_YEARS, AMCF_OWNERSHIP_CAP, WORKER_EQUITY_CAP,
   GROWTH_CHANNELS, runFiscalSimulation, abundanceImmigrants, growthLevelFactor,
   CEOC_DEPOSIT, CEOC_FTE, CEOC_EXTRA_GRANTS, PUBLIC_EMPLOYEES,

@@ -9,12 +9,12 @@
 // split household-report.mjs nwParts uses (homeLand = -loss x houses / total + gain x houses / mean).
 // Provenance: scripts/measures/data/scf2025-households.csv and data/household-sources.json
 // (scripts/measures/household-sources.py); the engine's Year-1 land loss and household-model.js
-// landCreditGain from the core-on deterministic run with BASE_PARAMS (the credit itself does not
-// change Year-1 values). BILL and ELON (799 households, no SCF age) are left out [U].
+// landCreditGain from the core-on deterministic run of the core-on default design (CORE_BASE_PARAMS;
+// --site-design: the site's design), the credit off (the credit itself does not change Year-1 values). BILL and ELON (799 households, no SCF age) are left out [U].
 // Also writes the Year-0 wealth lines for the sizing variants and one record per SCF owner household
 // (home value, mortgage, income, net worth), from which homeowner-credit.js sets each household's balance.
 // Writes src/lib/macro/homeowner-credit-cells.json. Deterministic; no randomness.
-// Run: node scripts/measures/homeowner-credit-cells.mjs
+// Run: node scripts/measures/homeowner-credit-cells.mjs [--site-design]
 import { createServer } from 'vite';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { loadScfHouseholds } from './scf-households.mjs';
@@ -26,7 +26,9 @@ const D = await server.ssrLoadModule('/src/lib/demographics.js');
 const HC = await server.ssrLoadModule('/src/lib/macro/homeowner-credit.js');
 const S = JSON.parse(readFileSync('scripts/measures/data/household-sources.json', 'utf8'));
 
-const P = { ...F.BASE_PARAMS, macroCoreOn: true, homeownerCreditOn: false };
+// Core-on default design (CORE_BASE_PARAMS, 2026-12-11); --site-design uses the site's design instead.
+const SITE = process.argv.includes('--site-design');
+const P = { ...F.CORE_BASE_PARAMS, ...(SITE ? F.SITE_DESIGN : {}), homeownerCreditOn: false };
 const fx = { ...P, grants: F.realGrantSeries(P), hh: F.householdFiscalSeries(P, 35) };
 const { scf, synth } = loadScfHouseholds(D, S);
 const sumW = f => scf.reduce((t, x) => t + x.wgt * f(x), 0);
@@ -61,7 +63,7 @@ const index = new Map(rows.map((r, i) => [r[0], i]));
 const households = scf.filter(x => x.houses > 0).map(x => [index.get(HC.creditCellKey(x.age, x.adults, x.houses, x.k)), +x.wgt.toFixed(3),
   +(x.houses / HOUSES_TOTAL).toPrecision(8), Math.round(x.houses), Math.round(Math.max(0, x.mrthel)), Math.round(x.income), Math.round(x.nw)]);
 const out = {
-  generated: 'scripts/measures/homeowner-credit-cells.mjs',
+  generated: 'scripts/measures/homeowner-credit-cells.mjs', design: SITE ? 'site design (BASE_PARAMS)' : 'core-on default design (CORE_BASE_PARAMS)',
   fields: ['key (age band | couple | home value bin | persona)', 'mean Year-0 head age', 'couple', 'households', 'mean share of SCF owner-occupied home value', 'net-of-existing-credit loss ratio'],
   ownerHouseholdsM: +(rows.reduce((t, r) => t + r[3], 0) / 1e6).toFixed(3),
   sharesSum: +rows.reduce((t, r) => t + r[3] * r[4], 0).toFixed(6),

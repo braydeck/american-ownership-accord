@@ -117,7 +117,15 @@
 // 243,930 / 1.457 / 41.78%, VAT 20%, LVT 5%, prebate 5,700, credit target 'all', loss-share settings
 // null) reproduced the previous snapshot (40,200 values, 0 differ): Accord debt/GDP 101.1/108.3/95.9/
 // 57.8 to 98.9/86.9/56.7/25.0 at Years 1/10/20/35, current law unchanged; fiscal goal Year 24 to 11,
-// crossover 37 to 21, debt floor 44 to 29. Any other
+// crossover 37 to 21, debt floor 44 to 29. Refreshed 2026-12-11 (second pass) for two inputs moved onto
+// the core-on default design: (1) sale-outlays.json, now the fixed point of the default design's own path
+// (sale-outlays.mjs; any design can book its own series, params.saleOutlaySeries), after --params giving
+// the earlier series reproduced the previous snapshot (40,200 values, 0 differ); (2) the credit cells'
+// net-of-existing-credit loss ratio k from the default design's run (homeowner-credit-cells.mjs; LVT
+// 3.91% instead of 5%; k 0.9855-0.9893 to 0.9838-0.9881; no parameter reproduces the old file): sale
+// cover $0.73B to $0.27B nominal over Years 1-4, credit granted $6.041T to $6.033T; Accord debt/GDP
+// 98.889/86.900/56.715/25.000 to 98.886/86.896/56.710/25.000 at Years 1/10/20/35, current law and
+// milestones unchanged. Any other
 // refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.

@@ -1525,3 +1525,22 @@ const report = !full ? null : {
 };
 return { report, compOverlay, api: { P, res0, rows, ownerLoss, nwVariantGaps, goalGapsByAge, AGE_BANDS, catchUpOf, dinaPostTaxByYear, NW_VARIANTS, topScale } };
 }
+
+// Sale cover and sale clearing priced on the design's own relief recipients and path. The engine books
+// them from a series (params.saleOutlaySeries) that the household layer computes from the engine's
+// path, so the design's series is a fixed point: start from the series the run would otherwise use
+// (fiscal-engine.js saleOutlaysOf; for the core-on default, sale-outlays.json, itself this fixed point)
+// and repeat until the series the household layer returns equals the series the run booked to within
+// tol (share of nominal GDP; 1e-15 is about $0.03 at Year-0 GDP). Returns the converged params and the
+// household measures of that run (opts as householdMeasures; full false unless set).
+export function withOwnSaleOutlays(M, P, opts = {}, { tol = 1e-15, maxIter = 8 } = {}) {
+  const diff = (a, b) => { let m = 0; for (const k of ['cover', 'clearing']) { const x = a[k] ?? [], y = b[k] ?? []; for (let i = 0; i < Math.max(x.length, y.length); i++) m = Math.max(m, Math.abs((x[i] ?? 0) - (y[i] ?? 0))); } return m; };
+  let s = M.F.saleOutlaysOf(P);
+  for (let k = 1; k <= maxIter; k++) {
+    const p = { ...P, saleOutlaySeries: s }, result = householdMeasures(M, p, { full: false, ...opts });
+    const out = result.api.ownerLoss.saleOutlaySeries, next = { cover: out.cover, clearing: out.clearing }, change = diff(next, s);
+    if (change <= tol) return { P: p, result, iterations: k, change };
+    s = next;
+  }
+  throw new Error(`withOwnSaleOutlays: no fixed point within ${maxIter} passes`);
+}
