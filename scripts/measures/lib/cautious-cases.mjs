@@ -5,7 +5,7 @@
 // only the three growth-term fields changed.
 //   engineCase: peak real net interest of the consolidated public perimeter, Years 20-35 (the
 //     optimizer's hard-test measure), debt held by the public / GDP at Years 1/10/20/35 and the first
-//     year at the debt floor; with FG (src/lib/macro/fiscal-gap.js), the 35-year fiscal gap of both paths,
+//     year at the debt floor, net financial worth / GDP at Year 35; with FG (src/lib/macro/fiscal-gap.js), the 35-year fiscal gap of both paths,
 //     to the Year-0 share of GDP (headline) and to zero, % of GDP.
 //   householdCase: P50-P80 goal-measure (landAtCurrentLaw) catch-up, the latest of the overall group and
 //     the four head-age bands on the later of the re-sorted and fixed bases, and the deepest shortfall
@@ -37,7 +37,8 @@ export function engineCase(F, PS, p, FG = null) {
   const rni = per.map(y => y.accord.realNetInterestGdp);
   const fl = p.debtFloorOn ? res.rows.findIndex(r => Math.abs(r.macro.levels.debtGdpEnd - p.prebateIndexFloor) <= FLOOR_TOL) : -1;
   return { peakRealNetInterestPctGdpYears20to35: r4(Math.max(...rni.slice(RNI_FROM - 1, RNI_TO)) * 100),
-    debtHeldByPublicPctGdp: Object.fromEntries([1, 10, 20, 35].map(y => [y, r4(lv(y).debtGdpEnd * 100)])), debtFloorFirstYear: fl < 0 ? null : fl + 1, ...gaps };
+    debtHeldByPublicPctGdp: Object.fromEntries([1, 10, 20, 35].map(y => [y, r4(lv(y).debtGdpEnd * 100)])), debtFloorFirstYear: fl < 0 ? null : fl + 1,
+    netFinancialWorthPctGdpYear35: r4(per[H - 1].accord.nfwGdp * 100), ...gaps };
 }
 
 export function householdCase(M, p, opts = {}) {

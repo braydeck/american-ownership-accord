@@ -245,6 +245,16 @@ const out = { generated: new Date().toISOString().slice(0, 10), convergence: on.
   diagnostics: [1, 5, 10, 30, 35].map(y => ({ year: y, ...row(on, y).macro, amcfOwnershipPct: row(on, y).amcfOwnershipPct, workerOwnershipPct: row(on, y).workerOwnershipPct, growthTax: row(on, y).growthTax, growthTaxCoreOff: row(off, y).growthTax })) };
 // Growth-gap rate term: the core-on default design under the default and the two cautious cases (lib/cautious-cases.mjs).
 out.growthRateCautiousCases = { note: CASE_NOTE, ...Object.fromEntries(Object.entries(casesOf(F)).map(([k, o]) => [k, engineCase(F, PS, { ...CP, ...o }, FG)])) };
+// The citizen fund's spare cash: citizens' dividend cash first buys units other citizens sell (and units
+// the Treasury sells); what is left is reinvested in the diversified pool (fiscal-engine.js
+// fundDiversified). Units citizens' cash does not buy go to private buyers up to their cap, then to the
+// Treasury. $T nominal at Years 1, 10, 20 and 35, and the first year the pool holds anything (75 years).
+{ const flows = y => { const r = row(on, y); return { citizensSellUnitsT: r.citizenWithdrawals, boughtWithCitizensDividendCashT: r.citizenWithdrawalBuys, citizensBuyTreasurySalesT: r3(r.citizenUnitPurchases - r.citizenWithdrawalBuys),
+    boughtByPrivateBuyersT: r.privateWithdrawalBuys, boughtByTreasuryT: r3(r.treasuryRetireeBuys + r.treasuryUnitPurchases), poolT: r.fundDiversified, poolPctGdp: r2(r.fundDiversified / r.nominalGdp * 100),
+    poolShareOfFundHoldings: r3(r.fundDiversified / (r.fundDomestic + r.fundDiversified)) }; };
+  const first = on.rows.findIndex(r => r.fundDiversified > 0);
+  out.citizenFundPool = { note: 'citizens\' dividend cash buys units other citizens sell, then Treasury unit sales; the rest is reinvested in the diversified pool (a developed ex-US equity index in the macro core); units citizens\' cash leaves unbought go to private buyers up to their cap, then the Treasury; $T nominal',
+    firstYearPoolAboveZero: first < 0 ? null : first + 1, horizonYears: on.rows.length, ...Object.fromEntries([1, 10, 20, 35].map(y => [y, flows(y)])) }; }
 out.fiscalGap35 = { headline: 'gap35ToYear0Share', note: 'the permanent change in the primary balance, % of each path\'s GDP from Year 1, that brings perimeter net financial worth to its Year-0 share of GDP by Year 35 (headline, gap35ToYear0Share) or to zero (gap35ToZero); positive: tightening needed; src/lib/macro/fiscal-gap.js fiscalGap35, framework section 2.3', ...out.growthRateCautiousCases.default.fiscalGap35PctGdp };
 if (custom) out.paramOverrides = overrides;
 mkdirSync(outDir, { recursive: true });
