@@ -60,11 +60,12 @@ const sectorRow = y => {
   };
 };
 const deterministic = Object.fromEntries(YRS.map(t => [`year${t}`, { accord: pathRow(at(t), 'accord'), currentLaw: pathRow(at(t), 'currentLaw'), sectorsPctGdp: sectorRow(at(t)) }]));
-// Infinite-horizon fiscal gap (src/lib/macro/fiscal-gap.js): the standard version and one alternative
-// per open choice, both paths, deterministic; % of GDP.
-const gapRow = g => ({ gapPctGdp: g.gap == null ? null : pct(g.gap), gapAfterHorizonPctGdp: g.gapAfterHorizon == null ? null : pct(g.gapAfterHorizon), gapThroughHorizonPctGdp: pct(g.gapThroughHorizon),
-  tailRatePct: pct(g.tailRate), tailGrowthPct: pct(g.tailGrowth), rMinusGPct: pct(g.rMinusG), primaryBalanceHeldPctGdp: pct(g.primaryBalanceShareHeld), undefinedReason: g.undefinedReason });
-const fiscalGapDeterministic = Object.fromEntries(['accord', 'currentLaw'].map(k => [k, Object.fromEntries(Object.entries(FG.fiscalGapCases(det, D.years, k)).map(([c, g]) => [c, gapRow(g)]))]));
+// 35-year fiscal gap (src/lib/macro/fiscal-gap.js fiscalGap35), both paths, deterministic, % of GDP: the
+// headline brings net financial worth back to its Year-0 share of GDP by Year 35; the version to zero
+// net financial worth beside it.
+const gap35Row = g => ({ gap35ToYear0SharePctGdp: pct(g.gap35ToYear0Share), gap35ToZeroPctGdp: pct(g.gap35ToZero),
+  netFinancialWorthPctGdpYear35: pct(g.netFinancialWorthGdpYearT), netFinancialWorthPctGdpYear0: pct(g.nfwGdpYear0) });
+const fiscalGapDeterministic = Object.fromEntries(['accord', 'currentLaw'].map(k => [k, gap35Row(FG.fiscalGap35(det, D.years, k, D.nfwGdpYear0))]));
 
 // Homeowner credit outstanding, booked as a federal liability (present value of the payments still to
 // come, net of expected lapses, at the Accord's market Treasury rate; homeowner-credit.js
@@ -135,9 +136,9 @@ const firstYear = (rows, f) => { const i = rows.findIndex(f); return i < 0 ? nul
 // prebateIndexFloor x GDP; tolerance 1e-6 for floating-point residue, as optimize.mjs FLOOR_TOL), on paths
 // measured through Year 35. The former measure (net financial worth higher only) is kept beside it.
 const FLOOR = P.debtFloorOn ? P.prebateIndexFloor : null, FLOOR_TOL = 1e-6;
-const GAP_DRAW_CASES = { standard: FG.FISCAL_GAP_CASES.standard, tailCurrentLaw: FG.FISCAL_GAP_CASES.tailCurrentLaw };
+const GAP_KEYS = ['gap35ToYear0Share', 'gap35ToZero'], NFW0 = PS.nfwGdpYear0(P);
 const mk = () => ({ nfw: { 10: [], 25: [], 35: [] }, mad: { 10: [], 35: [] }, rni35: [], crossedBy: { 10: 0, 35: 0 }, failedBy: { 10: 0, 35: 0 }, measured35: 0, higher35: 0, atFloor35: 0, stabilized35: 0,
-  gap: Object.fromEntries(Object.keys(GAP_DRAW_CASES).map(c => [c, []])) });
+  gap: Object.fromEntries(GAP_KEYS.map(c => [c, []])) });
 const acc = { A: { ...mk(), nhcBonds35: [], citizenReserve: { 10: [], 35: [] } }, C: mk() };
 const t0 = Date.now();
 for (let d = 0; d < N; d++) {
@@ -160,8 +161,9 @@ for (let d = 0; d < N; d++) {
     if (m(35)) {
       const higher = B[34][path].nfwGdp > B[24][path].nfwGdp, atFloor = FLOOR != null && Math.abs(LV[34][k === 'A' ? 'debtGdpEnd' : 'clDebtGdpEnd'] - FLOOR) <= FLOOR_TOL;
       acc[k].measured35++; if (higher) acc[k].higher35++; if (atFloor) acc[k].atFloor35++; if (higher || atFloor) acc[k].stabilized35++;
-      for (const [c, o] of Object.entries(GAP_DRAW_CASES)) acc[k].gap[c].push(FG.fiscalGap(res, B, path, o).gap);
-    } else for (const c of Object.keys(GAP_DRAW_CASES)) acc[k].gap[c].push(Infinity);
+      const g = FG.fiscalGap35(res, B, path, NFW0);
+      for (const c of GAP_KEYS) acc[k].gap[c].push(g[c]);
+    } else for (const c of GAP_KEYS) acc[k].gap[c].push(Infinity);
   }
   for (const t of [10, 35]) if (t < stop.A) acc.A.citizenReserve[t].push(B[t - 1].accord.federal.citizenReserve / B[t - 1].accord.nominalGdp * 100);
   if (35 < stop.A) acc.A.nhcBonds35.push(B[34].accord.nhc.liabilities.bonds / B[34].accord.nominalGdp * 100);
@@ -179,7 +181,7 @@ for (const [k, path] of [['A', 'accord'], ['C', 'currentLaw']]) {
     nfwGdpHigherYear35ThanYear25: { share: a.measured35 ? Math.round(a.higher35 / a.measured35 * 1e4) / 1e4 : null, higher: a.higher35, measuredThroughYear35: a.measured35 },
     stabilized: { shareOfDraws: Math.round(a.stabilized35 / N * 1e4) / 1e4, shareOfMeasured: a.measured35 ? Math.round(a.stabilized35 / a.measured35 * 1e4) / 1e4 : null, stabilized: a.stabilized35,
       atDebtFloorYear35: a.atFloor35, nfwHigherShareOfDraws: Math.round(a.higher35 / N * 1e4) / 1e4, rule: 'net financial worth / GDP higher at Year 35 than Year 25, or debt held by the public within 1e-6 of the debt floor in Year 35; not past the threshold by Year 35' },
-    fiscalGapPctGdp: Object.fromEntries(Object.entries(a.gap).map(([c, v]) => [c, FG.fiscalGapDrawsSummary(v)])),
+    fiscalGapPctGdp: { headline: 'gap35ToYear0Share', ...Object.fromEntries(Object.entries(a.gap).map(([c, v]) => [c, FG.fiscalGapDrawsSummary(v)])) },
     realNetInterestPctGdpYear35: dist(a.rni35, pct(at(35)[path].realNetInterestGdp)),
     crossedThresholdBy: { year10: a.crossedBy[10], year35: a.crossedBy[35] },
     failedBeforeCrossingBy: { year10: a.failedBy[10], year35: a.failedBy[35] },
@@ -231,9 +233,9 @@ const report = {
     unsourcedList: U_LIST,
   },
   deterministic,
-  fiscalGap: { deterministic: fiscalGapDeterministic, unit: '% of each path\'s GDP, a permanent change in the primary balance from Year 1 (positive: tightening needed)',
-    method: 'src/lib/macro/fiscal-gap.js: the perimeter\'s primary balance is every change in net financial worth other than the Treasury-rate return on the net position; discounted at the path\'s effective Treasury rate; horizon 35 years, then the Year-35 primary balance share, growth and rate held (standard); alternatives: extendMean5 (primary balance share averaged over Years 31-35), tailMean10 (growth and rate averaged over Years 26-35), tailCurrentLaw (current law\'s Year-35 growth and rate on both paths), discountMarket (the path\'s market rate); undefined when r <= g after the horizon',
-    framework: 'docs/framework.md section 2.3 names the measure (Auerbach, Gokhale and Kotlikoff 1991) but not its horizon, discount rate or extension; the standard version is the default and each alternative is reported' },
+  fiscalGap: { headline: 'gap35ToYear0SharePctGdp', deterministic: fiscalGapDeterministic, unit: '% of each path\'s GDP, a permanent change in the primary balance from Year 1 (positive: tightening needed)',
+    method: 'src/lib/macro/fiscal-gap.js fiscalGap35: the permanent change in the primary balance, as a share of GDP from Year 1, that brings the perimeter\'s net financial worth at Year 35 to a target; gap = (target - N_35) D_35 / PV_1..35(GDP), discounted at each path\'s own effective Treasury rate. gap35ToYear0Share (headline): target = the Year-0 share of GDP (end FY2025, Z.1, the same on both paths) times Year-35 GDP; gap35ToZero: target zero. Draws: a path past the market-access threshold (or failed) before Year 35 ranks worst and a percentile landing on one reads crossed',
+    framework: 'docs/framework.md section 2.3 (Brayden, 2026-12-11): the Year-0-share version is the measure (Treasury Financial Report convention on the scored horizon), the version to zero beside it; the infinite-horizon gap stays in fiscal-gap.js but is out of the reports' },
   homeownerCreditLiability: { unit: 'nominal $T and % of Accord GDP, end of year', atEnactmentT: tn(D.creditOwed0 ?? 0), years: creditLiabilityTable,
     definition: 'present value of the credit payments still to come on outstanding balances (60% of each land-tax bill until used; cash to 65+ sellers who do not buy again), net of expected lapses at a sale without a purchase or a death without a spouse, at the Accord\'s market Treasury rate; the value owners\' net worth counts in household-report.mjs' },
   draws: { count: N, unit: '% of each path\'s GDP',
@@ -250,9 +252,9 @@ const report = {
   },
 };
 // Growth-gap rate term: the default and the two cautious cases (lib/cautious-cases.mjs).
-report.growthRateCautiousCases = { note: CASE_NOTE, ...Object.fromEntries(Object.entries(casesOf(F)).map(([k, o]) => [k, engineCase(F, PS, { ...P, ...o })])) };
+report.growthRateCautiousCases = { note: CASE_NOTE, ...Object.fromEntries(Object.entries(casesOf(F)).map(([k, o]) => [k, engineCase(F, PS, { ...P, ...o }, FG)])) };
 if (custom) report.paramOverrides = overrides;
 mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/public-report.json`, JSON.stringify(report, null, 2));
-console.log(JSON.stringify({ deterministic: Object.fromEntries(Object.entries(deterministic).map(([k, v]) => [k, { accord: { nfw: v.accord.netFinancialWorthPctGdp, mad: v.accord.marketAccessDebtPctGdp, rni: v.accord.realNetInterestPctGdp }, currentLaw: { nfw: v.currentLaw.netFinancialWorthPctGdp, mad: v.currentLaw.marketAccessDebtPctGdp, rni: v.currentLaw.realNetInterestPctGdp } }])), draws: report.draws, checks: report.checks }, null, 2));
+console.log(JSON.stringify({ deterministic: Object.fromEntries(Object.entries(deterministic).map(([k, v]) => [k, { accord: { nfw: v.accord.netFinancialWorthPctGdp, mad: v.accord.marketAccessDebtPctGdp, rni: v.accord.realNetInterestPctGdp }, currentLaw: { nfw: v.currentLaw.netFinancialWorthPctGdp, mad: v.currentLaw.marketAccessDebtPctGdp, rni: v.currentLaw.realNetInterestPctGdp } }])), fiscalGap: report.fiscalGap.deterministic, draws: report.draws, checks: report.checks }, null, 2));
 await server.close();

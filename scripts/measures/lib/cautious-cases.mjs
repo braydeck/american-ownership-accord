@@ -5,14 +5,16 @@
 // only the three growth-term fields changed.
 //   engineCase: peak real net interest of the consolidated public perimeter, Years 20-35 (the
 //     optimizer's hard-test measure), debt held by the public / GDP at Years 1/10/20/35 and the first
-//     year at the debt floor.
+//     year at the debt floor; with FG (src/lib/macro/fiscal-gap.js), the 35-year fiscal gap of both paths,
+//     to the Year-0 share of GDP (headline) and to zero, % of GDP.
 //   householdCase: P50-P80 goal-measure (landAtCurrentLaw) catch-up, the latest of the overall group and
 //     the four head-age bands on the later of the re-sorted and fixed bases, and the deepest shortfall
 //     before catch-up (the optimizer's evaluate()); the run books its own sale outlays.
 //   drawsCase: over the shock draws (common random numbers), the share with real net interest under 2%
 //     of GDP at Year 35, stabilization (net financial worth higher at Year 35 than Year 25, or held at the
 //     debt floor, and not past the market-access threshold by Year 35) and the share past the threshold
-//     by Year 35, Accord only (the optimizer's drawsEval).
+//     by Year 35, Accord only (the optimizer's drawsEval); with FG, the 35-year fiscal gaps' percentiles
+//     on both paths (a path past the threshold or failed before Year 35 ranks worst and reads crossed).
 import { readFileSync } from 'node:fs';
 import { householdMeasures, withOwnSaleOutlays } from './household-measures.mjs';
 
@@ -27,12 +29,15 @@ const laterOf = (r, f) => r == null || f == null ? null : Math.max(r, f);
 export const casesOf = F => ({ default: {}, ...F.GROWTH_RATE_CAUTIOUS });
 export const CASE_NOTE = 'growth-gap term in the Accord Treasury rate: default 0.5 x per-person gap (trailing 5-year mean); cautious cases 1.0 per person and 0.5 on total growth; report-only, not tests';
 
-export function engineCase(F, PS, p) {
+const GAP_KEYS = ['gap35ToYear0Share', 'gap35ToZero'];
+export function engineCase(F, PS, p, FG = null) {
   const res = F.runFiscalSimulation(p, H), per = PS.publicPerimeter(res, p).years, lv = y => res.rows[y - 1].macro.levels;
+  const gaps = FG ? { fiscalGap35PctGdp: Object.fromEntries(['accord', 'currentLaw'].map(k => { const g = FG.fiscalGap35(res, per, k, PS.nfwGdpYear0(p));
+    return [k, Object.fromEntries(GAP_KEYS.map(c => [c, r4(g[c] * 100)]))]; })) } : {};
   const rni = per.map(y => y.accord.realNetInterestGdp);
   const fl = p.debtFloorOn ? res.rows.findIndex(r => Math.abs(r.macro.levels.debtGdpEnd - p.prebateIndexFloor) <= FLOOR_TOL) : -1;
   return { peakRealNetInterestPctGdpYears20to35: r4(Math.max(...rni.slice(RNI_FROM - 1, RNI_TO)) * 100),
-    debtHeldByPublicPctGdp: Object.fromEntries([1, 10, 20, 35].map(y => [y, r4(lv(y).debtGdpEnd * 100)])), debtFloorFirstYear: fl < 0 ? null : fl + 1 };
+    debtHeldByPublicPctGdp: Object.fromEntries([1, 10, 20, 35].map(y => [y, r4(lv(y).debtGdpEnd * 100)])), debtFloorFirstYear: fl < 0 ? null : fl + 1, ...gaps };
 }
 
 export function householdCase(M, p, opts = {}) {
@@ -47,21 +52,32 @@ export function householdCase(M, p, opts = {}) {
     p50p80DeepestShortfallBeforeCatchUp: deepest && { ...deepest, band: deepestBand } };
 }
 
-export function drawsCase(F, PS, SH, Dr, p, nDraws = SH.SHOCK_DRAWS) {
+export function drawsCase(F, PS, SH, Dr, p, nDraws = SH.SHOCK_DRAWS, FG = null) {
   const THR = JSON.parse(readFileSync('scripts/measures/data/market-access.json', 'utf8')).thresholdPctGdp, HZ = SH.SHOCK_YEARS;
   const { exp } = Dr.macroExpectations(p, HZ, F.runFiscalSimulation), central = Dr.macroCentral(p, HZ, F.runFiscalSimulation, exp);
   const FLOOR = p.debtFloorOn ? p.prebateIndexFloor : null;
   let under2 = 0, stab = 0, cross35 = 0;
+  const NFW0 = PS.nfwGdpYear0(p), gap = { accord: Object.fromEntries(GAP_KEYS.map(c => [c, []])), currentLaw: Object.fromEntries(GAP_KEYS.map(c => [c, []])) };
+  const stopOf = (LV, key) => { const c = LV.findIndex(l => Number.isFinite(l[key]) && l[key] * 100 > THR), nf = LV.findIndex(l => !Number.isFinite(l[key]));
+    const ci = c < 0 ? null : c + 1, ni = nf < 0 ? null : nf + 1, failure = ni != null && (ci == null || ni <= ci); return { stop: failure ? ni : (ci ?? HZ + 1), failure }; };
   for (let d = 0; d < nDraws; d++) {
     const res = F.runFiscalSimulation({ ...p, __macroExp: exp, __macroCentral: central, macroShockDraw: d }, HZ);
     const LV = res.rows.map(r => r.macro.levels);
-    const c = LV.findIndex(l => Number.isFinite(l.debtGdpEnd) && l.debtGdpEnd * 100 > THR), nf = LV.findIndex(l => !Number.isFinite(l.debtGdpEnd));
-    const ci = c < 0 ? null : c + 1, ni = nf < 0 ? null : nf + 1, failure = ni != null && (ci == null || ni <= ci), stop = failure ? ni : (ci ?? HZ + 1);
+    const { stop, failure } = stopOf(LV, 'debtGdpEnd');
     if (stop <= 35 && !failure) cross35++;
+    if (FG) {
+      const stopC = stopOf(LV, 'clDebtGdpEnd').stop, last = Math.min(35, Math.max(stop, stopC) - 1);
+      const Bg = last > 0 ? PS.publicPerimeter({ ...res, rows: res.rows.slice(0, last) }, p).years : [];
+      for (const [path, s] of [['accord', stop], ['currentLaw', stopC]]) {
+        const g = s > 35 ? FG.fiscalGap35(res, Bg, path, NFW0) : null;
+        for (const c of GAP_KEYS) gap[path][c].push(g ? g[c] : Infinity);
+      }
+    }
     if (stop <= 35) continue;
     const B = PS.publicPerimeter({ ...res, rows: res.rows.slice(0, 35) }, p).years;
     if (B[34].accord.realNetInterestGdp < 0.02) under2++;
     if (B[34].accord.nfwGdp > B[24].accord.nfwGdp || (FLOOR != null && Math.abs(LV[34].debtGdpEnd - FLOOR) <= FLOOR_TOL)) stab++;
   }
-  return { draws: nDraws, shareRealNetInterestUnder2PctYear35: r4(under2 / nDraws), stabilizationProbability: r4(stab / nDraws), past259PctByYear35: r4(cross35 / nDraws) };
+  const gaps = FG ? { fiscalGap35DrawsPctGdp: Object.fromEntries(Object.entries(gap).map(([path, v]) => [path, Object.fromEntries(GAP_KEYS.map(c => [c, FG.fiscalGapDrawsSummary(v[c])]))])) } : {};
+  return { draws: nDraws, shareRealNetInterestUnder2PctYear35: r4(under2 / nDraws), stabilizationProbability: r4(stab / nDraws), past259PctByYear35: r4(cross35 / nDraws), ...gaps };
 }

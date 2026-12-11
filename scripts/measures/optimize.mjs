@@ -71,7 +71,7 @@
 // designs: stabilization probability (net financial worth / GDP higher at Year 35 than Year 25, or debt
 // held by the public at the debt floor in Year 35, FLOOR_TOL; in both cases not past 259% by Year 35;
 // share of all draws and among measured paths), the former measure without the floor beside it, the
-// infinite-horizon fiscal gap (src/lib/macro/fiscal-gap.js; standard and current law's tail r - g),
+// 35-year fiscal gap (src/lib/macro/fiscal-gap.js fiscalGap35; to the Year-0 share of GDP, headline, and to zero),
 // real net interest / GDP at Year 35, net financial worth / GDP at Years 10 and 35, the 259% crossing
 // by Years 20 and 35, for the Accord and current law.
 //
@@ -320,7 +320,8 @@ function evaluate(p0) {
         return [y, { perPerson: r4(g(y, true)), perPersonTrend5: r4(trail(true)), total: r4(g(y, false)), totalTrend5: r4(trail(false)),
           rateGrowthTermPts: lv(y).rateTerms.growthTerm != null ? r4(lv(y).rateTerms.growthTerm * 100) : null }]; })),
       past259PctYear: { accord: cross('debtGdpEnd'), currentLaw: cross('clDebtGdpEnd') },
-      fiscalGapPctGdp: Object.fromEntries(['accord', 'currentLaw'].map(k => [k, Object.fromEntries(['standard', 'tailCurrentLaw'].map(c => { const g = FG.fiscalGap(res0, per, k, FG.FISCAL_GAP_CASES[c]).gap; return [c, g == null ? null : r4(g * 100)]; }))])),
+      fiscalGapPctGdp: Object.fromEntries(['accord', 'currentLaw'].map(k => { const g = FG.fiscalGap35(res0, per, k, PS.nfwGdpYear0(p));
+        return [k, { gap35ToYear0Share: r4(g.gap35ToYear0Share * 100), gap35ToZero: r4(g.gap35ToZero * 100) }]; })),
       creditGrantedT: res0.macroState.homeownerCredit ? r4(res0.macroState.homeownerCredit.granted / 1e12) : 0,
       saleOutlays: { passes: own.iterations, coverNominalB: r4(p.saleOutlaySeries.cover.reduce((t, v, i) => t + (i ? v * rows[i - 1].nominalGdp * 1e3 : 0), 0)),
         clearingNominalB: r4(p.saleOutlaySeries.clearing.reduce((t, v, i) => t + (i && i <= rows.length ? v * rows[i - 1].nominalGdp * 1e3 : 0), 0)), sellCoverOn: !!p.homeownerReliefSaleCover, clearingOn: !!p.homeownerCreditSaleClearing } },
@@ -333,10 +334,10 @@ function drawsEval(p, nDraws) {
   const t0 = Date.now(), HZ = SH.SHOCK_YEARS;
   const { exp } = Dr.macroExpectations(p, HZ, F.runFiscalSimulation);
   const central = Dr.macroCentral(p, HZ, F.runFiscalSimulation, exp);
-  // Fiscal gap over the draws: the standard version and current law's tail r - g on both paths
-  // (fiscal-gap.js; the standard version is undefined where r <= g after Year 35).
-  const GAP_CASES = { standard: FG.FISCAL_GAP_CASES.standard, tailCurrentLaw: FG.FISCAL_GAP_CASES.tailCurrentLaw };
-  const mk = () => ({ rni35: [], nfw10: [], nfw35: [], cross20: 0, cross35: 0, stab: 0, measured35: 0, higher35: 0, atFloor35: 0, floorOnly35: 0, fail35: 0, gap: { standard: [], tailCurrentLaw: [] } });
+  // 35-year fiscal gap over the draws, both paths (fiscal-gap.js fiscalGap35): to the Year-0 share of
+  // GDP (headline) and to zero; a path past the threshold before Year 35 ranks worst (crossed).
+  const GAP_KEYS = ['gap35ToYear0Share', 'gap35ToZero'], NFW0 = PS.nfwGdpYear0(p);
+  const mk = () => ({ rni35: [], nfw10: [], nfw35: [], cross20: 0, cross35: 0, stab: 0, measured35: 0, higher35: 0, atFloor35: 0, floorOnly35: 0, fail35: 0, gap: { gap35ToYear0Share: [], gap35ToZero: [] } });
   const acc = { A: mk(), C: mk() }, FLOOR = p.debtFloorOn ? p.prebateIndexFloor : null;
   for (let d = 0; d < nDraws; d++) {
     const res = F.runFiscalSimulation({ ...p, __macroExp: exp, __macroCentral: central, macroShockDraw: d }, HZ);
@@ -361,8 +362,9 @@ function drawsEval(p, nDraws) {
         if (higher) a.higher35++;
         if (atFloor) { a.atFloor35++; if (!higher) a.floorOnly35++; }
         if (higher || atFloor) a.stab++;
-        for (const [c, o] of Object.entries(GAP_CASES)) a.gap[c].push(FG.fiscalGap(res, B, path, o).gap);
-      } else for (const c of Object.keys(GAP_CASES)) a.gap[c].push(Infinity);
+        const g = FG.fiscalGap35(res, B, path, NFW0);
+        for (const c of GAP_KEYS) a.gap[c].push(g[c]);
+      } else for (const c of GAP_KEYS) a.gap[c].push(Infinity);
     }
   }
   const pctl = (arr, q) => { const s = arr.map(x => x === Infinity ? 1e300 : x === -Infinity ? -1e300 : x).sort((x, y) => x - y), h = (s.length - 1) * q, lo = Math.floor(h); const v = s[lo] + (s[Math.min(lo + 1, s.length - 1)] - s[lo]) * (h - lo); return Math.abs(v) > 1e299 ? 'crossed' : Math.round(v * 100) / 100; };
@@ -371,7 +373,7 @@ function drawsEval(p, nDraws) {
     return [path, { stabilizationProbability: r4(a.stab / nDraws), stabilizedShareOfMeasured: a.measured35 ? r4(a.stab / a.measured35) : null,
       stabilizationProbabilityNfwHigherOnly: r4(a.higher35 / nDraws), stabilizedShareOfMeasuredNfwHigherOnly: a.measured35 ? r4(a.higher35 / a.measured35) : null,
       atDebtFloorYear35: r4(a.atFloor35 / nDraws), stabilizedByFloorOnly: r4(a.floorOnly35 / nDraws),
-      fiscalGapPctGdp: Object.fromEntries(Object.entries(a.gap).map(([c, v]) => [c, FG.fiscalGapDrawsSummary(v)])),
+      fiscalGapPctGdp: { headline: 'gap35ToYear0Share', ...Object.fromEntries(Object.entries(a.gap).map(([c, v]) => [c, FG.fiscalGapDrawsSummary(v)])) },
       realNetInterestPctGdpYear35: dist(a.rni35), shareRealNetInterestUnder2PctYear35: r4(a.rni35.filter(v => v < 2).length / nDraws),
       netFinancialWorthPctGdp: { year10: dist(a.nfw10), year35: dist(a.nfw35) },
       past259Pct: { byYear20: r4(a.cross20 / nDraws), byYear35: r4(a.cross35 / nDraws) }, failedBeforeCrossingByYear35: a.fail35 }]; }));

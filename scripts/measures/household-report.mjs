@@ -45,9 +45,9 @@ const { overrides: OVERRIDES, outDir: OUT_DIR } = reportArgs();
 const P = withOwnSaleOutlays(M, { ...M.F.CORE_BASE_PARAMS, ...OVERRIDES }).P;
 const { report, compOverlay } = householdMeasures(M, P);
 // Growth-gap rate term: the design under the default and the two cautious cases (lib/cautious-cases.mjs).
-{ const PS = await server.ssrLoadModule('/src/lib/macro/public-sector.js');
+{ const PS = await server.ssrLoadModule('/src/lib/macro/public-sector.js'), FG = await server.ssrLoadModule('/src/lib/macro/fiscal-gap.js');
   report.growthRateCautiousCases = { note: CASE_NOTE, ...Object.fromEntries(Object.entries(casesOf(M.F)).map(([k, o]) => { const p = { ...M.F.CORE_BASE_PARAMS, ...OVERRIDES, ...o };
-    return [k, { ...engineCase(M.F, PS, p), ...householdCase(M, p) }]; })) }; }
+    return [k, { ...engineCase(M.F, PS, p, FG), ...householdCase(M, p) }]; })) }; }
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(`${OUT_DIR}/household-report.json`, JSON.stringify(report, null, 1));
 writeFileSync(`${OUT_DIR}/homeowner-compensation.json`, JSON.stringify(compOverlay, null, 1));

@@ -496,8 +496,10 @@ const report = {
   runSeconds,
 };
 // Growth-gap rate term: the default and the two cautious cases over the same draws (lib/cautious-cases.mjs).
-{ const PSm = await server.ssrLoadModule('/src/lib/macro/public-sector.js');
-  report.growthRateCautiousCases = { note: CASE_NOTE, ...Object.fromEntries(Object.entries(casesOf(F)).map(([k, o]) => [k, { ...engineCase(F, PSm, { ...P, ...o }), ...drawsCase(F, PSm, S, Dr, { ...P, ...o }) }])) }; }
+{ const PSm = await server.ssrLoadModule('/src/lib/macro/public-sector.js'), FG = await server.ssrLoadModule('/src/lib/macro/fiscal-gap.js');
+  report.growthRateCautiousCases = { note: CASE_NOTE, ...Object.fromEntries(Object.entries(casesOf(F)).map(([k, o]) => [k, { ...engineCase(F, PSm, { ...P, ...o }, FG), ...drawsCase(F, PSm, S, Dr, { ...P, ...o }, S.SHOCK_DRAWS, FG) }])) };
+  const D0 = report.growthRateCautiousCases.default;
+  report.fiscalGap35 = { headline: 'gap35ToYear0Share', note: 'the permanent change in the primary balance, % of each path\'s GDP from Year 1, that brings perimeter net financial worth to its Year-0 share of GDP by Year 35 (headline, gap35ToYear0Share) or to zero (gap35ToZero); positive: tightening needed; src/lib/macro/fiscal-gap.js fiscalGap35, framework section 2.3; draws: a path past the threshold or failed before Year 35 ranks worst (crossed)', deterministic: D0.fiscalGap35PctGdp, draws: D0.fiscalGap35DrawsPctGdp }; }
 if (custom) report.paramOverrides = overrides;
 mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/draws-report.json`, JSON.stringify(report, null, 2));

@@ -19,6 +19,7 @@ const C = await server.ssrLoadModule('/src/lib/cbo-baseline.js');
 const I = await server.ssrLoadModule('/src/lib/macro/inputs.js');
 const G = await server.ssrLoadModule('/src/lib/macro/growth-core.js');
 const PS = await server.ssrLoadModule('/src/lib/macro/public-sector.js');
+const FG = await server.ssrLoadModule('/src/lib/macro/fiscal-gap.js');
 const { calibrateOffsets, measureSplit } = await import('./calibrate-crowding.mjs');
 
 // --params / --out (lib/report-args.mjs): another design on the core-on side; core off stays at the site defaults.
@@ -243,7 +244,8 @@ const out = { generated: new Date().toISOString().slice(0, 10), convergence: on.
   caseTables, year35Debt, rateClamps, foreignPosition, debtDynamics, perPersonDiag, gapDecomposition, validation, rateChannelOnly, currentLawVsCbo, shareGaps, saving, calibration,
   diagnostics: [1, 5, 10, 30, 35].map(y => ({ year: y, ...row(on, y).macro, amcfOwnershipPct: row(on, y).amcfOwnershipPct, workerOwnershipPct: row(on, y).workerOwnershipPct, growthTax: row(on, y).growthTax, growthTaxCoreOff: row(off, y).growthTax })) };
 // Growth-gap rate term: the core-on default design under the default and the two cautious cases (lib/cautious-cases.mjs).
-out.growthRateCautiousCases = { note: CASE_NOTE, ...Object.fromEntries(Object.entries(casesOf(F)).map(([k, o]) => [k, engineCase(F, PS, { ...CP, ...o })])) };
+out.growthRateCautiousCases = { note: CASE_NOTE, ...Object.fromEntries(Object.entries(casesOf(F)).map(([k, o]) => [k, engineCase(F, PS, { ...CP, ...o }, FG)])) };
+out.fiscalGap35 = { headline: 'gap35ToYear0Share', note: 'the permanent change in the primary balance, % of each path\'s GDP from Year 1, that brings perimeter net financial worth to its Year-0 share of GDP by Year 35 (headline, gap35ToYear0Share) or to zero (gap35ToZero); positive: tightening needed; src/lib/macro/fiscal-gap.js fiscalGap35, framework section 2.3', ...out.growthRateCautiousCases.default.fiscalGap35PctGdp };
 if (custom) out.paramOverrides = overrides;
 mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/core-report.json`, JSON.stringify(out, null, 2));

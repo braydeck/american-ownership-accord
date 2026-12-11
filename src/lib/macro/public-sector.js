@@ -62,6 +62,14 @@ export function baselineShares(p) {
   };
 }
 
+// Perimeter net financial worth / GDP at Year 0 (end FY2025, before enactment, the same on both paths):
+// federal and state-local Z.1 financial assets less liabilities (debt held by the public cancels out of
+// baselineShares) over params.startingGdp; no tranche, NHC, NTC or homeowner credit yet.
+export function nfwGdpYear0(p) {
+  const b = baselineShares(p);
+  return b.federalOtherAssets - p.startingDebt / p.startingGdp - b.federalOtherLiabilities + b.stateLocalNfw;
+}
+
 // ── State and local: what the Accord's own change earns ──
 // The state-local side's cumulated balance from the Accord's flows earns (or pays) the Accord's
 // nominal Treasury rate, and states and localities keep their policies unchanged (passive, as the
@@ -308,5 +316,5 @@ export function publicPerimeter(res, p) {
       stateLocalFlows: flows,
     });
   }
-  return { years, baselineShares: b, creditOwed0: creditOwed ? creditOwed[0] : null };
+  return { years, baselineShares: b, nfwGdpYear0: nfwGdpYear0(p), creditOwed0: creditOwed ? creditOwed[0] : null };
 }

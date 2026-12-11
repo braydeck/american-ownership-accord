@@ -1,3 +1,19 @@
+// Fiscal gaps of the public perimeter (docs/framework.md section 2.3). Reporting only: they read
+// publicPerimeter years and the engine's perimeter record (res.macroState.perimeter) and change nothing.
+//
+// fiscalGap35 is the reported measure (Brayden, 2026-12-11): the permanent change in the primary
+// balance, as a share of GDP from Year 1, that brings net financial worth to a target at Year T = 35
+// (the 75-year convention of Treasury's Financial Report of the U.S. Government, on the scored horizon).
+// With the definitions below, sum_{t=1..T} D_t PB_t telescopes to N_T D_T - N_0, and a constant x of GDP
+// added to every year's primary balance raises N_T D_T by x PV_1..T(Y), so
+//   gap = (N*_T - N_T) D_T / PV_1..T(Y),   PV_1..T(Y) = sum_{t=1..T} D_t Y_t.
+//   gap35ToYear0Share: N*_T = (N_0 / Y_0) Y_T, net financial worth back at its Year-0 share of GDP
+//     (the headline; N_0 / Y_0 is public-sector.js nfwGdpYear0, the same on both paths);
+//   gap35ToZero: N*_T = 0 (the earlier gapThroughHorizon).
+// Positive = tightening needed; negative = room to loosen.
+//
+// fiscalGap below, the infinite-horizon gap, stays in the code but is out of the reports (framework
+// section 2.3).
 // Infinite-horizon fiscal gap of the public perimeter (docs/framework.md section 2.3; Auerbach,
 // Gokhale and Kotlikoff 1991; the gap form of Auerbach 1994 and Auerbach and Gale): the permanent change
 // in the primary balance, as a share of GDP from Year 1 on, that makes the present value of all future
@@ -31,17 +47,34 @@ const perimeterRecords = res => {
   return y;
 };
 
-// years: publicPerimeter(res, p).years (at least T of them); path: 'accord' | 'currentLaw'.
+// The path's discount rate in year t (a: the Accord): effective Treasury rate (interest over debt held
+// by the public at the start of the year) or, discount 'market', the market rate.
+const rateOfPath = (res, rec, discount) => (t, a) => {
+  const r = rec[t];
+  if (discount === 'market') return a ? r.rateMarket : res.rows[t - 1].macro.levels.clRateMarket;
+  return a ? (r.debtStart > 0 ? r.interest / r.debtStart : r.rate) : (r.clDebtStart > 0 ? r.clInterest / r.clDebtStart : r.clRate);
+};
+
+// years: publicPerimeter(res, p).years (at least T of them); path: 'accord' | 'currentLaw';
+// nfwGdpYear0: publicPerimeter(res, p).nfwGdpYear0. Each path discounts at its own effective rate.
+export function fiscalGap35(res, years, path, nfwGdpYear0, opts = {}) {
+  const T = opts.horizon ?? 35, discount = opts.discount ?? 'effective';
+  if (years.length < T) throw new Error(`fiscalGap35: ${years.length} perimeter years, needs ${T}`);
+  if (!Number.isFinite(nfwGdpYear0)) throw new Error('fiscalGap35: needs the Year-0 net financial worth share of GDP');
+  const rateOf = rateOfPath(res, perimeterRecords(res), discount), A = path === 'accord';
+  let D = 1, pvY = 0;
+  for (let t = 1; t <= T; t++) { D /= 1 + rateOf(t, A); pvY += D * years[t - 1][path].nominalGdp; }
+  const NT = years[T - 1][path].netFinancialWorth, YT = years[T - 1][path].nominalGdp;
+  return { horizon: T, discount, nfwGdpYear0, netFinancialWorthGdpYearT: NT / YT,
+    gap35ToYear0Share: (nfwGdpYear0 * YT - NT) * D / pvY, gap35ToZero: -NT * D / pvY };
+}
+
 export function fiscalGap(res, years, path, opts = {}) {
   const T = opts.horizon ?? 35, extend = opts.extend ?? 'lastYear', tail = opts.tail ?? 'lastYear', discount = opts.discount ?? 'effective';
   if (years.length < T) throw new Error(`fiscalGap: ${years.length} perimeter years, needs ${T}`);
   const rec = perimeterRecords(res), A = path === 'accord';
   const N = t => years[t - 1][path].netFinancialWorth, Y = t => years[t - 1][path].nominalGdp;
-  const rateOf = (t, a) => {
-    const r = rec[t];
-    if (discount === 'market') return a ? r.rateMarket : res.rows[t - 1].macro.levels.clRateMarket;
-    return a ? (r.debtStart > 0 ? r.interest / r.debtStart : r.rate) : (r.clDebtStart > 0 ? r.clInterest / r.clDebtStart : r.clRate);
-  };
+  const rateOf = rateOfPath(res, rec, discount);
   const rateAt = t => rateOf(t, A);
   const i = [0], D = [1], g = [0];
   for (let t = 1; t <= T; t++) { i[t] = rateAt(t); D[t] = D[t - 1] / (1 + i[t]); g[t] = t > 1 ? Y(t) / Y(t - 1) - 1 : null; }
@@ -68,8 +101,8 @@ export const FISCAL_GAP_CASES = {
 };
 export const fiscalGapCases = (res, years, path, cases = FISCAL_GAP_CASES) => Object.fromEntries(Object.entries(cases).map(([k, o]) => [k, fiscalGap(res, years, path, o)]));
 
-// Draws summary of one case's gap: values are a share of GDP, null where the gap is undefined (r <= g
-// after the horizon), or Infinity where the path crossed the market-access threshold (or failed)
+// Draws summary of one gap: values are a share of GDP, null where the gap is undefined (the infinite-
+// horizon gap with r <= g after the horizon), or Infinity where the path crossed the market-access threshold (or failed)
 // before the horizon end and ranks worst. Percentiles over the defined and crossed draws, in % of GDP.
 export function fiscalGapDrawsSummary(values) {
   const n = values.length, ranked = values.filter(v => v != null).map(v => v === Infinity ? 1e300 : v * 100).sort((a, b) => a - b);
