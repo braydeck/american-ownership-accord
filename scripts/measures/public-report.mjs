@@ -1,5 +1,5 @@
 // Public-sector perimeter report (BUILD-BRIEF piece 5; docs/framework.md section 2.3). Runs the
-// Accord and current law at the site defaults with the macro core on (BASE_PARAMS + macroCoreOn),
+// Accord and current law at the core-on defaults (CORE_BASE_PARAMS: BASE_PARAMS, macroCoreOn, design #2044),
 // deterministic and over the SHOCK_DRAWS shock draws of src/lib/macro/shocks.js, books the perimeter
 // with src/lib/macro/public-sector.js, and writes scripts/output/measures/public-report.json:
 //   - net financial worth / GDP (IMF GFSM 2014), net worth including the NHC's and NTC's nonfinancial
@@ -7,7 +7,8 @@
 //     bonds) and real net interest / GDP, both paths, deterministic at Years 1/10/20/30/35;
 //   - over the draws: p10/p50/p90 of net financial worth / GDP and market-access debt / GDP at Years
 //     10 and 35, the share of draws where net financial worth / GDP is higher at Year 35 than at Year
-//     25, real net interest / GDP p50/p90 at Year 35;
+//     25, and the stabilized share (that, or debt held at the debt floor in Year 35), real net interest /
+//     GDP p50/p90 at Year 35;
 //   - the state and local flows the Accord moves (transfer, each side, the perimeter) at Years 1/10/35;
 //   - NHC and NTC balance sheets and cash flows at Years 10 and 35, deterministic;
 //   - checks: sector sums, the NHC net-worth identity, the deterministic run against the default.
@@ -29,7 +30,7 @@ const Dr = await server.ssrLoadModule('/src/lib/macro/driver.js');
 const PS = await server.ssrLoadModule('/src/lib/macro/public-sector.js');
 
 const HORIZON = S.SHOCK_YEARS, W = 35, N = S.SHOCK_DRAWS;
-const P = { ...F.BASE_PARAMS, macroCoreOn: true };
+const P = F.CORE_BASE_PARAMS;
 const pct = v => v == null ? null : Math.round(v * 1e4) / 100;      // share -> % with 2 decimals
 const tn = v => Math.round(v / 1e9) / 1e3;                           // $ -> $T with 3 decimals
 const pctl = (a, q) => { const s = [...a].sort((x, y) => x - y), h = (s.length - 1) * q, lo = Math.floor(h); return s[lo] + (s[Math.min(lo + 1, s.length - 1)] - s[lo]) * (h - lo); };
@@ -120,7 +121,12 @@ const shockFreeMatches = detFromExp.rows.every((r, i) => r.macro.levels.debtGdpE
 const MA = JSON.parse(readFileSync('scripts/measures/data/market-access.json', 'utf8'));
 const THR = MA.thresholdPctGdp;
 const firstYear = (rows, f) => { const i = rows.findIndex(f); return i < 0 ? null : i + 1; };
-const mk = () => ({ nfw: { 10: [], 25: [], 35: [] }, mad: { 10: [], 35: [] }, rni35: [], crossedBy: { 10: 0, 35: 0 }, failedBy: { 10: 0, 35: 0 }, measured35: 0, higher35: 0 });
+// Stabilized (2026-12-11, mechanical fix): net financial worth / GDP higher at Year 35 than Year 25, or
+// debt held by the public at the debt floor in Year 35 (the floor rule holds debt at exactly
+// prebateIndexFloor x GDP; tolerance 1e-6 for floating-point residue, as optimize.mjs FLOOR_TOL), on paths
+// measured through Year 35. The former measure (net financial worth higher only) is kept beside it.
+const FLOOR = P.debtFloorOn ? P.prebateIndexFloor : null, FLOOR_TOL = 1e-6;
+const mk = () => ({ nfw: { 10: [], 25: [], 35: [] }, mad: { 10: [], 35: [] }, rni35: [], crossedBy: { 10: 0, 35: 0 }, failedBy: { 10: 0, 35: 0 }, measured35: 0, higher35: 0, atFloor35: 0, stabilized35: 0 });
 const acc = { A: { ...mk(), nhcBonds35: [], citizenReserve: { 10: [], 35: [] } }, C: mk() };
 const t0 = Date.now();
 for (let d = 0; d < N; d++) {
@@ -140,7 +146,10 @@ for (let d = 0; d < N; d++) {
     for (const t of [10, 25, 35]) acc[k].nfw[t].push(m(t) ? B[t - 1][path].nfwGdp * 100 : -Infinity);
     for (const t of [10, 35]) acc[k].mad[t].push(m(t) ? B[t - 1][path].marketAccessDebtGdp * 100 : Infinity);
     acc[k].rni35.push(m(35) ? B[34][path].realNetInterestGdp * 100 : Infinity);
-    if (m(35)) { acc[k].measured35++; if (B[34][path].nfwGdp > B[24][path].nfwGdp) acc[k].higher35++; }
+    if (m(35)) {
+      const higher = B[34][path].nfwGdp > B[24][path].nfwGdp, atFloor = FLOOR != null && Math.abs(LV[34][k === 'A' ? 'debtGdpEnd' : 'clDebtGdpEnd'] - FLOOR) <= FLOOR_TOL;
+      acc[k].measured35++; if (higher) acc[k].higher35++; if (atFloor) acc[k].atFloor35++; if (higher || atFloor) acc[k].stabilized35++;
+    }
   }
   for (const t of [10, 35]) if (t < stop.A) acc.A.citizenReserve[t].push(B[t - 1].accord.federal.citizenReserve / B[t - 1].accord.nominalGdp * 100);
   if (35 < stop.A) acc.A.nhcBonds35.push(B[34].accord.nhc.liabilities.bonds / B[34].accord.nominalGdp * 100);
@@ -156,6 +165,8 @@ for (const [k, path] of [['A', 'accord'], ['C', 'currentLaw']]) {
     netFinancialWorthPctGdp: { year10: dist(a.nfw[10], pct(at(10)[path].nfwGdp)), year35: dist(a.nfw[35], pct(at(35)[path].nfwGdp)) },
     marketAccessDebtPctGdp: { year10: dist(a.mad[10], pct(at(10)[path].marketAccessDebtGdp)), year35: dist(a.mad[35], pct(at(35)[path].marketAccessDebtGdp)) },
     nfwGdpHigherYear35ThanYear25: { share: a.measured35 ? Math.round(a.higher35 / a.measured35 * 1e4) / 1e4 : null, higher: a.higher35, measuredThroughYear35: a.measured35 },
+    stabilized: { shareOfDraws: Math.round(a.stabilized35 / N * 1e4) / 1e4, shareOfMeasured: a.measured35 ? Math.round(a.stabilized35 / a.measured35 * 1e4) / 1e4 : null, stabilized: a.stabilized35,
+      atDebtFloorYear35: a.atFloor35, nfwHigherShareOfDraws: Math.round(a.higher35 / N * 1e4) / 1e4, rule: 'net financial worth / GDP higher at Year 35 than Year 25, or debt held by the public within 1e-6 of the debt floor in Year 35; not past the threshold by Year 35' },
     realNetInterestPctGdpYear35: dist(a.rni35, pct(at(35)[path].realNetInterestGdp)),
     crossedThresholdBy: { year10: a.crossedBy[10], year35: a.crossedBy[35] },
     failedBeforeCrossingBy: { year10: a.failedBy[10], year35: a.failedBy[35] },
@@ -185,7 +196,7 @@ const U_LIST = [
 ];
 const report = {
   generated: new Date().toISOString().slice(0, 10),
-  params: 'BASE_PARAMS with macroCoreOn: true (site defaults); deterministic run and the shock draws of src/lib/macro/shocks.js',
+  params: 'CORE_BASE_PARAMS (BASE_PARAMS with macroCoreOn: true and the core-on default design, search #2044, ruled 2026-12-11); deterministic run and the shock draws of src/lib/macro/shocks.js',
   provisional: 'The AMCF cash rule is being changed on branch bd-framework-measures; the Treasury tranche and every draw result that depends on AMCF cash or values are provisional.',
   definitions: {
     perimeter: 'federal government, state and local governments, NHC, NTC, and the AMCF Treasury tranche and citizen reserve (units not yet granted) at market value (net asset value under the q-based company values); citizen units held by people, private units and the worker trusts are outside',

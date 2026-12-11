@@ -3,10 +3,12 @@
 // and the coordinator's brief of the same day). Replaces scripts/optimize-below-p80.mjs (site engine,
 // macro core off, B10-P70 personas and debt-to-GDP tests), which is kept for the record.
 //
-// Every run: BASE_PARAMS with macroCoreOn and all current defaults, the top-end provisions pinned on
+// Every run: BASE_PARAMS with macroCoreOn and all current defaults (candidate 0 the core-on default
+// design, CORE_BASE_PARAMS, #2044 of optimize-2026-12-10-full since 2026-12-11), the top-end provisions pinned on
 // (gains taxed at the wage schedule, the interest charge on tax put off, the exit tax), and the
 // homeowner credit's loss-share form ('lossShare', homeowner-credit.js) with its settings searched.
-// Candidate 0 is the current default (the ruled flat credit) for reference.
+// Candidate 0 is the current default for reference (before 2026-12-11 the site design with the ruled flat
+// credit; screen records with brackets null are that design).
 //
 // Levers (unit-cube Latin hypercube, seed 42; bounds in BOUNDS below, every one a parameter):
 //   income tax: a floor rate on all income; a smooth rise from a start income to the first top rate
@@ -47,8 +49,10 @@
 //   3. no bottom-80%-of-income owner household pushed into negative home equity by the land loss after
 //      the principal paydown and the underwater relief (ruled 2026-12-09 and 2026-12-10).
 //   4. P50-P80 net worth at or above current law from P50P80_CATCHUP_BY on, on NW_MEASURE and NW_BASIS
-//      (default 'later': the later of the re-sorted and fixed-household years, 2026-12-10). No default
-//      year: unset, the catch-up year is reported, not tested.
+//      (default 'later': the later of the re-sorted and fixed-household years, 2026-12-10), overall and
+//      within each head-age band (under 35, 35-54, 55-64, 65+; Brayden, 2026-12-11). No default year:
+//      unset, the catch-up years are reported, not tested. Reported beside it, not tested (2026-12-11):
+//      the deepest P50-P80 shortfall in the years before catch-up, overall and per band, each basis.
 //   5. bottom-50% post-tax income per adult (distributional national accounts, health at the common
 //      value) at or above current law from BOTTOM50_AHEAD_FROM (default 3, the year the current family
 //      guard requires P10-P40 ahead; B10 is guarded from Year 1 there).
@@ -60,8 +64,9 @@
 //   Percent gains put the two on one scale [D: the weighting is Brayden's call].
 // Stage 2 (--stage draws): the stochastic draws (src/lib/macro/shocks.js, seed 42; draw d is the same
 // history for every design, so the comparison uses common random numbers) on the SHORTLIST best
-// designs: stabilization probability (net financial worth / GDP higher at Year 35 than Year 25 and
-// not past 259% by Year 35, share of all draws; and among measured paths, as the public report),
+// designs: stabilization probability (net financial worth / GDP higher at Year 35 than Year 25, or debt
+// held by the public at the debt floor in Year 35, FLOOR_TOL; in both cases not past 259% by Year 35;
+// share of all draws and among measured paths), the former measure without the floor beside it,
 // real net interest / GDP at Year 35, net financial worth / GDP at Years 10 and 35, the 259% crossing
 // by Years 20 and 35, for the Accord and current law.
 //
@@ -72,7 +77,10 @@
 // threshold in scripts/measures/data/market-access.json.
 // Run:
 //   node scripts/measures/optimize.mjs --stage screen --candidates 2000 [--shard 0/4] [--e 0.15] [--out DIR]
-//   node scripts/measures/optimize.mjs --stage draws --shortlist 10 [--draws 1000] [--out DIR]
+//   node scripts/measures/optimize.mjs --stage draws --shortlist 10 [--draws 1000] [--tag T] [--out DIR]
+//     (--tag writes draws-<n>-T.jsonl and summary-draws-<n>-T.json, keeping earlier files)
+//   node scripts/measures/optimize.mjs --stage rescore --ids passers|0,17 [--tag T] [--shard i/n] [--out DIR]
+//     (screened designs re-evaluated under the current tests, to rescore-T.jsonl)
 //   node scripts/measures/optimize.mjs --stage detail --ids 0,17 [--out DIR]   (full household measures
 //     for screened designs: post-tax income and goal-measure net worth by group, catch-up by head age)
 //   --seeds FILE (screen): a JSON array of design summaries (the screen records' `design`) evaluated
@@ -81,6 +89,7 @@
 //   env: LOSS_MEASURE=b|a  NW_MEASURE=landAtCurrentLaw|total|excludingHousing  NW_BASIS=resorted|fixed
 //        P50P80_CATCHUP_BY=<year>  BOTTOM50_AHEAD_FROM=3  OBJ_INCOME_WEIGHT=0.5  RNI_YEARS=20-35
 //        LOSS_LIMIT_TOL=0 (share of bottom-80% owners allowed over the limit)  MIN_RISE=2.5
+//        attribution only: EXIT_DISCOUNT_YIELD=<rate>  EXIT_DISCOUNT_GROWTH=aggregate
 import { createServer } from 'vite';
 import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from 'node:fs';
 import { loadHouseholdModules, householdMeasures } from './lib/household-measures.mjs';
@@ -102,6 +111,11 @@ const [RNI_FROM, RNI_TO] = (process.env.RNI_YEARS ?? '20-35').split('-').map(Num
 const LOSS_TOL = Number(process.env.LOSS_LIMIT_TOL ?? 0);
 const MIN_RISE = Number(process.env.MIN_RISE ?? 2.5);
 const RNI_MAX = 0.02, H = 35;
+// Draws: a path held at the debt floor in Year 35 counts as stabilized. The floor rule sets debt to
+// exactly prebateIndexFloor x that year's nominal GDP (fiscal-engine.js floorSpend), so a held path sits at
+// 25% to machine precision; the tolerance admits floating-point residue only (in 150 draws of #2763 the
+// 144 held paths were at 0.25 exactly and the nearest path not held was 0.75 points above).
+const FLOOR_TOL = 1e-6;
 if (!['a', 'b'].includes(LOSS_MEASURE)) throw new Error('LOSS_MEASURE: a or b');
 if (!['total', 'excludingHousing', 'landAtCurrentLaw'].includes(NW_MEASURE)) throw new Error('NW_MEASURE: total, excludingHousing or landAtCurrentLaw');
 if (!['resorted', 'fixed', 'later'].includes(NW_BASIS)) throw new Error('NW_BASIS: resorted, fixed or later');
@@ -120,7 +134,12 @@ mkdirSync(OUT, { recursive: true });
 const OPTIONS = { ...(process.env.EXIT_CASH ? { homeownerCreditExitCash: process.env.EXIT_CASH === '1' } : {}),
   ...(process.env.UNDERWATER_RELIEF ? { homeownerUnderwaterRelief: process.env.UNDERWATER_RELIEF === '1' } : {}),
   ...(process.env.UNDERWATER_TARGET ? { homeownerUnderwaterTarget: process.env.UNDERWATER_TARGET } : {}) };
-const BASE = { ...F.BASE_PARAMS, macroCoreOn: true, interestChargeOn: true, exitTaxOn: true, ...(E !== 0.15 ? { incomeTaxEtiTop: E } : {}), ...OPTIONS };
+// LEGACY_BASE: the site's design (BASE_PARAMS) under the core, the default of searches before 2026-12-11
+// (screen records with brackets null). BASE: the core-on default design (CORE_BASE_PARAMS, #2044 of
+// optimize-2026-12-10-full), candidate 0 of new screens; every other candidate overwrites each design field.
+const SETTINGS_OVER = { macroCoreOn: true, interestChargeOn: true, exitTaxOn: true, ...(E !== 0.15 ? { incomeTaxEtiTop: E } : {}), ...OPTIONS };
+const LEGACY_BASE = { ...F.BASE_PARAMS, ...SETTINGS_OVER };
+const BASE = { ...LEGACY_BASE, ...F.CORE_DESIGN };
 const otherTop = IT.SS_RATE + (BASE.healthSupplementOn ? BASE.healthContributionRate ?? 0 : 0) + IT.STATE_TOP_RATE + (BASE.medicareFolded ? 0 : IT.MEDICARE_CL_TOP);
 const DS_COMBINED = 1 / (1 + 1.5 * E);
 // Schedule top-rate cap at VAT rate v (Diamond and Saez 2011 count consumption taxes in the combined rate).
@@ -151,7 +170,7 @@ const BOUNDS = {
   vat: [0.10, 0.20], lvt: [0.02, 0.10], prebate: [3000, 9000],
   share: [0, 1.5], equityK: [0, 0.5], cap: [10e3, 150e3], phaseStart: [Math.max(50e3, P80_INCOME), 400e3], phaseRatio: [1.25, 4],
 };
-const TOP_CAP_RANGE = { atVat10: topCapAt(0.10), atVat20: topCapAt(0.20), atDefaultVat: topCapAt(F.BASE_PARAMS.vatRate) };
+const TOP_CAP_RANGE = { atVat10: topCapAt(0.10), atVat20: topCapAt(0.20), atDefaultVat: topCapAt(BASE.vatRate) };
 const LOG = new Set(['start', 'riseRatio', 'shape', 'riseRatio2', 'shape2', 'cap', 'phaseStart', 'phaseRatio']);
 const DIMS = Object.keys(BOUNDS);
 const lever = (k, u) => { const [a, b] = BOUNDS[k]; return LOG.has(k) ? a * Math.pow(b / a, u) : a + (b - a) * u; };
@@ -180,7 +199,13 @@ function toParams(x) {
 }
 // Rebuilds the parameters from a design summary (summaryOf); brackets null is the default design.
 function fromSummary(d) {
-  if (!d.brackets) return { ...BASE };
+  if (!d.brackets) {
+    // Only the site design was ever recorded without brackets; refuse anything else.
+    const L = LEGACY_BASE, same = d.floor === L.incomeTaxFloorRate && d.start === L.incomeTaxThreshold && d.riseEnd === L.incomeTaxRiseEnd && d.shape === L.incomeTaxRiseShape
+      && d.top === L.incomeTaxHigh && d.vat === L.vatRate && d.lvt === L.lvtRate && d.prebate === L.prebatePerCapita && (d.credit?.target ?? 'all') === (L.homeownerCreditTarget ?? 'all');
+    if (!same) throw new Error('fromSummary: a design without brackets must be the site design (BASE_PARAMS)');
+    return { ...LEGACY_BASE };
+  }
   const brackets = d.brackets.map(([b, r]) => [b == null ? Infinity : b, r]), c = d.credit ?? {};
   return { ...BASE, incomeTaxBrackets: brackets, incomeTaxFloorRate: d.floor, incomeTaxLow: brackets[0][1], incomeTaxHigh: brackets.at(-1)[1],
     incomeTaxThreshold: d.start, incomeTaxRiseEnd: d.riseEnd, incomeTaxRiseShape: d.shape, incomeTaxExemptSingle: 0, incomeTaxExemptJoint: 0,
@@ -203,9 +228,20 @@ const r4 = v => v == null || !Number.isFinite(v) ? null : Math.round(v * 1e4) / 
 // --share-current-law caches them across designs (faster, approximate).
 const SHARE_CL = process.argv.includes('--share-current-law');
 const SHARED = { topScale: null, clCache: {} };
+// Attribution only (default unset = the model's rule): EXIT_DISCOUNT_YIELD replaces the 2.7% net housing
+// discount rate in the exit-loss discount; EXIT_DISCOUNT_GROWTH=aggregate takes its growth term as
+// aggregate rather than per-person real land growth (household-measures.mjs).
+const HH_OPTS = { ...(process.env.EXIT_DISCOUNT_YIELD ? { exitDiscountYield: Number(process.env.EXIT_DISCOUNT_YIELD) } : {}),
+  ...(process.env.EXIT_DISCOUNT_GROWTH ? { exitDiscountGrowth: process.env.EXIT_DISCOUNT_GROWTH } : {}) };
+// Deepest P50-P80 shortfall before catch-up: the most negative gap in the years before the series'
+// catch-up year (all 35 years if it never catches up); null if no year before it is below zero.
+const deepestBefore = gap => { const c = firstFrom(gap) ?? H + 1; let m = null;
+  for (let y = 1; y < c; y++) if (gap[y] != null && gap[y] < 0 && (m == null || gap[y] < m.dollars)) m = { dollars: gap[y], year: y };
+  return m && { dollars: Math.round(m.dollars), year: m.year }; };
+const laterOf = (r, f) => r == null || f == null ? null : Math.max(r, f);
 function evaluate(p) {
   const t0 = Date.now();
-  const { api } = householdMeasures(M, p, { full: false, topScale: SHARED.topScale, clCache: SHARE_CL ? SHARED.clCache : null });
+  const { api } = householdMeasures(M, p, { full: false, topScale: SHARED.topScale, clCache: SHARE_CL ? SHARED.clCache : null, ...HH_OPTS });
   SHARED.topScale ??= api.topScale;
   const { res0, rows, ownerLoss } = api;
   const per = PS.publicPerimeter(res0, p).years;
@@ -216,6 +252,18 @@ function evaluate(p) {
   const gapP = gapOf(NW_BASIS === 'later' ? 'resorted' : NW_BASIS);
   const catchUpYears = { resorted: firstFrom(gapOf('resorted')), fixed: firstFrom(gapOf('fixed')) };
   const p5080Year = NW_BASIS === 'later' ? (catchUpYears.resorted == null || catchUpYears.fixed == null ? null : Math.max(catchUpYears.resorted, catchUpYears.fixed)) : catchUpYears[NW_BASIS];
+  // P50-P80 within each head-age band (Brayden, 2026-12-11): the same goal measure and bases, groups
+  // ranked on the whole population, means over the band's households (household-measures.mjs goalGapsByAge).
+  const tAge = Date.now(), byAge = api.goalGapsByAge(NW_MEASURE, ['p50p80']), msByAge = Date.now() - tAge;
+  const BANDS = api.AGE_BANDS.map(([a]) => a);
+  const seriesOf = (b, a) => a === 'overall' ? gapOf(b) : byAge[b][`p50p80|${a}`].gap;
+  const p5080ByBand = Object.fromEntries(['overall', ...BANDS].map(a => { const r = firstFrom(seriesOf('resorted', a)), f = firstFrom(seriesOf('fixed', a));
+    return [a, { resorted: r, fixed: f, later: laterOf(r, f) }]; }));
+  const bandYear = a => p5080ByBand[a][NW_BASIS];
+  const p5080AllYear = ['overall', ...BANDS].some(a => bandYear(a) == null) ? null : Math.max(...['overall', ...BANDS].map(bandYear));
+  const p5080Deepest = Object.fromEntries(['overall', ...BANDS].map(a => { const r = deepestBefore(seriesOf('resorted', a)), f = deepestBefore(seriesOf('fixed', a));
+    const worst = [r, f].filter(Boolean).sort((x, y) => x.dollars - y.dollars)[0] ?? null;
+    return [a, { resorted: r, fixed: f, deeper: worst }]; }));
   const inc = api.dinaPostTaxByYear('bottom50');
   const b50IncGap = Object.fromEntries(inc.map(r => [r.year, r.A - r.C]));
   const b50AheadFrom = firstFrom(b50IncGap);
@@ -224,7 +272,7 @@ function evaluate(p) {
     realNetInterestUnder2Pct: rniMax < RNI_MAX,
     creditLossLimit: lim.shareOver <= LOSS_TOL,
     noOwnerUnderwaterAfterPrincipal: L.underwaterAfterPrincipal.passes,
-    p50p80CatchUp: CATCHUP_BY == null ? null : p5080Year != null && p5080Year <= CATCHUP_BY,
+    p50p80CatchUp: CATCHUP_BY == null ? null : p5080AllYear != null && p5080AllYear <= CATCHUP_BY,
     bottom50Ahead: inc.filter(r => r.year >= B50_FROM).every(r => r.A >= r.C),
   };
   const pass = Object.values(tests).every(v => v !== false);
@@ -238,12 +286,15 @@ function evaluate(p) {
       creditLimit: { measure: LOSS_MEASURE, bottom80OwnersOverM: lim.ownersOverM, shareOver: r4(lim.shareOver), other: LOSS_MEASURE === 'b' ? { aShareOver: r4(L.a.shareOver) } : { bShareOver: r4(L.b.shareOver) }, nonPositiveNetWorthM: L.nonPositiveNetWorthM },
       underwaterAfterPrincipalBottom80M: L.underwaterAfterPrincipal.ownersM,
       p50p80NetWorthCatchUpYear: p5080Year, p50p80CatchUpByBasis: catchUpYears, bottom50PostTaxAheadFromYear: b50AheadFrom,
+      p50p80CatchUpYearAllBands: p5080AllYear, p50p80CatchUpOverallOnlyPasses: CATCHUP_BY == null ? null : p5080Year != null && p5080Year <= CATCHUP_BY,
+      p50p80CatchUpByHeadAge: p5080ByBand, p50p80DeepestShortfallBeforeCatchUp: p5080Deepest,
+      p50p80NetWorthGapByYear: Object.fromEntries(['resorted', 'fixed'].map(b => [b, Object.fromEntries([1, 5, 10].map(y => [y, Math.round(gapOf(b)[y])]))])),
       bottom50PostTaxGapYear1: Math.round(b50IncGap[1]), p50p80NetWorthGapYear1: Math.round(gapP[1]) },
     reported: { netFinancialWorthPctGdp: Object.fromEntries([10, 25, 35].map(y => [y, { accord: r4(per[y - 1].accord.nfwGdp * 100), currentLaw: r4(per[y - 1].currentLaw.nfwGdp * 100) }])),
       debtHeldByPublicPctGdp: Object.fromEntries([10, 35].map(y => [y, { accord: r4(lv(y).debtGdpEnd * 100), currentLaw: r4(lv(y).clDebtGdpEnd * 100) }])),
       past259PctYear: { accord: cross('debtGdpEnd'), currentLaw: cross('clDebtGdpEnd') },
       creditGrantedT: res0.macroState.homeownerCredit ? r4(res0.macroState.homeownerCredit.granted / 1e12) : 0 },
-    ms: Date.now() - t0,
+    ms: Date.now() - t0, msByAge, householdOptions: Object.keys(HH_OPTS).length ? HH_OPTS : undefined,
   };
 }
 
@@ -252,7 +303,8 @@ function drawsEval(p, nDraws) {
   const t0 = Date.now(), HZ = SH.SHOCK_YEARS;
   const { exp } = Dr.macroExpectations(p, HZ, F.runFiscalSimulation);
   const central = Dr.macroCentral(p, HZ, F.runFiscalSimulation, exp);
-  const acc = { A: { rni35: [], nfw10: [], nfw35: [], cross20: 0, cross35: 0, stab: 0, measured35: 0, higher35: 0, fail35: 0 }, C: { rni35: [], nfw10: [], nfw35: [], cross20: 0, cross35: 0, stab: 0, measured35: 0, higher35: 0, fail35: 0 } };
+  const mk = () => ({ rni35: [], nfw10: [], nfw35: [], cross20: 0, cross35: 0, stab: 0, measured35: 0, higher35: 0, atFloor35: 0, floorOnly35: 0, fail35: 0 });
+  const acc = { A: mk(), C: mk() }, FLOOR = p.debtFloorOn ? p.prebateIndexFloor : null;
   for (let d = 0; d < nDraws; d++) {
     const res = F.runFiscalSimulation({ ...p, __macroExp: exp, __macroCentral: central, macroShockDraw: d }, HZ);
     const LV = res.rows.map(r => r.macro.levels), stop = {};
@@ -270,13 +322,21 @@ function drawsEval(p, nDraws) {
       a.nfw10.push(m(10) ? B[9][path].nfwGdp * 100 : -Infinity);
       a.nfw35.push(m(35) ? B[34][path].nfwGdp * 100 : -Infinity);
       a.rni35.push(m(35) ? B[34][path].realNetInterestGdp * 100 : Infinity);
-      if (m(35)) { a.measured35++; if (B[34][path].nfwGdp > B[24][path].nfwGdp) { a.higher35++; a.stab++; } }
+      if (m(35)) {
+        a.measured35++;
+        const higher = B[34][path].nfwGdp > B[24][path].nfwGdp, atFloor = FLOOR != null && Math.abs(LV[34][path === 'accord' ? 'debtGdpEnd' : 'clDebtGdpEnd'] - FLOOR) <= FLOOR_TOL;
+        if (higher) a.higher35++;
+        if (atFloor) { a.atFloor35++; if (!higher) a.floorOnly35++; }
+        if (higher || atFloor) a.stab++;
+      }
     }
   }
   const pctl = (arr, q) => { const s = arr.map(x => x === Infinity ? 1e300 : x === -Infinity ? -1e300 : x).sort((x, y) => x - y), h = (s.length - 1) * q, lo = Math.floor(h); const v = s[lo] + (s[Math.min(lo + 1, s.length - 1)] - s[lo]) * (h - lo); return Math.abs(v) > 1e299 ? 'crossed' : Math.round(v * 100) / 100; };
   const dist = a => ({ p10: pctl(a, 0.1), p50: pctl(a, 0.5), p90: pctl(a, 0.9) });
   const out = Object.fromEntries([['A', 'accord'], ['C', 'currentLaw']].map(([k, path]) => { const a = acc[k];
-    return [path, { stabilizationProbability: r4(a.stab / nDraws), stabilizedShareOfMeasured: a.measured35 ? r4(a.higher35 / a.measured35) : null,
+    return [path, { stabilizationProbability: r4(a.stab / nDraws), stabilizedShareOfMeasured: a.measured35 ? r4(a.stab / a.measured35) : null,
+      stabilizationProbabilityNfwHigherOnly: r4(a.higher35 / nDraws), stabilizedShareOfMeasuredNfwHigherOnly: a.measured35 ? r4(a.higher35 / a.measured35) : null,
+      atDebtFloorYear35: r4(a.atFloor35 / nDraws), stabilizedByFloorOnly: r4(a.floorOnly35 / nDraws),
       realNetInterestPctGdpYear35: dist(a.rni35), shareRealNetInterestUnder2PctYear35: r4(a.rni35.filter(v => v < 2).length / nDraws),
       netFinancialWorthPctGdp: { year10: dist(a.nfw10), year35: dist(a.nfw35) },
       past259Pct: { byYear20: r4(a.cross20 / nDraws), byYear35: r4(a.cross35 / nDraws) }, failedBeforeCrossingByYear35: a.fail35 }]; }));
@@ -315,14 +375,31 @@ if (STAGE === 'screen') {
   // Shortlist: passing designs by objective; if fewer than SHORTLIST pass, the rest by fewest failed
   // tests, then objective (flagged passedAllTests false).
   const ranked = [...all].sort((a, b) => (b.pass - a.pass) || (a.failed.length - b.failed.length) || (b.objective - a.objective)).slice(0, SHORTLIST);
-  const file = `${OUT}/draws-${nDraws}.jsonl`, done = new Set(readJsonl(file).map(r => r.id));
+  const TAG = argOf('--tag') ? `-${argOf('--tag')}` : '';
+  const file = `${OUT}/draws-${nDraws}${TAG}.jsonl`, done = new Set(readJsonl(file).map(r => r.id));
   for (const r of ranked) {
     if (done.has(r.id)) continue;
     const d = drawsEval(fromSummary(r.design), nDraws);
     appendFileSync(file, JSON.stringify({ id: r.id, passedAllTests: r.pass, failed: r.failed, objective: r.objective, design: r.design, ...d }) + '\n');
     console.log(`draws #${r.id}: stabilization A ${d.accord.stabilizationProbability} C ${d.currentLaw.stabilizationProbability}; rni35 p50 ${d.accord.realNetInterestPctGdpYear35.p50}; past 259% by 35 A ${d.accord.past259Pct.byYear35} C ${d.currentLaw.past259Pct.byYear35} | ${d.ms} ms`);
   }
-  writeFileSync(`${OUT}/summary-draws-${nDraws}.json`, JSON.stringify({ settings, shortlist: readJsonl(file) }, null, 1));
+  writeFileSync(`${OUT}/summary-draws-${nDraws}${TAG}.json`, JSON.stringify({ settings: { ...settings, debtFloorTolerance: FLOOR_TOL }, shortlist: readJsonl(file) }, null, 1));
+} else if (STAGE === 'rescore') {
+  // Re-evaluates screened designs under the current tests (stage 1 evaluate, rebuilt with fromSummary)
+  // and appends to rescore-<tag>.jsonl. --ids 1,17 or --ids passers (every design that passed the screen).
+  const all = new Map(readdirJsonl().map(r => [r.id, r])), idsArg = argOf('--ids', 'passers');
+  const ids = idsArg === 'passers' ? [...all.values()].filter(r => r.pass).sort((a, b) => b.objective - a.objective).map(r => r.id) : idsArg.split(',').map(Number);
+  const file = `${OUT}/rescore-${argOf('--tag', 'current')}.jsonl`, done = new Set(readJsonl(file).map(r => r.id));
+  console.log(`rescore: ${ids.length} designs -> ${file} (${done.size} done); P50P80_CATCHUP_BY ${CATCHUP_BY}; household options ${JSON.stringify(HH_OPTS)}`);
+  for (const [k, id] of ids.entries()) {
+    if (k % SHARDS !== SHARD || done.has(id)) continue;
+    const old = all.get(id); if (!old) { console.log(`#${id} not screened`); continue; }
+    let r;
+    try { r = evaluate(fromSummary(old.design)); } catch (e) { r = { pass: false, error: String(e.message ?? e) }; }
+    appendFileSync(file, JSON.stringify({ id, design: old.design, screenPass: old.pass, screenObjective: old.objective, ...r }) + '\n');
+    const m = r.measures;
+    console.log(`#${id} ${r.pass ? 'PASS' : 'fail'} [${(r.failed ?? [r.error]).join(',')}] obj ${r.objective} (screen ${old.objective}) | catch-up all bands ${m?.p50p80CatchUpYearAllBands} | deepest ${JSON.stringify(m?.p50p80DeepestShortfallBeforeCatchUp.overall.deeper)} | ${r.ms} ms (by age ${r.msByAge} ms)`);
+  }
 } else if (STAGE === 'detail') {
   // Full household measures for chosen designs (goal measure = NW_MEASURE).
   const all = new Map(readdirJsonl().map(r => [r.id, r]));

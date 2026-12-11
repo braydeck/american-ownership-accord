@@ -1022,10 +1022,12 @@ for (let t = 2; t <= 35; t++) DISC[t] = DISC[t - 1] / (1 + realRateAt(t));
 // house: nominal GDP to the land elasticity (lvtFiscalBreakdown), per person, over inflation, the path
 // the loss per dollar of home value follows (the engine's ownerLandLoss is per Year-0 population,
 // fiscal-engine.js householdFiscalSeries).
-// Sensitivities (opts): exitDiscountYield replaces rho; exitDiscountReal discounts at a flat real rate.
+// Sensitivities (opts): exitDiscountYield replaces rho; exitDiscountReal discounts at a flat real rate;
+// exitDiscountGrowth 'aggregate' takes the growth term as aggregate real land value growth (not per
+// person), the rule before 2026-12-10 (b1b0da3), for attribution runs only.
 const LAND_YIELD = opts.exitDiscountYield ?? (P.lvtGroundRentYield ?? LD.LAND_SECTORS.find(s => s.key === 'ownerOcc').yield) - LD.LOCAL_LAND_TAX_RATE;
 const landRealGrowthAt = t => Math.pow(rows[t - 1].nominalGdp / rows[t - 2].nominalGdp, P.lvtLandElasticity ?? LD.LAND_GROWTH_ELASTICITY)
-  / (rows[t - 1].population / rows[t - 2].population) / (rows[t - 1].priceLevel / rows[t - 2].priceLevel) - 1;
+  / (opts.exitDiscountGrowth === 'aggregate' ? 1 : rows[t - 1].population / rows[t - 2].population) / (rows[t - 1].priceLevel / rows[t - 2].priceLevel) - 1;
 const landRateAt = t => opts.exitDiscountReal != null ? opts.exitDiscountReal : (1 + LAND_YIELD) * (1 + landRealGrowthAt(t)) - 1;
 const LAND_DISC = [1, 1];
 for (let t = 2; t <= 35; t++) LAND_DISC[t] = LAND_DISC[t - 1] / (1 + landRateAt(t));
@@ -1291,14 +1293,16 @@ const netWorthCatchUp = full ? Object.fromEntries(NW_VARIANTS.map(v => [v, catch
 // (BILL and ELON included in the ranking, no age, left out of the bands): re-sorted (each path ranked
 // on the measure each year) and fixed (Year-0 net worth groups).
 const GOAL_NW = 'landAtCurrentLaw', AGE_BANDS = [['under35', 0, 35], ['35to54', 35, 55], ['55to64', 55, 65], ['65plus', 65, Infinity]];
-const goalCatchUpByAge = !full ? null : (() => {
-  const bandOf = i => i < scf.length ? AGE_BANDS.find(([, lo, hi]) => scf[i].age >= lo && scf[i].age < hi)[0] : null;
-  const bands = nw0Points.map((_, i) => bandOf(i)), groups = ['bottom50', 'p50p80'];
+// goalGapsByAge(variant, groups): the per-household gap series by band and basis, also used by the
+// optimizer's per-band catch-up test (cheap: reuses the variant's cached points).
+const bandOfPoint = nw0Points.map((_, i) => i < scf.length ? AGE_BANDS.find(([, lo, hi]) => scf[i].age >= lo && scf[i].age < hi)[0] : null);
+const goalGapsByAge = (variant = GOAL_NW, groups = ['bottom50', 'p50p80']) => {
+  const bands = bandOfPoint;
   const series = { resorted: {}, fixed: {} };
   for (const b of Object.keys(series)) for (const g of groups) for (const [a] of AGE_BANDS) series[b][`${g}|${a}`] = { gap: {}, households: {} };
   const meanOf = (pts, fr, g, a) => { let w = 0, v = 0; pts.forEach((p, i) => { if (bands[i] !== a) return; const wi = p.w * fr[i][g]; w += wi; v += wi * p.v; }); return { mean: w > 0 ? v / w : null, w }; };
   for (const y of allYears) {
-    const { ac, cl } = nwVariantPoints(y, GOAL_NW), fa = groupFracs(ac), fc = groupFracs(cl);
+    const { ac, cl } = nwVariantPoints(y, variant), fa = groupFracs(ac), fc = groupFracs(cl);
     for (const g of groups) for (const [a] of AGE_BANDS) {
       const rA = meanOf(ac, fa, g, a), rC = meanOf(cl, fc, g, a), xA = meanOf(ac, frac0, g, a), xC = meanOf(cl, frac0, g, a);
       const R = series.resorted[`${g}|${a}`], F = series.fixed[`${g}|${a}`];
@@ -1306,6 +1310,10 @@ const goalCatchUpByAge = !full ? null : (() => {
       F.gap[y] = xA.mean != null ? xA.mean - xC.mean : null; F.households[y] = { both: xA.w };
     }
   }
+  return series;
+};
+const goalCatchUpByAge = !full ? null : (() => {
+  const groups = ['bottom50', 'p50p80'], series = goalGapsByAge(GOAL_NW, groups);
   const out = {};
   for (const [b, cells] of Object.entries(series)) {
     out[b] = {};
@@ -1515,5 +1523,5 @@ const report = !full ? null : {
   decompositions: { dinaItemGapsPerAdult: dinaItemGaps, wageGap: decompWage, netWorthByComponent: decompNetWorth, netWorthYear30To35: decompNw3035, netWorthP50P80: p5080 },
   unsourced,
 };
-return { report, compOverlay, api: { P, res0, rows, ownerLoss, nwVariantGaps, catchUpOf, dinaPostTaxByYear, NW_VARIANTS, topScale } };
+return { report, compOverlay, api: { P, res0, rows, ownerLoss, nwVariantGaps, goalGapsByAge, AGE_BANDS, catchUpOf, dinaPostTaxByYear, NW_VARIANTS, topScale } };
 }
