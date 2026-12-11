@@ -33,6 +33,7 @@
 // Run: node scripts/measures/run-draws.mjs
 import { createServer } from 'vite';
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { casesOf, engineCase, drawsCase, CASE_NOTE } from './lib/cautious-cases.mjs';
 import { createHash } from 'node:crypto';
 
 const server = await createServer({ root: process.cwd(), logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
@@ -492,6 +493,9 @@ const report = {
   card6LowStartTest: lowStart,
   runSeconds,
 };
+// Growth-gap rate term: the default and the two cautious cases over the same draws (lib/cautious-cases.mjs).
+{ const PSm = await server.ssrLoadModule('/src/lib/macro/public-sector.js');
+  report.growthRateCautiousCases = { note: CASE_NOTE, ...Object.fromEntries(Object.entries(casesOf(F)).map(([k, o]) => [k, { ...engineCase(F, PSm, { ...P, ...o }), ...drawsCase(F, PSm, S, Dr, { ...P, ...o }) }])) }; }
 mkdirSync('scripts/output/measures', { recursive: true });
 writeFileSync('scripts/output/measures/draws-report.json', JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));

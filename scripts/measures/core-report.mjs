@@ -10,12 +10,14 @@
 // Run: node scripts/measures/core-report.mjs
 import { createServer } from 'vite';
 import { writeFileSync, mkdirSync } from 'node:fs';
+import { casesOf, engineCase, CASE_NOTE } from './lib/cautious-cases.mjs';
 
 const server = await createServer({ root: process.cwd(), logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
 const F = await server.ssrLoadModule('/src/lib/fiscal-engine.js');
 const C = await server.ssrLoadModule('/src/lib/cbo-baseline.js');
 const I = await server.ssrLoadModule('/src/lib/macro/inputs.js');
 const G = await server.ssrLoadModule('/src/lib/macro/growth-core.js');
+const PS = await server.ssrLoadModule('/src/lib/macro/public-sector.js');
 const { calibrateOffsets, measureSplit } = await import('./calibrate-crowding.mjs');
 
 const P = F.BASE_PARAMS, CP = F.CORE_BASE_PARAMS;
@@ -237,6 +239,8 @@ const out = { generated: new Date().toISOString().slice(0, 10), convergence: on.
   capitalOutput: capitalOutputByCase, capitalOutputSource: { bea2024: r3(I.CAPITAL_OUTPUT_2024), ...I.CAPITAL_OUTPUT_HISTORY }, valuesAtEnactment, qPath, holdings,
   caseTables, year35Debt, rateClamps, foreignPosition, debtDynamics, perPersonDiag, gapDecomposition, validation, rateChannelOnly, currentLawVsCbo, shareGaps, saving, calibration,
   diagnostics: [1, 5, 10, 30, 35].map(y => ({ year: y, ...row(on, y).macro, amcfOwnershipPct: row(on, y).amcfOwnershipPct, workerOwnershipPct: row(on, y).workerOwnershipPct, growthTax: row(on, y).growthTax, growthTaxCoreOff: row(off, y).growthTax })) };
+// Growth-gap rate term: the core-on default design under the default and the two cautious cases (lib/cautious-cases.mjs).
+out.growthRateCautiousCases = { note: CASE_NOTE, ...Object.fromEntries(Object.entries(casesOf(F)).map(([k, o]) => [k, engineCase(F, PS, { ...CP, ...o })])) };
 mkdirSync('scripts/output/measures', { recursive: true });
 writeFileSync('scripts/output/measures/core-report.json', JSON.stringify(out, null, 2));
 const { diagnostics, ...summary } = out;
