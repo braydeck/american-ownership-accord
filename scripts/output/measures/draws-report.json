@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "params": "CORE_BASE_PARAMS (BASE_PARAMS with macroCoreOn: true and the core-on default design, search #2044, ruled 2026-12-11; CBO-consistent world rate, 2 bp debt effect reaching the stock along the MSPD 2025-09-30 maturity profile, rigid spending following Accord-created and shocked GDP by the horizon response of spending-gdp-response.py, the TFP link cut past current law's crossing, top-end core defaults)",
   "draws": {
     "count": 1000,
@@ -43,16 +43,16 @@
   },
   "fundConservation": {
     "tolerance": 1e-9,
-    "amcfMaxRelErr": 1.1778087397763685e-15,
-    "workerMaxRelErr": 9.36136654222243e-16,
+    "amcfMaxRelErr": 1.2168487821387706e-15,
+    "workerMaxRelErr": 9.725701443653321e-16,
     "amcfYearsOver": 0,
     "workerYearsOver": 0,
-    "kMax": 3.2709855346744376,
-    "kMin": 0.20870058705508496,
+    "kMax": 3.5680761344268395,
+    "kMin": 0.19937621632413632,
     "kMaxAt": {
       "draw": 838,
       "year": 71,
-      "marketReturn": 2.270985534674437
+      "marketReturn": 2.5680761344268395
     },
     "yearsChecked": 74499,
     "note": "relative error |NAV_t - (NAV_{t-1}(1 + market return) + inflows)| / max(1, NAV_t), every finite year of every included draw; k = navBefore / claimsPrev, the AMCF claims rescaling"
@@ -281,10 +281,39 @@
       "frenchFile": "This file was created using the 202610 Bloomberg database."
     },
     "dividendYield": {
-      "value": 0.0268,
-      "source": "Damodaran divfund Europe/Japan/Rest (updated 2026-01-05), total-market rows: sum of Total Dividends (US $ millions) over sum of Market Cap (US $ millions)"
+      "value": 0.0267,
+      "developed": 0.0268,
+      "emerging": 0.0263,
+      "emergingWeight": 0.2635,
+      "emergingCheck": {
+        "ftseAsAt": "30 November 2026",
+        "emergingCountries": 23,
+        "emergingAllCapUsdM": 10779227,
+        "exUsAllCapUsdM": 40902746,
+        "emergingYieldUncorrected": 0.0448003202,
+        "emergingYieldFtseFactsheet": 0.0258,
+        "correctedRows": [
+          "Coal & Related Energy"
+        ]
+      },
+      "source": "Damodaran divfund (updated 2026-01-05): developed = Europe/Japan/Rest total-market rows, emerging = divfundemerg industry rows (rows with dividends above market cap use Damodaran's own Dividend Yield x market cap), each sum of Total Dividends over sum of Market Cap; blended by the FTSE Global All Cap emerging weight (scripts/measures/shock-history.py)"
     },
-    "expectedReturn": "deterministic real USD total return = world real rate + equity premium (4.01%), no expected currency change; a draw adds its ex-US deviation (growth-core.js exUsYear)"
+    "expectedReturn": "deterministic real USD total return = world real rate + equity premium (4.01%), no separate emerging premium, no expected currency change; a draw adds the developed ex-US deviation to the whole pool (growth-core.js exUsYear)"
+  },
+  "citizenSpareCash": {
+    "note": "first measured Accord year in which citizens have spare dividend cash (left after buying units other citizens sell and Treasury unit sales; 15% of it paid out as cash, the rest to the ex-US pool), at least $0.5B; deterministic #2044: Year 73",
+    "draws": 1000,
+    "drawsWithSpareCashByYear35": 730,
+    "shareByYear35": 0.73,
+    "medianFirstYearAmongDrawsByYear35": 13,
+    "drawsWithSpareCashByYear75": 883,
+    "medianFirstYearAmongDrawsByYear75": 16,
+    "firstYearPercentilesAllDraws": {
+      "note": "draws with none in their measured years count as 76 (none by Year 75)",
+      "p10": 7,
+      "p50": 18.5,
+      "p90": 76
+    }
   },
   "runs": {
     "draws": 1000,
@@ -791,10 +820,10 @@
       "year35": {
         "p10": 25,
         "p50": 25,
-        "p90": 62.82,
+        "p90": 62.81,
         "p95": 92.24,
         "crossedShare": 0.003,
-        "meanOfUncrossed": 36.98,
+        "meanOfUncrossed": 36.97,
         "nUncrossed": 997,
         "deterministic": 25
       }
@@ -824,7 +853,7 @@
     "tail": {
       "censored": {
         "accord": {
-          "p90": 62.82,
+          "p90": 62.81,
           "p95": 92.24
         },
         "currentLaw": {
@@ -835,7 +864,7 @@
       "engineValuesYear35": {
         "n": 1000,
         "accord": {
-          "p90": 62.82,
+          "p90": 62.81,
           "p95": 92.24
         },
         "currentLaw": {
@@ -878,7 +907,7 @@
           "p90": 122.56,
           "twoThirdsWidth": 58.61,
           "p10p90Width": 73.36,
-          "widthScaledFromP10P90": 55.38,
+          "widthScaledFromP10P90": 55.37,
           "crossedShare": 0
         }
       },
@@ -999,7 +1028,7 @@
             "n": 14
           },
           "year20": {
-            "mean": -1.4332,
+            "mean": -1.4331,
             "n": 14
           }
         },
@@ -1019,11 +1048,11 @@
         },
         "accordMinusCurrentLawDebtPoints": {
           "year10": {
-            "mean": -28.0104,
+            "mean": -28.0105,
             "n": 14
           },
           "year20": {
-            "mean": -87.6803,
+            "mean": -87.6856,
             "n": 7
           }
         }
@@ -1082,7 +1111,7 @@
             "n": 986
           },
           "year20": {
-            "mean": 0.1754,
+            "mean": 0.1755,
             "n": 986
           }
         },
@@ -1102,11 +1131,11 @@
         },
         "accordMinusCurrentLawDebtPoints": {
           "year10": {
-            "mean": -31.5393,
+            "mean": -31.5394,
             "n": 986
           },
           "year20": {
-            "mean": -84.4584,
+            "mean": -84.4626,
             "n": 960
           }
         }
@@ -1244,7 +1273,7 @@
           "p90": 122.56,
           "twoThirdsWidth": 58.61,
           "p10p90Width": 73.36,
-          "widthScaledFromP10P90": 55.38,
+          "widthScaledFromP10P90": 55.37,
           "crossedShare": 0
         }
       },
@@ -1531,7 +1560,7 @@
           "p83_33": 103.14,
           "p90": 111.04,
           "twoThirdsWidth": 33.9,
-          "p10p90Width": 44.69,
+          "p10p90Width": 44.68,
           "widthScaledFromP10P90": 33.73,
           "crossedShare": 0
         }
@@ -1764,7 +1793,7 @@
         }
       }
     },
-    "runSeconds": 251.084
+    "runSeconds": 254.459
   },
   "card6Channels": {
     "note": "same 1,000 draws (seed 42); both = the default run above; crossing = debt held by the public past the market-access threshold",
@@ -1802,7 +1831,7 @@
             "p90": 122.56,
             "twoThirdsWidth": 58.61,
             "p10p90Width": 73.36,
-            "widthScaledFromP10P90": 55.38,
+            "widthScaledFromP10P90": 55.37,
             "crossedShare": 0
           }
         },
@@ -1893,7 +1922,7 @@
           "year10": {
             "p10": 54.26,
             "p16_67": 60.78,
-            "p50": 86.92,
+            "p50": 86.93,
             "p83_33": 114.9,
             "p90": 120.76,
             "twoThirdsWidth": 54.12,
@@ -2434,7 +2463,7 @@
             "p90": 122.56,
             "twoThirdsWidth": 58.61,
             "p10p90Width": 73.36,
-            "widthScaledFromP10P90": 55.38,
+            "widthScaledFromP10P90": 55.37,
             "crossedShare": 0
           }
         },
@@ -2716,7 +2745,7 @@
         }
       }
     },
-    "runSeconds": 338.876
+    "runSeconds": 350.667
   },
   "card6LowStartTest": {
     "method": "current-law two-thirds bands of debt held by the public / GDP (16.67th-83.33rd percentiles) over the same 1,000 draws, with startingDebt set to the window average ratio x startingGdp; each start takes its own expectations and central path",
@@ -2868,9 +2897,9 @@
       "year6FromToday": 1.67,
       "year11FromToday": 1.99
     },
-    "runSeconds": 84.459
+    "runSeconds": 85.672
   },
-  "runSeconds": 43.262,
+  "runSeconds": 43.745,
   "growthRateCautiousCases": {
     "note": "growth-gap term in the Accord Treasury rate: default 0.5 x per-person gap (trailing 5-year mean); cautious cases 1.0 per person and 0.5 on total growth; report-only, not tests",
     "default": {
@@ -2900,7 +2929,7 @@
       "fiscalGap35DrawsPctGdp": {
         "accord": {
           "gap35ToYear0Share": {
-            "p10": -5.95,
+            "p10": -5.96,
             "p50": -3.93,
             "p90": -1.77,
             "undefinedShare": 0,
@@ -2910,10 +2939,10 @@
           "gap35ToZero": {
             "p10": -0.79,
             "p50": 0.67,
-            "p90": 2.12,
+            "p90": 2.11,
             "undefinedShare": 0,
             "crossedShare": 0.003,
-            "shareAtOrBelowZero": 0.251
+            "shareAtOrBelowZero": 0.25
           }
         },
         "currentLaw": {
@@ -2957,7 +2986,7 @@
         }
       },
       "draws": 1000,
-      "shareRealNetInterestUnder2PctYear35": 0.908,
+      "shareRealNetInterestUnder2PctYear35": 0.909,
       "stabilizationProbability": 0.933,
       "past259PctByYear35": 0.003,
       "fiscalGap35DrawsPctGdp": {
@@ -2965,7 +2994,7 @@
           "gap35ToYear0Share": {
             "p10": -5.79,
             "p50": -3.74,
-            "p90": -1.36,
+            "p90": -1.37,
             "undefinedShare": 0,
             "crossedShare": 0.003,
             "shareAtOrBelowZero": 0.956
@@ -2973,10 +3002,10 @@
           "gap35ToZero": {
             "p10": -0.73,
             "p50": 0.71,
-            "p90": 2.35,
+            "p90": 2.34,
             "undefinedShare": 0,
             "crossedShare": 0.003,
-            "shareAtOrBelowZero": 0.227
+            "shareAtOrBelowZero": 0.226
           }
         },
         "currentLaw": {
@@ -3008,7 +3037,7 @@
         "35": 25
       },
       "debtFloorFirstYear": 34,
-      "netFinancialWorthPctGdpYear35": -12.0916,
+      "netFinancialWorthPctGdpYear35": -12.0913,
       "fiscalGap35PctGdp": {
         "accord": {
           "gap35ToYear0Share": -3.7017,
@@ -3035,11 +3064,11 @@
           },
           "gap35ToZero": {
             "p10": -0.49,
-            "p50": 0.91,
+            "p50": 0.9,
             "p90": 3.16,
             "undefinedShare": 0,
             "crossedShare": 0.022,
-            "shareAtOrBelowZero": 0.195
+            "shareAtOrBelowZero": 0.194
           }
         },
         "currentLaw": {
@@ -3079,7 +3108,7 @@
     "draws": {
       "accord": {
         "gap35ToYear0Share": {
-          "p10": -5.95,
+          "p10": -5.96,
           "p50": -3.93,
           "p90": -1.77,
           "undefinedShare": 0,
@@ -3089,10 +3118,10 @@
         "gap35ToZero": {
           "p10": -0.79,
           "p50": 0.67,
-          "p90": 2.12,
+          "p90": 2.11,
           "undefinedShare": 0,
           "crossedShare": 0.003,
-          "shareAtOrBelowZero": 0.251
+          "shareAtOrBelowZero": 0.25
         }
       },
       "currentLaw": {

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "params": "CORE_BASE_PARAMS (BASE_PARAMS with macroCoreOn: true and the core-on default design, search #2044, ruled 2026-12-11); deterministic run and the shock draws of src/lib/macro/shocks.js",
   "provisional": "The AMCF cash rule is being changed on branch bd-framework-measures; the Treasury tranche and every draw result that depends on AMCF cash or values are provisional.",
   "definitions": {
@@ -728,9 +728,9 @@
           "censoredShare": 0
         },
         "year35": {
-          "p10": -56.81,
-          "p50": -16.07,
-          "p90": 17.27,
+          "p10": -56.76,
+          "p50": -16.06,
+          "p90": 17.29,
           "deterministic": -10.42,
           "censoredShare": 0.003
         }
@@ -752,8 +752,8 @@
         }
       },
       "nfwGdpHigherYear35ThanYear25": {
-        "share": 0.7773,
-        "higher": 775,
+        "share": 0.7783,
+        "higher": 776,
         "measuredThroughYear35": 997
       },
       "stabilized": {
@@ -761,13 +761,13 @@
         "shareOfMeasured": 0.9488,
         "stabilized": 946,
         "atDebtFloorYear35": 672,
-        "nfwHigherShareOfDraws": 0.775,
+        "nfwHigherShareOfDraws": 0.776,
         "rule": "net financial worth / GDP higher at Year 35 than Year 25, or debt held by the public within 1e-6 of the debt floor in Year 35; not past the threshold by Year 35"
       },
       "fiscalGapPctGdp": {
         "headline": "gap35ToYear0Share",
         "gap35ToYear0Share": {
-          "p10": -5.95,
+          "p10": -5.96,
           "p50": -3.93,
           "p90": -1.77,
           "undefinedShare": 0,
@@ -777,10 +777,10 @@
         "gap35ToZero": {
           "p10": -0.79,
           "p50": 0.67,
-          "p90": 2.12,
+          "p90": 2.11,
           "undefinedShare": 0,
           "crossedShare": 0.003,
-          "shareAtOrBelowZero": 0.251
+          "shareAtOrBelowZero": 0.25
         }
       },
       "realNetInterestPctGdpYear35": {
@@ -824,16 +824,16 @@
             "censoredShare": 0
           },
           "year20": {
-            "p10": -113.87,
+            "p10": -113.82,
             "p50": -50.95,
             "p90": 3.08,
             "deterministic": -53.27,
             "censoredShare": 0
           },
           "year35": {
-            "p10": -56.81,
-            "p50": -16.07,
-            "p90": 17.27,
+            "p10": -56.76,
+            "p50": -16.06,
+            "p90": 17.29,
             "deterministic": -10.42,
             "censoredShare": 0.003
           }
@@ -1001,7 +1001,7 @@
         "year35": 0
       }
     },
-    "runSeconds": 44.676
+    "runSeconds": 43.936
   },
   "stateLocalFlows": {
     "year1": {
@@ -1561,7 +1561,7 @@
   },
   "checks": {
     "sectorSumMaxRelErr": 0,
-    "nhcNetFinancialWorthFromFlowsMaxRelErr": 2.005860750228403e-15,
+    "nhcNetFinancialWorthFromFlowsMaxRelErr": 2.507325937780615e-15,
     "shockFreeFinalRunMatchesDefault": true,
     "note": "scripts/measures/check-core-on.mjs compares every core-on row field to the stored snapshot; scripts/measures/check-switch-off.mjs covers the core off, including that the perimeter hook adds nothing there"
   },
@@ -1618,7 +1618,7 @@
         "35": 25
       },
       "debtFloorFirstYear": 34,
-      "netFinancialWorthPctGdpYear35": -12.0916,
+      "netFinancialWorthPctGdpYear35": -12.0913,
       "fiscalGap35PctGdp": {
         "accord": {
           "gap35ToYear0Share": -3.7017,
