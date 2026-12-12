@@ -89,8 +89,9 @@ const exUsCheck = {
   history: { sd: r4(sd(histX)), lag1: r4(lag1(histX)), corrWithSp: r4(corr(histX, hist.realEquityReturn)), corrWithValuationInnovation: r4(corr(histX, hist.valuationInnovation)) },
   perDrawPath: Object.fromEntries(Object.entries(perPathX).map(([k, a]) => [k, { p5: r4(pctl(a, 0.05)), median: r4(pctl(a, 0.5)), p95: r4(pctl(a, 0.95)) }])),
   overlapJstVsFrench: H.EXUS_CHECK,
-  dividendYield: { value: r4(H.EXUS_DIVIDEND_YIELD), source: 'Damodaran divfund Europe/Japan/Rest (updated 2026-01-05), total-market rows: sum of Total Dividends (US $ millions) over sum of Market Cap (US $ millions)' },
-  expectedReturn: 'deterministic real USD total return = world real rate + equity premium (4.01%), no expected currency change; a draw adds its ex-US deviation (growth-core.js exUsYear)',
+  dividendYield: { value: r4(H.EXUS_POOL_DIVIDEND_YIELD), developed: r4(H.EXUS_DIVIDEND_YIELD), emerging: r4(H.EMERGING_DIVIDEND_YIELD), emergingWeight: r4(H.EXUS_EMERGING_WEIGHT), emergingCheck: H.EXUS_EMERGING_CHECK,
+    source: 'Damodaran divfund (updated 2026-01-05): developed = Europe/Japan/Rest total-market rows, emerging = divfundemerg industry rows (rows with dividends above market cap use Damodaran\'s own Dividend Yield x market cap), each sum of Total Dividends over sum of Market Cap; blended by the FTSE Global All Cap emerging weight (scripts/measures/shock-history.py)' },
+  expectedReturn: 'deterministic real USD total return = world real rate + equity premium (4.01%), no separate emerging premium, no expected currency change; a draw adds the developed ex-US deviation to the whole pool (growth-core.js exUsYear)',
 };
 const pairs = [];
 for (let i = 0; i < KEYS.length; i++) for (let j = i + 1; j < KEYS.length; j++)

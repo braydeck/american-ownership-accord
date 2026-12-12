@@ -40,8 +40,24 @@ scripts/measures/data/; URLs, dates and SHA-256 in data/shock-sources.json):
     Europe, "Total Market" elsewhere), columns "Total Dividends (US $ millions)" and "Market Cap
     (US $ millions)": yield = sum of dividends / sum of market caps, which weights each region's
     "Dividend Yield" by its market cap.
+  - Emerging markets in the pool (Brayden's 2026-12-11 ruling: all shares outside the US, developed and
+    emerging, at market weights; downloaded by `fetch-sources.mjs --exus-emerging`, log in
+    data/exus-emerging-sources.json):
+      Weight: FTSE Russell factsheets, data as at 30 November 2026. The emerging set is the countries in
+        the FTSE Emerging Index's Country/Market Breakdown (ftse-emerging-AWALLE.pdf); their Net MCap
+        (USDm) in the FTSE Global All Cap Index's Country/Market Breakdown (ftse-global-all-cap-GEISLMS.pdf,
+        large, mid and small cap) over the Global All Cap total less USA. FTSE classes Korea, Hong Kong,
+        Singapore, Israel, Poland and Greece as developed, so they sit in the developed share.
+      Yield: Damodaran, Dividend fundamentals by industry, Emerging Markets, January 2026 (divfundemerg.xls),
+        same sheet and columns as the developed files. One industry row is internally inconsistent: "Coal &
+        Related Energy" reports Total Dividends of $809,857M on a Market Cap of $416,250M (dividends of
+        195% of market cap) beside its own "Dividend Yield" of 2.59%; the dividend total is a data error
+        that lifts the emerging total-market yield from about 2.6% to 4.48%. Any industry row whose
+        dividends exceed its market cap takes Damodaran's own "Dividend Yield" x market cap instead. The
+        uncorrected total-market yield and the FTSE Emerging factsheet's dividend yield are kept as checks.
+      Pool yield: developed yield x (1 - emerging weight) + emerging yield x emerging weight.
 Writes scripts/measures/data/shock-history.csv and src/lib/macro/shock-history.js (generated; do not
-edit by hand). No randomness. Needs openpyxl and xlrd.
+edit by hand). No randomness. Needs openpyxl, xlrd and pdftotext (poppler).
 Run: python3 scripts/measures/shock-history.py
 """
 import csv
@@ -50,6 +66,8 @@ import json
 import statistics
 
 import io
+import re
+import subprocess
 import zipfile
 
 import openpyxl
@@ -243,6 +261,69 @@ def damodaran_total(name):
 div_regions = {k: damodaran_total(f"divfund{k}.xls") for k in ("Europe", "Japan", "Rest")}
 EXUS_YIELD = sum(v["dividends"] for v in div_regions.values()) / sum(v["marketCap"] for v in div_regions.values())
 
+
+def ftse_countries(name):
+    txt = subprocess.run(["pdftotext", "-layout", D + name, "-"], capture_output=True, text=True, check=True).stdout
+    lines = txt.splitlines()
+    start = next(i for i, ln in enumerate(lines) if ln.strip() == "Country/Market Breakdown")
+    row = re.compile(r"^\s*([A-Z][A-Za-z .]+?)\s+(\d+)\s+([\d,]+)\s+([\d.]+)\s*$")
+    out, total = {}, None
+    for ln in lines[start + 2:]:
+        m = row.match(ln)
+        if not m:
+            continue
+        if m.group(1) == "Totals":
+            total = int(m.group(3).replace(",", ""))
+            break
+        out[m.group(1)] = int(m.group(3).replace(",", ""))
+    assert total is not None and abs(sum(out.values()) - total) <= len(out), (name, sum(out.values()), total)
+    as_at = re.search(r"Data as at: (\d+ \w+ \d{4})", txt).group(1)
+    dy = re.search(r"Dividend Yield %\s+([\d.]+)", txt)
+    return out, total, as_at, float(dy.group(1)) / 100 if dy else None
+
+
+em_list, _, _, em_ftse_yield = ftse_countries("ftse-emerging-AWALLE.pdf")
+all_cap, all_cap_total, all_cap_as_at, _ = ftse_countries("ftse-global-all-cap-GEISLMS.pdf")
+missing = [c for c in em_list if c not in all_cap]
+assert not missing, missing
+em_all_cap = sum(all_cap[c] for c in em_list)
+ex_us_all_cap = all_cap_total - all_cap["USA"]
+EXUS_EMERGING_WEIGHT = em_all_cap / ex_us_all_cap
+
+
+def damodaran_emerging(name):
+    b = xlrd.open_workbook(D + name)
+    sh = next(b.sheet_by_name(n) for n in b.sheet_names() if "Averages" in n)
+    hr = next(i for i in range(sh.nrows) if sh.cell_value(i, 0) == "Industry Name")
+    cols = [str(sh.cell_value(hr, j)) for j in range(sh.ncols)]
+    di, ci, yi = cols.index("Total Dividends (US $ millions)"), cols.index("Market Cap (US $ millions)"), cols.index("Dividend Yield")
+    div = cap = 0.0
+    fixed = []
+    for i in range(hr + 1, sh.nrows):
+        n = str(sh.cell_value(i, 0)).strip()
+        if not n or n.startswith("Total"):
+            continue
+        d, c = sh.cell_value(i, di), sh.cell_value(i, ci)
+        if not (isinstance(d, float) and isinstance(c, float)):
+            continue
+        if d > c:
+            fixed.append({"industry": n, "dividendsReported": d, "marketCap": c, "dividendYieldColumn": sh.cell_value(i, yi)})
+            d = sh.cell_value(i, yi) * c
+        div += d
+        cap += c
+    tr = next(i for i in range(hr + 1, sh.nrows) if str(sh.cell_value(i, 0)).strip() == "Total Market")
+    assert abs(cap - sh.cell_value(tr, ci)) < 1, (cap, sh.cell_value(tr, ci))
+    return div / cap, sh.cell_value(tr, di) / sh.cell_value(tr, ci), fixed
+
+
+EMERGING_YIELD, emerging_yield_uncorrected, emerging_fixed_rows = damodaran_emerging("divfundemerg.xls")
+EXUS_POOL_YIELD = EXUS_YIELD * (1 - EXUS_EMERGING_WEIGHT) + EMERGING_YIELD * EXUS_EMERGING_WEIGHT
+exus_emerging_check = {
+    "ftseAsAt": all_cap_as_at, "emergingCountries": len(em_list), "emergingAllCapUsdM": em_all_cap, "exUsAllCapUsdM": ex_us_all_cap,
+    "emergingYieldUncorrected": emerging_yield_uncorrected, "emergingYieldFtseFactsheet": em_ftse_yield,
+    "correctedRows": [r["industry"] for r in emerging_fixed_rows],
+}
+
 with open(D + "shock-history.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
     w.writeheader()
@@ -265,6 +346,11 @@ js = [
     "//     the 1950 weights); French Developed ex US Mkt-RF + RF, 2021-2025 [S/D]",
     "// Z1_EQUITY_CHECK: Z.1 q and the Z.1-implied real total return on nonfinancial equity, validation only [D].",
     "// EXUS_DIVIDEND_YIELD: Damodaran January 2026 divfund Europe/Japan/Rest, total dividends over market cap [S/D].",
+    "// EXUS_EMERGING_WEIGHT: FTSE Global All Cap Net MCap of the FTSE Emerging Index's countries over the Global All",
+    f"//   Cap total less USA, as at {all_cap_as_at} [S/D].",
+    "// EMERGING_DIVIDEND_YIELD: Damodaran January 2026 divfundemerg industry rows, total dividends over market cap, with",
+    "//   rows whose dividends exceed market cap taking Damodaran's own Dividend Yield x market cap [S/D].",
+    "// EXUS_POOL_DIVIDEND_YIELD: developed and emerging yields blended by EXUS_EMERGING_WEIGHT [D].",
     "export const SHOCK_HISTORY_YEARS = [" + ", ".join(str(r["year"]) for r in rows) + "];",
     "export const SHOCK_HISTORY = {",
 ]
@@ -279,6 +365,10 @@ js.append("  tobinQ: [" + ", ".join(repr(round(r["tobinQ"], 10)) for r in rows) 
 js.append("  realReturn: [" + ", ".join(repr(round(r["z1RealEquityReturn"], 10)) for r in rows) + "],")
 js.append("};")
 js.append("export const EXUS_DIVIDEND_YIELD = " + repr(round(EXUS_YIELD, 10)) + ";")
+js.append("export const EXUS_EMERGING_WEIGHT = " + repr(round(EXUS_EMERGING_WEIGHT, 10)) + ";")
+js.append("export const EMERGING_DIVIDEND_YIELD = " + repr(round(EMERGING_YIELD, 10)) + ";")
+js.append("export const EXUS_POOL_DIVIDEND_YIELD = " + repr(round(EXUS_POOL_YIELD, 10)) + ";")
+js.append("export const EXUS_EMERGING_CHECK = " + json.dumps({k: (round(v, 10) if isinstance(v, float) else v) for k, v in exus_emerging_check.items()}) + ";")
 js.append("export const EXUS_CHECK = " + json.dumps({k: (round(v, 10) if isinstance(v, float) else v) for k, v in exus_check.items()}) + ";")
 with open("src/lib/macro/shock-history.js", "w") as f:
     f.write("\n".join(js) + "\n")
@@ -294,5 +384,7 @@ summary["years"] = [rows[0]["year"], rows[-1]["year"]]
 summary["exUs"] = {**exus_check, "dividendYield": EXUS_YIELD, "regions": div_regions,
     "corrWithSp": corr([r["exUsRealEquityReturn"] for r in rows], [r["realEquityReturn"] for r in rows]),
     "corrWithValuationInnovation": corr([r["exUsRealEquityReturn"] for r in rows], [r["valuationInnovation"] for r in rows]),
+    "emerging": {"weight": EXUS_EMERGING_WEIGHT, "dividendYield": EMERGING_YIELD, "poolDividendYield": EXUS_POOL_YIELD,
+                 **exus_emerging_check, "correctedRows": emerging_fixed_rows},
     "lag1": corr([r["exUsRealEquityReturn"] for r in rows][1:], [r["exUsRealEquityReturn"] for r in rows][:-1])}
 print(json.dumps(summary, indent=2))

@@ -58,7 +58,7 @@
 // deterministic passes: the draws are not foreseen.
 import * as I from '@/lib/macro/inputs';
 import { closureRate, userCost, worldRealRate, debtMaturity, debtRolloverMode, profileRolledComponent, debtProfileCum, rolloverShare, rolloverComponent, debtRate } from '@/lib/macro/interest-rate';
-import { EXUS_DIVIDEND_YIELD } from '@/lib/macro/shock-history';
+import { EXUS_POOL_DIVIDEND_YIELD } from '@/lib/macro/shock-history';
 import { qDriver, repealIncrease, privateShareOfValue } from '@/lib/macro/valuation';
 import { cboEcon } from '@/lib/cbo-baseline';
 import { shockPath } from '@/lib/macro/shocks';
@@ -153,15 +153,18 @@ export function shockAt(M, yr) {
 }
 // Inflation in year yr: the engine's path plus the draw's deviation.
 export const yearInflation = (M, yr) => M.shock ? M.p.inflationRate + shockAt(M, yr).inflation : M.p.inflationRate;
-// AMCF diversified pool, a developed ex-US equity index (theory-session call pending Brayden's ruling
-// on the Canonical's passive mandate). Expected real USD total return: the world real rate plus the
-// equity premium, with no expected currency change; a draw adds its ex-US return deviation (JST /
-// French history, shock-history.js). Cash yield: Damodaran's January 2026 developed ex-US dividend
-// yield (EXUS_DIVIDEND_YIELD); the rest of the total return is price change.
+// AMCF diversified pool: a passive, market-weighted index of all shares outside the US, developed
+// and emerging (Brayden's 2026-12-11 ruling). Emerging markets are 26.4% of it (EXUS_EMERGING_WEIGHT,
+// FTSE Global All Cap, 30 November 2026). Expected real USD total return: the world real rate plus
+// the equity premium, with no separate emerging premium and no expected currency change. A draw adds
+// the developed ex-US return deviation (JST / French history, shock-history.js) to the whole pool:
+// French's emerging-markets series starts in 1989 and cannot cover the 1950-2025 draw history.
+// Cash yield: Damodaran's January 2026 developed and emerging dividend yields blended by market
+// weight (EXUS_POOL_DIVIDEND_YIELD); the rest of the total return is price change.
 export function exUsYear(M, yr) {
   const real = worldRealRate(M.p, yr) + M.erp + (M.shock ? shockAt(M, yr).exUs : 0);
   const nominal = (1 + real) * (1 + yearInflation(M, yr)) - 1;
-  return { nominal, yield: EXUS_DIVIDEND_YIELD, priceReturn: nominal - EXUS_DIVIDEND_YIELD };
+  return { nominal, yield: EXUS_POOL_DIVIDEND_YIELD, priceReturn: nominal - EXUS_POOL_DIVIDEND_YIELD };
 }
 
 // Current-law potential output in year yr (real, Year-0 dollars).

@@ -47,6 +47,38 @@ const EXUS_FILES = {
   'divfundRest.xls': { url: 'https://pages.stern.nyu.edu/~adamodar/pc/datasets/divfundRest.xls',
     label: 'Damodaran, Dividend fundamentals by industry, Australia, NZ and Canada, updated 2026-01-05' },
 };
+// `--exus-emerging` fetches the sources that add emerging markets to the AMCF diversified pool
+// (Brayden's 2026-12-11 ruling: all shares outside the US, developed and emerging, at market
+// weights): Damodaran's January 2026 emerging-markets dividend file and two FTSE Russell
+// factsheets, the Global All Cap Index (country market caps, all sizes) and the Emerging Index
+// (which countries FTSE classes as emerging). Kept apart from `--exus` so the developed files and
+// their hashes stay as logged. Log: data/exus-emerging-sources.json.
+// Run: node scripts/measures/fetch-sources.mjs --exus-emerging
+const FTSE_FACTSHEET = issue => `https://research.ftserussell.com/Analytics/FactSheets/Home/DownloadSingleIssue?issueName=${issue}&IsManual=false`;
+const EXUS_EMERGING_FILES = {
+  'divfundemerg.xls': { url: 'https://pages.stern.nyu.edu/~adamodar/pc/datasets/divfundemerg.xls',
+    label: 'Damodaran, Dividend fundamentals by industry, Emerging Markets, updated 2026-01-05' },
+  'ftse-global-all-cap-GEISLMS.pdf': { url: FTSE_FACTSHEET('GEISLMS'),
+    label: 'FTSE Russell factsheet, FTSE Global All Cap Index: Country/Market Breakdown, Net MCap (USDm)' },
+  'ftse-emerging-AWALLE.pdf': { url: FTSE_FACTSHEET('AWALLE'),
+    label: 'FTSE Russell factsheet, FTSE Emerging Index: Country/Market Breakdown (FTSE emerging-market list) and dividend yield' },
+};
+if (process.argv.includes('--exus-emerging')) {
+  mkdirSync('scripts/measures/data', { recursive: true });
+  const fetched = new Date().toISOString().slice(0, 10), log = { fetched, files: {} };
+  for (const [name, { url, label }] of Object.entries(EXUS_EMERGING_FILES)) {
+    const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+    if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (name.endsWith('.pdf') && buf.subarray(0, 4).toString() !== '%PDF') throw new Error(`${name}: not a PDF`);
+    writeFileSync(`scripts/measures/data/${name}`, buf);
+    log.files[name] = { url, label, bytes: buf.length, sha256: createHash('sha256').update(buf).digest('hex') };
+  }
+  writeFileSync('scripts/measures/data/exus-emerging-sources.json', JSON.stringify(log, null, 2));
+  console.log(JSON.stringify(log, null, 2));
+  process.exit(0);
+}
+
 // `--market-access` fetches the Bank of England's "A millennium of macroeconomic data for the UK"
 // (version 3.1) for the market-access threshold used by scripts/measures/run-draws.mjs: the highest
 // UK public debt over GDP on record. The 27 MB workbook is not committed (.gitignore);
