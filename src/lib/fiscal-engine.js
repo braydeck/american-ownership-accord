@@ -1103,6 +1103,7 @@ function runFiscalSimulation(p, horizon = 35) {
     const amcfYield = nav > 0 ? amcfCashFlow / nav : combinedYield;
     const cashT = nav > 0 ? amcfCashFlow * tClaim / nav : 0;
     const cashC = nav > 0 ? amcfCashFlow * cClaim / nav : 0;
+    const cClaimAtCash = cClaim;
     const cashE = nav > 0 ? amcfCashFlow * eClaim / nav : 0;
     eClaim += cashE; diversified += cashE;
     const cashR = nav > 0 ? amcfCashFlow * scripReserve / nav : 0;
@@ -1609,7 +1610,9 @@ function runFiscalSimulation(p, horizon = 35) {
       unitSaleProceeds: T(unitSaleProceeds), citizenWithdrawals: T(withdrawals),
       ...(p.amcfAgeDrawdownOn ? { amcfDrawByAge: ageDraw.map(d => d / priceLevel), amcfBalByAge: ageBal.map(b => b / priceLevel) } : {}),
       citizenUnitPurchases: T(citizenBuysW + citizenBuysT), citizenWithdrawalBuys: T(citizenBuysW), privateWithdrawalBuys: T(privateBuysW), treasuryRetireeBuys: T(treasuryFirst), treasuryUnitPurchases: T(treasuryBuysW), expiryBuyback: T(expiryBuyback),
-      ...(M ? { citizenSpareCash: T(spareCash), citizenSpareCashPaid: T(spareCashPaid) } : {}),
+      // citizenElectedCashYield: the cash paid over citizens' units before this year's flows, unrounded
+      // (the household layer's citizen-unit return is net of it; macro/household-core.js).
+      ...(M ? { citizenSpareCash: T(spareCash), citizenSpareCashPaid: T(spareCashPaid), citizenElectedCashYield: cClaimAtCash > 0 ? spareCashPaid / cClaimAtCash : 0 } : {}),
       privateUnitPct: +((tClaim + cClaim + pClaim + eClaim) > 0 ? pClaim / (tClaim + cClaim + pClaim + eClaim) * 100 : 0).toFixed(1),
       solventBrakeActive,
       grantsTotal: T(citizenDeposit), grantsPerCapita: +grantPerCap.toFixed(0), budgetGrantCost: 0,

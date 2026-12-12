@@ -470,7 +470,7 @@ export const amcfWithdrawalAt = (k, y, fx = FISCAL_DEFAULTS) =>
 // schedule otherwise.
 function extraIncome(k, y, P, fx) {
   return (P.has('PSU_D') ? psuDAt(k, y, fx) : 0)
-    + (P.has('AMCF') ? amcfWithdrawalAt(k, y, fx) * (1 - AMCF_QUALIFIED_SHARE) : 0);
+    + (P.has('AMCF') ? amcfWithdrawalAt(k, y, fx) * (1 - AMCF_QUALIFIED_SHARE) + electedCashAt(k, y, fx) : 0);
 }
 export function extraIncomeTax(k, y, P, fx = FISCAL_DEFAULTS) {
   const x = extraIncome(k, y, P, fx);
@@ -654,6 +654,41 @@ export function childAccountAt18(fx = FISCAL_DEFAULTS) {
 // Growth of a citizen-unit account over year t: 5% real with the core off; the core's real unit
 // return (price plus payout yield) with it on.
 const unitGrowthAt = (fx, t) => { const c = coreAt(fx, t); return c ? 1 + c.unitReturn : 1.05; };
+// Macro core, citizens' spare-cash election (fiscal-engine.js macroSpareCashElection): units held by
+// adults grow net of the share paid out as cash (electedCashYield), and the cash is the household's
+// fund dividend income, by units held. Custodial units (children's, until 18) keep every dividend.
+const electedYieldAt = (fx, t) => coreAt(fx, t)?.electedCashYield ?? 0;
+const adultUnitGrowthAt = (fx, t) => unitGrowthAt(fx, t) - electedYieldAt(fx, t);
+// Core on: a persona's adult-held citizen units at the end of year y. cust: custodial accounts that
+// have turned 18, one cohort a year averaged over the 47-year working span; retained: the household's
+// own grants less withdrawals.
+const unitsMemo = new WeakMap();
+function adultUnitsAt(k, y, fx) {
+  let m = unitsMemo.get(fx);
+  if (!m) unitsMemo.set(fx, m = new Map());
+  const key = `${k}|${y}`;
+  if (m.has(key)) return m.get(key);
+  let cust = 0;
+  for (let c = 1; c <= y; c++) {
+    const grantYears = Math.min(c, 18);
+    let acct = 0;
+    for (let t = c - grantYears + 1; t <= c; t++) acct = acct * unitGrowthAt(fx, t) + amcfG(t, fx);
+    for (let t = c + 1; t <= y; t++) acct *= adultUnitGrowthAt(fx, t);
+    cust += acct;
+  }
+  cust /= 47;
+  const retained = y < 1 ? 0 : adultUnitsAt(k, y - 1, fx).retained * adultUnitGrowthAt(fx, y) + amcfG(y, fx) * grantCount(k, y, fx) * (1 - liqRate(k, y));
+  const out = { cust, retained };
+  m.set(key, out);
+  return out;
+}
+// Cash a persona's household takes under the election in year y (Year-0 dollars; 0 with the core off).
+export function electedCashAt(k, y, fx = FISCAL_DEFAULTS) {
+  const e = electedYieldAt(fx, y);
+  if (!(e > 0)) return 0;
+  const u = adultUnitsAt(k, y - 1, fx);
+  return e * (u.cust + u.retained);
+}
 // Return on a persona's saved flows in year t: the persona's return with the core off; with it on,
 // the core's Accord-path equity return on the persona's dilutable share and the real Treasury rate
 // on the rest [U: saved flows are invested in the persona's Year-0 mix].
@@ -722,7 +757,7 @@ export function getInc(k, y, P, fx = FISCAL_DEFAULTS) {
   const net = extraNetShare(k, y, P, fx);
   const withdrawal = P.has('AMCF') ? amcfWithdrawalAt(k, y, fx) : 0;
   const nqTaxShare = 1 - AMCF_QUALIFIED_SHARE;
-  const ag = withdrawal * (AMCF_QUALIFIED_SHARE + nqTaxShare * net);
+  const ag = withdrawal * (AMCF_QUALIFIED_SHARE + nqTaxShare * net) + (P.has('AMCF') ? electedCashAt(k, y, fx) * net : 0);
   const pd = P.has('PSU_D') ? psuDAt(k, y, fx) * net : 0;
   const pc = 0;
   return { base, tax, pre, amcf: ag, psuD: pd, psuC: pc, total: base + tax + pre + ag + pd + pc };
@@ -814,15 +849,23 @@ export function getNW(k, y, P, fx = FISCAL_DEFAULTS) {
       cust += acct;
     }
     cust /= WORK_SPAN;
-    let retainedAcc = 0, liqSavings = 0;
+    let retainedAcc = 0, liqSavings = 0, electedSavings = 0;
     for (let t = 1; t <= y; t++) {
       const grant = amcfG(t, fx) * grantCount(k, t, fx);
       const lr = liqRate(k, t);
-      const netW = AMCF_QUALIFIED_SHARE + (1 - AMCF_QUALIFIED_SHARE) * extraNetShare(k, t, P, fx);
+      const netShare = extraNetShare(k, t, P, fx);
+      const netW = AMCF_QUALIFIED_SHARE + (1 - AMCF_QUALIFIED_SHARE) * netShare;
       retainedAcc = retainedAcc * unitGrowthAt(fx, t) + grant * (1 - lr);
       liqSavings  = liqSavings  * (1 + savedReturnAt(k, fx, t)) + grant * lr * netW * d.save;
+      electedSavings = electedSavings * (1 + savedReturnAt(k, fx, t)) + electedCashAt(k, t, fx) * netShare * d.save;
     }
-    ag = cust + retainedAcc + liqSavings;
+    // Core on: adult-held units net of the elected cash (custodial units keep it); with no cash paid
+    // this is the loop above, value for value.
+    if (coreAt(fx, y)) {
+      const u = adultUnitsAt(k, y, fx);
+      cust = u.cust; retainedAcc = u.retained;
+    }
+    ag = cust + retainedAcc + liqSavings + electedSavings;
   }
   if (P.has('PSU_D')) {
     let c = 0;
@@ -913,7 +956,7 @@ export function cashFlowPt(k, y, P, norm, fx = FISCAL_DEFAULTS) {
   const programsLost = P.has('PRE') ? -progLost(k, fx, y) : 0;
   const pre  = P.has('PRE') ? prebatePC(P, fx, y) * d.hhSz : 0;
   const cdiv = P.has('PRE') ? carbonDivPC(fx.carbonRate, y) * d.hhSz : 0;
-  const ag   = P.has('AMCF')  ? amcfWithdrawalAt(k, y, fx) : 0;
+  const ag   = P.has('AMCF')  ? amcfWithdrawalAt(k, y, fx) + electedCashAt(k, y, fx) : 0;
   const pd   = P.has('PSU_D') ? psuDAt(k, y, fx) : 0;
   const pc   = 0;
   const psuTax = -extraIncomeTax(k, y, P, fx);

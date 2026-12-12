@@ -368,13 +368,15 @@ const transitions = !full ? null : (() => {
 })();
 // Added residents (Accord only): citizen units (grant per person each year, less the engine's
 // aggregate withdrawal share, growing at the unit return) and Worker Equity Fund units (the year's
-// units per resident, U1), per added resident; no other saving and no wealth on arrival [U7].
+// units per resident, U1), per added resident; no other saving and no wealth on arrival [U7]. Under the
+// spare-cash election the units grow net of the cash paid out (core electedCashYield), which, with no
+// saving out of income, is spent.
 U('U7', 'Added residents arrive with no wealth and hold only citizen units and Worker Equity Fund units (no saving out of income).');
 const addedNW = (() => {
   let units = 0, wef = 0; const out = {};
   for (let y = 1; y <= 35; y++) {
     const c = core(y), h = fx.hh[y], { n } = added(y), liq = 0.375 * (0.5 + 0.5 * Math.exp(-y / 15));
-    units = units * (1 + c.unitReturn) + n * H.amcfG(y, fx) * (1 - liq);
+    units = units * (1 + c.unitReturn - (c.electedCashYield ?? 0)) + n * H.amcfG(y, fx) * (1 - liq);
     wef = wef * (h.wefPrice / fx.hh[y - 1].wefPrice) + n * h.wefAccrual / (lv(y).pop);
     out[y] = { perResident: r0(n > 0 ? (units + wef) / n : 0), citizenUnits: r0(n > 0 ? units / n : 0), wefUnits: r0(n > 0 ? wef / n : 0), addedResidentsM: r2(n / 1e6) };
   }
@@ -534,6 +536,8 @@ const dinaYear = (y, path) => {
   const fundInc = corp * fundOwn + passFund;
   const fe = A ? row.citizenEquity + row.treasuryEquity + row.privateUnitEquity + row.endowmentEquity : 0;
   const cs = fe > 0 ? row.citizenEquity / fe : 0, ps = fe > 0 ? row.privateUnitEquity / fe : 0, ts = 1 - cs - ps;
+  // Accrual: this is all of the citizen units' fund income, so the cash citizens elect to take under
+  // the spare-cash election (fiscal-engine.js macroSpareCashElection) is inside it, not added again.
   add(alloc('fundIncomeCitizenUnits', fundInc * cs, 'cu'));
   add(alloc('fundIncomePrivateUnits', fundInc * ps, 'eq', natives));
   const pf = row.workerDividends > 0 ? row.workerProfitShare / row.workerDividends : 1 / 3;

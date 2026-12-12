@@ -145,7 +145,9 @@
 // 8e-12 in Years 1-35 and 3e-10 in Years 36-65, from pool amounts that round to zero); citizens' spare
 // cash is first above zero in Year 73, paying $0.102T/$0.359T/$0.535T in Years 73/74/75; Year 75 pool
 // $10.851T to $9.821T, citizen equity $1,230.299T to $1,229.272T, fund cash $47.463T to $47.449T;
-// debt/GDP (25.0 floor from Year 66) and milestones unchanged. Any other
+// debt/GDP (25.0 floor from Year 66) and milestones unchanged. Refreshed 2026-12-12 (second pass) for
+// one added row field, citizenElectedCashYield (the elected cash over citizens' units, unrounded, read
+// by the household layer): the 75 differing values were that field, every other value identical. Any other
 // refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.

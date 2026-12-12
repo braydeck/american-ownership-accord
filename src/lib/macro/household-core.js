@@ -31,6 +31,11 @@
 //          (fiscal-engine.js wefPrice, which grows with the core's company values) plus the payout
 //          yield (combinedYield, the core's payout yield) [D]. Citizen units also hold diversified
 //          assets the engine grows with nominal GDP; those are priced at the same return [U].
+//          This is the return with every dividend reinvested: custodial (children's) units earn it.
+//   electedCashYield: the share of citizens' unit value paid out as cash in year t under the spare-cash
+//          election (fiscal-engine.js macroSpareCashElection; row citizenElectedCashYield). Adults'
+//          units earn unitReturn less this yield and the household receives it as fund dividend
+//          income (household-model.js) [D].
 //   realRate: the core's real Treasury rate (interest-rate.js) on each path.
 import { CAPITAL_ELASTICITY, NFC_PAYOUT_GDP } from '@/lib/macro/inputs';
 import { valuesYear0 } from '@/lib/macro/growth-core';
@@ -44,7 +49,7 @@ export function householdCoreSeries(p, res) {
   const passShare0 = M.passEq0 / c0.equity;
   const one = { A: 1, C: 1 };
   const out = [{ wage: one, hours: one, earn: one, pay: one, price: { A: a0.equity / c0.equity, C: 1 }, passPrice: one,
-    g: one, equityReturn: { A: 0, C: 0 }, unitReturn: 0, realRate: { A: M.r0, C: M.r0 } }];
+    g: one, equityReturn: { A: 0, C: 0 }, unitReturn: 0, electedCashYield: 0, realRate: { A: M.r0, C: M.r0 } }];
   // Nominal value chains (Year 0 = Year-0 equity), deflated at the end.
   let vA = a0.equity, vC = c0.equity, pvA = a0.equity, pvC = c0.equity;
   let passA = c0.equity * passShare0, passC = passA, ppA = passA, ppC = passC, wefPrev = 1, sPrev = 0;
@@ -73,6 +78,7 @@ export function householdCoreSeries(p, res) {
         C: (pvC / pvCPrev) / infl - 1 + L.clPayouts / L.clEquity,
       },
       unitReturn: wef / wefPrev - 1 + r.combinedYield / 100,
+      electedCashYield: r.citizenElectedCashYield ?? 0,
       realRate: { A: r.macro.rate.real / 100, C: r.macro.clRate.real / 100 },
       yr,
     });
