@@ -272,6 +272,13 @@ const BASE_PARAMS = {
   macroGrowthRateMeasure: 'perPerson', // 'perPerson' (real GDP per resident; current law per native resident) or 'total' (real GDP)
   macroGrowthRateWindow:  5,
   macroEquityTarget:      'avg2015_2025', // Year-0 Z.1 nonfinancial equity: 2015-2025 average or 'q3_2025'
+  // Citizen fund's spare dividend cash (citizens' dividend cash left after buying units other citizens
+  // sell, then Treasury unit sales; Brayden 2026-12-11): each citizen may take their share as cash
+  // instead of the default, reinvestment in the ex-US pool. Share electing cash: 15%, from Chetty,
+  // Friedman, Leth-Petersen, Nielsen and Olsen (2014, QJE, "Active vs. Passive Decisions and Crowd-Out
+  // in Retirement Savings Accounts"): about 85% of people are passive savers who keep the default.
+  // Dividend cash used for unit purchases is outside the election. Macro core only.
+  macroSpareCashElection: 0.15,
   macroShockDraw:         null,      // shock draw index 0-999 (src/lib/macro/shocks.js, BUILD-BRIEF piece 4), applied to both paths; null: the deterministic run. Needs macroCoreOn
 };
 
@@ -1116,7 +1123,8 @@ function runFiscalSimulation(p, horizon = 35) {
     // Units offered for sale (citizen withdrawals, then Treasury sales) go first to reinvested
     // citizen dividends when citizensBuyFirst is on, then to private buyers up to the cap.
     // Withdrawals the cap leaves unsold are bought by the Treasury tranche; Treasury sales stop.
-    // Dividend cash not spent on units buys diversified assets. No company shares are sold.
+    // Dividend cash not spent on units buys diversified assets, less the share citizens elect to take
+    // as cash in the macro core (macroSpareCashElection). No company shares are sold.
     const liqRate = 0.375 * (0.5 + 0.5 * Math.exp(-yr / 15));
     let wantWithdraw = citizenDeposit * liqRate, retireeWant = 0;
     if (p.amcfAgeDrawdownOn) {
@@ -1162,7 +1170,9 @@ function runFiscalSimulation(p, horizon = 35) {
     citizenCash -= citizenBuysT;
     const privateBuysT = Math.min(unitsOffered - citizenBuysT, privateRoom);
     const unitsSold = citizenBuysT + privateBuysT;
-    const reinvested = cashC - citizenBuysW - citizenBuysT;
+    const spareCash = cashC - citizenBuysW - citizenBuysT;
+    const spareCashPaid = M ? spareCash * p.macroSpareCashElection : 0;
+    const reinvested = spareCash - spareCashPaid;
     cClaim += reinvested + citizenBuysT - withdrawals + citizenBuysW;
     if (p.amcfAgeDrawdownOn) scaleAges(cClaim / pop);
     diversified += reinvested;
@@ -1599,6 +1609,7 @@ function runFiscalSimulation(p, horizon = 35) {
       unitSaleProceeds: T(unitSaleProceeds), citizenWithdrawals: T(withdrawals),
       ...(p.amcfAgeDrawdownOn ? { amcfDrawByAge: ageDraw.map(d => d / priceLevel), amcfBalByAge: ageBal.map(b => b / priceLevel) } : {}),
       citizenUnitPurchases: T(citizenBuysW + citizenBuysT), citizenWithdrawalBuys: T(citizenBuysW), privateWithdrawalBuys: T(privateBuysW), treasuryRetireeBuys: T(treasuryFirst), treasuryUnitPurchases: T(treasuryBuysW), expiryBuyback: T(expiryBuyback),
+      ...(M ? { citizenSpareCash: T(spareCash), citizenSpareCashPaid: T(spareCashPaid) } : {}),
       privateUnitPct: +((tClaim + cClaim + pClaim + eClaim) > 0 ? pClaim / (tClaim + cClaim + pClaim + eClaim) * 100 : 0).toFixed(1),
       solventBrakeActive,
       grantsTotal: T(citizenDeposit), grantsPerCapita: +grantPerCap.toFixed(0), budgetGrantCost: 0,

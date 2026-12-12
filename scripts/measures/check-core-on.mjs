@@ -135,7 +135,17 @@
 // recomputed as the fixed point of the default path with the growth-gap term, after --params giving the
 // previous series reproduced the previous snapshot (40,350 values, 0 differ): sale-cover shares of GDP
 // summed over Years 1-4 8.083e-6 to 8.044e-6; Accord debt/GDP unchanged at 3 decimals, milestones
-// unchanged. Any other
+// unchanged. Refreshed 2026-12-12 for the citizen fund's spare cash (Brayden's 2026-12-11 ruling): the
+// diversified pool is all shares outside the US, developed and emerging at market weights (emerging
+// 26.35%, FTSE Global All Cap, 30 November 2026), its cash yield the blended Damodaran yield (2.681%
+// developed, 2.625% emerging, 2.666% pool, from 2.681%); 15% of citizens' spare dividend cash is paid
+// out as cash (macroSpareCashElection, Chetty et al. 2014) and two row fields are added
+// (citizenSpareCash, citizenSpareCashPaid). With macroSpareCashElection 0 the yield alone moves Year 73
+// pool $2.357T to $2.358T. Years 1-65 move by floating-point residue only (largest relative change
+// 8e-12 in Years 1-35 and 3e-10 in Years 36-65, from pool amounts that round to zero); citizens' spare
+// cash is first above zero in Year 73, paying $0.102T/$0.359T/$0.535T in Years 73/74/75; Year 75 pool
+// $10.851T to $9.821T, citizen equity $1,230.299T to $1,229.272T, fund cash $47.463T to $47.449T;
+// debt/GDP (25.0 floor from Year 66) and milestones unchanged. Any other
 // refresh needs a stated reason. `--write` stores the
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.
