@@ -138,7 +138,7 @@ const acc = { debt: { A: Object.fromEntries(YRS.map(y => [y, []])), C: Object.fr
   inv: { rateFloorCL: [] }, fund: { amcfMaxRelErr: 0, workerMaxRelErr: 0, amcfYearsOver: 0, workerYearsOver: 0, kMax: -Infinity, kMin: Infinity, kMaxAt: null, yearsChecked: 0 },
   perPathDev: [], perPathLevel: [], pooledDev: Object.fromEntries(MOMENT_NAMES.map(k => [k, []])),
   pooledLevel: Object.fromEntries(MOMENT_NAMES.map(k => [k, []])), maxTargetMiss: { g: 0, r: 0 }, failures: [], nonFiniteAfterCrossing: { A: 0, C: 0 },
-  diag: [] };
+  diag: [], spareFirst: [] };
 const runTwice = () => F.runFiscalSimulation({ ...P, __macroExp: exp, __macroCentral: central, macroShockDraw: 0 }, HORIZON).rows;
 const sameDrawRunTwiceIdentical = JSON.stringify(runTwice()) === JSON.stringify(runTwice());
 const detRows = det.rows;
@@ -157,6 +157,9 @@ for (let d = 0; d < N; d++) {
   }
   for (const f of acc.failures) if (f.draw === d) { const o = f.path === 'accord' ? 'C' : 'A'; f.otherPathCrossYear = cross[o]; f.otherPathCrossedFirst = cross[o] != null && cross[o] < f.firstNonFiniteYear; }
   const end = { A: Math.min(W, stop.A - 1), C: Math.min(W, stop.C - 1) };  // last measured year within 1-35
+  // Citizens' spare dividend cash (fiscal-engine.js macroSpareCashElection): first measured Accord year
+  // with any (row citizenSpareCash, $T rounded to 3 decimals, so at least $0.5B).
+  { const f = firstYear(res.rows, r => r.citizenSpareCash > 0); acc.spareFirst.push(f != null && f < stop.A ? f : null); }
   const sh = res.macroState.shock, dp = S.shockPath(d);
   // Fund conservation (fiscal-engine.js): the funds belong to the Accord path, so its measured years.
   const fc = res.macroState.fundCheck;
@@ -456,6 +459,13 @@ const report = {
     note: 'scripts/measures/check-core-on.mjs compares every row field to the stored core-on snapshot; scripts/measures/check-switch-off.mjs covers the core off' },
   drawCheck: { series: seriesCheck, correlations: pairs },
   exUsPool: exUsCheck,
+  citizenSpareCash: (() => { const all = acc.spareFirst, by35 = all.filter(f => f != null && f <= 35), any = all.filter(f => f != null);
+    const med = a => a.length ? pctl(a, 0.5) : null;
+    return { note: 'first measured Accord year in which citizens have spare dividend cash (left after buying units other citizens sell and Treasury unit sales; 15% of it paid out as cash, the rest to the ex-US pool), at least $0.5B; deterministic #2044: Year 73',
+      draws: all.length, drawsWithSpareCashByYear35: by35.length, shareByYear35: r4(by35.length / all.length), medianFirstYearAmongDrawsByYear35: med(by35),
+      drawsWithSpareCashByYear75: any.length, medianFirstYearAmongDrawsByYear75: med(any),
+      firstYearPercentilesAllDraws: { note: `draws with none in their measured years count as ${HORIZON + 1} (none by Year ${HORIZON})`,
+        ...Object.fromEntries([['p10', 0.1], ['p50', 0.5], ['p90', 0.9]].map(([k, q]) => [k, pctl(all.map(f => f ?? HORIZON + 1), q)])) } }; })(),
   runs: { draws: N, failuresBeforeCrossing: acc.failures.length, failuresAfterOtherPathCrossed: acc.failures.filter(f => f.otherPathCrossedFirst).length, failureList: acc.failures, nonFiniteAfterCrossing: acc.nonFiniteAfterCrossing,
     note: 'every draw is included; each path is measured up to the year before it crosses the market-access threshold; a failure is a path that turns non-finite before crossing' },
   marketAccessThreshold: { pctGdp: THR, year: MA.year, source: MA.source, version: MA.version, measure: MA.measure,
