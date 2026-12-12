@@ -4,6 +4,7 @@
     "divfundemerg.xls": {
       "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/divfundemerg.xls",
       "label": "Damodaran, Dividend fundamentals by industry, Emerging Markets, updated 2026-01-05",
+      "note": "Correction applied in scripts/measures/shock-history.py: the Coal & Related Energy row reports Total Dividends of $809,857M on a Market Cap of $416,250M (195% of market cap) beside its own Dividend Yield of 2.59%; the dividend total is a data error that lifts the emerging total-market yield from 2.63% to 4.48%. Rows whose dividends exceed market cap take Damodaran's own Dividend Yield x market cap. Emerging yield used: 2.625%; FTSE Emerging Index factsheet yield 2.58% (30 November 2026) agrees with the corrected figure.",
       "bytes": 62976,
       "sha256": "2ce0ee168ea92f07634da4cfd3b4900eaee31635d96d17b3298834e3cab9c474"
     },

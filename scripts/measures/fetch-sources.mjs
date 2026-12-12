@@ -57,7 +57,8 @@ const EXUS_FILES = {
 const FTSE_FACTSHEET = issue => `https://research.ftserussell.com/Analytics/FactSheets/Home/DownloadSingleIssue?issueName=${issue}&IsManual=false`;
 const EXUS_EMERGING_FILES = {
   'divfundemerg.xls': { url: 'https://pages.stern.nyu.edu/~adamodar/pc/datasets/divfundemerg.xls',
-    label: 'Damodaran, Dividend fundamentals by industry, Emerging Markets, updated 2026-01-05' },
+    label: 'Damodaran, Dividend fundamentals by industry, Emerging Markets, updated 2026-01-05',
+    note: 'Correction applied in scripts/measures/shock-history.py: the Coal & Related Energy row reports Total Dividends of $809,857M on a Market Cap of $416,250M (195% of market cap) beside its own Dividend Yield of 2.59%; the dividend total is a data error that lifts the emerging total-market yield from 2.63% to 4.48%. Rows whose dividends exceed market cap take Damodaran\'s own Dividend Yield x market cap. Emerging yield used: 2.625%; FTSE Emerging Index factsheet yield 2.58% (30 November 2026) agrees with the corrected figure.' },
   'ftse-global-all-cap-GEISLMS.pdf': { url: FTSE_FACTSHEET('GEISLMS'),
     label: 'FTSE Russell factsheet, FTSE Global All Cap Index: Country/Market Breakdown, Net MCap (USDm)' },
   'ftse-emerging-AWALLE.pdf': { url: FTSE_FACTSHEET('AWALLE'),
@@ -66,13 +67,13 @@ const EXUS_EMERGING_FILES = {
 if (process.argv.includes('--exus-emerging')) {
   mkdirSync('scripts/measures/data', { recursive: true });
   const fetched = new Date().toISOString().slice(0, 10), log = { fetched, files: {} };
-  for (const [name, { url, label }] of Object.entries(EXUS_EMERGING_FILES)) {
+  for (const [name, { url, label, note }] of Object.entries(EXUS_EMERGING_FILES)) {
     const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
     if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
     const buf = Buffer.from(await res.arrayBuffer());
     if (name.endsWith('.pdf') && buf.subarray(0, 4).toString() !== '%PDF') throw new Error(`${name}: not a PDF`);
     writeFileSync(`scripts/measures/data/${name}`, buf);
-    log.files[name] = { url, label, bytes: buf.length, sha256: createHash('sha256').update(buf).digest('hex') };
+    log.files[name] = { url, label, ...(note ? { note } : {}), bytes: buf.length, sha256: createHash('sha256').update(buf).digest('hex') };
   }
   writeFileSync('scripts/measures/data/exus-emerging-sources.json', JSON.stringify(log, null, 2));
   console.log(JSON.stringify(log, null, 2));
