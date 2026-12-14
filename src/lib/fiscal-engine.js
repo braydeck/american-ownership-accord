@@ -32,7 +32,7 @@ import { householdCoreSeries } from '@/lib/macro/household-core';
 import { creditInit, creditYear } from '@/lib/macro/homeowner-credit';
 import SALE_OUTLAYS from '@/lib/macro/sale-outlays.json';
 import { FEDERAL_CORP_TAX_RATE, GROWTH_TAX_CAPITAL_SHARE, NONINTEREST_OUTLAY_GDP_ELASTICITY, SPENDING_GDP_RESPONSE, SPENDING_GDP_RESPONSE_SS, MARKET_ACCESS_DEBT_GDP } from '@/lib/macro/inputs';
-import { HEALTH_DEFAULTS, healthExemptFor, healthFiscalYear, clFederalHealthGdp, medicareGdp, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler, CORE_HEALTH_PER_FILER, coreConvertedWagePerFiler } from '@/lib/health';
+import { HEALTH_DEFAULTS, healthExemptFor, healthFiscalYear, clFederalHealthGdp, clPremiumOffsetRevenueRate, clHealthIndex, HEALTH_GDP_2024, medicareGdp, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler, CORE_HEALTH_PER_FILER, coreConvertedWagePerFiler } from '@/lib/health';
 
 const BASE_PARAMS = {
   // ── Corporate base and the Growth Tax ──
@@ -808,6 +808,7 @@ function runFiscalSimulation(p, horizon = 35) {
   const hsE = M?.shock && p.macroHealthShockOn ? healthShockPath(M.shock.index) : null;
   const hsMult = [1], hsSuspended = [];
   if (hsE) for (let t = 1; t <= horizon; t++) { const e = hsE[Math.min(t, hsE.length) - 1] ?? 0; hsMult[t] = hsMult[t - 1] * Math.exp(t <= hsE.length ? e : 0); hsSuspended[t] = t <= hsE.length && e > HEALTH_SHOCK_TRIGGER_SD * HEALTH_SHOCK_SD; }
+  const clPremiumRate = hsE ? clPremiumOffsetRevenueRate({ core: !!p.macroCoreOn && p.incomeBracketBase === 'soiFy2025' }) : 0;
   const accordSpendDev = [0]; // macro core: Accord-created GDP level less 1, by year (spendingResponse)
 
   // Current-law path
@@ -1508,7 +1509,9 @@ function runFiscalSimulation(p, horizon = 35) {
 
     // ── Current-law path (GDP computed above, before the VAT) ──
     const clRevDamping = CL_REV_MIX.reduce((a, m) => a + m.share * Math.max(0, 1 - (m.elasticity - 1) * clCycGap), 0);
-    const clRev = clNomGdp * cbo.revenue * clRevDamping;
+    // Health cost shock (draws): current law's employer premiums rise with the shock and crowd out taxable wages one for one.
+    const clPremiumLoss = hsE ? (hsMult[yr] - 1) * HEALTH_GDP_2024.esiEmployer * clHealthIndex(yr) * rigidShockedTrend(M, yr, clTrend, 'C') * clPriceLevel * clPremiumRate : 0;
+    const clRev = clNomGdp * cbo.revenue * clRevDamping - clPremiumLoss;
     const clDtG = clDebt / clNomGdp;
     const macroClRate = M ? rateYear(M, 'C', yr) : null;
     const clRate = M ? macroClRate.debtNominal : Math.min(MAX_INTEREST_RATE, Math.max(0.005,

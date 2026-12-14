@@ -4139,7 +4139,7 @@
     }
   ],
   "growthRateCautiousCases": {
-    "note": "growth-gap term in the Accord Treasury rate: default 0.5 x per-person gap (trailing 5-year mean); cautious cases 1.0 per person and 0.5 on total growth; report-only, not tests",
+    "note": "growth-gap term in the Accord Treasury rate: default 0.5 x per-person gap (trailing 5-year mean); cautious cases 1.0 per person and 0.5 on total growth; healthCapGiveBack: half the level the growth cap reached given back linearly over Years 10-20 (research-health-cap-duration-2026-12-14.md); report-only, not tests",
     "default": {
       "peakRealNetInterestPctGdpYears20to35": 1.2385,
       "debtHeldByPublicPctGdp": {
@@ -4196,6 +4196,27 @@
         "accord": {
           "gap35ToYear0Share": -2.607,
           "gap35ToZero": 1.4394
+        },
+        "currentLaw": {
+          "gap35ToYear0Share": 2.276,
+          "gap35ToZero": 5.1277
+        }
+      }
+    },
+    "healthCapGiveBack": {
+      "peakRealNetInterestPctGdpYears20to35": 1.2527,
+      "debtHeldByPublicPctGdp": {
+        "1": 98.863,
+        "10": 85.9561,
+        "20": 65.6442,
+        "35": 32.5383
+      },
+      "debtFloorFirstYear": null,
+      "netFinancialWorthPctGdpYear35": -19.6086,
+      "fiscalGap35PctGdp": {
+        "accord": {
+          "gap35ToYear0Share": -3.6997,
+          "gap35ToZero": 0.8272
         },
         "currentLaw": {
           "gap35ToYear0Share": 2.276,

@@ -26,8 +26,8 @@ const deepestBefore = gap => { const c = firstFrom(gap) ?? H + 1; let m = null;
   return m && { dollars: Math.round(m.dollars), year: m.year }; };
 const laterOf = (r, f) => r == null || f == null ? null : Math.max(r, f);
 
-export const casesOf = F => ({ default: {}, ...F.GROWTH_RATE_CAUTIOUS });
-export const CASE_NOTE = 'growth-gap term in the Accord Treasury rate: default 0.5 x per-person gap (trailing 5-year mean); cautious cases 1.0 per person and 0.5 on total growth; report-only, not tests';
+export const casesOf = F => ({ default: {}, ...F.GROWTH_RATE_CAUTIOUS, healthCapGiveBack: F.HEALTH_CAP_CAUTIOUS });
+export const CASE_NOTE = 'growth-gap term in the Accord Treasury rate: default 0.5 x per-person gap (trailing 5-year mean); cautious cases 1.0 per person and 0.5 on total growth; healthCapGiveBack: half the level the growth cap reached given back linearly over Years 10-20 (research-health-cap-duration-2026-12-14.md); report-only, not tests';
 
 const GAP_KEYS = ['gap35ToYear0Share', 'gap35ToZero'];
 export function engineCase(F, PS, p, FG = null) {
@@ -57,13 +57,14 @@ export function drawsCase(F, PS, SH, Dr, p, nDraws = SH.SHOCK_DRAWS, FG = null) 
   const THR = JSON.parse(readFileSync('scripts/measures/data/market-access.json', 'utf8')).thresholdPctGdp, HZ = SH.SHOCK_YEARS;
   const { exp } = Dr.macroExpectations(p, HZ, F.runFiscalSimulation), central = Dr.macroCentral(p, HZ, F.runFiscalSimulation, exp);
   const FLOOR = p.debtFloorOn ? p.prebateIndexFloor : null;
-  let under2 = 0, stab = 0, cross35 = 0;
+  let under2 = 0, stab = 0, cross35 = 0; const trig = [];
   const NFW0 = PS.nfwGdpYear0(p), gap = { accord: Object.fromEntries(GAP_KEYS.map(c => [c, []])), currentLaw: Object.fromEntries(GAP_KEYS.map(c => [c, []])) };
   const stopOf = (LV, key) => { const c = LV.findIndex(l => Number.isFinite(l[key]) && l[key] * 100 > THR), nf = LV.findIndex(l => !Number.isFinite(l[key]));
     const ci = c < 0 ? null : c + 1, ni = nf < 0 ? null : nf + 1, failure = ni != null && (ci == null || ni <= ci); return { stop: failure ? ni : (ci ?? HZ + 1), failure }; };
   for (let d = 0; d < nDraws; d++) {
     const res = F.runFiscalSimulation({ ...p, __macroExp: exp, __macroCentral: central, macroShockDraw: d }, HZ);
     const LV = res.rows.map(r => r.macro.levels);
+    { const capEnd = p.healthCapCutYears == null ? 35 : Math.min(35, 1 + p.healthCapCutYears); let n = 0; for (let t = 2; t <= capEnd; t++) if (res.rows[t - 1].healthShock?.capSuspended) n++; trig.push(n); }
     const { stop, failure } = stopOf(LV, 'debtGdpEnd');
     if (stop <= 35 && !failure) cross35++;
     if (FG) {
@@ -80,5 +81,5 @@ export function drawsCase(F, PS, SH, Dr, p, nDraws = SH.SHOCK_DRAWS, FG = null) 
     if (B[34].accord.nfwGdp > B[24].accord.nfwGdp || (FLOOR != null && Math.abs(LV[34].debtGdpEnd - FLOOR) <= FLOOR_TOL)) stab++;
   }
   const gaps = FG ? { fiscalGap35DrawsPctGdp: Object.fromEntries(Object.entries(gap).map(([path, v]) => [path, Object.fromEntries(GAP_KEYS.map(c => [c, FG.fiscalGapDrawsSummary(v[c])]))])) } : {};
-  return { draws: nDraws, shareRealNetInterestUnder2PctYear35: r4(under2 / nDraws), stabilizationProbability: r4(stab / nDraws), past259PctByYear35: r4(cross35 / nDraws), ...gaps };
+  return { draws: nDraws, shareRealNetInterestUnder2PctYear35: r4(under2 / nDraws), stabilizationProbability: r4(stab / nDraws), past259PctByYear35: r4(cross35 / nDraws), accessTriggerYearsInCapWindow: { median: trig.slice().sort((a, b) => a - b)[Math.floor((nDraws - 1) * 0.5)], p90: trig.slice().sort((a, b) => a - b)[Math.floor((nDraws - 1) * 0.9)], shareOfDrawsAny: r4(trig.filter(v => v > 0).length / nDraws) }, ...gaps };
 }

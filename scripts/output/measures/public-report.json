@@ -722,73 +722,73 @@
       "netFinancialWorthPctGdp": {
         "year10": {
           "p10": -137.1,
-          "p50": -92.44,
-          "p90": -48.15,
+          "p50": -92.43,
+          "p90": -48.16,
           "deterministic": -96.87,
           "censoredShare": 0
         },
         "year35": {
-          "p10": -132.95,
-          "p50": -25.35,
-          "p90": 11.3,
+          "p10": -131.77,
+          "p50": -25.4,
+          "p90": 11.54,
           "deterministic": -15.91,
-          "censoredShare": 0.025
+          "censoredShare": 0.024
         }
       },
       "marketAccessDebtPctGdp": {
         "year10": {
-          "p10": 63.86,
-          "p50": 101.02,
-          "p90": 137.77,
+          "p10": 63.87,
+          "p50": 100.98,
+          "p90": 137.78,
           "deterministic": 97.43,
           "censoredShare": 0
         },
         "year35": {
           "p10": 30.73,
-          "p50": 41.83,
-          "p90": 153.14,
+          "p50": 42.03,
+          "p90": 151.49,
           "deterministic": 37.99,
-          "censoredShare": 0.025
+          "censoredShare": 0.024
         }
       },
       "nfwGdpHigherYear35ThanYear25": {
-        "share": 0.6615,
-        "higher": 645,
-        "measuredThroughYear35": 975
+        "share": 0.665,
+        "higher": 649,
+        "measuredThroughYear35": 976
       },
       "stabilized": {
-        "shareOfDraws": 0.742,
-        "shareOfMeasured": 0.761,
-        "stabilized": 742,
-        "atDebtFloorYear35": 368,
-        "nfwHigherShareOfDraws": 0.645,
+        "shareOfDraws": 0.746,
+        "shareOfMeasured": 0.7643,
+        "stabilized": 746,
+        "atDebtFloorYear35": 366,
+        "nfwHigherShareOfDraws": 0.649,
         "rule": "net financial worth / GDP higher at Year 35 than Year 25, or debt held by the public within 1e-6 of the debt floor in Year 35; not past the threshold by Year 35"
       },
       "fiscalGapPctGdp": {
         "headline": "gap35ToYear0Share",
         "gap35ToYear0Share": {
-          "p10": -5.58,
+          "p10": -5.54,
           "p50": -3.32,
-          "p90": 0.85,
+          "p90": 0.78,
           "undefinedShare": 0,
-          "crossedShare": 0.025,
-          "shareAtOrBelowZero": 0.874
+          "crossedShare": 0.024,
+          "shareAtOrBelowZero": 0.877
         },
         "gap35ToZero": {
-          "p10": -0.53,
-          "p50": 1.11,
-          "p90": 4.32,
+          "p10": -0.54,
+          "p50": 1.12,
+          "p90": 4.29,
           "undefinedShare": 0,
-          "crossedShare": 0.025,
+          "crossedShare": 0.024,
           "shareAtOrBelowZero": 0.183
         }
       },
       "realNetInterestPctGdpYear35": {
         "p10": -0.61,
         "p50": 0.48,
-        "p90": 3.37,
+        "p90": 3.35,
         "deterministic": 0.4,
-        "censoredShare": 0.025
+        "censoredShare": 0.024
       },
       "shareRealNetInterestUnder2PctYear35": 0.826,
       "rangeOfFutures": {
@@ -803,45 +803,45 @@
           "year20": {
             "p10": -0.51,
             "p50": 1.22,
-            "p90": 5.18,
+            "p90": 5.15,
             "deterministic": 1.24,
             "censoredShare": 0
           },
           "year35": {
             "p10": -0.61,
             "p50": 0.48,
-            "p90": 3.37,
+            "p90": 3.35,
             "deterministic": 0.4,
-            "censoredShare": 0.025
+            "censoredShare": 0.024
           }
         },
         "netFinancialWorthPctGdp": {
           "year10": {
             "p10": -137.1,
-            "p50": -92.44,
-            "p90": -48.15,
+            "p50": -92.43,
+            "p90": -48.16,
             "deterministic": -96.87,
             "censoredShare": 0
           },
           "year20": {
-            "p10": -133.68,
-            "p50": -57.65,
-            "p90": -1.34,
+            "p10": -133.46,
+            "p50": -57.7,
+            "p90": -1.37,
             "deterministic": -61.21,
             "censoredShare": 0
           },
           "year35": {
-            "p10": -132.95,
-            "p50": -25.35,
-            "p90": 11.3,
+            "p10": -131.77,
+            "p50": -25.4,
+            "p90": 11.54,
             "deterministic": -15.91,
-            "censoredShare": 0.025
+            "censoredShare": 0.024
           }
         }
       },
       "crossedThresholdBy": {
         "year10": 0,
-        "year35": 25
+        "year35": 24
       },
       "failedBeforeCrossingBy": {
         "year10": 0,
@@ -858,78 +858,78 @@
         "year35": {
           "p10": 0,
           "p50": 0,
-          "p90": 1.45,
+          "p90": 1.46,
           "deterministic": 0,
-          "nMeasured": 975
+          "nMeasured": 976
         }
       },
       "nhcBondsPctGdpYear35": {
         "p10": 5.1,
         "p50": 9.3,
-        "p90": 16.09,
+        "p90": 16.06,
         "deterministic": 8.87,
-        "nMeasured": 975
+        "nMeasured": 976
       }
     },
     "currentLaw": {
       "netFinancialWorthPctGdp": {
         "year10": {
-          "p10": -163.57,
-          "p50": -125.94,
-          "p90": -93.78,
+          "p10": -163.63,
+          "p50": -125.78,
+          "p90": -93.61,
           "deterministic": -124.77,
           "censoredShare": 0
         },
         "year35": {
           "p10": "crossed",
-          "p50": -200.94,
-          "p90": -84.86,
+          "p50": -202.13,
+          "p90": -83.13,
           "deterministic": -192.95,
           "censoredShare": 0.344
         }
       },
       "marketAccessDebtPctGdp": {
         "year10": {
-          "p10": 85.85,
-          "p50": 118,
-          "p90": 155.64,
+          "p10": 85.68,
+          "p50": 117.85,
+          "p90": 155.69,
           "deterministic": 116.84,
           "censoredShare": 0
         },
         "year35": {
-          "p10": 76.93,
-          "p50": 193,
+          "p10": 75.19,
+          "p50": 194.19,
           "p90": "crossed",
           "deterministic": 185.02,
           "censoredShare": 0.344
         }
       },
       "nfwGdpHigherYear35ThanYear25": {
-        "share": 0.3674,
-        "higher": 241,
+        "share": 0.3765,
+        "higher": 247,
         "measuredThroughYear35": 656
       },
       "stabilized": {
-        "shareOfDraws": 0.241,
-        "shareOfMeasured": 0.3674,
-        "stabilized": 241,
+        "shareOfDraws": 0.247,
+        "shareOfMeasured": 0.3765,
+        "stabilized": 247,
         "atDebtFloorYear35": 0,
-        "nfwHigherShareOfDraws": 0.241,
+        "nfwHigherShareOfDraws": 0.247,
         "rule": "net financial worth / GDP higher at Year 35 than Year 25, or debt held by the public within 1e-6 of the debt floor in Year 35; not past the threshold by Year 35"
       },
       "fiscalGapPctGdp": {
         "headline": "gap35ToYear0Share",
         "gap35ToYear0Share": {
           "p10": -0.9,
-          "p50": 2.41,
+          "p50": 2.43,
           "p90": "crossed",
           "undefinedShare": 0,
           "crossedShare": 0.344,
-          "shareAtOrBelowZero": 0.164
+          "shareAtOrBelowZero": 0.17
         },
         "gap35ToZero": {
-          "p10": 3.09,
-          "p50": 5.34,
+          "p10": 3.03,
+          "p50": 5.35,
           "p90": "crossed",
           "undefinedShare": 0,
           "crossedShare": 0.344,
@@ -937,8 +937,8 @@
         }
       },
       "realNetInterestPctGdpYear35": {
-        "p10": -0.47,
-        "p50": 5.31,
+        "p10": -0.42,
+        "p50": 5.27,
         "p90": "crossed",
         "deterministic": 4.22,
         "censoredShare": 0.344
@@ -949,20 +949,20 @@
           "year10": {
             "p10": -0.68,
             "p50": 2.24,
-            "p90": 7.89,
+            "p90": 7.87,
             "deterministic": 2.54,
             "censoredShare": 0
           },
           "year20": {
             "p10": -0.55,
-            "p50": 3.09,
-            "p90": 11.79,
+            "p50": 3.1,
+            "p90": 11.85,
             "deterministic": 3.16,
-            "censoredShare": 0.035
+            "censoredShare": 0.036
           },
           "year35": {
-            "p10": -0.47,
-            "p50": 5.31,
+            "p10": -0.42,
+            "p50": 5.27,
             "p90": "crossed",
             "deterministic": 4.22,
             "censoredShare": 0.344
@@ -970,23 +970,23 @@
         },
         "netFinancialWorthPctGdp": {
           "year10": {
-            "p10": -163.57,
-            "p50": -125.94,
-            "p90": -93.78,
+            "p10": -163.63,
+            "p50": -125.78,
+            "p90": -93.61,
             "deterministic": -124.77,
             "censoredShare": 0
           },
           "year20": {
-            "p10": -242.85,
-            "p50": -149.51,
-            "p90": -88.99,
+            "p10": -243.36,
+            "p50": -149.34,
+            "p90": -88.62,
             "deterministic": -148.45,
-            "censoredShare": 0.035
+            "censoredShare": 0.036
           },
           "year35": {
             "p10": "crossed",
-            "p50": -200.94,
-            "p90": -84.86,
+            "p50": -202.13,
+            "p90": -83.13,
             "deterministic": -192.95,
             "censoredShare": 0.344
           }
@@ -1001,7 +1001,7 @@
         "year35": 0
       }
     },
-    "runSeconds": 47.228
+    "runSeconds": 43.991
   },
   "stateLocalFlows": {
     "year1": {
@@ -1566,7 +1566,7 @@
     "note": "scripts/measures/check-core-on.mjs compares every core-on row field to the stored snapshot; scripts/measures/check-switch-off.mjs covers the core off, including that the perimeter hook adds nothing there"
   },
   "growthRateCautiousCases": {
-    "note": "growth-gap term in the Accord Treasury rate: default 0.5 x per-person gap (trailing 5-year mean); cautious cases 1.0 per person and 0.5 on total growth; report-only, not tests",
+    "note": "growth-gap term in the Accord Treasury rate: default 0.5 x per-person gap (trailing 5-year mean); cautious cases 1.0 per person and 0.5 on total growth; healthCapGiveBack: half the level the growth cap reached given back linearly over Years 10-20 (research-health-cap-duration-2026-12-14.md); report-only, not tests",
     "default": {
       "peakRealNetInterestPctGdpYears20to35": 1.2385,
       "debtHeldByPublicPctGdp": {
@@ -1623,6 +1623,27 @@
         "accord": {
           "gap35ToYear0Share": -2.607,
           "gap35ToZero": 1.4394
+        },
+        "currentLaw": {
+          "gap35ToYear0Share": 2.276,
+          "gap35ToZero": 5.1277
+        }
+      }
+    },
+    "healthCapGiveBack": {
+      "peakRealNetInterestPctGdpYears20to35": 1.2527,
+      "debtHeldByPublicPctGdp": {
+        "1": 98.863,
+        "10": 85.9561,
+        "20": 65.6442,
+        "35": 32.5383
+      },
+      "debtFloorFirstYear": null,
+      "netFinancialWorthPctGdpYear35": -19.6086,
+      "fiscalGap35PctGdp": {
+        "accord": {
+          "gap35ToYear0Share": -3.6997,
+          "gap35ToZero": 0.8272
         },
         "currentLaw": {
           "gap35ToYear0Share": 2.276,

@@ -511,6 +511,10 @@ const report = {
   report.growthRateCautiousCases = { note: CASE_NOTE, ...Object.fromEntries(Object.entries(casesOf(F)).map(([k, o]) => [k, { ...engineCase(F, PSm, { ...P, ...o }, FG), ...drawsCase(F, PSm, S, Dr, { ...P, ...o }, S.SHOCK_DRAWS, FG) }])) };
   const D0 = report.growthRateCautiousCases.default;
   report.fiscalGap35 = { headline: 'gap35ToYear0Share', note: 'the permanent change in the primary balance, % of each path\'s GDP from Year 1, that brings perimeter net financial worth to its Year-0 share of GDP by Year 35 (headline, gap35ToYear0Share) or to zero (gap35ToZero); positive: tightening needed; src/lib/macro/fiscal-gap.js fiscalGap35, framework section 2.3; draws: a path past the threshold or failed before Year 35 ranks worst (crossed)', deterministic: D0.fiscalGap35PctGdp, draws: D0.fiscalGap35DrawsPctGdp }; }
+{ const hs = S.healthShockStats(35), T = S.HEALTH_SHOCK;
+  report.healthShock = { note: 'excess cost growth shock (shocks.js): realized over all draws, Years 1-35, against targets; trigger at 1 stationary SD [U]', draws: hs.draws, years: hs.years,
+    mean: { target: 0, realized: r4(hs.mean) }, sdPp: { target: r4(S.HEALTH_SHOCK_SD * 100), realized: r4(hs.sd * 100) }, ar1: { target: T.rho, realized: r4(hs.ar1) },
+    corrSameYearGdpGrowth: { target: T.corrSame, realized: r4(hs.corrSameYear) }, corrGdpGrowthTwoYearsEarlier: { target: T.corrLag2, realized: r4(hs.corrLag2) } }; }
 if (custom) report.paramOverrides = overrides;
 mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/draws-report.json`, JSON.stringify(report, null, 2));

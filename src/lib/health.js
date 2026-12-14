@@ -39,7 +39,7 @@
 //     figure; the engine taxes converted wages bottom-up at Accord rates).
 import { BRACKETS } from '@/lib/brackets';
 import { POVERTY_2025, TO_2024 } from '@/lib/current-law-benefits';
-import { INCOME_REF_GDP, accordScheduleTax, ssAboveCapBase, SS_RATE, bracketPoints, earnersPerFiler, SS_CAP_SNAPSHOT, CORE_BRACKETS, CORE_REF_GDP } from '@/lib/income-tax';
+import { INCOME_REF_GDP, clMarginalRate, accordScheduleTax, ssAboveCapBase, SS_RATE, bracketPoints, earnersPerFiler, SS_CAP_SNAPSHOT, CORE_BRACKETS, CORE_REF_GDP } from '@/lib/income-tax';
 
 const GDP_2024 = 29_184e9;
 const share = b => b * 1e9 / GDP_2024;
@@ -372,6 +372,29 @@ export function convertedWageTaxRates(schedule, exemptSingle, exemptJoint, ssUnc
     }
   });
   return { incomeTax: incTax / wages, ssAboveCap: ssTax / wages, belowCapShare: belowCap / wages };
+}
+
+// Current law: taxes lost per dollar of employer-premium increase (draws with the health cost shock). Employers
+// hold total compensation fixed, so a premium increase lowers cash wages by the increase over (1 + employer
+// payroll tax), the convention of convertedWagePerFiler. Income tax falls at the current-law ordinary marginal
+// rate and payroll tax at 15.3% below the Social Security cap, 2.9% above it. Weighted by each bracket's
+// employer contribution as in convertedWageTaxRates; per dollar of premium increase.
+// Source for the one-for-one offset: premium increases are passed to workers in lower wages, Baicker and Chandra
+// (2006, J. Labor Economics 24(3):609-634, about one-for-one), and the exclusion's treatment as untaxed
+// compensation in Gruber (2011, National Tax Journal 64(2):511-530) [D: both citations from memory, not
+// retrieved this session; JCT and CBO describe the same convention].
+export function clPremiumOffsetRevenueRate({ core = false } = {}) {
+  let w = 0, rev = 0;
+  (core ? CORE_BRACKETS : BRACKETS).forEach((b, bi) => {
+    const cw = core ? coreConvertedWagePerFiler(bi) : convertedWagePerFiler(bi);
+    const cap = core ? b.ssCap : SS_CAP_SNAPSHOT, pts = core ? b.corePts : bracketPoints(bi), e = earnersPerFiler(b.jFrac);
+    for (const agi of pts) {
+      const x = b.filers / pts.length, below = Math.min(cw, Math.max(0, cap * e - agi));
+      rev += x * (cw * clMarginalRate(agi, b.jFrac) + FICA_RATE * below + 0.029 * (cw - below));
+      w += x * cw;
+    }
+  });
+  return rev / w / (1 + EMPLOYER_PAYROLL);
 }
 
 // ─── One year of the Supplement on the federal budget ───────────────────────
