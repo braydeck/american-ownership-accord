@@ -42,6 +42,7 @@ export function debtTermIntegral(p, x) {
 }
 export const debtTermBetween = (p, x, x0) => p.macroDebtRateAbove ? debtTermIntegral(p, x) - debtTermIntegral(p, x0) : debtRateSlope(p) * (x - x0);
 
+const CBO_DEBT_SLOPE = I.DEBT_RATE_BP.central / 1e4 * 100;
 // CBO debt held by the public / GDP at the end of fiscal year fy, linear between published points.
 export function cboDebtGdp(fy) {
   const pts = Object.entries(CBO_DEBT_PUBLIC).map(([y, d]) => [+y, d / 100]).sort((a, b) => a[0] - b[0]);
@@ -65,12 +66,13 @@ export function worldRealRate(p, yr) {
   }
   return typeof p.macroWorldRate === 'number' ? p.macroWorldRate : I.WORLD_REAL_RATE;
 }
-// The debt effect the 'cbo' world rate takes out of CBO's average rate (s x CBO's start-of-year
-// debt/GDP less its FY2025 level); zero for a flat world rate.
+// The debt effect the 'cbo' world rate takes out of CBO's average rate (CBO's own 2 bp slope x CBO's start-of-year
+// debt/GDP less its FY2025 level; CBO's published rate embeds CBO's slope whatever slope the paths use, Neveu and
+// Schafer 2024, CBO WP 2024-05, so the back-out never moves with macroDebtRateBp or macroDebtRateAbove); zero for a flat world rate.
 export function worldDebtAdjustment(p, yr) {
   if (p.macroWorldRate !== 'cbo') return 0;
   const fy = 2025 + yr;
-  return debtTermBetween(p, cboDebtGdp(fy - 1), cboDebtGdp(2025));
+  return CBO_DEBT_SLOPE * (cboDebtGdp(fy - 1) - cboDebtGdp(2025));
 }
 
 // ── Rollover (card 6) ──

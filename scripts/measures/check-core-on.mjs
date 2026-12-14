@@ -152,6 +152,14 @@
 // snapshot; without it the script compares every numeric row field, including the nested macro
 // block, to it. Deterministic: no randomness.
 // Run: node scripts/measures/check-core-on.mjs [--write | --params '{json}']
+// Refreshed 2026-12-14 for the growth cap's duration under the core (healthCapCutYears 5, Maryland's
+// measured span, the level kept; CORE_MODEL), after --params '{"healthCapCutYears":null,"ownerDownsizeLandShare":null}'
+// reproduced the previous snapshot (40,575 values, 0 differ). Changed in the same commit and leaving the
+// deterministic engine unchanged: ownerDownsizeLandShare 0.27 under the core (household report only), the
+// world-rate back-out fixed at CBO's 2 bp (identical at the default slope), macroDebtRateAbove (off by
+// default), healthCapGiveBack (off by default) and the health cost shock in the draws (macroHealthShockOn,
+// draws only). Years of the cap's cut beyond the fifth no longer count: health outlays on both the Fund and
+// Medicare savings are higher after Year 6 (debt Year 35 25.0% -> 29.1% of GDP).
 import { createServer } from 'vite';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 

@@ -100,3 +100,51 @@ export function shockPath(d) {
     x: take('exUsRealEquityReturn'),
     years: Array.from(idx, i => SHOCK_HISTORY_YEARS[i]) };
 }
+
+// ── Health excess-cost-growth shock (ruled 2026-12-14; docs/handoffs/theory/research-health-cap-duration-2026-12-14.md) ──
+// Excess cost growth = personal health care growth per person less nominal GDP growth per person (CMS NHE
+// Table 1, 1985-2019, pandemic years excluded: SD 2.21 pp, AR(1) 0.49, correlation -0.39 with same-year
+// and +0.46 with two-year-lag real GDP growth). Drawn as a deviation e (fraction a year), AR(1) with rho 0.4
+// and innovation SD 2.0 pp (stationary SD 2.18 pp), correlated -0.4 with the same path's real GDP growth
+// shock in the same year and +0.4 with it two years earlier. Construction: innovation = SD x (a zg[t] +
+// b zg[t-2] + c xi[t]), zg the standardized drawn GDP growth deviation, xi independent standard normal
+// (seed 42, own stream, path 0 first, so the other draws are unchanged). a and b are set so the AR(1)
+// series itself has the two target correlations when growth shocks are serially independent:
+// corr(e[t], zg[t]) = a sqrt(1 - rho^2), corr(e[t], zg[t-2]) = (b + rho^2 a) sqrt(1 - rho^2). Block-bootstrapped
+// growth is not exactly independent, so the realized correlations are reported (healthShockStats). Years before
+// Year 1 count as a zero growth shock; e starts from a stationary draw. The level of health spending carries
+// the cumulated shock, exp(sum of e). Access trigger (Supplement): in a year e exceeds
+// HEALTH_SHOCK_TRIGGER_SD stationary SDs the growth cap's cut is suspended [U: the 1 SD threshold].
+export const HEALTH_SHOCK = { rho: 0.4, innovationSd: 0.02, corrSame: -0.4, corrLag2: 0.4 };
+export const HEALTH_SHOCK_SD = HEALTH_SHOCK.innovationSd / Math.sqrt(1 - HEALTH_SHOCK.rho ** 2);
+export const HEALTH_SHOCK_TRIGGER_SD = 1;
+const HS_A = HEALTH_SHOCK.corrSame / Math.sqrt(1 - HEALTH_SHOCK.rho ** 2);
+const HS_B = HEALTH_SHOCK.corrLag2 / Math.sqrt(1 - HEALTH_SHOCK.rho ** 2) - HEALTH_SHOCK.rho ** 2 * HS_A;
+const HS_C = Math.sqrt(1 - HS_A ** 2 - HS_B ** 2);
+let healthCache = null;
+export function healthShockPaths(seed = SHOCK_SEED) {
+  if (healthCache) return healthCache;
+  const rng = makeRng(seed), sdG = Math.sqrt(mean(DEMEANED.realGdpGrowth.map(v => v * v))), idx = shockIndices(), out = [];
+  for (let d = 0; d < SHOCK_DRAWS; d++) {
+    const zg = Array.from(idx[d], i => DEMEANED.realGdpGrowth[i] / sdG), e = new Float64Array(SHOCK_YEARS);
+    let prev = rng.normal(0, HEALTH_SHOCK_SD);
+    for (let t = 0; t < SHOCK_YEARS; t++) {
+      prev = HEALTH_SHOCK.rho * prev + HEALTH_SHOCK.innovationSd * (HS_A * zg[t] + HS_B * (t >= 2 ? zg[t - 2] : 0) + HS_C * rng.normal());
+      e[t] = prev;
+    }
+    out.push({ e, g: zg });
+  }
+  return (healthCache = out);
+}
+// Deviation e (array index year - 1) for path d.
+export const healthShockPath = d => healthShockPaths()[d].e;
+// Realized mean, SD, AR(1) and correlations with the same path's growth shock (same year, two years
+// earlier), pooled over draws and Years 1-years, against the targets.
+export function healthShockStats(years = SHOCK_YEARS) {
+  const P = healthShockPaths(), pairs = (lag, f) => { const x = [], y = []; for (const { e, g } of P) for (let t = lag; t < years; t++) { const [a, b] = f(e, g, t); x.push(a); y.push(b); } return [x, y]; };
+  const cor = ([x, y]) => { const mx = mean(x), my = mean(y); let sxy = 0, sxx = 0, syy = 0; for (let i = 0; i < x.length; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) ** 2; syy += (y[i] - my) ** 2; } return sxy / Math.sqrt(sxx * syy); };
+  const all = []; for (const { e } of P) for (let t = 0; t < years; t++) all.push(e[t]);
+  const mu = mean(all), sd = Math.sqrt(mean(all.map(v => (v - mu) ** 2)));
+  return { draws: P.length, years, mean: mu, sd, ar1: cor(pairs(1, (e, g, t) => [e[t], e[t - 1]])),
+    corrSameYear: cor(pairs(0, (e, g, t) => [e[t], g[t]])), corrLag2: cor(pairs(2, (e, g, t) => [e[t], g[t - 2]])) };
+}

@@ -94,6 +94,7 @@
 //   env: LOSS_MEASURE=b|a  NW_MEASURE=landAtCurrentLaw|total|excludingHousing  NW_BASIS=resorted|fixed
 //        P50P80_CATCHUP_BY=<year>  BOTTOM50_AHEAD_FROM=3  OBJ_INCOME_WEIGHT=0.5  RNI_YEARS=20-35
 //        LOSS_LIMIT_TOL=0 (share of bottom-80% owners allowed over the limit)  MIN_RISE=2.5
+//        PARAM_OVERRIDE='{json}' merged under the stage's fixed settings (size checks: slopes, cautious cases)
 //        attribution only: EXIT_DISCOUNT_YIELD=<rate>  EXIT_DISCOUNT_GROWTH=aggregate
 import { createServer } from 'vite';
 import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -144,7 +145,7 @@ const OPTIONS = { ...(process.env.EXIT_CASH ? { homeownerCreditExitCash: process
 // LEGACY_BASE: the site's design (BASE_PARAMS) under the core, with the core-on model settings (CORE_MODEL), the default of searches before 2026-12-11
 // (screen records with brackets null). BASE: the core-on default design (CORE_BASE_PARAMS, #2044 of
 // optimize-2026-12-10-full), candidate 0 of new screens; every other candidate overwrites each design field.
-const SETTINGS_OVER = { macroCoreOn: true, interestChargeOn: true, exitTaxOn: true, ...(E !== 0.15 ? { incomeTaxEtiTop: E } : {}), ...OPTIONS };
+const SETTINGS_OVER = { ...(process.env.PARAM_OVERRIDE ? JSON.parse(process.env.PARAM_OVERRIDE) : {}), macroCoreOn: true, interestChargeOn: true, exitTaxOn: true, ...(E !== 0.15 ? { incomeTaxEtiTop: E } : {}), ...OPTIONS };
 const LEGACY_BASE = { ...F.BASE_PARAMS, ...F.CORE_MODEL, ...SETTINGS_OVER };
 const BASE = { ...F.CORE_BASE_PARAMS, ...SETTINGS_OVER, ...F.CORE_DESIGN };
 const otherTop = IT.SS_RATE + (BASE.healthSupplementOn ? BASE.healthContributionRate ?? 0 : 0) + IT.STATE_TOP_RATE + (BASE.medicareFolded ? 0 : IT.MEDICARE_CL_TOP);
@@ -228,6 +229,9 @@ const firstFrom = gap => { for (let y = 1; y <= H; y++) { let ok = true; for (le
 const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
 const r4 = v => v == null || !Number.isFinite(v) ? null : Math.round(v * 1e4) / 1e4;
 
+// Reported (2026-12-14): current-law peak real net interest, deterministic path-years above 107.2% of GDP, and in the
+// draws the share of path-years above it and the access-trigger years (the growth cap's cut suspended by the health shock).
+const KINK = 1.072;
 // ── Stage 1: one deterministic evaluation ──
 // The Year-0 top-0.1% calibration (household-measures.mjs topScale) is computed once per process on the
 // core-on default (BASE) and shared. It used to be taken from the first design a process evaluated,
@@ -306,7 +310,9 @@ function evaluate(p0) {
       p50p80CatchUpByHeadAge: p5080ByBand, p50p80DeepestShortfallBeforeCatchUp: p5080Deepest,
       p50p80NetWorthGapByYear: Object.fromEntries(['resorted', 'fixed'].map(b => [b, Object.fromEntries([1, 5, 10].map(y => [y, Math.round(gapOf(b)[y])]))])),
       bottom50PostTaxGapYear1: Math.round(b50IncGap[1]), p50p80NetWorthGapYear1: Math.round(gapP[1]) },
-    reported: { netFinancialWorthPctGdp: Object.fromEntries([10, 25, 35].map(y => [y, { accord: r4(per[y - 1].accord.nfwGdp * 100), currentLaw: r4(per[y - 1].currentLaw.nfwGdp * 100) }])),
+    reported: { rniMaxCurrentLaw: r4(Math.max(...rniC.slice(RNI_FROM - 1, RNI_TO)) * 100), rniMaxAccordYears20to35: r4(rniMax * 100),
+      yearsAbove107: { accord: rows.filter(r => r.macro.levels.debtGdpEnd > KINK).length, currentLaw: rows.filter(r => r.macro.levels.clDebtGdpEnd > KINK).length, of: rows.length },
+      netFinancialWorthPctGdp: Object.fromEntries([10, 25, 35].map(y => [y, { accord: r4(per[y - 1].accord.nfwGdp * 100), currentLaw: r4(per[y - 1].currentLaw.nfwGdp * 100) }])),
       debtHeldByPublicPctGdp: Object.fromEntries([1, 10, 20, 35].map(y => [y, { accord: r4(lv(y).debtGdpEnd * 100), currentLaw: r4(lv(y).clDebtGdpEnd * 100) }])),
       debtFloorFirstYear: p.debtFloorOn ? (() => { const i = rows.findIndex(r => Math.abs(r.macro.levels.debtGdpEnd - p.prebateIndexFloor) <= FLOOR_TOL); return i < 0 ? null : i + 1; })() : null,
       realNetInterestPctGdpByYear: Object.fromEntries([1, 10, 15, 20, 25, 30, 35].map(y => [y, { accord: r4(rni[y - 1] * 100), currentLaw: r4(rniC[y - 1] * 100) }])),
@@ -337,7 +343,7 @@ function drawsEval(p, nDraws) {
   // 35-year fiscal gap over the draws, both paths (fiscal-gap.js fiscalGap35): to the Year-0 share of
   // GDP (headline) and to zero; a path past the threshold before Year 35 ranks worst (crossed).
   const GAP_KEYS = ['gap35ToYear0Share', 'gap35ToZero'], NFW0 = PS.nfwGdpYear0(p);
-  const mk = () => ({ rni35: [], nfw10: [], nfw35: [], cross20: 0, cross35: 0, stab: 0, measured35: 0, higher35: 0, atFloor35: 0, floorOnly35: 0, fail35: 0, gap: { gap35ToYear0Share: [], gap35ToZero: [] } });
+  const mk = () => ({ rni35: [], nfw10: [], nfw35: [], cross20: 0, cross35: 0, yrsAbove: 0, yrsRun: 0, trig: [], stab: 0, measured35: 0, higher35: 0, atFloor35: 0, floorOnly35: 0, fail35: 0, gap: { gap35ToYear0Share: [], gap35ToZero: [] } });
   const acc = { A: mk(), C: mk() }, FLOOR = p.debtFloorOn ? p.prebateIndexFloor : null;
   for (let d = 0; d < nDraws; d++) {
     const res = F.runFiscalSimulation({ ...p, __macroExp: exp, __macroCentral: central, macroShockDraw: d }, HZ);
@@ -346,9 +352,11 @@ function drawsEval(p, nDraws) {
       const c = LV.findIndex(l => Number.isFinite(l[key]) && l[key] * 100 > THR), nf = LV.findIndex(l => !Number.isFinite(l[key]));
       const ci = c < 0 ? null : c + 1, ni = nf < 0 ? null : nf + 1, failure = ni != null && (ci == null || ni <= ci);
       stop[k] = failure ? ni : (ci ?? HZ + 1);
+      for (let t = 1; t <= Math.min(35, stop[k] - 1); t++) { acc[k].yrsRun++; if (LV[t - 1][key] > KINK) acc[k].yrsAbove++; }
       if (!failure && ci != null && ci <= 20) acc[k].cross20++;
       if (stop[k] <= 35) { if (failure) acc[k].fail35++; else acc[k].cross35++; }
     }
+    { const capEnd = p.healthCapCutYears == null ? 35 : Math.min(35, 1 + p.healthCapCutYears); let n = 0; for (let t = 2; t <= capEnd; t++) if (res.rows[t - 1].healthShock?.capSuspended) n++; acc.A.trig.push(n); acc.C.trig.push(n); }
     const last = Math.min(35, Math.max(stop.A, stop.C) - 1);
     const B = last > 0 ? PS.publicPerimeter({ ...res, rows: res.rows.slice(0, last) }, p).years : [];
     for (const [k, path] of [['A', 'accord'], ['C', 'currentLaw']]) {
@@ -376,8 +384,8 @@ function drawsEval(p, nDraws) {
       fiscalGapPctGdp: { headline: 'gap35ToYear0Share', ...Object.fromEntries(Object.entries(a.gap).map(([c, v]) => [c, FG.fiscalGapDrawsSummary(v)])) },
       realNetInterestPctGdpYear35: dist(a.rni35), shareRealNetInterestUnder2PctYear35: r4(a.rni35.filter(v => v < 2).length / nDraws),
       netFinancialWorthPctGdp: { year10: dist(a.nfw10), year35: dist(a.nfw35) },
-      past259Pct: { byYear20: r4(a.cross20 / nDraws), byYear35: r4(a.cross35 / nDraws) }, failedBeforeCrossingByYear35: a.fail35 }]; }));
-  return { draws: nDraws, ...out, ms: Date.now() - t0 };
+      shareYearsAbove107: r4(a.yrsAbove / a.yrsRun), accessTriggerYearsInCapWindow: k === 'A' ? { median: pctl(a.trig, 0.5), p90: pctl(a.trig, 0.9), mean: r4(mean(a.trig)), shareOfDrawsAny: r4(a.trig.filter(v => v > 0).length / nDraws) } : undefined, pathYearsRun: a.yrsRun, past259Pct: { byYear20: r4(a.cross20 / nDraws), byYear35: r4(a.cross35 / nDraws) }, failedBeforeCrossingByYear35: a.fail35 }]; }));
+  return { draws: nDraws, healthShock: p.macroHealthShockOn ? SH.healthShockStats(35) : null, ...out, ms: Date.now() - t0 };
 }
 
 const readJsonl = f => existsSync(f) ? readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];

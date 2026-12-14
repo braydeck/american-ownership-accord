@@ -200,7 +200,14 @@ export const HEALTH_DEFAULTS = {
   healthHospitalPrices:    'central', // key of HOSPITAL_PRICES: today's private and Medicaid hospital prices relative to Medicare
   healthAdminSaving:       'low',  // key of ADMIN_SAVING
   healthCapCut:            0.006,  // a year by which capped spending grows below current law (Maryland, RTI 2019) [S]
-  healthCapCutYears:       null,   // years the cut lasts (5 = Maryland's measured span); null = every year [U beyond 5]
+  // Years the cut lasts: 5 under the macro core (CORE_MODEL), Maryland's measured span (Mathematica 2024, Maryland
+  // Total Cost of Care Model progress report; docs/handoffs/theory/research-health-cap-duration-2026-12-14.md: no cap has
+  // held growth below trend for more than about six years, and the level reached is kept). null here = every year, the
+  // site's earlier path.
+  healthCapCutYears:       null,
+  // Cautious case, reported not tested: { share, from, to } gives back this share of the level the cut reached,
+  // linearly over Years from-to (Canada 1998-2008, Massachusetts, Maryland 2022; same research note). null: none.
+  healthCapGiveBack:       null,
   healthCapScope:          0.81,   // share of personal health care spending in capped categories (CMS NHE Table 2) [D]
   healthMedicareAdvantageEndOn: true, // the Fund's single plan replaces Medicare Advantage's private plans (decided 2026-12-04)
   healthMedicareTermsOn:   true,   // people 65+ get the Fund's terms: no Part B/D premium, no deductible, the same cost sharing (decided 2026-12-03)
@@ -219,7 +226,7 @@ export const HEALTH_DEFAULTS = {
 // Inputs still without a source, reported next to every result.
 export const UNSOURCED = [
   'Copay design: share of package out-of-pocket the Fund absorbs (0.65)',
-  'Growth cap beyond five years: Maryland measured 2014-2018 only',
+  'Access trigger threshold: the cut is suspended in a year the drawn excess-cost shock exceeds +1 SD of its stationary distribution (2.18 pp)',
   'Added residents\' age mix (cost set at the under-65 average)',
   'Excess cost growth path between 2034 (CMS 1.3 pp) and 2055 (CBO 0.6 pp): linear',
   'Applying 2020 under-65 out-of-pocket shares to 2024',
@@ -284,11 +291,21 @@ export function clHealthIndex(yr) {
 }
 // Ratio of capped to current-law spending in capped categories. The cap binds from Year 2 (the
 // Supplement's cost-control phase) and slows growth by healthCapCut a year.
-export function healthCapFactor(yr, p) {
+// suspended (draws): array indexed by year, true where the access trigger suspended that year's cut
+// (Supplement, access trigger); the suspended year's cut is lost, the window does not move.
+export function healthCapFactor(yr, p, suspended = null) {
   const last = p.healthCapCutYears == null ? Infinity : 1 + p.healthCapCutYears;
   let x = 1;
-  for (let k = 2; k <= Math.min(yr, last); k++) x *= Math.exp(-p.healthCapCut);
+  for (let k = 2; k <= Math.min(yr, last); k++) if (!suspended?.[k]) x *= Math.exp(-p.healthCapCut);
+  const gb = p.healthCapGiveBack;
+  if (gb) x = 1 - (1 - x) * (1 - gb.share * Math.min(1, Math.max(0, (yr - gb.from) / (gb.to - gb.from))));
   return x;
+}
+// Current law's federal health outlays (Medicare net outlays, federal Medicaid, subsidized non-group
+// coverage) as a share of the no-Accord trend GDP, before any cost shock.
+export function clFederalHealthGdp(yr) {
+  const g = HEALTH_GDP_2024;
+  return medicareGdp(2025 + yr) + (g.medicaidFederal + g.nongroupFederal * nongroupFederalPath(yr)) * clHealthIndex(yr);
 }
 // CBO extended baseline, Medicare net outlays as a share of GDP. [S]
 const MEDICARE_POINTS = [[2026, 0.03332], [2036, 0.04216], [2046, 0.05001], [2056, 0.05454]];
@@ -360,11 +377,13 @@ export function convertedWageTaxRates(schedule, exemptSingle, exemptJoint, ssUnc
 // ─── One year of the Supplement on the federal budget ───────────────────────
 // trendNomGdp: the no-Accord nominal GDP the baseline is sized on. immigrantsUnder65: added
 // residents under 65, weighted by their cost relative to the under-65 average (persons). Returns dollars.
-export function healthFiscalYear({ yr, p, trendNomGdp, immigrantsUnder65 }) {
+export function healthFiscalYear({ yr, p, trendNomGdp: trendNomGdp0, immigrantsUnder65, shockMult = 1, capSuspended = null }) {
   const fy = 2025 + yr;
+  // A health cost shock (draws) scales every health dollar on the path alike.
+  const trendNomGdp = trendNomGdp0 * shockMult;
   const g = HEALTH_GDP_2024;
   const cl = clHealthIndex(yr) * trendNomGdp;   // current-law health dollars per 2024 GDP share
-  const cap = healthCapFactor(yr, p);
+  const cap = healthCapFactor(yr, p, capSuspended);
   const capped = 1 - p.healthCapScope * (1 - cap);
   const absorbed = g.oopUnder65 * costShareAbsorbed(p);
   const induced = INDUCED_DEMAND[p.healthCostSharing] ?? INDUCED_DEMAND.copays;

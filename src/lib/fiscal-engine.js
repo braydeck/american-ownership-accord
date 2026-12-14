@@ -24,6 +24,7 @@ export function ssBenefitPhase(yr) {
 }
 import { STABLE_RENT_FRAC, pollutionFeeReal } from '@/lib/rent-taxes';
 import { HOUSING_DEFAULTS, stepHousing, initialHousingState, CL_COMPLETIONS_0 } from '@/lib/housing';
+import { healthShockPath, HEALTH_SHOCK_SD, HEALTH_SHOCK_TRIGGER_SD } from '@/lib/macro/shocks';
 import { cboFiscalShares, CBO_REV_MIX_2026 } from '@/lib/cbo-baseline';
 import { initMacro, outputCL, outputAccord, corporateYear, valuesYear, valuesYear0, rateYear, savingYear, nationalIncomeYear, recordShare, yearInflation, exUsYear } from '@/lib/macro/growth-core';
 import { runWithMacroCore } from '@/lib/macro/driver';
@@ -31,7 +32,7 @@ import { householdCoreSeries } from '@/lib/macro/household-core';
 import { creditInit, creditYear } from '@/lib/macro/homeowner-credit';
 import SALE_OUTLAYS from '@/lib/macro/sale-outlays.json';
 import { FEDERAL_CORP_TAX_RATE, GROWTH_TAX_CAPITAL_SHARE, NONINTEREST_OUTLAY_GDP_ELASTICITY, SPENDING_GDP_RESPONSE, SPENDING_GDP_RESPONSE_SS, MARKET_ACCESS_DEBT_GDP } from '@/lib/macro/inputs';
-import { HEALTH_DEFAULTS, healthExemptFor, healthFiscalYear, medicareGdp, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler, CORE_HEALTH_PER_FILER, coreConvertedWagePerFiler } from '@/lib/health';
+import { HEALTH_DEFAULTS, healthExemptFor, healthFiscalYear, clFederalHealthGdp, medicareGdp, costShareAbsorbed, untyingGdpGain, convertedWageTaxRates, convertedWagePerFiler, FICA_RATE, workerPremiumPerFiler, oopPerFiler, nongroupPremiumPerFiler, CORE_HEALTH_PER_FILER, coreConvertedWagePerFiler } from '@/lib/health';
 
 const BASE_PARAMS = {
   // ── Corporate base and the Growth Tax ──
@@ -157,7 +158,7 @@ const BASE_PARAMS = {
   homeownerCreditSaleClearing: false,   // at a sale, remaining balance pays the lender's shortfall after selling costs (not ruled); budget: expected net outlay series from the household layer (sale-outlays.json)
   homeownerReliefSaleCover: true,       // relief recipients selling in Years 1-5 have the lender's shortfall after selling costs paid by the government, owner gets nothing (Brayden ruled 2026-12-10, with zero-equity relief; macro core only); budget: expected outlay series from the household layer (sale-outlays.json)
   saleOutlaySeries:       null,         // macro core only: { cover, clearing }, the design's own sale-cover and sale-clearing outlays as shares of nominal GDP by year (household-measures.mjs withOwnSaleOutlays); null: sale-outlays.json, computed on the core-on default design
-  ownerDownsizeLandShare: null,         // household report only: share of land given up by a downsizer (measure (b)); no source, null counts no downsizing
+  ownerDownsizeLandShare: null,         // household report only: share of land given up by a downsizer (measure (b)); null counts no downsizing (site); CORE_MODEL sets 0.27 (sourced there)
   // Income tax: 6.1% on all income, no exemption; above $47K a smooth rise that passes 6.1% near
   // $76K and reaches 41.78% at $244K (thresholds rise with average wages). The health contribution
   // is folded into this schedule. riseEnd at or below the threshold gives two rates.
@@ -280,6 +281,7 @@ const BASE_PARAMS = {
   // in Retirement Savings Accounts"): about 85% of people are passive savers who keep the default.
   // Dividend cash used for unit purchases is outside the election. Macro core only.
   macroSpareCashElection: 0.15,
+  macroHealthShockOn:     false,     // draws only: health excess-cost-growth shock on both paths (shocks.js); core default on (CORE_MODEL)
   macroShockDraw:         null,      // shock draw index 0-999 (src/lib/macro/shocks.js, BUILD-BRIEF piece 4), applied to both paths; null: the deterministic run. Needs macroCoreOn
 };
 
@@ -303,7 +305,17 @@ const CORE_DESIGN = {
 };
 // Core-on model settings ruled for the macro core only (not design levers): the growth-gap term in the
 // Accord's Treasury rate at half the per-person gap, trailing 5-year mean (Brayden 2026-12-11).
-const CORE_MODEL = { macroGrowthRateCoef: 0.5, macroGrowthRateMeasure: 'perPerson', macroGrowthRateWindow: 5 };
+// Brayden-delegated sourced defaults, 2026-12-14 (DECISIONS.md):
+//  ownerDownsizeLandShare 0.27 = 1 - r x r_loc^0.7 with value ratio r 0.75 (ELSA downsizer releases, Crawford, IFS BN239 2018 Table 1;
+//   PSID household-change coefficients, Banks, Blundell, Oldfield and Smith, NBER WP 13496, Table 14.a), destination 5% cheaper
+//   (Banks et al., Economica 2012, Table 7) with land-share elasticity 0.7 (FHFA land data, Davis, Larson, Oliner and Shui, JME 2021);
+//   low 0.15, high 0.42 (docs/handoffs/theory/research-downsizing-land-share-2026-12-14.md).
+//  healthCapCutYears 5 = Maryland's measured span (Mathematica 2024); the level reached is kept (research-health-cap-duration-2026-12-14.md).
+//  macroHealthShockOn: draws carry the health excess-cost-growth shock on both paths (shocks.js).
+const CORE_MODEL = { macroGrowthRateCoef: 0.5, macroGrowthRateMeasure: 'perPerson', macroGrowthRateWindow: 5,
+  ownerDownsizeLandShare: 0.27, healthCapCutYears: 5, macroHealthShockOn: true };
+// Cautious case, reported not tested: half the level the cap reached is given back linearly over Years 10-20.
+const HEALTH_CAP_CAUTIOUS = { healthCapGiveBack: { share: 0.5, from: 10, to: 20 } };
 // Cautious cases for the growth-gap term, reported beside the core-on default (not tests).
 const GROWTH_RATE_CAUTIOUS = {
   perPerson10: { macroGrowthRateCoef: 1.0, macroGrowthRateMeasure: 'perPerson', macroGrowthRateWindow: 5 },
@@ -791,6 +803,11 @@ function runFiscalSimulation(p, horizon = 35) {
   const scaleAges = (perPerson) => { const avg = ageAvg(); if (avg > 0) for (let i = 0; i < ageBal.length; i++) ageBal[i] *= perPerson / avg; };
   let selfFundingYear = null;
 
+  // Health excess-cost-growth shock (shocks.js; draws only, both paths): the cumulated shock scales health
+  // spending, and a year with the shock above the trigger suspends the growth cap's cut that year.
+  const hsE = M?.shock && p.macroHealthShockOn ? healthShockPath(M.shock.index) : null;
+  const hsMult = [1], hsSuspended = [];
+  if (hsE) for (let t = 1; t <= horizon; t++) { const e = hsE[Math.min(t, hsE.length) - 1] ?? 0; hsMult[t] = hsMult[t - 1] * Math.exp(t <= hsE.length ? e : 0); hsSuspended[t] = t <= hsE.length && e > HEALTH_SHOCK_TRIGGER_SD * HEALTH_SHOCK_SD; }
   const accordSpendDev = [0]; // macro core: Accord-created GDP level less 1, by year (spendingResponse)
 
   // Current-law path
@@ -1348,7 +1365,7 @@ function runFiscalSimulation(p, horizon = 35) {
         immigrantsUnder65: arrivals.reduce((t, a, k) => t + a * IMMIGRANT_HEALTH_WEIGHT[Math.min(100, yr - (k + 1))], 0) }) : null;
     // Health spending on the rigid path; converted wages, the employer transition and the state
     // payment (revenue) stay on the trend above.
-    const hlthSpend = hlth && M?.shock ? healthFiscalYear({ yr, p, trendNomGdp: rigidNomGdp,
+    const hlthSpend = hlth && M?.shock ? healthFiscalYear({ yr, p, trendNomGdp: rigidNomGdp, shockMult: hsE ? hsMult[yr] : 1, capSuspended: hsE ? hsSuspended : null,
       immigrantsUnder65: arrivals.reduce((t, a, k) => t + a * IMMIGRANT_HEALTH_WEIGHT[Math.min(100, yr - (k + 1))], 0) }) : hlth;
     const healthContribution = hlth ? incomeTaxSplit.health * el('payroll') : 0;
     const convWages = hlth ? hlth.convertedWages : 0;
@@ -1422,7 +1439,7 @@ function runFiscalSimulation(p, horizon = 35) {
     const federalCarbonSpend = FEDERAL_CARBON_SHARE * (carbonRev + pollutionFeeRev);
     const healthcareAMCF = cashT * HEALTHCARE_RESERVE_SHARE; // spent on new health commitments
     const totalSpend = baseSpend + prebateSpend + childcareSpend + familyLeaveSpend + carbonDividendSpend + ceocSpend + zoningSpend
-      + immigrantServiceSpend + immigrantCapitalSpend + ssImmigrantSpend + federalCarbonSpend + (hlthSpend ? hlthSpend.netOutlays : 0) + lvtBackfill + lvtBuildingCredit + lvtUnderwaterCover + creditPrincipal + creditRelief + creditSaleCover + creditSaleClearing
+      + immigrantServiceSpend + immigrantCapitalSpend + ssImmigrantSpend + federalCarbonSpend + (hlthSpend ? hlthSpend.netOutlays : 0) + (hsE ? (hsMult[yr] - 1) * medicareBaseline : 0) + lvtBackfill + lvtBuildingCredit + lvtUnderwaterCover + creditPrincipal + creditRelief + creditSaleCover + creditSaleClearing
       - (hlth && p.healthReserveToFund ? healthcareAMCF : 0);
 
     // ── Interest ──
@@ -1545,7 +1562,7 @@ function runFiscalSimulation(p, horizon = 35) {
     // macroClDeficitShockGdp: added current-law noninterest spending, share of trend GDP, for the
     // deficit-offset calibration (scripts/measures/calibrate-crowding.mjs); macro core only.
     const clRigidNom = M?.shock ? rigidShockedTrend(M, yr, clTrend, 'C') * clPriceLevel : clTrendNom;
-    const clDeficit = clRigidNom * cbo.noninterest + clStabilizer + clInterest - clRev + (M && p.macroClDeficitShockGdp ? clTrendNom * p.macroClDeficitShockGdp : 0);
+    const clDeficit = clRigidNom * (cbo.noninterest + (hsE ? (hsMult[yr] - 1) * clFederalHealthGdp(yr) : 0)) + clStabilizer + clInterest - clRev + (M && p.macroClDeficitShockGdp ? clTrendNom * p.macroClDeficitShockGdp : 0);
     clDebt += clDeficit;
     if (M?.shock && M.shock.clCrossedYear == null && !(clDebt / clNomGdp <= MARKET_ACCESS_DEBT_GDP)) M.shock.clCrossedYear = yr;
     // Macro core: this year's domestic saving finances next year's investment. Federal saving is
@@ -1628,6 +1645,7 @@ function runFiscalSimulation(p, horizon = 35) {
       healthMedicareSavings: T(hlthSpend?.medicareSavings ?? 0), healthPaymentSavings: T(hlthSpend?.paymentSavings ?? 0),
       healthAdminSavings: T(hlthSpend?.adminSavings ?? 0), healthDiscretionary: T(healthDiscretionary), healthImmigrantSpend: T(hlthSpend?.immigrantSpend ?? 0),
       healthCapFactor: +(hlthSpend?.capFactor ?? 1).toFixed(4),
+      healthShock: hsE ? { e: hsE[yr - 1] ?? 0, mult: hsMult[yr], capSuspended: hsSuspended[yr] } : null,
       cycGap: +(cycGap * 100).toFixed(2), clCycGap: +(clCycGap * 100).toFixed(2),
       prebateSpend: T(prebateSpend), carbonDividendSpend: T(carbonDividendSpend), childcareSpend: T(childcareSpend),
       familyLeaveSpend: T(familyLeaveSpend), baseSpend: T(baseSpend), interest: T(interest), effectiveRate: +(effectiveRate * 100).toFixed(2),
@@ -1680,7 +1698,7 @@ function runFiscalSimulation(p, horizon = 35) {
 }
 
 export {
-  BASE_PARAMS, CORE_DESIGN, CORE_MODEL, GROWTH_RATE_CAUTIOUS, CORE_BASE_PARAMS, SITE_DESIGN, SCENARIO_PRESETS, RECESSION_SCENARIOS, REV_ELASTICITY, CL_REV_MIX,
+  BASE_PARAMS, CORE_DESIGN, CORE_MODEL, HEALTH_CAP_CAUTIOUS, GROWTH_RATE_CAUTIOUS, CORE_BASE_PARAMS, SITE_DESIGN, SCENARIO_PRESETS, RECESSION_SCENARIOS, REV_ELASTICITY, CL_REV_MIX,
   CL_STABILIZER_ELASTICITY, GROWTH_TAX_HWM_YEARS, AMCF_OWNERSHIP_CAP, WORKER_EQUITY_CAP,
   GROWTH_CHANNELS, runFiscalSimulation, abundanceImmigrants, growthLevelFactor,
   CEOC_DEPOSIT, CEOC_FTE, CEOC_EXTRA_GRANTS, PUBLIC_EMPLOYEES,

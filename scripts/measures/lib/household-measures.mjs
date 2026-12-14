@@ -999,7 +999,7 @@ const decompNw3035 = !full ? null : (() => {
 //       into long-term care (a first long nursing-home stay, Hurd, Michaud and Rohwedder 2017, age
 //       profile proportional to the CDC 2023 death rate [D]); downsizing, only the land given up
 //       (P.ownerDownsizeLandShare of the land of sellers who buy again with lower housing costs, AHS
-//       2023; no source for the share, null counts none [U29]). Discounted to Year 1 at the land module's
+//       2023; 0.27 under the core, sourced, null counts none [U29]). Discounted to Year 1 at the land module's
 //       capitalization rate net of local property tax (2.7% plus real land growth per house), through head age 110; less the credit's value at enactment
 //       (principal paid, underwater relief, the Year-1 payment and the present value of the rest);
 //       over current-law Year-1 net worth. After Year 35 the loss per dollar of home value grows at
@@ -1014,7 +1014,7 @@ const decompNw3035 = !full ? null : (() => {
 // and ELON included in the ranking), fractional at the edges; head age at Year 0.
 U('U27', 'Expected realized exit loss after Year 35: the land loss per dollar of home value grows at its Year 34-35 rate and is discounted at the Year-35 land rate (2.7% plus real land growth per house); exits follow the AHS 2023 sale rates and the CDC 2023 life table at every later age.');
 U('U28', 'An owner who sells and buys again within the AHS window replaces the home at the same lower land price, so no loss is realized beyond the land a downsizer gives up; a move into care is a long nursing-home stay, with the age profile of entry proportional to the death rate (Claude\'s construction from the lifetime total) and every single entrant selling during life.');
-U('U29', 'Downsizing: the share of land a downsizer gives up has no source (the AHS has no previous-home value or lot size; HRS and PSID microdata need a registered login); ownerDownsizeLandShare null counts none. Downsizers are sellers who buy again and report lower housing costs (AHS 2023 MVG1COST).');
+U('U29', 'Downsizing: the share of land a downsizer gives up is 0.27 under the core (1 - 0.75 x 0.95^0.7: value ratio from ELSA and PSID, destination 5% cheaper with land-share elasticity 0.7 from FHFA county data; research-downsizing-land-share-2026-12-14.md), range 0.15-0.42; ownerDownsizeLandShare null counts none. Downsizers are sellers who buy again and report lower housing costs (AHS 2023 MVG1COST).');
 const realRateAt = t => (1 + lv(t).rateMarket) / (rows[t - 1].priceLevel / (t > 1 ? rows[t - 2].priceLevel : 1)) - 1;
 const DISC = [1, 1];
 for (let t = 2; t <= 35; t++) DISC[t] = DISC[t - 1] / (1 + realRateAt(t));
