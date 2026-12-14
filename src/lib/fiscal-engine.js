@@ -262,6 +262,7 @@ const BASE_PARAMS = {
   macroQRepealPath:       'decay',   // 'decay': the increase is part of q's deviation and reverts toward the pre-enactment level; 'permanent': q reverts toward the Accord's post-enactment level
   macroDeficitCrowding:   null,      // direct crowding of the capital target per dollar of cumulated added borrowing; null: DEFICIT_CROWDING
   macroDebtRateBp:        null,      // bp of Treasury rate per point of debt/GDP above Year 0; null: DEBT_RATE_BP.central (2)
+  macroDebtRateAbove:     null,      // size check: { from, bpStart, bpEnd, to } slope above debt/GDP `from` (interest-rate.js debtTermIntegral); null: linear
   macroDebtTermFloorGdp:  undefined, // debt/GDP below which the debt term is held at its value there; undefined: the 2 bp estimate's lowest sample debt, 7.3% (inputs.js DEBT_RATE_SAMPLE_GDP); null restores the linear term
   // Growth-gap term in the Accord's Treasury rate: coef x (Accord's smoothed real growth - current
   // law's, same year) added to the Accord's real Treasury rate. Smoothing: trailing mean of the yearly

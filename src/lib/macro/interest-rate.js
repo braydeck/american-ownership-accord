@@ -28,6 +28,20 @@ export function userCost(rE, tauFed, omega) {
 // s in rate units per unit of debt/GDP.
 export const debtRateSlope = p => (p.macroDebtRateBp ?? I.DEBT_RATE_BP.central) / 1e4 * 100;
 
+// Size check (default null: the linear term, unchanged): the slope changes above a debt/GDP level.
+// p.macroDebtRateAbove = { from, bpStart, bpEnd, to }: slope macroDebtRateBp up to `from`; at `from` it
+// is bpStart bp per point, rising linearly to bpEnd at `to`, then bpEnd beyond. bpStart = bpEnd gives a
+// kink. The debt term is the integral of the slope over debt/GDP, so a rising slope is convex.
+const bpRate = bp => bp / 1e4 * 100;
+export function debtTermIntegral(p, x) {
+  const s0 = debtRateSlope(p), A = p.macroDebtRateAbove;
+  if (!A || x <= A.from) return s0 * x;
+  const a = bpRate(A.bpStart), b = bpRate(A.bpEnd), w = A.to - A.from, u = Math.min(x, A.to) - A.from;
+  const ramp = w > 0 ? a * u + (b - a) * u * u / (2 * w) : 0;
+  return s0 * A.from + ramp + (x > A.to ? b * (x - A.to) : 0);
+}
+export const debtTermBetween = (p, x, x0) => p.macroDebtRateAbove ? debtTermIntegral(p, x) - debtTermIntegral(p, x0) : debtRateSlope(p) * (x - x0);
+
 // CBO debt held by the public / GDP at the end of fiscal year fy, linear between published points.
 export function cboDebtGdp(fy) {
   const pts = Object.entries(CBO_DEBT_PUBLIC).map(([y, d]) => [+y, d / 100]).sort((a, b) => a[0] - b[0]);
@@ -56,7 +70,7 @@ export function worldRealRate(p, yr) {
 export function worldDebtAdjustment(p, yr) {
   if (p.macroWorldRate !== 'cbo') return 0;
   const fy = 2025 + yr;
-  return debtRateSlope(p) * (cboDebtGdp(fy - 1) - cboDebtGdp(2025));
+  return debtTermBetween(p, cboDebtGdp(fy - 1), cboDebtGdp(2025));
 }
 
 // ── Rollover (card 6) ──
@@ -133,7 +147,7 @@ export const debtTermFloor = p => p.macroDebtTermFloorGdp === undefined ? I.DEBT
   : typeof p.macroDebtTermFloorGdp === 'number' ? p.macroDebtTermFloorGdp : null;
 export const debtTermOf = (p, debtGdp, debtGdp0) => {
   const floor = debtTermFloor(p);
-  return debtRateSlope(p) * ((floor != null ? Math.max(debtGdp, floor) : debtGdp) - debtGdp0);
+  return debtTermBetween(p, floor != null ? Math.max(debtGdp, floor) : debtGdp, debtGdp0);
 };
 // growthTerm (growth-core.js growthRateTerm; null unless p.macroGrowthRateCoef is set): the Accord's
 // growth-gap addition to the real rate, a size check outside the framework's rule.
